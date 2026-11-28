@@ -2527,3 +2527,24 @@ html.jg-fit .jg-game > .jg-top > .jg-link { grid-area: voltar; } html.jg-fit .jg
 .pm-ver { justify-self: center; margin-top: 8px; }
 a.card.pm-atalho { background: linear-gradient(135deg, #142036, #24406b); color: #fff7e6; }
 a.card.pm-atalho b { color: #ffe08a; } a.card.pm-atalho small { color: #dbe6ff; opacity: 1; }
+
+/* reações na sala (js/jogos/falas-sala.js): botão redondo no canto + coluna que abre na borda direita */
+.fl-caixa{display:contents}
+.fl-btn{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));z-index:60;box-sizing:border-box;width:58px;height:58px;border:2.5px solid #162146;border-radius:99px!important;background:#fff;padding:3px;box-shadow:0 3px 0 #162146;cursor:pointer;transition:transform .15s}
+.fl-btn[hidden]{display:none}
+.fl-btn img{display:block;width:100%;height:100%;object-fit:contain}
+.fl-btn.on{background:#f2a91b;transform:scale(.94)}
+.fl-btn.esp{opacity:.5;pointer-events:none}
+.fl-painel{position:fixed;right:0;bottom:calc(84px + env(safe-area-inset-bottom));z-index:59;width:76px;box-sizing:border-box;display:grid;gap:6px;justify-items:center;padding:10px 6px;background:#fff7e6;border:3px solid #162146;border-right:0;border-radius:44px 0 0 44px!important;box-shadow:0 4px 0 #162146;animation:fl-entra .18s ease-out}
+.fl-painel[hidden]{display:none}
+.fl-painel button{box-sizing:border-box;width:56px;height:56px;border:2px solid #162146;border-radius:99px!important;background:#fff;padding:3px;cursor:pointer;box-shadow:0 2px 0 #162146}
+.fl-painel button img{display:block;width:100%;height:100%;object-fit:contain}
+.fl-painel .fl-som{width:36px;height:36px;border-radius:99px!important;color:#162146;display:grid;place-items:center;padding:0}
+.fl-painel .fl-som[aria-pressed="true"]{background:#162146;color:#fff7e6}
+@keyframes fl-entra{from{transform:translateX(100%)}to{transform:none}}
+.fl-aviso{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:61;display:flex;align-items:center;gap:8px;max-width:78vw;background:#162146;color:#fff7e6;border:2px solid #f2a91b;border-radius:16px;padding:4px 14px 4px 6px;font:700 14px "Hanken Grotesk",sans-serif;animation:fl-pula .35s ease-out}
+.fl-aviso[hidden]{display:none}
+.fl-aviso img{width:72px;height:72px;object-fit:contain}
+@keyframes fl-pula{from{transform:translateX(-50%) scale(.85);opacity:0}to{transform:translateX(-50%);opacity:1}}
+@media (prefers-reduced-motion:reduce){.fl-aviso,.fl-painel{animation:none}.fl-btn{transition:none}}
+body:has(.jg-pausa) .fl-btn,body:has(.jg-pausa) .fl-painel,body:has(.jg-pausa) .fl-aviso{display:none}
