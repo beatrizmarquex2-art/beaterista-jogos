@@ -47,7 +47,7 @@ export const THOUGHTS = [
   ['psiu… já passou na aba jogos?'],
   // Lojinha e jogos (só na área dos alunos: o link abre dentro do app)
   ['tem ebook novo na Lojinha! 📄 dá pra estudar e imprimir', '#/lojinha', 'aluno'],
-  ['PROMOÇÃO BLACK FRIDAY: ebook Bateria Start pela metade do preço! 🖤', '#/lojinha', 'aluno'],
+  ['PREÇO ESPECIAL: ebook Bateria Start pela metade do preço! 🖤', '#/lojinha', 'aluno'],
   ['Bateria Kids: aprenda bateria colorindo! olha na Lojinha', '#/lojinha', 'aluno'],
   ['Jogo da Memória Musical pra imprimir e recortar, na Lojinha!', '#/lojinha', 'aluno'],
   ['Robôterista Ensina: figuras rítmicas pra imprimir. vai na Lojinha!', '#/lojinha', 'aluno'],
