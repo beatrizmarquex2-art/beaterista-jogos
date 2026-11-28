@@ -186,12 +186,14 @@ export function loadPackage() {
   if (window.BeaterRhythm) return Promise.resolve(window.BeaterRhythm);
   if (loading) return loading;
   if (!document.querySelector('link[data-rg]')) document.head.append(h('link', { rel: 'stylesheet', href: `${BASE}rhythm-games.css`, 'data-rg': '' }));
-  loading = new Promise((ok, fail) => {
+  // hd-logic.js (regras puras do Hero Drum 2.0) vem antes; se faltar, o jogo roda sem treino/diagnóstico/partitura
+  const antes = new Promise((ok) => { const s0 = h('script', { src: `${BASE}hd-logic.js`, 'data-rg': '' }); s0.addEventListener('load', ok); s0.addEventListener('error', ok); document.head.append(s0); });
+  loading = antes.then(() => new Promise((ok, fail) => {
     const s = h('script', { src: `${BASE}rhythm-games.js`, 'data-rg': '' });
     s.addEventListener('load', () => (window.BeaterRhythm ? ok(window.BeaterRhythm) : fail(new Error('o pacote carregou mas não criou BeaterRhythm'))));
     s.addEventListener('error', () => fail(new Error('pacote não encontrado')));
     document.head.append(s);
-  }).catch((e) => { loading = null; document.querySelectorAll('script[data-rg], link[data-rg]').forEach((x) => x.remove()); throw e; });
+  })).catch((e) => { loading = null; document.querySelectorAll('script[data-rg], link[data-rg]').forEach((x) => x.remove()); throw e; });
   return loading;
 }
 
