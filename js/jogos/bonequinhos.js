@@ -12,8 +12,10 @@ const SVG = {
   sala: LINHA('<rect x="3" y="4" width="18" height="11" rx="1.500"/><path class="ac" d="M7 8.500h6M7 11.500h9"/><path d="M8 21l2.500-6M16 21l-2.500-6"/>'),
 };
 /** `kind`: 'paul' (1 contra o robô) | 'um' | 'dois' | 'celular' (código) | 'mais' (3 ou mais) | 'sala'. Devolve um <span class="ic-bq"> pronto pra entrar num botão. */
+const NOVO = { paul: 'paul-adversario', um: 'jogador-solo', dois: 'multiplayer', celular: 'sala-por-codigo', mais: 'multiplayer' }; // pacote visual novo (assets/play)
 export function bq(kind) {
   const s = h('span', { class: 'ic-bq', 'aria-hidden': 'true' });
+  if (NOVO[kind]) { s.classList.add('ic-bq-play'); s.append(h('img', { class: 'ic-play', src: `assets/play/${NOVO[kind]}.webp`, alt: '', draggable: 'false', decoding: 'async' })); return s; }
   s.innerHTML = SVG[kind] || ''; // SVG interno, nunca dado do usuário
   return s;
 }

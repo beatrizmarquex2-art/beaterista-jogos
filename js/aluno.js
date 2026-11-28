@@ -87,6 +87,7 @@ import { iconePaul } from './icone-paul.js';
 import { SITE, CHAMADAS, MARCA, pixAtivo } from './oferta.js';
 import { ligarCompra, abrirEscolha } from './escolha-pagamento.js';
 import { iniciar as iconesDosEmojis } from './icones-emoji.js';
+import './play-fx.js'; // animações dos ícones do pacote visual (assets/play)
 
 const app = document.getElementById('app');
 const NAME_KEY = 'beaterista-aluno-nome';

@@ -4,6 +4,7 @@ const MAPA = {
   '🔒': 'estado-trancado', '✓': 'estado-feito', '✔': 'estado-feito', '✕': 'acao-fechar', '🚫': 'estado-bloqueado', '⏸': 'acao-pausa', '🔊': 'acao-som', '🔇': 'acao-mudo',
   '🏆': 'premio-trofeu', '🏅': 'premio-medalha', '🎉': 'festa-parabens', '🎁': 'premio-presente', '💥': 'jogo-acerto', '🔥': 'jogo-sequencia', '🎯': 'jogo-meta', '⏱': 'jogo-tempo', '⚡': 'jogo-energia', '🎡': 'jogo-roleta',
   '🥁': 'inst-bateria', '🎸': 'inst-guitarra', '🎹': 'inst-teclado', '🎤': 'inst-microfone', '🎙': 'inst-microfone', '🎧': 'inst-fone',
+  '⭐': 'play/estrela', '📚': 'play/roboterista-ensina', '🪕': 'play/violao', '📦': 'play/pacotinho', '🎡': 'play/roleta', // pacote visual novo (assets/play); só onde não há arte oficial melhor
   '🎼': 'estudo-partitura', '📖': 'estudo-livro', '💡': 'estudo-dica', '📁': 'estudo-pasta', '🤘': 'gesto-rock', '🤫': 'gesto-silencio',
 };
 const PEQUENOS = new Set(['estado-trancado', 'estado-feito', 'acao-fechar', 'acao-pausa', 'acao-som', 'acao-mudo']); // têm versão de 32 px, mais nítida em tamanho de texto
@@ -14,7 +15,7 @@ const TEM = new RegExp(Object.keys(MAPA).join('|'));
 function pula(el) { for (let e = el; e && e.nodeType === 1; e = e.parentElement) { if (PULAR.has(e.tagName) || e.hasAttribute('data-sem-icone') || e.isContentEditable) return true; } return false; }
 function img(emoji) {
   const nome = MAPA[emoji]; const i = document.createElement('img');
-  i.className = 'ic-emoji'; i.src = `assets/icones-loja/${nome}${PEQUENOS.has(nome) ? '-32' : ''}.png`; i.alt = emoji; i.draggable = false; i.decoding = 'async'; return i;
+  i.className = nome.startsWith('play/') ? 'ic-emoji ic-play' : 'ic-emoji'; i.src = nome.startsWith('play/') ? `assets/${nome}.webp` : `assets/icones-loja/${nome}${PEQUENOS.has(nome) ? '-32' : ''}.png`; i.alt = emoji; i.draggable = false; i.decoding = 'async'; return i;
 }
 function trocarTexto(no) {
   const t = no.nodeValue; if (!t || !TEM.test(t) || !no.parentElement || pula(no.parentElement)) return;
