@@ -30,6 +30,12 @@ import * as rudimentos from '../jogos/rudimentos.js';
 import * as copia from '../jogos/copia.js';
 import * as paultavivo from '../jogos/paulta-vivo.js';
 import * as groove from '../jogos/groove.js';
+import * as terca from '../jogos/terca.js';
+import * as acordeOuvido from '../jogos/acorde-ouvido.js';
+import * as maiorMenor from '../jogos/maior-menor.js';
+import * as escala from '../jogos/escala.js';
+import * as aulaOuvido from '../jogos/ouvido-aula.js';
+import * as mundoOuvido from '../jogos/mundo-ouvido.js';
 import * as fantasma from '../jogos/fantasma.js';
 import * as paulbox from '../jogos/paulbox.js';
 import * as memart from '../jogos/memoria-artistas.js';
@@ -61,6 +67,12 @@ const GAMES = [
   ['paultavivo', 'pauLta ao Vivo', 'pauta-vivo.svg', paultavivo, 'leia a nota e toque de verdade'],
   ['groove', 'Eco de Groove', 'groove.svg', groove, 'repita a levada do Paul · bumbo, caixa e chimbal'],
   ['fantasma', 'Clique Fantasma', 'fantasma.svg', fantasma, 'o clique some: você segura o tempo?'],
+  ['mundo-ouvido', 'Mundo do Ouvido', '@mundo_do_ouvido.webp', mundoOuvido, 'os jogos de ouvido num lugar só: aulinha, 3ª ou 5ª, acordes e maior ou menor'],
+  ['aula-ouvido', 'Aulinha: ouvido e escalas', 'copia.svg', aulaOuvido, 'graus, 3ª e 5ª, acordes, maior x menor e escalas · comece por aqui'],
+  ['terca', '3ª ou 5ª?', 'copia.svg', terca, '12 fases fácil + 12 difícil · ouça e diga o grau'],
+  ['acorde-ouvido', 'Que acorde é?', 'copia.svg', acordeOuvido, '12 fases fácil + 12 difícil · descubra o acorde'],
+  ['maior-menor', 'Maior ou menor?', 'copia.svg', maiorMenor, '12 fases fácil + 12 difícil · alegre ou triste?'],
+  ['escala', 'Escalas', '@escalas.webp', escala, '12 fases fácil + 12 difícil · escalas coloridas'],
   ['paulbox', 'PaulBox', '@paulbox.webp', paulbox, 'monte a banda do Paul · 10 instrumentos, 4 ritmos cada'],
   ['cartas', 'Uno Musical', '@uno_musical.webp', cartas, 'figuras rítmicas · contra o computador ou 2 celulares'],
   ['un', 'UN🚫', 'cartas.webp', un, 'regras diferentes · robô, mesmo celular ou 2 celulares'],
@@ -74,7 +86,7 @@ const GAMES = [
 ];
 const BY = Object.fromEntries(GAMES.map((g) => [g[0], g]));
 // jogos abertos: abrem direto no jogo, sem escolher modo e sem Modo Aventura (pra ninguém, nem na Bea)
-const SEM_AVENTURA = new Set(['genius', 'treino', 'paulbox', 'copia', 'paultavivo', 'groove', 'fantasma', 'toca', 'detetive', 'figurix', 'rudimentos', 'memart', 'quizuno', 'cartas', 'un', 'bingo', 'velha', 'quebra', 'cara', 'stop']);
+const SEM_AVENTURA = new Set(['genius', 'mundo-ouvido', 'aula-ouvido', 'terca', 'acorde-ouvido', 'maior-menor', 'escala', 'treino', 'paulbox', 'copia', 'paultavivo', 'groove', 'fantasma', 'toca', 'detetive', 'figurix', 'rudimentos', 'memart', 'quizuno', 'cartas', 'un', 'bingo', 'velha', 'quebra', 'cara', 'stop']);
 const inner = (id) => [id, BY[id][1], BY[id][2], BY[id][3], BY[id][4]];
 // Tudo que é jogo mora aqui. Quem tem módulo próprio abre dentro desta tela (#/jogos/<id>); o resto leva à sua tela e volta pra cá.
 const link = (href, title, img, sub, only) => [href, title, img, null, sub, href, only];
@@ -97,6 +109,10 @@ const SECTIONS = [
     [...inner('paultavivo'), undefined, 'bea'],
     [...inner('groove'), undefined, 'bea'],
     [...inner('fantasma'), undefined, 'bea'],
+  ]],
+  ['Ouvido e escalas', [
+    inner('mundo-ouvido'), // a aulinha, 3ª ou 5ª?, Que acorde é? e Maior ou menor? moram DENTRO dele; as rotas de cada um continuam
+    inner('escala'),
   ]],
   ['Leitura musical', [
     link('#/paulta', 'PauLta', '@paulta.webp', 'leitura musical: bateria, clave de sol e de fá'),
