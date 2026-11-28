@@ -231,20 +231,21 @@ export function vitrine(secao_ = '', { abrirCodigo, inicio = '#/inicio' } = {}) 
     h('ul', {}, h('li', {}, AVISO_DIGITAL), h('li', {}, 'o passe: 12 meses de acesso, pagamento único (pix) pelo WhatsApp. os materiais: pagamento na página da Hotmart.'), h('li', {}, CONTATO)),
     h('a', { class: 'ljv-link', href: '#/jogos/relatorio' }, 'ver o que cada jogo desenvolve ›'));
   const prem = premios(); // só quem tem o passe (código válido) vê os prêmios; quem não tem vê o Passe à venda
-  const nav = [...(prem ? [['premios', 'Prêmios']] : []), ['lendarias', 'Lendárias'], ...(prem ? [] : [['acesso', 'Passe']]), ['gratis', 'Grátis']];
+  const nav = [...(prem ? [['premios', 'Bônus']] : []), ['lendarias', 'Lendárias'], ...(prem ? [] : [['acesso', 'Passe']]), ['gratis', 'Grátis']];
   const topo = h('div', { class: 'ljv-topo' },
     h('div', { class: 'ljv-topo-l' }, h('a', { class: 'ljv-link', href: inicio }, '‹ voltar ao início'), h('button', { type: 'button', class: 'ljv-link', onclick: () => (abrirCodigo ? abrirCodigo() : toast('digite o código no fim da página')) }, 'já tenho um código')),
-    h('nav', { class: 'ljv-nav', 'aria-label': 'seções da lojinha' }, ...nav.map(([id, t]) => h('button', { type: 'button', onclick: () => rolar(document.getElementById(`lj-${id}`)) }, t))));
+    h('nav', { class: 'ljv-nav', 'aria-label': 'seções da lojinha' }, ...nav.map(([id, t]) => h('button', { type: 'button', onclick: () => { if (id === 'premios') abrirAba('premios'); rolar(document.getElementById(`lj-${id}`)); } }, t))));
   // 2 abas (pedido da Bea): "Comece por aqui" (do zero, adolescentes e adultos) e "Robôterista Ensina" (combos, banca e apostilas pra crianças)
   const painelComece = h('div', { class: 'ljv-painel-aba', id: 'lj-aba-comece', role: 'tabpanel', hidden: true }, comece);
   const painelRobo = h('div', { class: 'ljv-painel-aba', id: 'lj-aba-robo', role: 'tabpanel' }, areaRobo(combos, banca()), universo);
-  const ABAS = [['comece', 'Comece por aqui', painelComece], ['robo', 'Robôterista Ensina', painelRobo]];
+  const painelPrem = prem ? h('div', { class: 'ljv-painel-aba', id: 'lj-aba-premios', role: 'tabpanel', hidden: true }, prem) : null; // 3ª aba, só pra quem tem o passe
+  const ABAS = [['comece', 'Comece por aqui', painelComece], ['robo', 'Robôterista Ensina', painelRobo], ...(prem ? [['premios', 'Bônus', painelPrem]] : [])];
   const botoes = ABAS.map(([id, t]) => h('button', { type: 'button', class: 'ljv-aba', role: 'tab', 'data-aba': id, onclick: () => abrirAba(id) }, t));
   function abrirAba(id) { ABAS.forEach(([k, , p], i) => { const on = k === id; p.hidden = !on; botoes[i].classList.toggle('on', on); botoes[i].setAttribute('aria-selected', String(on)); }); }
   const abasEl = h('div', { class: 'ljv-abas', role: 'tablist', 'aria-label': 'escolha por onde começar' }, ...botoes);
   const heroEl = prem ? null : hero(); // quem já tem o passe vê os prêmios no topo; quem não tem vê o passe depois das abas
-  const raiz = h('div', { class: 'ljv ljv-azul bmr' }, topo, prem, abasEl, painelRobo, painelComece, lendarias(), heroEl, heroEl ? passe() : null, banners(), gratis(), resp);
-  const NA_ABA = { comece: 'comece', evoluir: 'comece', musicos: 'comece', adultos: 'comece', robo: 'robo', combos: 'robo', banca: 'robo', universo: 'robo', ensina: 'robo', cards: 'robo' };
+  const raiz = h('div', { class: 'ljv ljv-azul bmr' }, topo, abasEl, painelRobo, painelComece, painelPrem, lendarias(), heroEl, heroEl ? passe() : null, banners(), gratis(), resp);
+  const NA_ABA = { premios: 'premios', comece: 'comece', evoluir: 'comece', musicos: 'comece', adultos: 'comece', robo: 'robo', combos: 'robo', banca: 'robo', universo: 'robo', ensina: 'robo', cards: 'robo' };
   abrirAba(NA_ABA[secao_] || 'robo'); // abre a aba onde está o que a pessoa pediu (padrão: Robôterista Ensina, com os combos)
   const alvo = ALVO[secao_] || (secao_ && document.getElementById ? secao_ : '');
   if (alvo) setTimeout(() => rolar(raiz.querySelector(`#lj-${alvo}`)), 350);
