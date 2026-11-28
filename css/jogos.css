@@ -2564,3 +2564,19 @@ body:has(.jg-pausa) .fl-btn,body:has(.jg-pausa) .fl-painel,body:has(.jg-pausa) .
 .jg-detetive .dn-lab-pistas { display: flex; align-items: center; gap: 6px; } .jg-detetive .dn-qp { height: 26px; width: auto; }
 .jg-detetive .dn-conferir { display: inline-flex; align-items: center; justify-content: center; gap: 8px; } .jg-detetive .dn-lupa { height: 24px; width: auto; }
 .jg-detetive .dn-fim { display: block; height: 120px; width: auto; margin: 6px auto 0; filter: drop-shadow(0 4px 0 rgb(0 0 0 / .2)); }
+
+/* ===== Galeria v2 · 21 cartões novos (28/nov/2026) =====
+   A arte nova já traz o nome do jogo, então o cartão perde a moldura própria e o título repetido (o nome fica no aria-label).
+   Todos quadrados e do mesmo tamanho; transparência preservada; animações sutis ao passar o dedo, tocar e focar (desligam com "reduzir movimento"). */
+.jg-card.com-nome { background: none; border: 0; box-shadow: none; padding: 2px; gap: 0; border-radius: 18px; -webkit-tap-highlight-color: transparent; }
+.jg-card.com-nome .jg-ico { aspect-ratio: 1 / 1; }
+.jg-card.com-nome .jg-ico img { filter: drop-shadow(0 4px 5px rgb(0 0 0 / .28)); transition: transform .2s cubic-bezier(.3, 1.4, .5, 1), filter .2s; will-change: transform; }
+@media (hover: hover) { .jg-card.com-nome:hover .jg-ico img { transform: translateY(-3px) scale(1.05); filter: drop-shadow(0 9px 10px rgb(0 0 0 / .32)) brightness(1.05); } }
+.jg-card.com-nome:active .jg-ico img { transform: scale(.92); filter: drop-shadow(0 2px 3px rgb(0 0 0 / .3)); transition-duration: .08s; }
+.jg-card.com-nome:focus-visible { outline: 3px solid #ffd23f; outline-offset: 2px; }
+.jg-card.com-nome.locked .jg-ico img { filter: grayscale(.4) brightness(.82) drop-shadow(0 3px 4px rgb(0 0 0 / .25)); }
+.jg-card.com-nome .jg-lock { filter: drop-shadow(0 1px 2px rgb(0 0 0 / .5)); }
+.jgx-cell .jgx-star { z-index: 2; }
+@media (prefers-reduced-motion: reduce) { .jg-card.com-nome .jg-ico img { transition: none; } .jg-card.com-nome:hover .jg-ico img, .jg-card.com-nome:active .jg-ico img { transform: none; } }
+/* celular: 3 colunas (≈100 px) pra o nome escrito na arte ficar legível; telas maiores seguem com 4 */
+@media (max-width: 460px) { .jg-flat:has(.com-nome) { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; } }

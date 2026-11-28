@@ -47,28 +47,30 @@ import { cartaoPasse } from '../promo-passe.js';
 import { lembrar as lembrarUltimo, ultimoJogo } from '../ultimo-jogo.js';
 
 const IMG = 'assets/jogos/icones/';
+const CARTAO = 'assets/jogos/cartoes/'; // artes novas dos cartões (21 cartões, 28/nov/2026): trazem o nome escrito; o img começa com "@"
+const srcDe = (img) => (img.startsWith('@') ? CARTAO + img.slice(1) : IMG + img);
 const ALUNO = () => document.documentElement.classList.contains('aluno-on');
 const GAMES = [
-  ['toca', 'Toca Aqui', 'toca2.svg', toca, 'toque as figuras no tempo · microfone vale mais ★'],
-  ['detetive', 'Detetive Note', 'eco.svg', detetive, 'escute e monte o ritmo · comida, parque, corpo, animal'],
-  ['figurix', 'Figurix', 'figuras.svg', figurix, 'figuras rítmicas em 12 fases'],
-  ['rudimentos', 'Rudimentix', 'taiko.svg', rudimentos, 'toque os padrões das mãos: E e D · 11 fases'],
-  ['genius', 'Eco do Paul', 'genius.svg', genius, 'o Paul toca, você repete · cada rodada ganha 1 nota · xilofone, piano, bateria e violão'],
-  ['treino', 'Treino livre', 'treino.svg', treino, 'jogue à vontade os jogos da Fuga e do Figurix · sem trilha e sem estrela'],
+  ['toca', 'Toca Aqui', '@toca_aqui.webp', toca, 'toque as figuras no tempo · microfone vale mais ★'],
+  ['detetive', 'Detetive Note', '@detetive_note.webp', detetive, 'escute e monte o ritmo · comida, parque, corpo, animal'],
+  ['figurix', 'Figurix', '@figurix.webp', figurix, 'figuras rítmicas em 12 fases'],
+  ['rudimentos', 'Rudimentix', '@rudimentix.webp', rudimentos, 'toque os padrões das mãos: E e D · 11 fases'],
+  ['genius', 'Eco do Paul', '@eco_do_paul.webp', genius, 'o Paul toca, você repete · cada rodada ganha 1 nota · xilofone, piano, bateria e violão'],
+  ['treino', 'Treino livre', '@treino_livre.webp', treino, 'jogue à vontade os jogos da Fuga e do Figurix · sem trilha e sem estrela'],
   ['copia', 'Copia Aí', 'copia.svg', copia, 'o Paul toca, você copia · a melodia cresce'],
   ['paultavivo', 'pauLta ao Vivo', 'pauta-vivo.svg', paultavivo, 'leia a nota e toque de verdade'],
   ['groove', 'Eco de Groove', 'groove.svg', groove, 'repita a levada do Paul · bumbo, caixa e chimbal'],
   ['fantasma', 'Clique Fantasma', 'fantasma.svg', fantasma, 'o clique some: você segura o tempo?'],
-  ['paulbox', 'PaulBox', 'paulbox.webp', paulbox, 'monte a banda do Paul · 10 instrumentos, 4 ritmos cada'],
-  ['cartas', 'Uno Musical', 'cartas.webp', cartas, 'figuras rítmicas · contra o computador ou 2 celulares'],
+  ['paulbox', 'PaulBox', '@paulbox.webp', paulbox, 'monte a banda do Paul · 10 instrumentos, 4 ritmos cada'],
+  ['cartas', 'Uno Musical', '@uno_musical.webp', cartas, 'figuras rítmicas · contra o computador ou 2 celulares'],
   ['un', 'UN🚫', 'cartas.webp', un, 'regras diferentes · robô, mesmo celular ou 2 celulares'],
   ['quizuno', 'Quiz Uno Musical', 'cartas.webp', quizuno, '5 perguntas · acerte todas e ganhe 1 giro da roleta'],
   ['bingo', 'Bingo', 'bingo.webp', bingo],
-  ['velha', 'Jogo da velha', 'velha.webp', velha],
-  ['quebra', 'Quebra-cabeça', 'quebra-cabeca.webp', quebra],
-  ['cara', 'Cara a cara', 'cara-a-cara.webp', cara],
-  ['stop', 'Stop', 'stop.webp', stop],
-  ['memart', 'Jogo da memória', 'memoria.svg', memart, 'The Beatles, bandas, solo e profissões'],
+  ['velha', 'Jogo da velha', '@jogo_da_velha.webp', velha],
+  ['quebra', 'Quebra-cabeça', '@quebra_cabeca.webp', quebra],
+  ['cara', 'Cara a cara', '@cara_a_cara.webp', cara],
+  ['stop', 'Stop', '@stop.webp', stop],
+  ['memart', 'Jogo da memória', '@memoria.webp', memart, 'The Beatles, bandas, solo e profissões'],
 ];
 const BY = Object.fromEntries(GAMES.map((g) => [g[0], g]));
 // jogos abertos: abrem direto no jogo, sem escolher modo e sem Modo Aventura (pra ninguém, nem na Bea)
@@ -78,9 +80,9 @@ const inner = (id) => [id, BY[id][1], BY[id][2], BY[id][3], BY[id][4]];
 const link = (href, title, img, sub, only) => [href, title, img, null, sub, href, only];
 const SECTIONS = [
   ['Ritmo e bateria', [
-    link('#/ritmo/drum', 'Hero Drum', 'hero-drum.webp', 'bateria: toque no tempo e ganhe estrelas'),
-    link('#/ritmo/piano', 'Piano Hero', 'piano-hero.webp', 'toque a melodia no ritmo da música'),
-    link('#/ritmo/setas', 'Beat Hero', 'beat-hero.webp', 'siga as setas e dance com o Paul'),
+    link('#/ritmo/drum', 'Hero Drum', '@hero_drum.webp', 'bateria: toque no tempo e ganhe estrelas'),
+    link('#/ritmo/piano', 'Piano Hero', '@piano_hero.webp', 'toque a melodia no ritmo da música'),
+    link('#/ritmo/setas', 'Beat Hero', '@beat_hero.webp', 'siga as setas e dance com o Paul'),
     inner('toca'),
     inner('detetive'),
     inner('figurix'),
@@ -97,14 +99,14 @@ const SECTIONS = [
     [...inner('fantasma'), undefined, 'bea'],
   ]],
   ['Leitura musical', [
-    link('#/paulta', 'PauLta', 'pauta.svg', 'leitura musical: bateria, clave de sol e de fá'),
+    link('#/paulta', 'PauLta', '@paulta.webp', 'leitura musical: bateria, clave de sol e de fá'),
   ]],
   ['Cartas e tabuleiro', [
     inner('memart'),
     ...['cartas', 'velha', 'quebra', 'cara', 'stop'].map(inner), // UN🚫 ESCONDIDO (pedido da Bea em 13/nov/2026: precisa de conserto); o código e o endereço #/jogos/un continuam, é só pôr 'un' de volta nesta lista // o quiz do Uno (#/jogos/quizuno) não aparece aqui: ele é aberto no fim do Uno Musical; o bingo está INATIVO (ninguém joga): fora da lista, o código e o endereço #/jogos/bingo continuam no app pra voltar quando quiserem
   ]],
   ['Aventura de palavras', [
-    link('#/dicas/fuga', 'A Fuga do Estúdio', 'cruza.svg', 'escape room: abra as portas com jogos de tocar, caça e cruzadinha'),
+    link('#/dicas/fuga', 'A Fuga do Estúdio', '@fuga_estudio.webp', 'escape room: abra as portas com jogos de tocar, caça e cruzadinha'),
   ]],
 ];
 
@@ -210,7 +212,8 @@ function catalog(host) {
   let pensou = 0;
   const card = (x, edit) => {
     const [id, title, img, , , href] = x; const lk = aluno && AC.trancado(href || `#/jogos/${id}`);
-    return h('a', { class: `jg-card${lk ? ' locked' : ''}`, href: href || `#/jogos/${id}`, 'aria-label': lk ? `${title} (só com código)` : null, onclick: edit ? (e) => e.preventDefault() : null }, h('span', { class: 'jg-ico' }, h('img', { src: `${IMG}${img}`, alt: '', decoding: 'async', draggable: 'false' }), lk ? h('i', { class: 'jg-lock', 'aria-hidden': 'true' }, '🔒') : null), h('b', {}, title));
+    const nova = img.startsWith('@'); // arte nova: o nome já está na imagem, então não repete o título (continua no aria-label)
+    return h('a', { class: `jg-card${nova ? ' com-nome' : ''}${lk ? ' locked' : ''}`, href: href || `#/jogos/${id}`, 'aria-label': lk ? `${title} (só com código)` : nova ? title : null, onclick: edit ? (e) => e.preventDefault() : null }, h('span', { class: 'jg-ico' }, h('img', { src: srcDe(img), alt: '', decoding: 'async', draggable: 'false' }), lk ? h('i', { class: 'jg-lock', 'aria-hidden': 'true' }, '🔒') : null), nova ? null : h('b', {}, title));
   };
   let catWrap;
   const grid = h('div', { class: 'jg-grid jg-flat' }); const bar = h('div', { class: 'jgx-bar' });
