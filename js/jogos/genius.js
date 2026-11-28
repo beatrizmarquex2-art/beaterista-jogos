@@ -51,7 +51,18 @@ export function mount(host) {
     bMain.disabled = jogando && !over; bMain.querySelector('span').textContent = over ? 'jogar de novo' : 'começar'; bMain.setAttribute('aria-label', over ? 'jogar de novo' : 'começar');
     tabs.querySelectorAll('button').forEach((b) => { const on = b.dataset.i === inst; b.setAttribute('aria-checked', String(on)); b.classList.toggle('on', on); b.disabled = jogando && !over; });
   };
-  const acende = (i, ms = 260) => { const e = els[i]; if (!e) return; e.classList.add('gn-on'); later(() => e.classList.remove('gn-on'), ms); };
+  const acende = (i, ms = 260) => {
+    const e = els[i]; if (!e) return; e.classList.add('gn-on'); later(() => e.classList.remove('gn-on'), ms);
+    if (inst === 'bateria' && e.ownerSVGElement) { // bateria: o filtro não aparece em SVG em todo aparelho; desenha um aro dourado + o nome da peça por cima, aparece em qualquer tela
+      try {
+        const b = e.getBBox(); const ns = 'http://www.w3.org/2000/svg'; const g = document.createElementNS(ns, 'g'); g.setAttribute('class', 'gn-halo'); g.setAttribute('pointer-events', 'none');
+        const cx = b.x + b.width / 2; const cy = b.y + b.height / 2; const r = document.createElementNS(ns, 'ellipse');
+        r.setAttribute('cx', cx); r.setAttribute('cy', cy); r.setAttribute('rx', b.width / 2 + 5); r.setAttribute('ry', b.height / 2 + 5); g.append(r);
+        const t = document.createElementNS(ns, 'text'); t.setAttribute('x', cx); t.setAttribute('y', Math.max(14, b.y - 6)); t.setAttribute('text-anchor', 'middle'); t.textContent = L.INSTRUMENTOS.bateria.pads[i].nome; g.append(t);
+        e.ownerSVGElement.append(g); later(() => g.remove(), Math.max(ms, 380));
+      } catch { /* sem getBBox: fica só o brilho */ }
+    }
+  };
   const travaPads = (v) => stage.classList.toggle('gn-trava', v);
 
   function desenhaInstrumento() {

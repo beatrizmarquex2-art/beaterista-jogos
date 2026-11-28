@@ -2548,3 +2548,12 @@ a.card.pm-atalho b { color: #ffe08a; } a.card.pm-atalho small { color: #dbe6ff; 
 @keyframes fl-pula{from{transform:translateX(-50%) scale(.85);opacity:0}to{transform:translateX(-50%);opacity:1}}
 @media (prefers-reduced-motion:reduce){.fl-aviso,.fl-painel{animation:none}.fl-btn{transition:none}}
 body:has(.jg-pausa) .fl-btn,body:has(.jg-pausa) .fl-painel,body:has(.jg-pausa) .fl-aviso{display:none}
+
+.rk-lugar { position: relative; } .rk-coroa { width: 52px; height: auto; margin-bottom: -10px; position: relative; z-index: 2; filter: drop-shadow(0 3px 0 rgb(0 0 0 / .35)); } .rk-lugar.l1 .rk-coroa { width: 64px; }
+.rk-vazio { display: grid; justify-items: center; gap: 6px; } .rk-vazio p { margin: 0; } .rk-taca { width: 84px; height: auto; filter: drop-shadow(0 4px 0 rgb(0 0 0 / .35)); }
+.rk-top10 { display: flex; align-items: center; gap: 8px; margin-top: 4px; } .rk-top10 b { font: 400 16px/1 var(--rk-t); color: var(--rk-ac); letter-spacing: .05em; text-transform: uppercase; } .rk-selo { width: 30px; height: auto; }
+
+.jg-genius .gn-halo ellipse { fill: rgb(255 226 120 / .35); stroke: #ffd23f; stroke-width: 5; filter: drop-shadow(0 0 8px #ffd23f); animation: gn-pulso .38s ease-out; transform-box: fill-box; transform-origin: center; }
+.jg-genius .gn-halo text { font: 800 15px var(--body, system-ui); fill: #142036; stroke: #ffd23f; stroke-width: 5px; paint-order: stroke; }
+@keyframes gn-pulso { from { transform: scale(.85); opacity: .4; } to { transform: scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .jg-genius .gn-halo ellipse { animation: none; } }
