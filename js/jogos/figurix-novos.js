@@ -4,7 +4,6 @@
 import { h } from '../util.js';
 import { audio, out, noise, silence } from '../audio.js';
 import { pluck, mallet, wake, warmKit, DRUM_REAL, DRUM_CAJON_REAL, CHORDS, PERC, PERC_VAR } from '../instruments.js';
-import * as FB from '../feedback.js';
 import { FIG_BY } from '../kids/figs.js';
 import { ouvidasMax, bpmFase, cartas, sortear, conferir, acertou } from './detetive-logic.js';
 import { face as faceDetetive, tocaCompasso, soa } from './detetive-note.js';
@@ -26,7 +25,7 @@ export function memoria(c, p, modo) {
     if (!aberta) { aberta = { x, b }; return; }
     const a = aberta; aberta = null;
     if (mesmoParN(a.x, x)) { feitos.add(a.x.k); feitos.add(x.k); for (const e of [a.b, b]) { e.classList.remove('sel'); e.classList.add('ok'); } acerto(b); if (feitos.size === cartasM.length) S.later(fim, 900); }
-    else { try { FB.lose(b); } catch { /* ok */ } erro(b); trava = true; S.later(() => { for (const e of [a.b, b]) { e.classList.remove('sel', 'no'); if (modo === 'espiada') e.classList.remove('aberta'); } trava = false; }, 800); }
+    else { erro(b); trava = true; S.later(() => { for (const e of [a.b, b]) { e.classList.remove('sel', 'no'); if (modo === 'espiada') e.classList.remove('aberta'); } trava = false; }, 800); }
   }
   root.replaceChildren(topo(0, 0), msg, cont, h('div', { class: 'fx-mem' }, ...B));
   if (modo === 'espiada') contagem(S, cont, previaSeg(p.nivel), () => { B.forEach((b) => b.classList.remove('aberta', 'previa')); trava = false; msg.textContent = 'agora ache os pares!'; });
@@ -56,13 +55,13 @@ export function detetive(c, p) {
   const { root, S, sfx, topo, acerto, erro, fim } = c; const fase = detFase(p.nivel); const bpm = bpmFase('m1', fase); const total = 3; c.aoLimpar(() => silence());
   let rodada = 0; let slots = []; let secreto = null; let errou = false; let marcas = null; let ouvidas = 0; let ultimo = null; const cs = cartas('m1', fase, 'figuras');
   const restam = () => ouvidasMax(fase) - ouvidas;
-  const ouvir = () => { if (restam() <= 0) return; ouvidas++; silence(); audio(); tocaCompasso(secreto, bpm, 'caixa'); };
+  const ouvir = () => { if (restam() <= 0) return; ouvidas++; silence(); audio(); if (c.marcaSom) c.marcaSom((4 * 60 / bpm + 1.5) * 1000); tocaCompasso(secreto, bpm, 'caixa'); };
   const nova = () => { secreto = sortear(fase, Math.random, ultimo, 'm1'); ultimo = secreto; slots = []; errou = false; marcas = null; ouvidas = 0; window.__figurix.secreto = secreto; desenha(); S.later(() => { ouvir(); desenha(); }, 400); };
   const desenha = () => {
     const cheio = slots.length === 4;
     const casas = Array.from({ length: 4 }, (_, i) => { const x = slots[i] != null ? cs.find((y) => y.cell === slots[i]) : null; const m = marcas ? marcas[i] : null;
       return h('button', { type: 'button', class: `dn-slot${x ? ' cheia' : ''}${m === true ? ' ok' : m === false ? ' no' : ''}`, 'aria-label': x ? `tempo ${i + 1}: tirar` : `tempo ${i + 1} vazio`, onclick: () => { if (x) { slots = slots.slice(0, i); marcas = null; desenha(); } } }, x ? faceDetetive(x, 'figuras') : h('small', {}, String(i + 1))); });
-    const baralho = cs.map((x) => h('button', { type: 'button', class: 'dn-card', disabled: cheio, 'data-cell': x.cell, 'aria-label': x.cell === '0000' ? 'pausa' : x.cell, onclick: () => { if (slots.length < 4) { soa(x.cell, bpm, 'caixa'); slots = [...slots, x.cell]; marcas = null; desenha(); } } }, faceDetetive(x, 'figuras')));
+    const baralho = cs.map((x) => h('button', { type: 'button', class: 'dn-card', disabled: cheio, 'data-cell': x.cell, 'aria-label': x.cell === '0000' ? 'pausa' : x.cell, onclick: () => { if (slots.length < 4) { if (c.marcaSom) c.marcaSom(900); soa(x.cell, bpm, 'caixa'); slots = [...slots, x.cell]; marcas = null; desenha(); } } }, faceDetetive(x, 'figuras')));
     const rest = restam(); const vezes = rest === Infinity ? '' : rest > 0 ? ` · ${rest} ${rest === 1 ? 'vez' : 'vezes'}` : ' · acabou, confie no ouvido!';
     root.replaceChildren(h('div', { class: 'jg-detetive fx-det' }, h('div', { class: 'dn-caderno' }, topo(rodada, total),
       h('h2', { class: 'dn-caso' }, 'caso ', h('em', {}, String(rodada + 1).padStart(2, '0'))),

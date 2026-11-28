@@ -1,0 +1,111 @@
+/* ====== FIGURIX, visual "oficina musical" (kit da Bea). Por cima de css/kit.css; tudo escopado em .jg-figurix.kit (o mapa e o treino ficam como sempre). ====== */
+.jg-figurix.kit{display:flex;flex-direction:column;gap:10px;width:100%;max-width:680px;margin:0 auto;color:#fff4dc;border:3px solid var(--k-line);border-radius:24px;
+  background:radial-gradient(ellipse at 15% 12%,#233d64 0,transparent 56%),linear-gradient(145deg,#102642,#101827 65%);
+  padding:clamp(10px,3vw,16px);padding-left:max(clamp(10px,3vw,16px),env(safe-area-inset-left));padding-right:max(clamp(10px,3vw,16px),env(safe-area-inset-right));padding-bottom:max(clamp(10px,3vw,16px),env(safe-area-inset-bottom))}
+.jg-figurix.kit :is(button,a,input,summary):focus-visible{outline:3px solid #3b8cff;outline-offset:2px}
+
+/* cabeçalho: voltar, título, ajustes; as bolinhas de progresso descem pra uma linha só delas */
+.jg-figurix.kit .tr-fasehead{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0;color:inherit}
+.jg-figurix.kit .tr-fasehead .kit-nav{width:auto;min-width:50px;min-height:50px;padding:0 12px;font:900 15px/1 'Hanken Grotesk',system-ui,sans-serif;color:#111b2c;background:#fff1cc;border:2px solid #101522;border-radius:10px;box-shadow:0 3px var(--k-red);white-space:nowrap}
+.jg-figurix.kit .tr-fasehead .kit-heading{order:0}
+.jg-figurix.kit .tr-fasehead .fx-recomeca{min-height:50px;padding:0 12px;border:2px solid #101522!important;border-radius:10px;background:#fff1cc;color:#8e1b2c;font:900 14px/1 'Hanken Grotesk',sans-serif;box-shadow:0 3px var(--k-red)!important}
+.jg-figurix.kit .tr-fasehead .tm-treino-placar{font:800 13px 'Hanken Grotesk',sans-serif;color:#f7c652;white-space:nowrap}
+.jg-figurix.kit .tr-fasehead .kit-cfg{order:3}
+.jg-figurix.kit .kit-cfg-btn{min-width:50px;min-height:50px}
+.jg-figurix.kit .tr-fasehead .dn-dots{order:2;flex:0 0 auto;display:flex;justify-content:center;gap:5px;margin:0}
+.jg-figurix.kit .tr-fasehead .dn-dots.longo{order:9;flex:1 0 100%;gap:6px;margin:2px 0 0}
+@media (max-width:360px){.jg-figurix.kit .tr-fasehead .dn-dots{order:9;flex:1 0 100%;margin:2px 0 0}}
+.jg-figurix.kit .dn-dots i{width:12px;height:12px;border-radius:50%;border:2px solid #f7c652;background:transparent;display:block}
+.jg-figurix.kit .dn-dots i.on{background:#f7c652}.jg-figurix.kit .dn-dots i.now{background:#fff4dc;border-color:#fff4dc;transform:scale(1.2)}
+.jg-figurix.kit .kit-cfg-box{z-index:90}
+
+/* tempo da pergunta */
+.jg-figurix.kit .fx-tempo{height:12px;margin:0;border:2px solid #d7a344;border-radius:8px;background:#0a1528}
+.jg-figurix.kit .fx-tempo i{background:#fbc246}.jg-figurix.kit .fx-tempo.acabou i{background:#e0475b}
+.jg-figurix.kit[data-pausa] .fx-tempo i{animation-play-state:paused}
+
+/* Paul + pergunta (texto claro no azul) */
+.jg-figurix.kit .fxk-fala{display:flex;align-items:center;gap:12px}
+.jg-figurix.kit .fxk-paul{width:clamp(54px,15vw,84px);height:auto;flex:none;filter:drop-shadow(0 4px 3px rgb(0 0 0 / .45))}
+.jg-figurix.kit .fxk-fala-t{flex:1;min-width:0}
+.jg-figurix.kit .fxk-fala .fx-q{margin:0;text-align:left;color:#fff4dc;font:800 clamp(18px,5.6vw,24px)/1.15 'Hanken Grotesk',system-ui,sans-serif!important;text-transform:none;letter-spacing:0}
+.jg-figurix.kit .fxk-fala .fx-q::first-letter{text-transform:uppercase}
+.jg-figurix.kit .fxk-sub{margin:3px 0 0;color:#f7c652;font:800 13px/1.25 'Hanken Grotesk',sans-serif}.jg-figurix.kit .fxk-sub::first-letter{text-transform:uppercase}
+
+/* painel creme (textos escuros) */
+.jg-figurix.kit .fxk-mesa{flex:1 1 auto;padding:12px;color:var(--k-ink);min-width:0}
+.jg-figurix.kit .fxk-mesa:has(.fx-det){padding:0;background:none;border:0;box-shadow:none}
+.jg-figurix.kit .fxk-mesa .jg-h{color:var(--k-ink);font-size:clamp(24px,7vw,30px);background:none;padding-bottom:0;margin:2px 0 6px}
+.jg-figurix.kit .fxk-mesa .jg-p{color:var(--k-ink);margin:6px 0}
+.jg-figurix.kit .fxk-mesa .dn-estrelas{color:#a8650a}
+.jg-figurix.kit .fx-lab{margin:9px 0 5px;color:var(--k-ink);font:800 12px/1.2 'Hanken Grotesk',sans-serif!important;text-transform:uppercase;letter-spacing:.1em}
+.jg-figurix.kit .fx-lab.fxk-h{margin-top:0}
+.jg-figurix.kit .fxk-mesa .fx-q{color:var(--k-ink);font:800 18px/1.2 'Hanken Grotesk',sans-serif!important;text-align:center}
+.jg-figurix.kit .fxk-dica{margin:8px 0 0;color:#3b4a60;font:600 13px/1.35 'Hanken Grotesk',sans-serif}
+
+/* cartões, peças e botões de resposta no jeito do kit */
+.jg-figurix.kit :is(.fx-op,.fx-lig,.fx-card,.fx-n,.fx-peca,.fx-sc){position:relative;border:2px solid var(--k-ink);border-radius:12px;box-shadow:0 3px var(--k-red);font-family:'Hanken Grotesk',system-ui,sans-serif;transition:transform .15s ease,filter .15s ease}
+.jg-figurix.kit :is(.fx-op,.fx-lig,.fx-n,.fx-peca):hover{filter:brightness(1.04);transform:translateY(-1px)}
+.jg-figurix.kit :is(.fx-op,.fx-lig,.fx-n,.fx-peca):active{transform:translateY(2px);box-shadow:0 1px var(--k-red)}
+.jg-figurix.kit .fx-lig.sel,.jg-figurix.kit .fx-card.sel{background:#ffc84d;box-shadow:0 3px #963648}
+.jg-figurix.kit :is(.fx-op,.fx-lig,.fx-peca,.fx-n).ok::after,.jg-figurix.kit :is(.fx-op,.fx-lig,.fx-peca,.fx-n).no::after{position:absolute;top:3px;right:7px;font:900 15px/1 system-ui,sans-serif}
+.jg-figurix.kit :is(.fx-op,.fx-lig,.fx-n).ok::after{content:"✓";color:#14693a}.jg-figurix.kit :is(.fx-op,.fx-lig,.fx-n).no::after{content:"✗";color:#a51a28}
+.jg-figurix.kit .fx-ops{gap:10px}
+
+/* montagem da figura */
+.jg-figurix.kit .fxk-montagem{display:grid;place-items:center;height:clamp(96px,14vh,200px);border:2px solid #d7a344;border-radius:12px;overflow:hidden;
+  background:linear-gradient(#e2c58a40 1px,transparent 1px) 0 0/18px 18px,linear-gradient(90deg,#e2c58a40 1px,transparent 1px) 0 0/18px 18px,#fff6e0}
+.jg-figurix.kit .fxk-montagem .fx-big{width:auto;height:92%;margin:0;aspect-ratio:110/130;background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+.jg-figurix.kit .fxk-montagem .fx-big svg{width:auto;height:100%;max-height:none;display:block;margin:0 auto}
+.jg-figurix.kit .fx-pecas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.jg-figurix.kit .fx-colch{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
+.jg-figurix.kit .fx-peca{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0!important;min-height:50px;padding:5px 8px;background:#fff1cf;color:var(--k-ink);font:800 15px/1.1 'Hanken Grotesk',sans-serif;text-align:center}
+.jg-figurix.kit .fx-peca.on{background:#ffc84d;box-shadow:0 3px #963648;transform:none}
+.jg-figurix.kit .fx-peca.no{background:#ffd3d6!important;border-color:#a51a28!important;color:#5a0710}
+.jg-figurix.kit .fx-peca.parte-certa{background:#cdeed7;border-color:#14693a}
+.jg-figurix.kit .fx-colch .fx-peca{font-size:20px!important;min-height:50px;padding:6px 2px}
+.jg-figurix.kit .fxk-ico{width:30px;height:30px;object-fit:contain;flex:none;pointer-events:none}
+.jg-figurix.kit .fxk-ico-haste{width:14px;height:30px}
+.jg-figurix.kit .fx-colch .fxk-ico{width:26px;height:26px}
+.jg-figurix.kit span.fxk-ico{display:grid;place-items:center;font:800 20px/1 'Hanken Grotesk',sans-serif}.jg-figurix.kit span.fxk-ico svg{width:100%;height:100%}
+.jg-figurix.kit .fxk-marca{position:absolute;top:2px;right:6px;font:900 14px/1 system-ui,sans-serif}.jg-figurix.kit .fx-peca.no .fxk-marca{color:#a51a28}.jg-figurix.kit .fx-peca.parte-certa .fxk-marca{color:#14693a}
+
+/* botões de ação */
+.jg-figurix.kit .jg-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.jg-figurix.kit .jg-actions .btn{flex:1 1 auto;min-height:52px;padding:10px 18px;font:900 17px/1.1 'Hanken Grotesk',sans-serif;border:2px solid var(--k-ink);border-radius:12px;background:#fff1cf;color:var(--k-ink);box-shadow:0 4px var(--k-red)}
+.jg-figurix.kit .jg-actions .btn.primary{background:#ffc74a}
+.jg-figurix.kit .jg-actions .btn:disabled{opacity:.6;background:#eadfc4;box-shadow:0 2px #b99}
+.jg-figurix.kit .jg-actions .btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px var(--k-red)}
+
+/* rodapé (só onde sobra altura: no celular em pé o espaço é das peças) */
+@media (max-height:900px){.jg-figurix.kit .fxk-foot{display:none}}
+.jg-figurix.kit .fxk-foot{margin-top:auto;text-transform:uppercase;letter-spacing:.12em;font-weight:700;font-size:11px;color:#d7e0ef}
+
+/* efeitos do kit: cobrem a oficina (o app reduz/rola o jogo por dentro, então nada de position:fixed aqui) */
+.jg-figurix.kit>.kit-fx{z-index:200}
+.jg-figurix.kit>.kit-fim{padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.jg-figurix.kit>.kit-fim .kit-fim-sub{max-width:34ch;margin-inline:auto}
+.jg-figurix.kit>.kit-fim .kit-btn{min-height:52px}
+.jg-figurix.kit>.kit-fim{background:#0b1426}
+
+/* tela de fim (vitória/derrota do kit) precisa de altura pra caber inteira */
+.jg-figurix.kit:has(>.kit-fim){min-height:540px}
+/* aulinha e fim de treino dentro do painel */
+.jg-figurix.kit .fx-colinha{margin:8px auto}
+
+@media (min-width:768px){.jg-figurix.kit{padding:18px 22px}.jg-figurix.kit .fxk-paul{width:96px}.jg-figurix.kit .fxk-montagem{height:clamp(150px,22vh,240px)}}
+/* tela larga: a figura montada de um lado e as peças do outro (cabe sem rolar) */
+@media (min-width:700px){
+  .jg-figurix.kit .fxk-mesa:has(.fxk-montagem){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);column-gap:16px;align-content:start}
+  .jg-figurix.kit .fxk-mesa:has(.fxk-montagem)>.fxk-h{grid-column:1;grid-row:1}
+  .jg-figurix.kit .fxk-mesa:has(.fxk-montagem)>.fxk-montagem{grid-column:1;grid-row:2 / span 9;height:auto;min-height:220px;align-self:stretch}
+  .jg-figurix.kit .fxk-mesa:has(.fxk-montagem)>:not(.fxk-h):not(.fxk-montagem){grid-column:2}
+  .jg-figurix.kit .fxk-mesa:has(.fxk-montagem)>.fx-lab:nth-child(3){margin-top:0}
+}
+@media (max-height:480px) and (orientation:landscape){
+  .jg-figurix.kit{min-height:0;gap:6px}.jg-figurix.kit .fxk-paul{width:52px}.jg-figurix.kit .fxk-sub{display:none}
+  .jg-figurix.kit .fxk-montagem{height:130px}.jg-figurix.kit .fx-peca{min-height:48px}.jg-figurix.kit .fx-campo{height:260px}
+  .jg-figurix.kit>.kit-fim{align-content:start}
+}
+@media (max-width:340px){.jg-figurix.kit .tr-fasehead .kit-heading{font-size:15px;padding:8px 2px}.jg-figurix.kit .fx-peca{font-size:13px;gap:4px}.jg-figurix.kit .fxk-ico{width:24px;height:24px}}
+@media (prefers-reduced-motion:reduce){.jg-figurix.kit *,.jg-figurix.kit .fb-pop,.jg-figurix.kit .fb-shake{animation:none!important;transition:none!important}.jg-figurix.kit .fx-tempo i{animation-name:fx-tempo!important;animation-timing-function:linear!important;animation-fill-mode:forwards!important}}/* a barra de tempo é informação, não enfeite: continua andando */

@@ -214,6 +214,7 @@ export function mount(host, opts = {}) {
   const jg = JOGO[(opts.parts || [])[0]] || JOGO.drum;
   const student = !!opts.student;
   let mounted = false; let gone = false;
+  let offKit = null;
   const studentTop = (key) => RK.cached(`ritmo|${key}`);
   const studentAdd = (key, e) => { RK.add(`ritmo|${key}`, e.name, e.score, e.acc, e.grade).then(() => RK.top(`ritmo|${key}`, { fresh: true })).then(() => window.BeaterRhythm && window.BeaterRhythm.refresh && window.BeaterRhythm.refresh()); };
   // #jogos fica sem altura fixa (o pacote mede a tela com 100dvh); durante o jogo o .rg-host vira tela cheia (ver app.css)
@@ -323,9 +324,10 @@ export function mount(host, opts = {}) {
   async function loadPub() { // com código: baixa as músicas liberadas e avisa o pacote
     try { const songs = await publicadasParaAluno(CODE.saved()); if (BRref && BRref.setSongs) { BRref.setSongs(songs); if (BRref.refresh) BRref.refresh(); } return songs; } catch { return []; }
   }
-  Promise.all([loadPackage(), student ? CODE.revalidar().then(async (ok) => { if (!ok && CODE.pendente()) ok = await CODE.conferirPedido().catch(() => false); unlocked = ok; if (ok) AC.definir(true); return ok ? publicadasParaAluno(CODE.saved()).catch(() => []) : []; }) : Promise.resolve([])]).then(([BR, pubSongs]) => {
+  Promise.all([loadPackage(), student ? CODE.revalidar().then(async (ok) => { if (!ok && CODE.pendente()) ok = await CODE.conferirPedido().catch(() => false); unlocked = ok; if (ok) AC.definir(true); return ok ? publicadasParaAluno(CODE.saved()).catch(() => []) : []; }) : Promise.resolve([]), jg[0] === 'beat' ? import('../jogos/kit-hero-drum.js').catch(() => null) : null]).then(([BR, pubSongs, KHm]) => {
     if (gone) return;
     BRref = BR;
+    if (KHm && !offKit) { try { offKit = KHm.ativaHeroDrum({ frame }); } catch (e) { console.warn('kit do Hero Drum indisponível', e); } } // visual do kit (só o Hero Drum)
     box.replaceChildren();
     // ★ dos jogos de ritmo entram na conta: a cada 15 ★ (somando todos os jogos) libera uma roleta de figurinhas
     const onStars = async ({ total }) => { const me = P.active(); if (!me) return; await P.patch(me.id, { ritmoStars: total }); const won = await Album.sincronizar(me.id);
@@ -341,7 +343,7 @@ export function mount(host, opts = {}) {
   // MIDI importado em outro aparelho chega pela sincronização
   const off = store.subscribe((i) => { if (student) return; if ((!i.kind || i.kind === KIND || i.kind === 'setting') && mounted && !document.body.classList.contains('rz-lock')) refresh(); if (!i.kind || i.kind === KIND) resync(); });
   return () => {
-    stopPortal(); off(); gone = true; window.__bfb = null; document.documentElement.classList.remove('rg-on'); document.body.classList.remove('rz-lock');
+    stopPortal(); off(); gone = true; if (offKit) { try { offKit(); } catch { /* ok */ } offKit = null; } window.__bfb = null; document.documentElement.classList.remove('rg-on'); document.body.classList.remove('rz-lock');
     if (mounted && window.BeaterRhythm && window.BeaterRhythm.unmount) { try { window.BeaterRhythm.unmount(); } catch { /* o pacote já desmontou */ } }
   };
 }
