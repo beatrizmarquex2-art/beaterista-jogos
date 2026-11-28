@@ -2557,3 +2557,10 @@ body:has(.jg-pausa) .fl-btn,body:has(.jg-pausa) .fl-painel,body:has(.jg-pausa) .
 .jg-genius .gn-halo text { font: 800 15px var(--body, system-ui); fill: #142036; stroke: #ffd23f; stroke-width: 5px; paint-order: stroke; }
 @keyframes gn-pulso { from { transform: scale(.85); opacity: .4; } to { transform: scale(1); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .jg-genius .gn-halo ellipse { animation: none; } }
+
+/* Detetive Note com as artes novas da Bea (assets/hero) */
+.jg-detetive .dn-casohead { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.jg-detetive .dn-casohead .dn-caso { margin: 0; } .jg-detetive .dn-paul { height: 74px; width: auto; margin: -6px 0 -10px; filter: drop-shadow(0 3px 0 rgb(0 0 0 / .2)); }
+.jg-detetive .dn-lab-pistas { display: flex; align-items: center; gap: 6px; } .jg-detetive .dn-qp { height: 26px; width: auto; }
+.jg-detetive .dn-conferir { display: inline-flex; align-items: center; justify-content: center; gap: 8px; } .jg-detetive .dn-lupa { height: 24px; width: auto; }
+.jg-detetive .dn-fim { display: block; height: 120px; width: auto; margin: 6px auto 0; filter: drop-shadow(0 4px 0 rgb(0 0 0 / .2)); }

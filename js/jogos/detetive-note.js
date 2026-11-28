@@ -23,6 +23,7 @@ const EMOJI_MODO = { figuras: '🎼', comida: '🍞', parque: '🚲', corpo: '�
 const ICONES = ['shh', 'shh-som', 'pao', 'bolo', 'chocolate', 'cao', 'pato', 'borboleta', 'mao', 'braco', 'esqueleto', 'ceu', 'bola', 'bicicleta'];
 const ICONE_MODO = { comida: 'pao', parque: 'bicicleta', corpo: 'mao', animal: 'cao' };
 const ico = (id, fallback) => (ICONES.includes(id) ? h('img', { class: 'dn-ico', src: `assets/jogos/detetive/${id}.webp`, alt: '', draggable: 'false', decoding: 'async' }) : h('i', { 'aria-hidden': 'true' }, fallback));
+const hero = (n, cls) => h('img', { class: cls, src: `assets/hero/${n}.webp`, alt: '', draggable: 'false', decoding: 'async' }); // artes da Bea (assets/hero): Paul detetive, lupa, quadro de pistas
 const NOME = (m) => `mundo ${m.slice(1)}`;
 
 // figuras SEM pauta: só as notas, hastes, barras e pausas (tira a linha, a clave e o travessão)
@@ -112,15 +113,15 @@ export function mount(host) {
     const baralho = cs.map((c) => h('button', { type: 'button', class: 'dn-card', disabled: cheio, 'aria-label': c.cell === '0000' ? 'pausa' : c.cell === '0010' ? 'pausa de colcheia e colcheia' : c.id ? foodOf(c.id).word : temFlam(c.cell) ? `${baseDe(c.cell)} com flam` : c.cell, onclick: () => { if (slots.length < 4) { soa(c.cell, bpm, somDaFase(fase)); slots = [...slots, c.cell]; marcas = null; desenha(); } } }, face(c, est)));
     const rest = restam(); const vezes = rest === Infinity ? '' : rest > 0 ? ` · ${rest} ${rest === 1 ? 'vez' : 'vezes'}` : ' · acabou, confie no ouvido!';
     root.replaceChildren(h('div', { class: 'dn-caderno' }, topo(),
-      h('h2', { class: 'dn-caso' }, 'caso ', h('em', {}, String(fase).padStart(2, '0'))), h('p', { class: 'dn-sub' }, treino ? `treino · ${MUNDOS_DET[modo].nome} · nível ${fase}` : `${MUNDOS_DET[modo].nome} · fase ${fase} de ${FASES}`),
+      h('div', { class: 'dn-casohead' }, h('h2', { class: 'dn-caso' }, 'caso ', h('em', {}, String(fase).padStart(2, '0'))), hero('paul-detetive', 'dn-paul')), h('p', { class: 'dn-sub' }, treino ? `treino · ${MUNDOS_DET[modo].nome} · nível ${fase}` : `${MUNDOS_DET[modo].nome} · fase ${fase} de ${FASES}`),
       modo === 'm1' ? h('div', { class: 'dn-estilos', role: 'radiogroup', 'aria-label': 'Cartas' }, ...ESTILOS.map((e) => h('button', { type: 'button', role: 'radio', 'aria-checked': String(est === e), class: est === e ? 'on' : '', onclick: () => { estiloEsc = e; setGame('detetive', { ...getGame('detetive'), estilo: e }); desenha(); } }, ico(ICONE_MODO[e], EMOJI_MODO[e]), h('span', {}, e)))) : null,
       modo === 'm1' ? h('button', { type: 'button', class: `dn-rapido${rapido ? ' on' : ''}`, 'aria-pressed': String(rapido), onclick: () => { rapido = !rapido; bpm = bpmFase(modo, fase, rapido); desenha(); } }, h('b', {}, '⚡ 100 bpm'), h('small', {}, rapido ? 'ligado: o mundo 1 já toca rápido' : 'pra adultos: já ouvir no andamento rápido')) : null,
       h('button', { class: 'dn-ouvir', type: 'button', disabled: rest <= 0, onclick: () => { ouvir(); desenha(); } }, h('span', { class: 'dn-vinil', 'aria-hidden': 'true' }), h('span', { class: 'dn-ouvir-t' }, 'ouvir a pista', h('small', {}, `${somDaFase(fase)} · ${bpm} bpm${vezes}`))),
       h('p', { class: 'jg-msg', 'aria-live': 'polite' }, errou ? 'quase! os vermelhos estão errados: ouça de novo e troque.' : 'monte na ordem que você ouviu:'),
       h('div', { class: `dn-wrap${!TEMAS[est] ? ' sem' : ''}` }, !TEMAS[est] ? null : h('div', { class: 'dn-nums', 'aria-hidden': 'true' }, ...[1, 2, 3, 4].map((n) => h('span', {}, String(n)))), h('div', { class: 'dn-slots' }, ...casas)),
-      h('p', { class: 'dn-lab' }, 'suas pistas'),
+      h('p', { class: 'dn-lab dn-lab-pistas' }, hero('quadro-pistas', 'dn-qp'), 'suas pistas'),
       h('div', { class: 'dn-baralho', style: `--n:${cs.length > 4 ? 3 : cs.length}` }, ...baralho),
-      h('div', { class: 'jg-actions' }, h('button', { class: 'btn primary dn-conferir', type: 'button', disabled: !cheio, onclick: confere }, 'conferir'), slots.length ? h('button', { class: 'btn ghost', type: 'button', onclick: () => { slots = []; marcas = null; desenha(); } }, 'limpar') : null)));
+      h('div', { class: 'jg-actions' }, h('button', { class: 'btn primary dn-conferir', type: 'button', disabled: !cheio, onclick: confere }, hero('lupa', 'dn-lupa'), 'conferir'), slots.length ? h('button', { class: 'btn ghost', type: 'button', onclick: () => { slots = []; marcas = null; desenha(); } }, 'limpar') : null)));
   };
   const confere = () => {
     if (acertou(slots, secreto)) {
@@ -131,14 +132,14 @@ export function mount(host) {
   const fim = () => {
     S.reset(); Au.reset(); jogando = false; const est = estrelas(primeira); const antes = estOf(modo, fase);
     if (est === 0) { // menos de 60% de ritmos de primeira: não conclui, tenta de novo
-      root.replaceChildren(topo(), h('h2', { class: 'jg-h hand' }, 'quase lá!'), h('p', { class: 'jg-p' }, `${primeira} de ${RODADAS} ritmos de primeira. com 60% ou mais você ganha a primeira estrela.`),
+      root.replaceChildren(topo(), hero('paul-detetive', 'dn-fim'), h('h2', { class: 'jg-h hand' }, 'quase lá!'), h('p', { class: 'jg-p' }, `${primeira} de ${RODADAS} ritmos de primeira. com 60% ou mais você ganha a primeira estrela.`),
         h('div', { class: 'jg-actions' }, h('button', { class: 'btn primary', type: 'button', onclick: () => comeca(fase) }, 'tentar de novo'), h('button', { class: 'btn ghost', type: 'button', onclick: mapa }, 'ver o mapa'))); return;
     }
     sfx.play('win'); S.later(() => sfx.play('star'), 450); if (est === 3) S.later(() => sfx.play('medal'), 950); // som de fase concluída (mais festa com 3 estrelas)
     if (Array.from({ length: FASES }, (_, i) => i + 1).every((k) => (k === fase ? Math.max(est, antes) : estOf(modo, k)) >= 3)) import('../figurinhas/mundos-premio.js').then((X) => X.premiarMundo(`detetive:${modo}`)).catch(() => {}); // mundo com 3 ★ em TODAS as fases = pacote de bandas e artistas
     if (fase === FASES) setTimeout(() => import('../conquista.js').then((C) => C.festaCaminho({ jogo: 'Detetive Note', caminho: MUNDOS_DET[modo] ? MUNDOS_DET[modo].nome : 'todas as fases', chave: `detetive:${modo}`, pose: 'ouvindo', premioChave: `detetive:${modo}` })).catch(() => {}), 700); // terminou o caminho: festa + postar
     if (est > antes) { guardaEst(modo, fase, est); import('../figurinhas/mesa.js').then((M) => M.vitoria('detetive', est - antes)).catch(() => {}); } // só ganha a diferença sobre o melhor da fase
-    root.replaceChildren(topo(), h('h2', { class: 'jg-h hand' }, `fase ${fase} concluída!`), h('p', { class: 'dn-estrelas', 'aria-label': `${est} de 3 estrelas` }, '★'.repeat(est), '☆'.repeat(3 - est)),
+    root.replaceChildren(topo(), hero('paul-danca', 'dn-fim'), h('h2', { class: 'jg-h hand' }, `fase ${fase} concluída!`), h('p', { class: 'dn-estrelas', 'aria-label': `${est} de 3 estrelas` }, '★'.repeat(est), '☆'.repeat(3 - est)),
       h('p', { class: 'jg-p' }, `${primeira} de ${RODADAS} ritmos de primeira.${est < 3 ? ' acertando todos de primeira, são 3 estrelas.' : ' perfeito!'}`),
       h('div', { class: 'jg-actions' }, fase < FASES ? h('button', { class: 'btn primary', type: 'button', onclick: () => comeca(fase + 1) }, 'próxima fase ▶') : null, h('button', { class: 'btn', type: 'button', onclick: () => comeca(fase) }, 'jogar de novo'), h('button', { class: 'btn ghost', type: 'button', onclick: mapa }, 'ver o mapa')));
   };
