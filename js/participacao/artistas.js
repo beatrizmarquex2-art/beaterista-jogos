@@ -13,7 +13,7 @@ export function mount(host) {
 
   const nome = h('input', { class: 'cp-campo', type: 'text', maxlength: LIMITES.artista, placeholder: 'nome do artista ou banda', 'aria-label': 'nome do artista ou banda', autocomplete: 'off' });
   const musica = h('input', { class: 'cp-campo', type: 'text', maxlength: LIMITES.musica, placeholder: 'música sugerida (opcional)', 'aria-label': 'música sugerida' });
-  const jogo = h('select', { class: 'cp-campo', 'aria-label': 'em que jogo' }, h('option', { value: '' }, 'em que jogo você quer encontrar? (opcional)'), ...JOGOS_FAVORITOS.filter((j) => j !== 'outro').map((j) => h('option', { value: j }, j)), h('option', { value: 'em qualquer jogo' }, 'em qualquer jogo'));
+  const jogo = h('select', { class: 'cp-campo', 'aria-label': 'em que jogo' }, h('option', { value: '' }, 'em qual jogo? (opcional)'), ...JOGOS_FAVORITOS.filter((j) => j !== 'outro').map((j) => h('option', { value: j }, j)), h('option', { value: 'em qualquer jogo' }, 'em qualquer jogo'));
   const coment = h('textarea', { class: 'cp-campo', rows: 2, maxlength: LIMITES.comentario, placeholder: 'comentário (opcional)', 'aria-label': 'comentário' });
   const dica = h('p', { class: 'cp-peq', hidden: true });
   nome.addEventListener('input', () => { const n = normArtista(nome.value); const ja = n.length > 1 && (dados.votacao.concat(dados.adicionados)).find((a) => normArtista(a.nome) === n); dica.hidden = !ja; if (ja) dica.textContent = `"${ja.nome}" já está na lista: seu pedido vai somar com os outros.`; });
