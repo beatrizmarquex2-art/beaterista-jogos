@@ -1,94 +1,117 @@
-// Presente do Paul: no Início de quem está em "experimentar grátis" (sem código) aparece "quer um presente especial do Paul?".
-// Formulário: nome, e-mail e WhatsApp do RESPONSÁVEL (basta um dos dois), faixa de idade, instrumento favorito e a caixinha SEPARADA de novidades (desmarcada).
-// O presente é liberado na hora. Os dados vão pra função presente_registrar (supabase/023_presente_paul.sql); nada pessoal fica no aparelho além de "já abriu".
+// Presente do Paul (área dos alunos, pra quem ainda NÃO tem código): a pessoa deixa nome + e-mail ou WhatsApp, instrumento e faixa de idade,
+// e escolhe UM presente entre wallpapers, planners ou imagens pra colorir. Os contatos caem na lista da Bea (Códigos › "presente do Paul"),
+// só com a caixinha "quero receber novidades" marcada eles podem receber anúncio. Servidor: supabase/023_presente_paul.sql (presente_registrar / presente_escolher).
 import { h } from './util.js';
-import { sheet, toast } from './ui.js';
-import { CONFIG } from './config.js';
-import * as CODE from './codigo.js';
+import { sheet } from './ui.js';
 import * as AC from './acesso.js';
-import { FAIXAS, INSTRUMENTOS, ICONE_INSTRUMENTO, PRESENTES, PRESENTE_DA_FAIXA } from './presente-config.js';
+import { CONFIG } from './config.js';
+import { FAIXAS, INSTRUMENTOS, ICONE_INSTRUMENTO } from './presente-config.js';
+import { WALLPAPERS, PLANNERS, COLORIR_NOVAS } from './premios-config.js';
 
-const KEY = 'beaterista-presente-paul'; // só guarda { faixa, em }: o cartão some depois que a pessoa abriu
-const previa = () => { try { return /[?&]presente-preview(?:[=&#]|$)/.test(location.search); } catch { return false; } };
-const lerAbriu = () => { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch { return null; } };
-/** Presentes que o app pode entregar (da prévia ou da config). */
-export function presenteDaFaixa(faixa) {
-  const lista = (PRESENTES[PRESENTE_DA_FAIXA[faixa]] || { arquivos: [] });
-  if (lista.arquivos.length) return lista;
-  return previa() ? { titulo: 'Presente de teste (prévia)', arquivos: [{ nome: 'Paul de presente (arquivo de teste)', arquivo: 'assets/paul/animacoes/web/paul-presente.webp' }] } : lista;
-}
-export const presenteAtivo = () => previa() || Object.values(PRESENTES).some((p) => p.arquivos.length > 0);
-const semCodigo = () => { try { return document.documentElement.classList.contains('aluno-on') && !AC.liberado() && !CODE.saved(); } catch { return false; } };
-
-const chamar = async (corpo) => {
-  const r = await fetch(`${CONFIG.SUPABASE_URL}/rest/v1/rpc/presente_registrar`, { method: 'POST', headers: { apikey: CONFIG.SUPABASE_ANON_KEY, Authorization: `Bearer ${CONFIG.SUPABASE_ANON_KEY}`, 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) });
+const KEY = 'beaterista-presente'; // { token, escolha }
+const ler = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
+const gravar = (d) => { try { localStorage.setItem(KEY, JSON.stringify({ ...ler(), ...d })); } catch { /* sem armazenamento: vale só agora */ } };
+const rpc = async (fn, body) => {
+  const r = await fetch(`${CONFIG.SUPABASE_URL}/rest/v1/rpc/${fn}`, { method: 'POST', headers: { apikey: CONFIG.SUPABASE_ANON_KEY, Authorization: `Bearer ${CONFIG.SUPABASE_ANON_KEY}`, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
   if (!r.ok) throw new Error(String(r.status)); return r.json();
 };
 
-function telaPresente(faixa, fecha) {
-  const p = presenteDaFaixa(faixa);
-  const confete = h('div', { class: 'pr-confete', 'aria-hidden': 'true' }, ...Array.from({ length: 14 }, (_, i) => h('i', { style: `--i:${i}` })));
-  return h('div', { class: 'sheet-body pr-ok' }, confete,
-    h('img', { class: 'pr-paul-fest', src: 'assets/paul/animacoes/web/paul-comemoracao.webp', alt: '', width: 150, height: 150, draggable: 'false' }),
-    h('h2', { class: 'pr-ok-tit' }, 'seu presente chegou!'),
-    h('p', { class: 'pr-ok-sub' }, 'o Paul separou este presente pra você. toque pra abrir ou salvar:'),
-    h('div', { class: 'pr-lista' }, ...p.arquivos.map((a, i) => h('a', { class: 'pr-ticket', href: a.arquivo, target: '_blank', rel: 'noopener', download: '' }, h('span', { class: 'pr-ticket-n' }, String(i + 1)), h('span', { class: 'pr-ticket-t' }, a.nome), h('b', {}, '🎁 abrir')))),
-    h('button', { type: 'button', class: 'pr-fechar', onclick: fecha }, 'fechar'));
+export const POR_CATEGORIA = 3; // quantos itens da categoria escolhida a pessoa leva de presente; o resto é só com o passe
+export const OPCOES = [
+  { id: 'wallpaper', titulo: 'Wallpapers', sub: 'fundos de tela do Paul e da Billie', lista: () => WALLPAPERS, cls: 'wp' },
+  { id: 'planner', titulo: 'Planners', sub: 'planner semanal de estudo pra imprimir', lista: () => PLANNERS, cls: 'pl' },
+  { id: 'colorir', titulo: 'Para colorir', sub: 'folhas A4 com frases do Paul', lista: () => COLORIR_NOVAS, cls: 'co' },
+];
+const opcao = (id) => OPCOES.find((o) => o.id === id) || OPCOES[0];
+/** Lista da categoria; no planner, os do instrumento da pessoa vêm primeiro. */
+export function itensDe(id, instrumento = '') {
+  const l = [...opcao(id).lista()]; const inst = String(instrumento || '').toLowerCase();
+  return id === 'planner' && inst ? l.sort((a, b) => (b.nome.toLowerCase().includes(inst) ? 1 : 0) - (a.nome.toLowerCase().includes(inst) ? 1 : 0)) : l;
+}
+const img = (x) => h('img', { src: x.mini, alt: x.nome, loading: 'lazy', draggable: 'false' });
+
+/** Passo 2: as 3 categorias, com uma prévia de cada. */
+function telaEscolha(box, close) {
+  const dados = ler();
+  box.replaceChildren(h('div', { class: 'pz-sheet' }, h('p', { class: 'pz-lead' }, 'agora escolha o seu presente: você leva ', h('b', {}, `${POR_CATEGORIA} itens`), ' da categoria que quiser.'),
+    ...OPCOES.map((o) => h('button', { type: 'button', class: `pz-cat pz-${o.cls}`, onclick: () => telaItens(box, o.id, close) },
+      h('span', { class: 'pz-pilha', 'aria-hidden': 'true' }, ...itensDe(o.id, dados.instrumento).slice(0, 3).map(img)), h('span', { class: 'pz-cat-t' }, h('b', {}, o.titulo), h('small', {}, o.sub), h('em', {}, `${o.lista().length} no total · você leva ${POR_CATEGORIA}`)))),
+    h('p', { class: 'pz-nota' }, 'tem vontade de ter todos? ', h('a', { href: '#/lojinha', onclick: close }, 'o passe libera tudo na aba Bônus'), '.')));
+}
+/** Passo 3: escolher os 3 itens. */
+function telaItens(box, id, close) {
+  const o = opcao(id); const dados = ler(); const marcados = new Set();
+  const lista = itensDe(id, dados.instrumento);
+  const botao = h('button', { type: 'button', class: 'btn primary wide', disabled: true, onclick: async () => {
+    const itens = lista.filter((x) => marcados.has(x.arquivo)).map((x) => x.arquivo); botao.disabled = true;
+    try { await rpc('presente_escolher', { p_token: dados.token, p_presente: id }); } catch { /* sem internet: o presente vale do mesmo jeito; o servidor só anota a categoria */ }
+    gravar({ escolha: id, itens }); telaMeus(box, close); document.dispatchEvent(new CustomEvent('presente-escolhido'));
+  } }, `escolha ${POR_CATEGORIA}`);
+  const grade = h('div', { class: `pz-grade pz-${o.cls}`, role: 'list' });
+  const pinta = () => {
+    grade.replaceChildren(...lista.map((x) => { const on = marcados.has(x.arquivo); const cheio = marcados.size >= POR_CATEGORIA && !on;
+      return h('button', { type: 'button', role: 'listitem', class: `pz-item${on ? ' on' : ''}${cheio ? ' cheio' : ''}`, 'aria-pressed': String(on), 'aria-label': `${on ? 'tirar' : 'escolher'} ${x.nome}`, disabled: cheio ? true : null, onclick: () => { if (on) marcados.delete(x.arquivo); else if (marcados.size < POR_CATEGORIA) marcados.add(x.arquivo); pinta(); } }, img(x), on ? h('i', { class: 'pz-ok', 'aria-hidden': 'true' }, '✓') : null); }));
+    botao.disabled = marcados.size !== POR_CATEGORIA; botao.textContent = marcados.size === POR_CATEGORIA ? 'confirmar meus 3' : `escolha ${POR_CATEGORIA} (${marcados.size}/${POR_CATEGORIA})`;
+  };
+  pinta();
+  box.replaceChildren(h('div', { class: 'pz-sheet' }, h('button', { type: 'button', class: 'pz-voltar', onclick: () => telaEscolha(box, close) }, '‹ trocar de categoria'),
+    h('p', { class: 'pz-lead' }, h('b', {}, o.titulo), `: toque em ${POR_CATEGORIA} pra levar. depois de confirmar não dá pra trocar.`), grade, botao));
+}
+/** Passo 4 (e sempre que abrir de novo): os 3 do presente pra baixar + o resto com marca d'água. */
+function telaMeus(box, close) {
+  const d = ler(); const o = opcao(d.escolha); const meus = new Set(d.itens || []); const lista = itensDe(o.id, d.instrumento);
+  const tem = lista.filter((x) => meus.has(x.arquivo)); const resto = lista.filter((x) => !meus.has(x.arquivo));
+  box.replaceChildren(h('div', { class: 'pz-sheet' }, h('p', { class: 'pz-lead' }, 'seu presente está liberado! toque em cada imagem pra baixar. 🎁'),
+    h('div', { class: `pz-grade pz-meus pz-${o.cls}`, role: 'list' }, ...tem.map((x) => h('a', { class: 'pz-item pz-baixar', role: 'listitem', href: x.arquivo, download: '', target: '_blank', rel: 'noopener', 'aria-label': `baixar ${x.nome}` }, img(x), h('span', { class: 'pz-dl' }, 'baixar')))),
+    resto.length ? h('div', { class: 'pz-trava' }, h('p', { class: 'pz-lead' }, h('b', {}, `🔒 +${resto.length} só com o passe`), ' · wallpapers, planners e folhas de colorir, tudo na aba Bônus.'),
+      h('div', { class: `pz-grade pz-marca pz-${o.cls}`, role: 'list' }, ...resto.slice(0, 6).map((x) => h('a', { class: 'pz-item', role: 'listitem', href: '#/lojinha', onclick: close, 'aria-label': 'liberar com o passe' }, img(x)))),
+      h('a', { class: 'btn primary wide', href: '#/lojinha', onclick: close }, 'quero o passe')) : null));
 }
 
-/** Abre o formulário numa folha. `aoAbrir` roda quando o presente é liberado (o cartão some). */
-export function abrirFormulario(aoAbrir) {
-  sheet('presente do Paul', (close) => {
-    let nomeSalvo = ''; try { nomeSalvo = localStorage.getItem('beaterista-aluno-nome') || ''; } catch { /* sem storage */ }
-    let faixa = '', instr = '';
-    const campo = (rot, el) => h('label', { class: 'field pr-campo' }, h('span', {}, rot), el);
-    const nome = h('input', { class: 'field', type: 'text', maxlength: 60, autocomplete: 'name', autocapitalize: 'words', value: nomeSalvo, 'aria-label': 'Nome' });
-    const email = h('input', { class: 'field', type: 'email', inputmode: 'email', maxlength: 160, autocomplete: 'email', autocapitalize: 'none', spellcheck: 'false', placeholder: 'nome@exemplo.com', 'aria-label': 'E-mail' });
-    const zap = h('input', { class: 'field', type: 'tel', inputmode: 'tel', maxlength: 20, autocomplete: 'tel', placeholder: '(00) 00000-0000', 'aria-label': 'WhatsApp' });
-    const outro = h('input', { class: 'field', type: 'text', maxlength: 40, placeholder: 'qual?', 'aria-label': 'Qual instrumento', hidden: true });
-    const aceita = h('input', { type: 'checkbox', id: 'pr-aceita' });
-    const erro = h('p', { class: 'pr-erro', role: 'alert' });
-    const botao = h('button', { type: 'button', class: 'btn primary wide' }, 'abrir meu presente 🎁');
-    const fichas = (lista, atual, onPick, rotulo) => { const box = h('div', { class: `pr-chips${rotulo === 'Instrumento favorito' ? ' pr-inst' : ''}`, role: 'radiogroup', 'aria-label': rotulo }); const pinta = () => box.querySelectorAll('button').forEach((b) => { const on = b.dataset.v === atual(); b.classList.toggle('on', on); b.setAttribute('aria-checked', String(on)); });
-      lista.forEach(([v, t]) => box.append(h('button', { type: 'button', role: 'radio', 'aria-checked': 'false', 'data-v': v, class: 'pr-chip', onclick: () => { onPick(v); pinta(); } }, ICONE_INSTRUMENTO[v] && rotulo === 'Instrumento favorito' ? h('span', { class: 'pr-chip-i', 'aria-hidden': 'true' }, ICONE_INSTRUMENTO[v]) : null, rotulo === 'Instrumento favorito' ? h('small', {}, t) : t))); return { box, pinta }; };
-    const idade = h('select', { class: 'field pr-select', 'aria-label': 'Sua idade' }, h('option', { value: '', disabled: true, selected: true }, 'toque pra escolher'), ...FAIXAS.map(([v, t]) => h('option', { value: v }, t))); idade.addEventListener('change', () => { faixa = idade.value; });
-    const fx = { box: idade, pinta: () => {} }; const ins = fichas(INSTRUMENTOS, () => instr, (v) => { instr = v; outro.hidden = v !== 'outro'; if (v === 'outro') outro.focus(); }, 'Instrumento favorito');
-    botao.addEventListener('click', async () => {
-      erro.textContent = '';
-      const n = nome.value.trim(); const em = email.value.trim(); const dz = zap.value.replace(/\D/g, '');
-      if (n.length < 2) { erro.textContent = 'escreva o seu nome.'; nome.focus(); return; }
-      if (!em && !dz) { erro.textContent = 'coloque seu e-mail ou seu WhatsApp pra gente enviar o presente.'; email.focus(); return; }
-      if (em && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { erro.textContent = 'confira o e-mail: parece que falta alguma coisa.'; email.focus(); return; }
-      if (dz && dz.length < 10) { erro.textContent = 'confira o WhatsApp: coloque o DDD e o número.'; zap.focus(); return; }
-      if (!faixa) { erro.textContent = 'escolha a sua idade.'; return; }
-      if (!instr) { erro.textContent = 'escolha o instrumento que você mais ama.'; return; }
-      botao.disabled = true; botao.textContent = 'abrindo…';
-      try {
-        const r = await chamar({ p_nome: n, p_email: em || null, p_whatsapp: dz || null, p_instrumento: instr, p_outro: outro.value.trim() || null, p_faixa: faixa, p_aceita: aceita.checked, p_origem: 'inicio' });
-        if (!r || r.ok !== true) { erro.textContent = r && r.motivo === 'contato' ? 'não consegui entender o contato. confira o e-mail ou o WhatsApp.' : 'não deu pra abrir agora. confira os campos e tente de novo.'; return; }
-        try { localStorage.setItem(KEY, JSON.stringify({ faixa, em: Date.now() })); } catch { /* sem storage: o cartão só não some */ }
-        if (aoAbrir) aoAbrir(); box.replaceChildren(telaPresente(faixa, close));
-      } catch { erro.textContent = 'sem internet agora. tente de novo.'; } finally { botao.disabled = false; botao.textContent = 'abrir meu presente 🎁'; }
-    });
-    const box = h('div', { class: 'sheet-body pr-form' },
-      h('header', { class: 'pr-topo' }, h('img', { src: 'assets/paul/animacoes/web/paul-presente.webp', alt: '', width: 96, height: 88, draggable: 'false' }),
-        h('div', {}, h('small', {}, 'presente especial'), h('h2', {}, 'o Paul preparou um presente pra você! 🎁'), h('p', {}, 'conta um pouquinho de você:'))),
-      h('section', { class: 'pr-sec' },
-        campo('nome', nome), h('div', { class: 'field pr-campo' }, h('span', {}, 'idade'), fx.box), campo('e-mail', email), campo('WhatsApp', zap),
-        h('div', { class: 'field pr-campo' }, h('span', {}, 'instrumento que você mais ama'), ins.box, outro)),
-      h('label', { class: 'pr-aceita' }, aceita, h('span', {}, h('b', {}, 'quero receber novidades e ofertas'), h('small', {}, 'da Beaterista · você pode sair quando quiser'))),
-      h('p', { class: 'pr-lgpd' }, '🔒 se você tem menos de 18 anos, coloque o contato de um responsável. usamos os dados só pra te enviar o presente e, se você marcar a caixinha acima, também novidades.'),
-      erro, botao);
-    fx.pinta(); ins.pinta(); return box;
+function telaForm(box, close) {
+  const dados = ler(); let inst = dados.instrumento || ''; let faixa = dados.faixa || '';
+  const nome = h('input', { type: 'text', maxlength: 60, autocomplete: 'name', placeholder: 'seu nome (ou do responsável)', 'aria-label': 'Nome' });
+  const email = h('input', { type: 'email', maxlength: 160, autocomplete: 'email', inputmode: 'email', placeholder: 'e-mail', 'aria-label': 'E-mail' });
+  const zap = h('input', { type: 'tel', maxlength: 20, autocomplete: 'tel', inputmode: 'tel', placeholder: 'WhatsApp com DDD', 'aria-label': 'WhatsApp' });
+  const outro = h('input', { type: 'text', maxlength: 40, placeholder: 'qual instrumento?', 'aria-label': 'Outro instrumento', hidden: true });
+  const aceita = h('input', { type: 'checkbox' });
+  const msg = h('p', { class: 'pz-msg', role: 'status' });
+  const chips = (lista, atual, set, rot) => { const wrap = h('div', { class: 'chips', role: 'radiogroup', 'aria-label': rot }); const pinta = () => wrap.replaceChildren(...lista.map(([v, t]) => h('button', { type: 'button', role: 'radio', 'aria-checked': String(atual() === v), class: `chip${atual() === v ? ' on' : ''}`, onclick: () => { set(v); pinta(); outro.hidden = inst !== 'outro'; } }, ICONE_INSTRUMENTO[v] ? `${ICONE_INSTRUMENTO[v]} ${t}` : t))); pinta(); return wrap; };
+  const enviar = h('button', { type: 'button', class: 'btn primary wide', onclick: async () => {
+    msg.textContent = '';
+    if (nome.value.trim().length < 2) { msg.textContent = 'escreva seu nome'; nome.focus(); return; }
+    if (!email.value.trim() && !zap.value.trim()) { msg.textContent = 'coloque um e-mail ou um WhatsApp'; email.focus(); return; }
+    if (!inst) { msg.textContent = 'escolha o instrumento'; return; }
+    if (!faixa) { msg.textContent = 'escolha a faixa de idade'; return; }
+    enviar.disabled = true; msg.textContent = 'enviando…';
+    try {
+      const r = await rpc('presente_registrar', { p_nome: nome.value.trim(), p_email: email.value.trim() || null, p_whatsapp: zap.value.trim() || null, p_instrumento: inst, p_outro: inst === 'outro' ? outro.value.trim() || null : null, p_faixa: faixa, p_aceita: aceita.checked, p_origem: 'inicio' });
+      if (!r || !r.ok) { msg.textContent = r && r.motivo === 'contato' ? 'não achei um e-mail ou WhatsApp válido: confira (WhatsApp com DDD)' : 'confira os dados e tente de novo'; enviar.disabled = false; return; }
+      gravar({ token: r.token, faixa, instrumento: inst }); telaEscolha(box, close);
+    } catch { msg.textContent = 'sem internet agora. tente de novo daqui a pouco'; enviar.disabled = false; }
+  } }, 'abrir meu presente');
+  box.replaceChildren(h('form', { class: 'pz-sheet', onsubmit: (e) => e.preventDefault() }, h('p', { class: 'muted' }, 'deixe seu contato, escolha a categoria e leve 3 itens de presente. 🎁'),
+    h('label', { class: 'field' }, h('span', {}, 'nome'), nome), h('label', { class: 'field' }, h('span', {}, 'e-mail'), email), h('label', { class: 'field' }, h('span', {}, 'WhatsApp'), zap),
+    h('p', { class: 'pz-sub' }, 'instrumento favorito'), chips(INSTRUMENTOS, () => inst, (v) => { inst = v; }, 'instrumento'), outro,
+    h('p', { class: 'pz-sub' }, 'faixa de idade'), chips(FAIXAS, () => faixa, (v) => { faixa = v; }, 'faixa de idade'),
+    h('label', { class: 'pz-aceita' }, aceita, h('span', {}, 'quero receber novidades da Beaterista por e-mail/WhatsApp (opcional; dá pra pedir pra sair quando quiser)')),
+    h('p', { class: 'pz-lgpd' }, 'usamos só o necessário pra entregar o presente. menores de 18: preencha com o contato do responsável.'), msg, enviar));
+}
+
+/** Abre o presente: sem cadastro → formulário; cadastrado e sem escolha → escolha; já escolheu → arquivos. */
+export function abrirPresente() {
+  sheet('Presente do Paul', (close) => {
+    const box = h('div', { class: 'pz-box' }); const d = ler();
+    if (d.escolha && (d.itens || []).length) telaMeus(box, close); else if (d.escolha) telaItens(box, d.escolha, close); else if (d.token) telaEscolha(box, close); else telaForm(box, close);
+    return box;
   });
 }
-
-/** O cartão do Início. Devolve null quando não deve aparecer (tem código, já abriu, ou ainda não há presente configurado). */
-export function cartaoPresente() {
-  if (!presenteAtivo() || !semCodigo() || lerAbriu()) return null;
-  const el = h('section', { class: 'pr-cartao', 'aria-label': 'presente especial do Paul' },
-    h('span', { class: 'pr-fita' }, 'presente'),
-    h('img', { class: 'pr-cartao-paul', src: 'assets/paul/animacoes/web/paul-presente.webp', alt: '', width: 96, height: 96, loading: 'lazy', draggable: 'false' }),
-    h('div', { class: 'pr-cartao-txt' }, h('b', {}, 'quer um presente especial do Paul?'), h('small', {}, 'uma surpresa de graça pra você 🎁'), h('button', { type: 'button', class: 'pr-abrir', onclick: () => abrirFormulario(() => el.remove()) }, 'abrir meu presente 🎁')));
-  return el;
+/** Cartão do Início/Lojinha. Some pra quem já tem código (esses já têm os bônus do passe). */
+export function presenteCard() {
+  if (AC.liberado()) return null;
+  const d = ler(); const pronto = !!d.escolha && (d.itens || []).length > 0;
+  return h('section', { class: 'pz-card', 'aria-label': 'presente do Paul' },
+    h('img', { src: 'assets/paul/animacoes/web/paul-presente.webp', alt: '', width: 72, height: 72, loading: 'lazy', draggable: 'false' }),
+    h('div', {}, h('b', {}, pronto ? 'seu presente do Paul' : 'presente do Paul pra você'), h('small', {}, pronto ? `você levou 3: ${opcao(d.escolha).titulo.toLowerCase()}` : 'leve 3 itens: wallpapers, planners ou folhas de colorir')),
+    h('button', { type: 'button', class: 'btn primary small', onclick: abrirPresente }, pronto ? 'baixar' : 'quero'));
 }

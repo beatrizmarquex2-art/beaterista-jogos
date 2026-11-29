@@ -15,7 +15,7 @@ import * as PERF from '../inicio-perfil.js';
 import { toast } from '../ui.js';
 import * as FO from '../foto-opcoes.js';
 import { cartaoPasse } from '../promo-passe.js';
-import { cartaoPresente } from '../presente-paul.js';
+import { presenteCard } from '../presente-paul.js';
 
 const DIAS_KEY = 'bt-inicio-dias'; const LUGAR_KEY = 'bt-inicio-lugar';
 const dia = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -267,6 +267,6 @@ export function mount(host, { nome = '' } = {}) {
       h('button', { type: 'button', class: 'in-festa-x', 'aria-label': 'fechar', onclick: () => { try { localStorage.setItem(KF, marca); } catch { /* ok */ } card.remove(); } }, '×'));
     return card;
   })();
-  host.append(h('div', { class: 'inicio' }, avisoAtu, exAluno, festa, passe, dividir, cartaoPresente(), tres, continuar, cartaoPasse({ onde: 'inicio' }), roleta, novidades, atalhos));
+  host.append(h('div', { class: 'inicio' }, avisoAtu, exAluno, festa, passe, dividir, presenteCard(), tres, continuar, cartaoPasse({ onde: 'inicio' }), roleta, novidades, atalhos));
   return () => { window.removeEventListener('bt-foto-perfil', carregaFoto); if (urlFoto) URL.revokeObjectURL(urlFoto); };
 }
