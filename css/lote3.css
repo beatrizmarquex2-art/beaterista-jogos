@@ -1208,3 +1208,11 @@ html.en-on .login.en-main { padding: 0; margin: 0; max-width: none; background: 
 .jg-p.am-resta { padding-top: 12px; padding-bottom: 12px; min-height: 54px; align-content: center; }
 .am-lock.card, .am-lock { background: linear-gradient(135deg, #142036, #24406b) !important; color: #fff7e6; border: 0; border-radius: 16px !important; } .am-lock p { color: #fff7e6; } .am-lock .btn { background: linear-gradient(180deg, #ffe58a, #f7b733); color: #142036; border: 2px solid #fff4c2; }
 .tp-faixa a.kd-chip { color: #fff; text-decoration: none; display: inline-flex; align-items: center; } .tp-faixa .kd-chip.on { color: #142036; }
+
+/* opções do aluno (sheet): textos de ajuda legíveis em qualquer tema (antes saíam lilás claro no papel) */
+.al-opcoes small.muted, html[data-alb] .al-opcoes small.muted { color: #26223a !important; opacity: .9; font-size: 14px; line-height: 1.5; }
+.al-opcoes small.muted.al-termo, html[data-alb] .al-opcoes small.muted.al-termo { font-size: 13px; opacity: .82; }
+/* nos temas do álbum o papel das opções continua claro: nome, código e o X precisam de cor escura */
+html[data-alb] .sheet .al-quem b, html[data-alb] .sheet .al-quem span { color: #26223a !important; }
+html[data-alb] .sheet .sheet-head .icon-btn { color: #26223a !important; border-color: #26223a !important; }
+html[data-alb] .sheet .sheet-head .icon-btn svg { stroke: currentColor; }
