@@ -16,6 +16,7 @@ import { mountProgressionMap } from '../kids/mapa.js';
 import { musicaPausa, musicaVolta } from './musica.js';
 import { temaDoMundo } from './mundos-tema.js';
 import { botaoTreino, telaTreino } from './treino-ui.js';
+import { tocar as tocarFx } from './fx.js';
 import { TEMAS, MODOS, ESTILOS, estiloDe, FASES, RODADAS, COM_CONTAGEM, ouvidasMax, bpmFase, baseDe, temFlam, cartas, sortear, conferir, acertou, estrelas } from './detetive-logic.js';
 
 const EMOJI_MODO = { figuras: '🎼', comida: '🍞', parque: '🚲', corpo: '✋', animal: '🐶' };
@@ -124,6 +125,7 @@ export function mount(host) {
       h('div', { class: 'jg-actions' }, h('button', { class: 'btn primary dn-conferir', type: 'button', disabled: !cheio, onclick: confere }, hero('lupa', 'dn-lupa'), 'conferir'), slots.length ? h('button', { class: 'btn ghost', type: 'button', onclick: () => { slots = []; marcas = null; desenha(); } }, 'limpar') : null)));
   };
   const confere = () => {
+    tocarFx('clique', { vol: 0.8 }); // lupa: clique do pacote; o acerto/erro vem do FB.win/lose logo abaixo
     if (acertou(slots, secreto)) {
       if (!errou) primeira++; marcas = secreto.map(() => true); desenha(); FB.win(root.querySelector('.dn-slots')); Au.reset();
       S.later(() => { if (treino) { acertosT++; nova(); return; } rodada++; if (rodada >= RODADAS) fim(); else nova(); }, 1200);

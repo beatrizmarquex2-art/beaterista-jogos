@@ -1383,6 +1383,25 @@ button.dc-chip{cursor:pointer;min-height:36px}
 .pbx-fim-l{font-size:11.5px;opacity:.8}
 @media(prefers-reduced-motion:reduce){.pbx .pbx-rec.on{animation:none}}
 
+/* PaulBox 2.0: presets, espaços salvos, loop e mixer (chips pequenos, no jeito dos outros jogos) */
+.pbx .pbx-bar2{gap:5px;row-gap:6px}
+.pbx .pbx-mini{min-height:30px;padding:3px 10px;font-size:11.5px}
+.pbx .pbx-mini.on{background:#f2a91b;color:#162146}
+.pbx .pbx-mini.cheio{background:#fff7e6;color:#162146}
+.pbx .pbx-sep{width:1px;height:20px;background:rgb(255 255 255/.25);margin:0 3px}
+.pbx .pbx-mix{display:grid;grid-template-columns:1fr;gap:2px;padding:10px;border-radius:16px!important;background:rgb(255 255 255/.08)}
+.pbx .pbx-mix[hidden]{display:none}
+@media(min-width:640px){.pbx .pbx-mix{grid-template-columns:1fr 1fr}.pbx .pbx-mix>.pbx-act{grid-column:1/-1;justify-self:start}}
+.pbx-mrow{display:grid;grid-template-columns:10px 74px 1fr 34px 34px;gap:8px;align-items:center;color:#fff7e6}
+.pbx-mdot{width:10px;height:10px;border-radius:50%!important;background:var(--ink)}
+.pbx-mname{font:400 12px/1 "Anton","Arial Black",Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.pbx-mrow input{width:100%;min-width:0;accent-color:var(--ink);height:30px}
+.pbx-ms{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;font:800 12px/1 var(--body,system-ui);min-height:34px;min-width:34px;display:grid;place-items:center;border-radius:10px!important;background:rgb(255 255 255/.14);color:#fff7e6}
+.pbx-ms[aria-pressed="true"]{background:var(--ink);color:#fff}
+.pbx-ms:focus-visible{outline:3px solid #f2a91b;outline-offset:2px}
+.pbx-mrow.sem .pbx-mname{opacity:.45;text-decoration:line-through}
+.pbx:has(.pbx-mix:not([hidden])) .pbx-hint{display:none}
+
 /* ---------- conquista pra postar (js/conquista.js): botão no placar azul e festa de "terminei o caminho" ---------- */
 .pl-card .pl-act .cq-bt{flex:1 1 100%!important;background:transparent!important;color:#fff!important;border:2px dashed #f6b93b!important;font-size:14px!important;min-height:38px!important}
 .cq .cq-box{gap:6px;max-width:min(90vw,380px);max-height:92vh;overflow:auto}
@@ -1991,71 +2010,6 @@ body.bv-aberta { overflow: hidden; }
 .jg-figurix .fx-barra{height:76px}.jg-figurix .fx-barra .fx-fig.xs{max-width:44px}.jg-figurix .fx-barra .fx-fig.xs svg{max-height:66px}
 .jg-figurix[data-skin="c"] .fx-arv .fx-num{margin-top:-30px}
 
-/* quebra-cabeça de encaixe (peças em SVG) e escolha da imagem por instrumento */
-.jg-quebra .jg-pz.tp{width:98px;border:0;border-radius:0;background:none;box-shadow:none}
-.jg-quebra .jg-pz.tp .pzsvg,.jg-quebra .jg-pz.ghost .pzsvg{display:block;width:100%;height:auto;pointer-events:none;overflow:visible}
-.jg-quebra .jg-pz.tp.sel{border:0;box-shadow:none;transform:translateY(-3px)}.jg-quebra .jg-pz.tp.sel .pzsvg{filter:drop-shadow(0 0 3px var(--jg-red)) drop-shadow(0 0 2px var(--jg-red))}
-.jg-quebra .jg-pz.tp.lift{box-shadow:none}.jg-quebra .jg-pz.tp.lift .pzsvg{filter:drop-shadow(0 0 4px var(--jg-red))}
-.jg-quebra .jg-pz.ghost{border:0;border-radius:0;background:none;box-shadow:none}.jg-quebra .jg-pz.ghost .pzsvg,.jg-pz.ghost .pzsvg{display:block;width:100%;height:auto;filter:drop-shadow(0 8px 10px #0007)}
-.jg-pz.ghost{border:0;border-radius:0;background:none;box-shadow:none}
-.jg-quebra .jg-pboard{overflow:hidden}
-.jg-quebra .jg-pboard>.jg-pz{position:relative;overflow:visible}
-.jg-quebra .jg-pboard>.jg-pz.slot{z-index:1;color:#142036;outline:0}.jg-quebra .jg-pboard>.jg-pz.fixed{z-index:2}
-.jg-quebra .jg-pboard>.jg-pz .pzsvg{position:absolute;left:var(--ox);top:var(--oy);width:var(--sw);height:auto;pointer-events:none;overflow:visible}
-.jg-quebra .jg-pz.slot.hint{outline:0;background:none;animation:none}.jg-quebra .jg-pz.slot.hint .pzsvg{color:var(--jg-red);animation:jgpop .5s 2}.jg-quebra .jg-pz.slot.hint .pzsvg path{fill-opacity:.35;stroke-opacity:1}
-.jg-quebra .jg-pz.slot.over{outline:0;background:none}.jg-quebra .jg-pz.slot.over .pzsvg{color:var(--jg-red)}.jg-quebra .jg-pz.slot.over .pzsvg path{fill:#ffd23f;fill-opacity:.55;stroke-opacity:1}
-.jg-estante{background:#162146;color:#fff7e6;border-radius:14px;padding:10px 12px 4px;margin:6px 0;border:2px solid #162146;box-shadow:3px 4px 0 #14203655}
-.jg-estante-t{font:700 11px var(--body,inherit);letter-spacing:.14em;text-transform:uppercase;color:#f2a91b;margin:2px 0 6px}
-.jg-estante-l{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px}
-.jg-estante-l button{flex:0 0 auto;position:relative;padding:0;border:2px solid #fff7e6;border-radius:9px;background:none;cursor:pointer;min-height:0}
-.jg-estante-l button img{display:block;width:96px;height:64px;object-fit:cover;border-radius:7px}
-.jg-estante-l button.on{outline:3px solid #f2a91b;outline-offset:1px}
-.jg-estante-l button.locked{opacity:.5}.jg-estante-l button.locked::after{content:"🔒";position:absolute;right:3px;top:2px;font-size:13px}
-
-.cq-premio{display:grid;gap:4px;justify-items:center;text-align:center;margin:6px 0 2px;padding:8px 10px;border:2px dashed #f2a91b;border-radius:12px;background:#f2a91b22}
-.cq-premio[hidden]{display:none}.cq-premio b{font:400 18px/1.1 "Anton","Arial Black",Impact,sans-serif;text-transform:uppercase;color:#f2a91b}.cq-premio span{font-size:13px}
-.cq-bau,.pf-bau{text-decoration:none;display:inline-block;margin-top:4px}
-
-/* modelos de festa de conclusão (A = neon padrão; B diploma; C zine; E carta exclusiva) */
-.cq-premio b{text-shadow:none!important;animation:none!important;font-size:18px!important}
-.pf.cq.cq-m-b{background:radial-gradient(120% 70% at 50% 0,#3a2a0a,#120c02)}
-.cq-m-b .cq-box{background:#fff7e6;color:#162146;border:4px solid #b8862b;border-radius:18px;box-shadow:inset 0 0 0 5px #fff7e6,inset 0 0 0 7px #b8862b,0 10px 0 #0007;padding-top:30px}
-.cq-m-b .cq-box::before{content:"★";position:absolute;top:-24px;left:50%;transform:translateX(-50%);width:50px;height:50px;border-radius:50%;background:radial-gradient(circle,#f9d27a,#c98a1e);border:3px solid #7a5410;display:grid;place-items:center;font:400 26px "Anton";color:#7a5410}
-.cq-m-b .pf-box b.cq-t{color:#162146;text-shadow:none;animation:none}.cq-m-b .cq-selo,.cq-m-b .cq-bens small{color:#7a5410}.cq-m-b .cq-bens{background:#b8862b22;color:#162146}.cq-m-b .cq-dica{color:#162146}.cq-m-b .cq-paul{filter:none}.cq-m-b .cq-premio{border-color:#b8862b;background:#b8862b22}.cq-m-b .cq-premio b{color:#7a5410}
-.pf.cq.cq-m-c{background:#f6d365 url(../assets/zine/textura-fundo-creme.webp) center/cover;background-blend-mode:multiply}
-.cq-m-c .cq-box{background:#fff7e6;color:#162146;border:4px solid #162146;border-radius:14px;box-shadow:6px 8px 0 #162146}
-.cq-m-c .pf-box b.cq-t{background:#162146;color:#fff7e6;text-shadow:none;animation:none;padding:6px 10px;transform:rotate(-2deg)}.cq-m-c .cq-selo,.cq-m-c .cq-bens small{color:#c81e2d}.cq-m-c .cq-bens{background:#f6d36555;color:#162146}.cq-m-c .cq-dica{color:#162146}.cq-m-c .cq-paul{filter:none;transform:rotate(3deg)}.cq-m-c .cq-premio{border:2px solid #162146;border-style:solid;background:#fff}.cq-m-c .cq-premio b{color:#c81e2d}
-.pf.cq.cq-m-e{background:radial-gradient(circle at 50% 30%,#c81e2d,#7a0f1c 75%)}
-.cq-m-e .cq-box{background:transparent;border:0;box-shadow:none;color:#fff}
-.cq-m-e .cq-paul{width:140px;padding:14px;border-radius:12px;border:4px solid #f9d27a;background:linear-gradient(135deg,#f9d27a,#e0a232 40%,#fbe3a3 60%,#c98a1e);transform:rotate(-4deg);box-shadow:0 8px 0 #0005;filter:none}
-.cq-m-e .pf-box b.cq-t{color:#fff;text-shadow:none;animation:none}.cq-m-e .cq-selo{color:#f9d27a}.cq-m-e .cq-bens{background:#ffffff22}.cq-m-e .cq-bens small{color:#f9d27a}.cq-m-e .cq-premio{border-color:#fff;background:#ffffff1a}.cq-m-e .cq-premio b{color:#f9d27a}
-.cq-m-e .cq-paul{margin-bottom:12px}
-
-/* modelo F = a carta, com fundo azul-noite */
-.pf.cq.cq-m-f{background:radial-gradient(circle at 50% 30%,#31408a,#162146 60%,#070b1f)}
-.cq-m-f .cq-box{background:transparent;border:0;box-shadow:none;color:#fff}
-.cq-m-f .cq-paul{width:140px;padding:14px;border-radius:12px;border:4px solid #f9d27a;background:linear-gradient(135deg,#f9d27a,#e0a232 40%,#fbe3a3 60%,#c98a1e);transform:rotate(-4deg);box-shadow:0 8px 0 #0005;filter:none}
-.cq-m-f .pf-box b.cq-t{color:#fff;text-shadow:none;animation:none}.cq-m-f .cq-selo{color:#f9d27a}.cq-m-f .cq-bens{background:#ffffff22}.cq-m-f .cq-bens small{color:#f9d27a}.cq-m-f .cq-premio{border-color:#fff;background:#ffffff1a}.cq-m-f .cq-premio b{color:#f9d27a}
-.cq-m-f .cq-paul{margin-bottom:12px}
-/* botão "abrir o baú" nos modelos E e F: dourado, combina com a carta (antes era azul-roxo) */
-.pf.cq.cq-m-e .cq-premio .kd-btn,.pf.cq.cq-m-f .cq-premio .kd-btn{background:#f9d27a;color:#162146;border:3px solid #fff7e6;box-shadow:0 4px 0 #7a5410;text-shadow:none;font-weight:800}
-.cq-m-f .cq-premio{border-color:#f9d27a}
-
-/* Figurix: jogos novos (atenção/memória em 3 formatos, detetive e quiz de instrumentos) */
-.jg-figurix .fx-cont{min-height:38px;text-align:center;font:400 34px/1 "Anton",sans-serif;color:#d3122f}
-.jg-figurix .fx-card.sel{outline:4px solid #EBA332;outline-offset:1px;transform:translateY(-2px)}
-.jg-figurix .fx-card.previa{box-shadow:0 0 0 3px #EBA332}
-.jg-figurix .fx-sumiu{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:8px;margin:8px 0}
-.jg-figurix .fx-sumiu.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.jg-figurix .fx-sumiu.n5{grid-template-columns:repeat(3,minmax(0,1fr))}
-.jg-figurix .fx-sc{display:grid;place-items:center;gap:2px;min-height:96px;padding:6px;border:3px solid #142036;border-radius:14px;background:#fffdf7;box-shadow:3px 3px 0 #d3122f;color:#142036}
-.jg-figurix .fx-sc small{font:700 11px "Hanken Grotesk",sans-serif}
-.jg-figurix .fx-sc.vazio{background:#17365B;color:#fff;box-shadow:3px 3px 0 #EBA332}
-.jg-figurix .fx-qm{font:400 40px "Anton",sans-serif;color:#fff}
-.jg-figurix .fx-op small{display:block;font:700 11px "Hanken Grotesk",sans-serif;margin-top:2px}
-.jg-figurix .fx-instr{display:grid;place-items:center;gap:2px}.jg-figurix .fx-instr i{font-style:normal;font-size:30px;line-height:1}.jg-figurix .fx-instr b{font:400 16px "Anton",sans-serif;text-transform:uppercase}
-.jg-figurix .fx-ouvir{justify-self:center;margin:2px 0 6px}
-.jg-figurix .fx-det .dn-caderno{display:grid;gap:8px}
-.jg-figurix .fx-card .fx-txt{font-size:clamp(9px,3vw,13px);line-height:1.1;overflow-wrap:anywhere;hyphens:auto}
 /* Aulas da bateria de toque (aba Palco > bateria > "aulas"): o Paul acende as peças e o aluno repete. Cores = partitura colorida (bumbo verde, caixa vermelha, chimbal azul, prato dourado). */
 .tk-art [data-p].au-luz{filter:drop-shadow(0 0 7px #fff) drop-shadow(0 0 16px var(--c,#ffd23f)) brightness(1.25);transition:filter .06s}
 .au-painel{display:grid;gap:10px}
@@ -2528,6 +2482,14 @@ html.jg-fit .jg-game > .jg-top > .jg-link { grid-area: voltar; } html.jg-fit .jg
 a.card.pm-atalho { background: linear-gradient(135deg, #142036, #24406b); color: #fff7e6; }
 a.card.pm-atalho b { color: #ffe08a; } a.card.pm-atalho small { color: #dbe6ff; opacity: 1; }
 
+.rk-lugar { position: relative; } .rk-coroa { width: 52px; height: auto; margin-bottom: -10px; position: relative; z-index: 2; filter: drop-shadow(0 3px 0 rgb(0 0 0 / .35)); } .rk-lugar.l1 .rk-coroa { width: 64px; }
+.rk-vazio { display: grid; justify-items: center; gap: 6px; } .rk-vazio p { margin: 0; } .rk-taca { width: 84px; height: auto; filter: drop-shadow(0 4px 0 rgb(0 0 0 / .35)); }
+.rk-top10 { display: flex; align-items: center; gap: 8px; margin-top: 4px; } .rk-top10 b { font: 400 16px/1 var(--rk-t); color: var(--rk-ac); letter-spacing: .05em; text-transform: uppercase; } .rk-selo { width: 30px; height: auto; }
+
+.jg-genius .gn-halo ellipse { fill: rgb(255 226 120 / .35); stroke: #ffd23f; stroke-width: 5; filter: drop-shadow(0 0 8px #ffd23f); animation: gn-pulso .38s ease-out; transform-box: fill-box; transform-origin: center; }
+.jg-genius .gn-halo text { font: 800 15px var(--body, system-ui); fill: #142036; stroke: #ffd23f; stroke-width: 5px; paint-order: stroke; }
+@keyframes gn-pulso { from { transform: scale(.85); opacity: .4; } to { transform: scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .jg-genius .gn-halo ellipse { animation: none; } }
 /* reações na sala (js/jogos/falas-sala.js): botão redondo no canto + coluna que abre na borda direita */
 .fl-caixa{display:contents}
 .fl-btn{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));z-index:60;box-sizing:border-box;width:58px;height:58px;border:2.5px solid #162146;border-radius:99px!important;background:#fff;padding:3px;box-shadow:0 3px 0 #162146;cursor:pointer;transition:transform .15s}
@@ -2549,21 +2511,101 @@ a.card.pm-atalho b { color: #ffe08a; } a.card.pm-atalho small { color: #dbe6ff; 
 @media (prefers-reduced-motion:reduce){.fl-aviso,.fl-painel{animation:none}.fl-btn{transition:none}}
 body:has(.jg-pausa) .fl-btn,body:has(.jg-pausa) .fl-painel,body:has(.jg-pausa) .fl-aviso{display:none}
 
-.rk-lugar { position: relative; } .rk-coroa { width: 52px; height: auto; margin-bottom: -10px; position: relative; z-index: 2; filter: drop-shadow(0 3px 0 rgb(0 0 0 / .35)); } .rk-lugar.l1 .rk-coroa { width: 64px; }
-.rk-vazio { display: grid; justify-items: center; gap: 6px; } .rk-vazio p { margin: 0; } .rk-taca { width: 84px; height: auto; filter: drop-shadow(0 4px 0 rgb(0 0 0 / .35)); }
-.rk-top10 { display: flex; align-items: center; gap: 8px; margin-top: 4px; } .rk-top10 b { font: 400 16px/1 var(--rk-t); color: var(--rk-ac); letter-spacing: .05em; text-transform: uppercase; } .rk-selo { width: 30px; height: auto; }
+/* ===== Paul Rush (corrida 2D de 3 pistas): tela cheia dentro da moldura do jogo ===== */
+.jg-rush{display:flex;flex-direction:column;gap:6px;height:100%;min-height:0;position:relative;background:#0c1030;color:#fff;border-radius:14px;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none}
+.jg-rush .rs-hud{display:none;align-items:center;gap:8px;padding:6px 8px 0}.jg-rush .rs-hud.on{display:flex}
+.jg-rush .rs-pausa{width:44px;height:44px;flex:none;border-radius:50%;border:2px solid #fff;background:rgba(255,255,255,.12);color:#fff;font:700 15px/1 "Hanken Grotesk",sans-serif;cursor:pointer}
+.jg-rush .rs-hud-mid{flex:1;min-width:0}
+.jg-rush .rs-barra{height:8px;border-radius:6px;background:rgba(255,255,255,.18);overflow:hidden;margin:2px 0 5px}.jg-rush .rs-barra-i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3aa0ff,#ffd23f);border-radius:6px}
+.jg-rush .rs-pills{display:flex;gap:6px;flex-wrap:nowrap}
+.jg-rush .rs-pill{flex:1;min-width:0;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.35);border-radius:999px;padding:2px 8px;display:flex;flex-direction:column;align-items:center;line-height:1.05}
+.jg-rush .rs-pill small{font:600 9px "Hanken Grotesk",sans-serif;letter-spacing:.05em;text-transform:uppercase;opacity:.8}.jg-rush .rs-pill b{font:400 16px Anton,Impact,sans-serif}
+.jg-rush .rs-palco{position:relative;flex:1;min-height:0;touch-action:none}
+.jg-rush .rs-canvas{display:block;width:100%;height:100%;touch-action:none;border-radius:12px}
+.jg-rush .rs-banner{position:absolute;left:8px;right:8px;top:8px;padding:8px 12px;border-radius:14px;background:rgba(255,253,246,.96);color:#1b1818;border:3px solid #ffd23f;font:400 clamp(16px,4.6vw,24px)/1.15 Anton,Impact,sans-serif;text-align:center;box-shadow:3px 3px 0 rgba(0,0,0,.5);opacity:0;transform:translateY(-8px);transition:opacity .15s,transform .15s;pointer-events:none}
+.jg-rush .rs-banner.on{opacity:1;transform:none}.jg-rush .rs-banner.dica{background:#fff0d6;border-color:#ff9a3b}
+.jg-rush .rs-poderes{position:absolute;left:8px;bottom:8px;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none}
+.jg-rush .rs-poder{padding:3px 9px;border-radius:999px;font:400 13px Anton,Impact,sans-serif;color:#111;background:#ffd23f}.jg-rush .rs-p-ima{background:#ff4d6d;color:#fff}.jg-rush .rs-p-escudo{background:#6ee7ff}.jg-rush .rs-p-lenta{background:#b28dff}
+.jg-rush .rs-aviso{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font:400 40px Anton,Impact,sans-serif;background:rgba(10,10,30,.55);pointer-events:none}.jg-rush .rs-aviso.on{display:flex}
+.jg-rush .rs-overlay{display:none;position:absolute;inset:0;overflow:auto;padding:12px;background:rgba(8,10,40,.88);z-index:5}.jg-rush .rs-overlay.on{display:flex;align-items:flex-start;justify-content:center}
+.jg-rush .rs-card{width:min(560px,100%);margin:auto;text-align:center;background:#fffdf6;color:#1b1818;border:3px solid #1b1818;border-radius:18px;box-shadow:5px 5px 0 #ffd23f;padding:14px 14px 16px}
+.jg-rush .rs-card h2{margin:4px 0 0;font:400 30px Anton,Impact,sans-serif;letter-spacing:.02em}.jg-rush .rs-sub{margin:2px 0 10px;font-size:14px;opacity:.8}
+.jg-rush .rs-paul{width:min(120px,28vw);height:auto;display:block;margin:0 auto}
+.jg-rush .rs-modo{justify-content:center;margin-bottom:8px}
+.jg-rush .rs-mundos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;text-align:left}
+.jg-rush .rs-mundo{padding:8px 10px;border-radius:12px;border:2.5px solid #1b1818;background:linear-gradient(135deg,var(--a),var(--b));color:#fff}
+.jg-rush .rs-mundo h3{margin:0;font:400 17px Anton,Impact,sans-serif}.jg-rush .rs-mundo small{display:block;opacity:.9;font-size:11px;margin-bottom:6px}
+.jg-rush .rs-fases{display:flex;gap:6px}.jg-rush .rs-fase{flex:1;min-height:52px;border-radius:12px;border:2.5px solid #1b1818;background:#fffdf6;color:#1b1818;font:inherit;cursor:pointer;box-shadow:2px 2px 0 #1b1818;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.jg-rush .rs-fase b{font:400 20px Anton,Impact,sans-serif}.jg-rush .rs-fase small{font-size:10px;opacity:.75}.jg-rush .rs-fase.ok{background:#d8ffe5}.jg-rush .rs-fase.trav{opacity:.45;cursor:not-allowed}
+.jg-rush .rs-dica{margin:8px 0 0;font-size:12px;opacity:.75}
+.jg-rush .rs-res{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:6px 0}.jg-rush .rs-r{background:#f3efe2;border:2px solid #1b1818;border-radius:12px;padding:6px}.jg-rush .rs-r b{display:block;font:400 24px Anton,Impact,sans-serif}.jg-rush .rs-r small{font-size:11px;opacity:.75}
+.jg-rush .rs-lin{margin:6px 0;font-size:13px}.jg-rush .rs-giro{font-weight:700;color:#8a2b00}
+.jg-rush .rs-acoes{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.jg-rush .rs-b{min-height:48px;padding:8px 16px;border-radius:14px;border:2.5px solid #1b1818;background:#fffdf6;color:#1b1818;font:700 15px "Hanken Grotesk",sans-serif;box-shadow:3px 3px 0 #1b1818;cursor:pointer}.jg-rush .rs-b.rs-main{background:#d62839;color:#fff}
+@media (prefers-reduced-motion:reduce){.jg-rush .rs-banner{transition:none}}
 
-.jg-genius .gn-halo ellipse { fill: rgb(255 226 120 / .35); stroke: #ffd23f; stroke-width: 5; filter: drop-shadow(0 0 8px #ffd23f); animation: gn-pulso .38s ease-out; transform-box: fill-box; transform-origin: center; }
-.jg-genius .gn-halo text { font: 800 15px var(--body, system-ui); fill: #142036; stroke: #ffd23f; stroke-width: 5px; paint-order: stroke; }
-@keyframes gn-pulso { from { transform: scale(.85); opacity: .4; } to { transform: scale(1); opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .jg-genius .gn-halo ellipse { animation: none; } }
+/* ===== Paul Rush: design v2 (HUD de vidro, menu com herói e botão jogar, pausa, confete) ===== */
+.jg-rush{background:radial-gradient(120% 80% at 50% 0%,#1b2466,#0a0c26)}
+.jg-rush .rs-hud{padding:8px 10px 0;gap:10px}
+.jg-rush .rs-pausa{background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.55);backdrop-filter:blur(6px);box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.jg-rush .rs-barra{height:10px;border:1.5px solid rgba(255,255,255,.4);background:rgba(0,0,0,.35);margin:2px 0 6px}
+.jg-rush .rs-barra-i{background:linear-gradient(90deg,#3aa0ff,#ff5d8f,#ffd23f);box-shadow:0 0 10px rgba(255,210,63,.7);transition:width .15s linear}
+.jg-rush .rs-pill{background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.07));border:1.5px solid rgba(255,255,255,.45);backdrop-filter:blur(6px);box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.jg-rush .rs-pill b{text-shadow:0 2px 0 rgba(0,0,0,.45);color:#fff8e0}
+.jg-rush .rs-banner{background:linear-gradient(180deg,#fffdf6,#fff1c9);border:3px solid #ffd23f;box-shadow:0 4px 0 #b8860b,0 8px 18px rgba(0,0,0,.4);letter-spacing:.01em}
+.jg-rush .rs-bq::before{content:"♪ ";color:#d62839}
+.jg-rush .rs-poder{box-shadow:0 2px 8px rgba(0,0,0,.4);border:1.5px solid rgba(255,255,255,.7)}
+.jg-rush .rs-aviso{background:rgba(8,10,40,.6);backdrop-filter:blur(3px);pointer-events:auto}
+.jg-rush .rs-pausa-card{display:flex;flex-direction:column;gap:10px;min-width:210px;padding:16px 18px;border-radius:18px;background:#fffdf6;color:#1b1818;border:3px solid #1b1818;box-shadow:5px 5px 0 #ffd23f}
+.jg-rush .rs-pausa-card h3{margin:0;text-align:center;font:400 28px Anton,Impact,sans-serif}
+.jg-rush .rs-overlay{background:radial-gradient(100% 70% at 50% 0%,rgba(40,50,140,.92),rgba(6,8,30,.96))}
+.jg-rush .rs-heroi{display:flex;align-items:center;gap:10px;text-align:left}.jg-rush .rs-heroi-t{flex:1;min-width:0}.jg-rush .rs-heroi .rs-paul{margin:0;flex:none}
+.jg-rush .rs-heroi h2{font-size:38px;line-height:1;background:linear-gradient(90deg,#d62839,#ff8a3b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.jg-rush .rs-jogar{width:100%;min-height:68px;margin:8px 0 8px;border-radius:18px;border:3px solid #1b1818;background:linear-gradient(180deg,#ff4d5e,#c4162a);color:#fff;box-shadow:0 5px 0 #7a0f1c,0 10px 20px rgba(214,40,57,.4);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;animation:rs-pulsa 1.6s ease-in-out infinite}
+.jg-rush .rs-jogar span{font:400 32px/1 Anton,Impact,sans-serif;letter-spacing:.04em}.jg-rush .rs-jogar small{font:600 12px "Hanken Grotesk",sans-serif;opacity:.95}
+.jg-rush .rs-jogar:active{transform:translateY(3px);box-shadow:0 2px 0 #7a0f1c}
+@keyframes rs-pulsa{50%{transform:scale(1.025)}}
+.jg-rush .rs-mundo{position:relative;overflow:hidden;box-shadow:0 3px 0 rgba(0,0,0,.35)}
+.jg-rush .rs-mundo-topo{display:flex;align-items:center;gap:10px;margin-bottom:8px}.jg-rush .rs-mundo-topo h3{font-size:18px;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.jg-rush .rs-mundo-n{flex:none;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.92);color:#1b1818;display:flex;align-items:center;justify-content:center;font:400 20px Anton,Impact,sans-serif;border:2px solid #1b1818}
+.jg-rush .rs-fase{background:#fffdf6;border-radius:50% / 40%}
+.jg-rush .rs-fase.alvo{outline:3px solid #ffd23f;outline-offset:2px}
+.jg-rush .rs-fase.ok::after{content:"★";position:absolute;top:-6px;right:-4px;color:#ffb300;font-size:16px;text-shadow:0 1px 0 #1b1818}.jg-rush .rs-fase{position:relative}
+.jg-rush .rs-confete{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:6}
+.jg-rush .rs-confete i{position:absolute;top:-14px;width:9px;height:14px;border-radius:2px;animation:rs-cai linear infinite}
+@keyframes rs-cai{to{transform:translateY(105vh) rotate(540deg)}}
+.jg-rush .rs-r{background:linear-gradient(180deg,#fffaf0,#f3efe2)}
+@media (max-height:640px){.jg-rush .rs-jogar{min-height:56px}.jg-rush .rs-heroi h2{font-size:30px}}
+@media (prefers-reduced-motion:reduce){.jg-rush .rs-jogar,.jg-rush .rs-fase.alvo,.jg-rush .rs-confete i{animation:none}}
 
+.jg-rush .rs-banner{display:flex;flex-direction:column;gap:2px}.jg-rush .rs-bd{font:600 clamp(10px,2.8vw,12px)/1.2 "Hanken Grotesk",sans-serif;color:#5a4a1a;letter-spacing:0}
 /* Detetive Note com as artes novas da Bea (assets/hero) */
 .jg-detetive .dn-casohead { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .jg-detetive .dn-casohead .dn-caso { margin: 0; } .jg-detetive .dn-paul { height: 74px; width: auto; margin: -6px 0 -10px; filter: drop-shadow(0 3px 0 rgb(0 0 0 / .2)); }
 .jg-detetive .dn-lab-pistas { display: flex; align-items: center; gap: 6px; } .jg-detetive .dn-qp { height: 26px; width: auto; }
 .jg-detetive .dn-conferir { display: inline-flex; align-items: center; justify-content: center; gap: 8px; } .jg-detetive .dn-lupa { height: 24px; width: auto; }
 .jg-detetive .dn-fim { display: block; height: 120px; width: auto; margin: 6px auto 0; filter: drop-shadow(0 4px 0 rgb(0 0 0 / .2)); }
+
+/* ===== Camada de feedback do pacote "game fx" (js/jogos/fx.js): só transform/opacity; pointer-events:none (nunca bloqueia toque) ===== */
+.bfx-fig{position:absolute;left:50%;top:42%;width:min(44%,210px);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;z-index:7;animation:bfx-pop var(--fx-ms,700ms) cubic-bezier(.2,.9,.3,1.15) both}
+.bfx-fig img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+.bfx-grande{width:min(60%,300px);top:40%}
+.bfx-reacao{left:auto;right:6px;top:auto;bottom:18%;width:min(28%,120px);transform:none;animation-name:bfx-reacao}
+.bfx-fixa{position:fixed;top:36%;z-index:9999}
+.bfx-txt{position:absolute;left:50%;bottom:-6%;transform:translateX(-50%);font:400 clamp(26px,9vw,46px)/1 Anton,Impact,sans-serif;color:#fff8e0;text-shadow:0 3px 0 #b8860b,0 0 12px rgba(255,200,60,.7);white-space:nowrap}
+.bfx-mascote{display:block;height:min(130px,18vh);width:auto;margin:6px auto}
+@keyframes bfx-pop{0%{opacity:0;transform:translate(-50%,-50%) scale(.55)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}32%{transform:translate(-50%,-50%) scale(1)}82%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}
+@keyframes bfx-reacao{0%{opacity:0;transform:translateY(16px) scale(.8)}20%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0;transform:translateY(-6px)}}
+@keyframes bfx-fade{0%,100%{opacity:0}10%,90%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.bfx-fig{animation:bfx-fade var(--fx-ms,700ms) linear both}}
+
+/* Paul Rush: figuras do pacote no fim da corrida */
+.jg-rush .rs-duo{display:flex;align-items:center;justify-content:center;gap:8px;min-height:90px}
+.jg-rush .rs-sticker{height:min(130px,17vh);width:auto;max-width:48%;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))}
+.jg-rush .rs-vitoria{height:min(150px,19vh)}
+.jg-rush .rs-recorde{height:min(120px,16vh)}
+.jg-rush .rs-perdeu .rs-sub{font-weight:600;color:#3b3b4a}
+.jg-rush .rs-card .rs-r small{color:#4a4a58!important;opacity:1!important}
 
 /* ===== Galeria v2 · 21 cartões novos (28/nov/2026) =====
    A arte nova já traz o nome do jogo, então o cartão perde a moldura própria e o título repetido (o nome fica no aria-label).
@@ -2580,6 +2622,7 @@ body:has(.jg-pausa) .fl-btn,body:has(.jg-pausa) .fl-painel,body:has(.jg-pausa) .
 @media (prefers-reduced-motion: reduce) { .jg-card.com-nome .jg-ico img { transition: none; } .jg-card.com-nome:hover .jg-ico img, .jg-card.com-nome:active .jg-ico img { transform: none; } }
 /* celular: 3 colunas (≈100 px) pra o nome escrito na arte ficar legível; telas maiores seguem com 4 */
 @media (max-width: 460px) { .jg-flat:has(.com-nome) { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; } }
+
 /* Mundo do Ouvido (tela com os jogos de ouvido; só no app da Bea) */
 .mo { display: grid; gap: 14px; padding: 6px 2px 10px; }
 .mo-hero { display: grid; grid-template-columns: 96px 1fr; gap: 12px; align-items: center; } .mo-hero p { margin: 0; font: 700 14px/1.4 var(--body); }
@@ -2595,3 +2638,8 @@ body:has(.jg-pausa) .fl-btn,body:has(.jg-pausa) .fl-painel,body:has(.jg-pausa) .
 @media (prefers-reduced-motion: reduce) { .mo-item { transition: none; } .mo-item:active, .mo-item:hover { transform: none; } }
 .mo-item, .mo-item .mo-tx b, .mo-item .mo-tx small, .mo-item .mo-go { color: #1b1818; }
 .mo-hero p { color: #fff; }
+/* Paul Rush: botão da maratona (modo infinito) */
+.jg-rush .rs-inf{width:100%;min-height:58px;margin:0 0 8px;border-radius:16px;border:3px solid #1b1818;background:linear-gradient(180deg,#3aa0ff,#1f5fbf);color:#fff;box-shadow:0 4px 0 #123a78;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.jg-rush .rs-inf span{font:400 24px/1 Anton,Impact,sans-serif;letter-spacing:.03em}.jg-rush .rs-inf small{font:600 11px "Hanken Grotesk",sans-serif;opacity:.95}
+.jg-rush .rs-inf:active{transform:translateY(3px);box-shadow:0 1px 0 #123a78}
+.jg-rush .rs-p-dist{background:#fffdf6;color:#1b1818}

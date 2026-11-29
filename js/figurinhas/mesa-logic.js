@@ -2,7 +2,7 @@
 export const LIMITE_DIA = 60; // por jogo, por dia (a Bea subiu de 30 pra 60: dá pra zerar um jogo no mesmo dia)
 export const LIMITE_MEMORIA = 10; // jogo da memória: 10 ★ por dia POR TEMA (chave `memoria:<tema>`), pedido da Bea
 /** Limite por dia de jogos com regra própria (a Fuga do Estúdio paga 9 ★ por fuga: 36 ★ = 4 fugas por dia). */
-export const LIMITES = { fuga: 36 };
+export const LIMITES = { fuga: 36, paulrush: 100 }; // Paul Rush: até 20 ★ por partida, 100 ★ por dia
 /** Limite diário de ★ de um jogo de mesa: 60 em geral; 36 na Fuga; na memória, 10 por tema. */
 export const limiteDe = (jogo) => LIMITES[jogo] || (String(jogo).startsWith('memoria:') ? LIMITE_MEMORIA : LIMITE_DIA);
 /** Faltando tanto pro limite, o app avisa com carinho (6 nos jogos de 60, 2 nos de 10). */
@@ -18,7 +18,7 @@ export function contar(mesa, jogo, dia = hoje(), n = 1) {
   return { mesa: { ...m, total: m.total + g, dias: { ...m.dias, [jogo]: d } }, ganhou: g, resta: lim - d.n, pediu: Math.max(0, Math.round(n) || 0) };
 }
 /** Jogos e estudos de APRENDER: NÃO têm o limite de 30 ★ por dia (pedido da Bea). O limite vale só pros jogos de mesa (velha, memória, cara a cara, stop, bingo, quebra-cabeça), que dão 1 ★ por vez. */
-export const APRENDER = ['cartas', 'quizuno', 'quiz', 'caca', 'cruzadinha', 'toca', 'figurix', 'detetive', 'rudimentos', 'copia', 'paultavivo', 'groove', 'fantasma', 'estudos', 'beathero', 'arte', 'checkin', 'missao'];
+export const APRENDER = ['cartas', 'quizuno', 'quiz', 'caca', 'cruzadinha', 'toca', 'figurix', 'detetive', 'rudimentos', 'copia', 'paultavivo', 'groove', 'fantasma', 'aulabat', 'aulamel', 'terca', 'acorde-ouvido', 'maior-menor', 'escala', 'estudos', 'beathero', 'arte', 'checkin', 'missao'];
 /** Jogos que ENSINAM valem até 3 estrelas por partida; os outros, 1. As estrelas de um quiz/caça/cruzadinha vêm do desempenho. */
 export const ENSINAM = ['cartas', 'quiz', 'caca', 'cruzadinha'];
 export const starsPct = (certas, total) => { const p = total ? certas / total : 0; return p >= 0.9 ? 3 : p >= 0.7 ? 2 : p >= 0.4 ? 1 : 0; };

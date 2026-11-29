@@ -16,6 +16,7 @@ import { wordsearch, lineCells, EASY_DIRS, DIRS } from '../tips.js';
 import { ids, PHASES, FASES, MUNDOS, mundoDe, rapidaLentaN, montesDe, maxColchetes, peçasDe, confereMonte, ligarCfg, paresLigarN, memCfg, paresMem, mesmoParN, quizN, totalRL, totalQuiz, palavrasDe, grandeCaca, arvore, opcoesCabem, itensTetrisN, estrelasFigurix, memoriaDe, quizInstr, INSTR, faltam3Mundo, mundoLiberado, COLINHA, FALA_AULINHA, temAulinha, tempoPergunta, novoLugar } from './figurix-logic.js';
 import { toast } from '../ui.js';
 import * as NOVOS from './figurix-novos.js';
+import { figura as figuraFx, srcImg as srcFx } from './fx.js';
 
 const fig = (id, cls = 'fx-fig') => svgEl(figureMarkup(id), cls);
 const pausa = (id, cls = 'fx-fig') => svgEl(restMarkup(id), cls);
@@ -99,6 +100,7 @@ export function mount(host) {
       h('p', { class: 'jg-p' }, erros ? `${acertos} acertos e ${erros} erro${erros > 1 ? 's' : ''}.` : 'sem nenhum erro. perfeito!'),
       h('div', { class: 'jg-actions' }, fase < FASES && aberto(mundoDe(fase + 1).id) ? h('button', { class: 'btn primary', type: 'button', onclick: () => comeca(fase + 1) }, mundoDe(fase + 1).id !== mundoDe(fase).id ? `próximo mundo ▶ ${mundoDe(fase + 1).curto}` : 'próxima fase ▶') : null,
         fase < FASES && !aberto(mundoDe(fase + 1).id) ? h('p', { class: 'jg-p fx-trava' }, `🔒 pra abrir o próximo mundo: ${motivo(mundoDe(fase + 1).id)}.`) : null, h('button', { class: `btn${est < 3 ? ' fx-recomeca' : ''}`, type: 'button', onclick: () => joga(fase) }, est < 3 ? '↻ recomeçar' : 'jogar de novo'), h('button', { class: 'btn ghost', type: 'button', onclick: mapa }, 'ver o mapa')));
+    try { const ms = ['semibreve', 'minima', 'seminima', 'colcheia'][fase % 4]; const nomeMs = { semibreve: 'semibreve', minima: 'mínima', seminima: 'semínima', colcheia: 'colcheia' }[ms]; const t = root.querySelector('h2'); if (t) t.after(h('img', { class: 'bfx-mascote', src: srcFx(`mascote-${ms}`), alt: `mascote da ${nomeMs}`, draggable: 'false' })); } catch { /* enfeite: nunca atrapalha o fim da fase */ } // mascote do pacote como recompensa (a notação continua em SVG)
   };
 
   /* ---------- as fases ---------- */

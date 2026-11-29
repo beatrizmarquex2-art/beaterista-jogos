@@ -1,3 +1,4 @@
+// Paulbox 2.0: a banda do Paul (mixer por Paul, presets, 3 espaços salvos, loop de ações e vídeo de 20 s). A lógica pura fica em paulbox-logic.js.
 // Paulbox: a banda do Paul. 10 Pauls num palco; cada toque liga um instrumento e troca o ritmo dele (A a D), no quinto toque ele sai.
 // Tudo sintetizado no aparelho (sem amostras), no mesmo AudioContext do app, com saída própria (pausar e sair calam na hora).
 // O desenho e os sons vieram prontos da Bea (página solta "paulbox"); aqui ele só foi encaixado na moldura dos jogos.
@@ -8,6 +9,7 @@ import { musicaPausa, musicaVolta } from './musica.js';
 import { gravar, podeGravar, LINK } from './paulbox-gravar.js';
 import { toast } from '../ui.js';
 import { beneficiosDe } from '../conquista.js';
+import * as L from './paulbox-logic.js';
 
 const IMG = 'assets/jogos/paulbox/';
 export const TRACKS = [
@@ -32,6 +34,8 @@ export function mount(host) {
   let bpm = Number(salvo.bpm) >= BPM_MIN && Number(salvo.bpm) <= BPM_MAX ? Number(salvo.bpm) : 96;
   let gone = false; let parado = false; // parado = pausa da moldura
   const state = TRACKS.map(() => 0);
+  const ini = L.salvoLimpo(salvo); let mixer = ini.mixer; const espacos = ini.espacos;
+  let salvando = false; let loopRec = null; let loopPlay = null; let loopT = 0; let loopT0 = 0; let loopTs = [];
   const glow = h('div', { class: 'pbx-glow', 'aria-hidden': 'true' });
   const dots = [0, 1, 2, 3].map(() => h('i', {}));
   const els = TRACKS.map((t, i) => {
@@ -48,6 +52,50 @@ export function mount(host) {
   const pulsos = TRACKS.map(() => 0); let grav = null; // gravação em andamento
   const btnRec = podeGravar() ? h('button', { type: 'button', class: 'pbx-act pbx-rec', 'aria-label': `gravar ${SEG} segundos pra postar`, onclick: () => (grav ? grav.cancelar() : comecaGravar()) }, `● gravar ${SEG}s`) : null;
   const act = (txt, fn, main) => h('button', { type: 'button', class: `pbx-act${main ? ' main' : ''}`, onclick: fn }, txt);
+  /* ---------- 2.0: presets, espaços salvos, loop e mixer ---------- */
+  const salva = () => setGame('paulbox', { bpm, mixer, espacos });
+  function aplicaFoto(f) {
+    unlock(); if (f.mixer) { mixer = L.mixerLimpo(f.mixer); aplicaMix(); desenhaMix(); }
+    if (f.bpm && f.bpm !== bpm) { bpm = f.bpm; sl.value = String(bpm); bpmV.textContent = String(bpm); mudouBpm(); setGame('paulbox', { bpm }); }
+    f.estado.forEach((s2, i) => { if (state[i] !== s2) setState(i, s2); });
+    if (f.loop) { limpaLoop(); loopPlay = L.loopLimpo(f.loop); if (loopPlay) { loopPlay.p0 = f.loop.p0 || 0; } desenhaLoop(); }
+  }
+  const chipP = (txt, fn, extra) => h('button', { type: 'button', class: 'pbx-act pbx-mini', onclick: fn, ...(extra || {}) }, txt);
+  const presetBtns = L.PRESETS.filter((p) => p.id !== 'base').map((p) => chipP(p.nome, () => aplicaFoto(p), { 'aria-label': `preset ${p.nome}` }));
+  const btnSalvar = chipP('salvar', () => { salvando = !salvando; desenhaEsp(); }, { 'aria-label': 'salvar minha banda num espaço' });
+  const espBtns = [0, 1, 2].map((k) => chipP(String(k + 1), () => {
+    if (salvando) { espacos[k] = L.fotografia(state, bpm, mixer, loopPlay ? { ini: loopPlay.ini, ev: loopPlay.ev } : null); if (loopPlay && espacos[k].loop) espacos[k].loop.p0 = loopPlay.p0; salvando = false; salva(); desenhaEsp(); toast(`banda salva no espaço ${k + 1}`); }
+    else if (espacos[k]) aplicaFoto(espacos[k]); else toast('espaço vazio: toque em salvar e escolha este número');
+  }));
+  function desenhaEsp() {
+    btnSalvar.classList.toggle('on', salvando); btnSalvar.textContent = salvando ? 'escolha o espaço' : 'salvar';
+    espBtns.forEach((b, k) => { b.classList.toggle('cheio', !!espacos[k]); b.setAttribute('aria-label', `espaço ${k + 1}: ${salvando ? 'salvar aqui' : espacos[k] ? 'carregar minha banda' : 'vazio'}`); });
+  }
+  const btnLoop = chipP('● loop', () => {
+    unlock(); if (!timer) return;
+    if (loopRec || loopPlay) { limpaLoop(); desenhaLoop(); return; }
+    if (!state.some(Boolean)) { toast('ligue pelo menos um Paul antes de gravar o loop'); return; }
+    loopT0 = ctx.currentTime; loopRec = L.loopNovo(state, Math.floor((loopT0 - T0) / secs())); desenhaLoop();
+    loopT = setTimeout(() => { const r = loopRec; loopRec = null; if (gone) return; if (L.loopVazio(r)) { toast('nenhuma mudança gravada: o loop não foi criado'); } else { loopPlay = r; toast('loop ligado: repete os 4 compassos que você tocou'); } desenhaLoop(); }, 64 * secs() * 1000);
+  }, { 'aria-label': 'gravar um loop de 4 compassos' });
+  function limpaLoop() { clearTimeout(loopT); loopRec = null; loopPlay = null; loopTs.forEach(clearTimeout); loopTs = []; }
+  function desenhaLoop() {
+    btnLoop.classList.toggle('on', !!loopRec || !!loopPlay);
+    btnLoop.textContent = loopRec ? '■ gravando loop' : loopPlay ? '↻ loop · apagar' : '● loop';
+    btnLoop.setAttribute('aria-label', loopRec ? 'gravando o loop: toque pra cancelar' : loopPlay ? 'loop ligado: toque pra apagar' : 'gravar um loop de 4 compassos');
+  }
+  const mixRows = TRACKS.map((t, i) => {
+    const r = h('input', { type: 'range', min: '0', max: '100', value: String(mixer.vol[i]), 'aria-label': `volume ${t.nome}`, oninput: () => { mixer.vol[i] = Number(r.value); aplicaMix(); }, onchange: salva });
+    const m = h('button', { type: 'button', class: 'pbx-ms', 'aria-label': `mudo ${t.nome}`, 'aria-pressed': 'false', onclick: () => { mixer.mudo[i] = !mixer.mudo[i]; aplicaMix(); desenhaMix(); salva(); } }, 'M');
+    const so = h('button', { type: 'button', class: 'pbx-ms', 'aria-label': `solo ${t.nome}`, 'aria-pressed': 'false', onclick: () => { mixer.solo[i] = !mixer.solo[i]; aplicaMix(); desenhaMix(); salva(); } }, 'S');
+    const row = h('div', { class: 'pbx-mrow', 'data-id': t.id }, h('span', { class: 'pbx-mdot' }), h('span', { class: 'pbx-mname' }, t.nome), r, m, so);
+    row.style.setProperty('--ink', t.cor); return { row, r, m, so };
+  });
+  const mixEl = h('section', { class: 'pbx-mix', hidden: true, 'aria-label': 'mixer da banda' }, ...mixRows.map((x) => x.row),
+    h('button', { type: 'button', class: 'pbx-act pbx-mini', onclick: () => { mixer = L.mixerPadrao(); aplicaMix(); desenhaMix(); salva(); } }, 'zerar mixer'));
+  function desenhaMix() { mixRows.forEach((x, i) => { x.r.value = String(mixer.vol[i]); x.m.setAttribute('aria-pressed', String(mixer.mudo[i])); x.so.setAttribute('aria-pressed', String(mixer.solo[i])); x.row.classList.toggle('sem', L.ganho(mixer, i) === 0); }); }
+  const btnMix = chipP('mixer', () => { mixEl.hidden = !mixEl.hidden; if (!mixEl.hidden) { try { mixEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch { /* ok */ } } btnMix.classList.toggle('on', !mixEl.hidden); btnMix.setAttribute('aria-expanded', String(!mixEl.hidden)); }, { 'aria-expanded': 'false', 'aria-label': 'abrir o mixer' });
+  const rowFx = h('div', { class: 'pbx-bar pbx-bar2' }, ...presetBtns, ...espBtns, btnSalvar, btnLoop, btnMix);
   const root = h('div', { class: 'pbx' }, glow,
     h('div', { class: 'pbx-head' },
       h('p', { class: 'pbx-sub' }, 'Toque num Paul pra ele entrar. Cada toque troca o ritmo (A a D); no quinto ele sai.'),
@@ -58,11 +106,13 @@ export function mount(host) {
       act('Silêncio', () => { for (let i = 0; i < N; i++) setState(i, 0); }),
       btnRec,
       h('label', { class: 'pbx-tempo' }, h('span', { class: 'pbx-beat', 'aria-hidden': 'true' }, ...dots), sl, bpmV, ' bpm')),
-    stage, hintEl);
+    rowFx, stage, mixEl, hintEl);
+  desenhaEsp(); desenhaMix();
   host.replaceChildren(root);
   musicaPausa(); // a banda do Paul é a música: o fundo dos jogos fica quieto aqui
 
-  function setState(i, s) {
+  function setState(i, s, doLoop) {
+    if (loopRec && !doLoop && ctx) L.loopRegistra(loopRec, loopRec.p0 + Math.floor((ctx.currentTime - loopT0) / secs()), i, s);
     state[i] = s; const b = els[i]; b.dataset.s = String(s); if (timer) tocaTrilha(i);
     segredos();
     b.querySelector('.pbx-chip').textContent = LABEL[s];
@@ -88,12 +138,14 @@ export function mount(host) {
   }
 
   /* ---------- áudio (motor da página original, sem mudar os sons) ---------- */
-  var ctx=null, master=null, saida=null, noiseBuf=null, timer=null, step=0, nextT=0, visT=[];
+  var ctx=null, master=null, tg=[], saida=null, noiseBuf=null, timer=null, step=0, nextT=0, visT=[];
   var CH=[{r:48,t:[0,4,7]},{r:45,t:[0,3,7]},{r:41,t:[0,4,7]},{r:43,t:[0,4,7]}]; // C Am F G
   var PENT=[0,2,4,7,9];
   function mf(m){return 440*Math.pow(2,(m-69)/12);}
   function secs(){return 60/bpm/4;}
 
+  function aplicaMix() { if (!ctx || !tg.length) { desenhaMixSeguro(); return; } for (var i = 0; i < N; i++) tg[i].gain.setTargetAtTime(L.ganho(mixer, i), ctx.currentTime, 0.02); desenhaMixSeguro(); }
+  function desenhaMixSeguro() { try { mixRows.forEach(function (x, i) { x.row.classList.toggle('sem', L.ganho(mixer, i) === 0); }); } catch (e) { /* tela ainda não montada */ } }
   function ligaSaida() { if (master) master.gain.value = isMuted() || parado ? 0 : 0.55; }
   function unlock() {
     if (gone) return;
@@ -105,6 +157,7 @@ export function mount(host) {
       var len = ctx.sampleRate; noiseBuf = ctx.createBuffer(1, len, ctx.sampleRate);
       var d = noiseBuf.getChannelData(0); for (var k = 0; k < len; k++) d[k] = Math.random() * 2 - 1;
     } else audio(); // destrava de novo depois de tela bloqueada (iPhone)
+    if (!tg.length) { tg = TRACKS.map(function () { var g = ctx.createGain(); g.connect(master); return g; }); aplicaMix(); }
     if (!timer && !parado) { step = 0; nextT = ctx.currentTime + 0.08; T0 = nextT; timer = setInterval(sched, 25); for (var z = 0; z < N; z++) tocaTrilha(z); }
   }
 
@@ -135,10 +188,10 @@ export function mount(host) {
       if (gone || !timer || state[i] !== st || bpm !== b0 || tocando[i]) return;
       if (!buf) { aoVivo[i] = true; return; }
       var s = ctx.createBufferSource(), g = ctx.createGain(), L = buf.duration, quando = ctx.currentTime + 0.04, pos = (((quando - T0) % L) + L) % L;
-      s.buffer = buf; s.loop = true; g.gain.setValueAtTime(0, quando); g.gain.linearRampToValueAtTime(1, quando + 0.02); s.connect(g); g.connect(master); s.start(quando, pos); tocando[i] = { s: s, g: g };
+      s.buffer = buf; s.loop = true; g.gain.setValueAtTime(0, quando); g.gain.linearRampToValueAtTime(1, quando + 0.02); s.connect(g); g.connect(tg[i]); s.start(quando, pos); tocando[i] = { s: s, g: g };
     });
   }
-  function mudouBpm() { clearTimeout(bpmT); bpmT = setTimeout(function () { trechos = {}; if (!timer || gone) return; calaTudo(); step = 0; nextT = ctx.currentTime + 0.08; T0 = nextT; for (var i = 0; i < N; i++) tocaTrilha(i); }, 180); }
+  function mudouBpm() { if (loopRec) { limpaLoop(); desenhaLoop(); toast('o andamento mudou: gravação do loop cancelada'); } clearTimeout(bpmT); bpmT = setTimeout(function () { trechos = {}; if (!timer || gone) return; calaTudo(); step = 0; nextT = ctx.currentTime + 0.08; T0 = nextT; for (var i = 0; i < N; i++) tocaTrilha(i); }, 180); }
   function env(g,t,a,d,peak){g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+d);}
   function noise(t,dur,freq,peak,type,q){
     var s=ctx.createBufferSource(); s.buffer=noiseBuf; var f=ctx.createBiquadFilter(); f.type=type||'highpass'; f.frequency.value=freq; if(q)f.Q.value=q;
@@ -348,7 +401,8 @@ export function mount(host) {
     var sc = secs();
     while (nextT < ctx.currentTime + 0.14) {
       var bar = Math.floor(step / 16) % 4;
-      for (var i = 0; i < N; i++) { if (state[i] && aoVivo[i]) { P[TRACKS[i].id][state[i] - 1](step, nextT, bar); } } // só quem não conseguiu virar trecho pronto toca ao vivo
+      for (var i = 0; i < N; i++) { if (state[i] && aoVivo[i]) { var m0 = master; master = tg[i]; try { P[TRACKS[i].id][state[i] - 1](step, nextT, bar); } finally { master = m0; } } } // só quem não conseguiu virar trecho pronto toca ao vivo
+      if (loopPlay) { var ac = L.loopAplica(loopPlay, step); if (ac.length) (function (a, when) { loopTs.push(setTimeout(function () { if (gone || parado) return; a.forEach(function (x) { if (state[x.i] !== x.s) setState(x.i, x.s, true); }); }, Math.max(0, (when - ctx.currentTime) * 1000))); })(ac, nextT); }
       (function (st, when) { visT.push(setTimeout(function () { visT.shift(); visual(st); }, Math.max(0, (when - ctx.currentTime) * 1000))); })(step, nextT);
       nextT += sc; step = (step + 1) % 64;
     }
@@ -358,7 +412,7 @@ export function mount(host) {
     var q = st % 16;
     if (q % 4 == 0) dots.forEach(function (d, k) { d.classList.toggle('on', k === q / 4); });
     for (var i = 0; i < N; i++) {
-      if (!state[i]) continue;
+      if (!state[i] || L.ganho(mixer, i) === 0) continue;
       var id = TRACKS[i].id, fast = (id === 'bateria' || id === 'pandeiro' || id === 'metronomo');
       if (fast ? (q % 4 == 0) : (q == 0 || q == 8)) pulse(i);
     }
@@ -370,10 +424,10 @@ export function mount(host) {
     var a = b.querySelector('.pbx-art'), n = document.createElement('span'); n.className = 'pbx-note'; n.textContent = Math.random() < 0.5 ? '♪' : '♫';
     n.style.left = (15 + Math.random() * 65) + '%'; n.style.bottom = '14%'; a.appendChild(n); setTimeout(function () { n.remove(); }, 1100);
   }
-  function para() { calaTudo(); clearInterval(timer); timer = null; visT.forEach(clearTimeout); visT = []; dots.forEach(function (d) { d.classList.remove('on'); }); }
+  function para() { if (loopRec) { clearTimeout(loopT); loopRec = null; desenhaLoop(); } loopTs.forEach(clearTimeout); loopTs = []; calaTudo(); clearInterval(timer); timer = null; visT.forEach(clearTimeout); visT = []; dots.forEach(function (d) { d.classList.remove('on'); }); }
   var onMute = function () { ligaSaida(); }; window.addEventListener('bt-mute', onMute);
   hint();
-  window.__paulbox = { get trechos() { return tocando.filter(Boolean).length; }, get aoVivo() { return aoVivo.filter(Boolean).length; }, get state() { return state.slice(); }, get tocando() { return !!timer; }, get bpm() { return bpm; } }; // só pra teste
+  window.__paulbox = { get trechos() { return tocando.filter(Boolean).length; }, get aoVivo() { return aoVivo.filter(Boolean).length; }, get state() { return state.slice(); }, get tocando() { return !!timer; }, get bpm() { return bpm; }, get mixer() { return JSON.parse(JSON.stringify(mixer)); }, get loop() { return loopRec ? 'gravando' : loopPlay ? 'tocando' : 'off'; }, get ganhos() { return tg.map(function (g) { return g.gain.value; }); } }; // só pra teste
 
   /* ---------- gravar 20 s pra postar ou baixar ---------- */
   const pausar = () => { parado = true; para(); ligaSaida(); };
@@ -384,7 +438,7 @@ export function mount(host) {
     if (gone || grav) return; unlock(); if (!ctx || !saida) { toast('não deu pra ligar o som neste aparelho'); return; }
     if (!state.some(Boolean)) for (let i = 0; i < 4; i++) setState(i, 1); // palco vazio: entra a banda base
     const seg = Number(window.__pbxSeg) > 0 ? Number(window.__pbxSeg) : SEG; // (__pbxSeg: só pra teste)
-    const g = gravar({ ctx, fonte: saida, tracks: TRACKS, imgs: els.map((b) => b.querySelector('img')), estado: () => state, pulsos, seg, onTick: (r) => { btnRec.textContent = `■ gravando ${r}s`; } });
+    const g = gravar({ ctx, fonte: saida, tracks: TRACKS, imgs: els.map((b) => b.querySelector('img')), estado: () => state.map((s, i) => (L.ganho(mixer, i) > 0 ? s : 0)), pulsos, seg, onTick: (r) => { btnRec.textContent = `■ gravando ${r}s`; } });
     grav = g; g.canvas.className = 'pbx-rec-cv'; g.canvas.setAttribute('aria-hidden', 'true'); root.append(g.canvas); btnRec.classList.add('on'); root.classList.add('gravando');
     hintEl.textContent = 'gravando! vai tocando nos Pauls: tudo o que você mudar entra no vídeo.';
     g.fim.then((blob) => {
@@ -415,9 +469,9 @@ export function mount(host) {
     inProgress: () => false, // brinquedo livre: sair não perde partida
     pause() { if (grav) grav.cancelar(); pausar(); },
     resume() { if (!fimEl) voltar(); },
-    restart() { for (let i = 0; i < N; i++) setState(i, 0); },
+    restart() { limpaLoop(); desenhaLoop(); for (let i = 0; i < N; i++) setState(i, 0); },
     destroy() {
-      gone = true; if (grav) grav.cancelar(); fechaFim(); para(); window.removeEventListener('bt-mute', onMute);
+      gone = true; limpaLoop(); if (grav) grav.cancelar(); fechaFim(); para(); window.removeEventListener('bt-mute', onMute);
       if (master) { try { master.gain.value = 0; } catch { /* ok */ } const s = saida; setTimeout(() => { try { s.disconnect(); } catch { /* já saiu */ } }, 120); }
       delete window.__paulbox; musicaVolta();
     },

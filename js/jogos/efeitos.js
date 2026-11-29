@@ -2,6 +2,7 @@
 import { audio, out, isMuted } from '../audio.js';
 import { soundOn, setPerfilSom } from './base.js';
 import { EFEITOS } from './efeitos-dados.js';
+import { tocar as tocarFx } from './fx.js';
 
 let noiseBuf = null;
 /** Toca um efeito (lista de sons) a partir de `t0`. Exportado pra página de audição e pros testes. */
@@ -21,6 +22,7 @@ export function tocarLista(c, destino, lista, t0, vol = 1) {
 }
 export function tocarEfeito(jogo, nome) {
   if (isMuted() || !soundOn()) return;
+  if (jogo === 'beat' && nome === 'combo' && tocarFx('combo')) return; // Beat Hero: o COMBO (a cada 10 acertos) usa o WAV do pacote; sem 'tap' (não cobre a música)
   const lista = EFEITOS[jogo] && EFEITOS[jogo].efeitos[nome]; if (!lista) return;
   try { const c = audio(); tocarLista(c, out(), lista, c.currentTime + 0.01); } catch { /* sem áudio */ }
 }

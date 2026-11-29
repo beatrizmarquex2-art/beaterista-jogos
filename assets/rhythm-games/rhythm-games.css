@@ -390,3 +390,20 @@ html.kb-open .rz-jogar{bottom:8px}
 .bmr .rz-ic svg{width:30px;height:30px}
 .bmr .rz-ic .ac{stroke:#bd1733}.bmr .rz-ic .fa{fill:#bd1733;stroke:none}
 .bmr .rz-ic.on{background:#17365B;color:#fff;box-shadow:none}.bmr .rz-ic.on .ac{stroke:#ffd23f}.bmr .rz-ic.on .fa{fill:#ffd23f}
+
+/* ===== Hero Drum 2.0: partitura, diagnóstico de tempo, treino ===== */
+.rz-part{display:block;width:100%;height:clamp(84px,15vh,118px);margin:4px 0 2px;border-radius:12px;background:#fffaf0;box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.rz-diag{margin:10px 0;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.08);text-align:left}
+.rz-diag>b{display:block;font-size:13px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:4px}
+.rz-diag p{margin:4px 0}
+.rz-tend-no-ponto{color:#3fd17a}.rz-tend-adiantada{color:#5ec8ff}.rz-tend-atrasada{color:#ff8a6b}
+.rz-hist{display:grid;grid-template-columns:repeat(13,1fr);align-items:end;gap:3px;height:62px;margin:8px 0 2px;padding:0 2px;border-bottom:2px solid rgba(255,255,255,.35)}
+.rz-hist i{display:block;border-radius:4px 4px 0 0;background:#5ec8ff;min-height:2px}
+.rz-hist i.l{background:#ff8a6b}.rz-hist i.o{background:#f2a91b}
+.rz-hist-l{display:flex;justify-content:space-between;margin:2px 2px 6px;font-size:11px;opacity:.8}
+.rz-rounds{display:flex;align-items:flex-end;gap:6px;height:84px;margin:10px 0 2px;padding:0 4px}
+.rz-rd{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;min-width:0}
+.rz-rd i{display:block;width:100%;border-radius:6px 6px 0 0;background:linear-gradient(#f2a91b,#c81e2d);min-height:3px}
+.rz-rd b{font-size:10.5px;margin-top:3px}
+.rz-bigbtn{min-height:46px;font-size:16px}
+@media(prefers-reduced-motion:reduce){.rz-part{transition:none}}

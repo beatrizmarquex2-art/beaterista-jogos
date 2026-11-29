@@ -16,11 +16,15 @@ import { MUNDOS, FASES, NOME_TIPO, NOME_NIVEL, BONUS, portasDaFase, estrelasPort
 import { mountFugaMapa } from './fuga-mapa.js';
 import { trilhaInfo, trilhaCfg, estDaTrilha, paraTrilha, fasesFeitas, FASES_TRILHA, trilhaCompleta, trilhaLiberada, motivoTrilha, reiniciar, pagaPorPorta, estrelasDaTrilha, chavePorta, chaveTrilha, concluirTrilha, filtraAssunto, semVistos, registraVistos } from './fuga-trilhas-logic.js';
 import * as MOLD from '../molduras.js';
+import { tocar as tocarFx, figura as figuraFx } from './fx.js';
 export { estrelasPorta };
 
 /** Efeitos sintetizados na hora (sem arquivo): começar a porta, alarme de erro, porta abrindo (acerto) e fanfarra de vitória. Respeitam o botão de som do app. */
 export { PLANO_SFX };
+/** Pacote de sons (28/nov): porta abrindo = chave + porta; começar a porta = pista; erro = erro; vitória = vitoria. Se o WAV ainda não carregou, toca o sintetizado de sempre. */
+const FUGA_WAV = { porta: ['chave', 'porta'], laser: ['pista'], alarme: ['erro'], vitoria: ['vitoria'] };
 export function sfx(tipo) {
+  try { const w = FUGA_WAV[tipo]; if (w) { const ok = w.map((n, i) => tocarFx(n, { atraso: i * 0.16 })); if (ok.every(Boolean)) { if (tipo === 'porta') figuraFx(document.body, 'fuga-chave', { ms: 900, cls: 'bfx-fixa' }); return; } } } catch { /* cai no som sintetizado */ }
   try {
     const c = audio(); const o = out(); const t = c.currentTime + 0.02;
     const voz = (tp, f0, f1, ini, dur, vol, filtro) => { const x = c.createOscillator(); const g = c.createGain(); x.type = tp; x.frequency.setValueAtTime(f0, t + ini); x.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + ini + dur); g.gain.setValueAtTime(0.0001, t + ini); g.gain.exponentialRampToValueAtTime(vol, t + ini + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + ini + dur); let n = x; if (filtro) { const f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = filtro; x.connect(f); n = f; } n.connect(g); g.connect(o); x.start(t + ini); x.stop(t + ini + dur + 0.05); };
