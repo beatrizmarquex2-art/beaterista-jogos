@@ -24,6 +24,7 @@ export function motivoDoPacote(id) {
   if (s.startsWith('epico:sem')) return 'você entrou 7 dias seguidos: giro épico!';
   if (s.startsWith('epico:')) return 'a Bea aprovou o seu print: giro épico!';
   if (s.startsWith('dado:') && s.endsWith(':passe')) return 'prêmio do passe: 3 figurinhas exclusivas!';
+  if (s.startsWith('giro:')) return 'Giro Especial do Paul & Billie: obrigado por participar!';
   if (s.startsWith('roleta:dia:')) return 'presente de hoje por entrar no app (check-in)';
   if (s.startsWith('roleta:fases')) return 'você concluiu 4 fases nos jogos';
   if (s.startsWith('roleta:')) return `você juntou ${ESTRELAS_POR_ROLETA} ★ nos jogos`;
@@ -94,7 +95,7 @@ function drawBySection(catalog, r, n, pesos) {
 }
 /** Sorteio do pacote. `roleta:*` = 1 a 3 figurinhas; `jogo:*` = pacote de 3 com 1 rara garantida; o resto = pacote de 3 por raridade. Mesma seed = mesmas figurinhas. */
 export function drawPack(catalog, packId, size = PACK_SIZE, salt = '') {
-  const r = rng(hashSeed(`pack|${packId}${salt ? `|${salt}` : ''}`)); const kind = packKind(packId);
+  const r = rng(hashSeed(`pack|${packId}${salt && !String(packId).startsWith('giro:') ? `|${salt}` : ''}`)); const kind = packKind(packId);
   const ep = epicoPack(packId);
   if (ep) { // giro épico (Desafio do Paul): 1º = 3 figurinhas sempre; 2º = 1 a 5, e se for só 1 vem uma exclusiva
     const grp = (g) => catalog.filter((c) => grupo(c) === g).map((c) => c.codigo); const um = (g) => { const l = grp(g); return l.length ? l[Math.floor(r() * l.length)] : null; };
@@ -108,6 +109,7 @@ export function drawPack(catalog, packId, size = PACK_SIZE, salt = '') {
     if (qtd === 1) { const e1 = um('Beaterista'); return e1 ? [e1] : []; }
     return drawBySection(catalog, r, qtd, EPICO_PESOS); // 2º giro: aleatório, até 5, priorizando comuns e raras
   }
+  if (String(packId).startsWith('giro:')) { const q = Math.min(3, Math.max(1, Number(String(packId).split(':')[2]) || 1)); return drawBySection(catalog, r, q, ROLETA_PESOS); } // Giro Especial (Central de Participação): a quantidade (1 a 3) foi sorteada no servidor e vem no id; sem semente do aparelho: o mesmo giro dá as mesmas figurinhas em qualquer aparelho
   if (String(packId).startsWith('dado:')) { const c = String(packId).split(':')[1].split(','); return c.filter((x) => catalog.some((y) => y.codigo === x)); } // presente da Bea: cartas escolhidas
   if (/^(egg|bonus):/.test(String(packId))) { const ex = catalog.filter((c) => grupo(c) === 'Beaterista').map((c) => c.codigo); return ex.length ? [ex[Math.floor(r() * ex.length)]] : []; } // segredos e bônus: 1 exclusiva (Beaterista e Paul)
   if (String(packId).startsWith('estudo:')) { const ex = catalog.filter((c) => c.secao === 'Beaterista').map((c) => c.codigo); return ex.length ? [ex[Math.floor(r() * ex.length)]] : []; } // terminou um tema dos estudos (quiz 3 de 3 em todas as fases): 1 exclusiva, da Bea ou do Paul
@@ -201,7 +203,7 @@ export function trocarRepetidas(state, catalog) {
 export function openPack(state, catalog, packId) {
   if (!state.granted?.includes(packId) || state.opened?.[packId]) return { state, codes: state.opened?.[packId] || null, fresh: false };
   const s = clone(state); if (!s.seed) s.seed = Math.random().toString(36).slice(2, 12); let codes = drawPack(catalog, packId, PACK_SIZE, s.seed); // sorteio diferente pra cada aluno
-  if (!String(packId).startsWith('dado:')) codes = semRepetir(catalog, codes, new Set([...Object.keys(s.inv).filter((c) => s.inv[c] > 0), ...Object.keys(s.pasted)]), rng(hashSeed(`troca|${packId}|${s.seed}`))); // presente da Bea (cartas escolhidas) vem como ela mandou
+  if (!/^(dado|giro):/.test(String(packId))) codes = semRepetir(catalog, codes, new Set([...Object.keys(s.inv).filter((c) => s.inv[c] > 0), ...Object.keys(s.pasted)]), rng(hashSeed(`troca|${packId}|${s.seed}`))); // presente da Bea (cartas escolhidas) vem como ela mandou
   s.opened[packId] = codes; for (const c of codes) s.inv[c] = (s.inv[c] || 0) + 1;
   return { state: s, codes, fresh: true };
 }

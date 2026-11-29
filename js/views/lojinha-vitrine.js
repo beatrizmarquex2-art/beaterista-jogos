@@ -221,6 +221,15 @@ function lendarias() {
 
 const ALVO = { cards: 'banca', ensina: 'universo', evoluir: 'comece' }; // rotas antigas #/lojinha/<seção>
 
+/** CENTRAL DE PARTICIPAÇÃO na Lojinha (no lugar do "Bônus" repetido lá em cima): 4 opções pequenas + o Giro Especial. Os prêmios do passe continuam na aba Bônus. */
+function participe() {
+  const op = (href, ico, t, s) => h('a', { class: 'ljv-part-op', href }, h('img', { src: `assets/participacao/${ico}.webp`, alt: '', decoding: 'async', loading: 'lazy' }), h('span', {}, h('b', {}, t), h('small', {}, s)));
+  return h('section', { class: 'ljv-participe', id: 'lj-participe', 'aria-label': 'Central de Participação' },
+    h('div', { class: 'ljv-part-cab' }, h('h2', {}, 'Participe do Play'), h('small', {}, 'responda, conte e peça: ganhe um Giro Especial surpresa')),
+    h('div', { class: 'ljv-part-grade' }, op('#/participa/pesquisa', 'ico-pesquisa', 'Pesquisa', 'ganhe um Giro Especial'), op('#/participa/depoimento', 'ico-experiencia', 'Sua experiência', 'texto, áudio ou vídeo'), op('#/participa/pedidos', 'ico-pedidos', 'Pedidos', 'novos jogos e fases'), op('#/participa/artistas', 'ico-artistas', 'Bandas e artistas', 'quem você quer ver')),
+    h('a', { class: 'ljv-part-giro', href: '#/participa/giro' }, h('img', { src: 'assets/participacao/estrela.webp', alt: '', decoding: 'async' }), 'ver meu Giro Especial ›'));
+}
+
 /** `secao` = rota antiga (cards | ensina | evoluir) ou id de seção: abre a vitrine já rolada até lá. `opts.abrirCodigo` = folha "já tenho meu código". */
 export function vitrine(secao_ = '', { abrirCodigo, inicio = '#/inicio' } = {}) {
   const universo = secao('universo', 'Universo Robôterista', 'as apostilas do Paul: toque na capa e folheie por dentro', { src: 'assets/entrada/paul-professor.webp', alt: 'Paul professor' }, produtos(UNIVERSO));
@@ -231,10 +240,11 @@ export function vitrine(secao_ = '', { abrirCodigo, inicio = '#/inicio' } = {}) 
     h('ul', {}, h('li', {}, AVISO_DIGITAL), h('li', {}, 'o passe: 12 meses de acesso, pagamento único (pix) pelo WhatsApp. os materiais: pagamento na página da Hotmart.'), h('li', {}, CONTATO)),
     h('a', { class: 'ljv-link', href: '#/jogos/relatorio' }, 'ver o que cada jogo desenvolve ›'));
   const prem = premios(); // só quem tem o passe (código válido) vê os prêmios; quem não tem vê o Passe à venda
-  const nav = [...(prem ? [['premios', 'Bônus']] : []), ['lendarias', 'Lendárias'], ...(prem ? [] : [['acesso', 'Passe']]), ['gratis', 'Grátis']];
+  const nav = [['participe', 'Participe'], ['lendarias', 'Lendárias'], ...(prem ? [] : [['acesso', 'Passe']]), ['gratis', 'Grátis']];
   const topo = h('div', { class: 'ljv-topo' },
     h('div', { class: 'ljv-topo-l' }, h('a', { class: 'ljv-link', href: inicio }, '‹ voltar ao início'), h('button', { type: 'button', class: 'ljv-link', onclick: () => (abrirCodigo ? abrirCodigo() : toast('digite o código no fim da página')) }, 'já tenho um código')),
     h('nav', { class: 'ljv-nav', 'aria-label': 'seções da lojinha' }, ...nav.map(([id, t]) => h('button', { type: 'button', onclick: () => { if (id === 'premios') abrirAba('premios'); rolar(document.getElementById(`lj-${id}`)); } }, t))));
+  const faixaParticipe = participe();
   // 2 abas (pedido da Bea): "Comece por aqui" (do zero, adolescentes e adultos) e "Robôterista Ensina" (combos, banca e apostilas pra crianças)
   const painelComece = h('div', { class: 'ljv-painel-aba', id: 'lj-aba-comece', role: 'tabpanel', hidden: true }, comece);
   const painelRobo = h('div', { class: 'ljv-painel-aba', id: 'lj-aba-robo', role: 'tabpanel' }, areaRobo(combos, banca()), universo);
@@ -244,7 +254,7 @@ export function vitrine(secao_ = '', { abrirCodigo, inicio = '#/inicio' } = {}) 
   function abrirAba(id) { ABAS.forEach(([k, , p], i) => { const on = k === id; p.hidden = !on; botoes[i].classList.toggle('on', on); botoes[i].setAttribute('aria-selected', String(on)); }); }
   const abasEl = h('div', { class: 'ljv-abas', role: 'tablist', 'aria-label': 'escolha por onde começar' }, ...botoes);
   const heroEl = prem ? null : hero(); // quem já tem o passe vê os prêmios no topo; quem não tem vê o passe depois das abas
-  const raiz = h('div', { class: 'ljv ljv-azul bmr' }, topo, abasEl, painelRobo, painelComece, painelPrem, lendarias(), heroEl, heroEl ? passe() : null, banners(), gratis(), resp);
+  const raiz = h('div', { class: 'ljv ljv-azul bmr' }, topo, faixaParticipe, abasEl, painelRobo, painelComece, painelPrem, lendarias(), heroEl, heroEl ? passe() : null, banners(), gratis(), resp);
   const NA_ABA = { premios: 'premios', comece: 'comece', evoluir: 'comece', musicos: 'comece', adultos: 'comece', robo: 'robo', combos: 'robo', banca: 'robo', universo: 'robo', ensina: 'robo', cards: 'robo' };
   abrirAba(NA_ABA[secao_] || 'robo'); // abre a aba onde está o que a pessoa pediu (padrão: Robôterista Ensina, com os combos)
   const alvo = ALVO[secao_] || (secao_ && document.getElementById ? secao_ : '');
