@@ -1,0 +1,145 @@
+/* ====== TOCA AQUI no kit visual da Bea (por cima de css/kit.css). Tudo escopado em .kit-toca; só vale dentro do jogo (js/jogos/kit-toca-aqui.js). ======
+   Texto escuro no creme, claro no azul; alvos >= 44px; foco visível; respeita prefers-reduced-motion (kit.css zera as animações de .kit *). */
+.jg-toca .kit-toca{display:grid;gap:6px;align-content:start;max-width:760px;margin:0 auto;color:#fff4dc;
+  padding:clamp(8px,2.4vw,12px);padding-left:max(clamp(8px,2.4vw,12px),env(safe-area-inset-left));padding-right:max(clamp(8px,2.4vw,12px),env(safe-area-inset-right));padding-bottom:max(clamp(8px,2.4vw,12px),env(safe-area-inset-bottom))}
+.kit-toca .kit-header{gap:6px}
+.kit-toca .kit-heading{font-size:clamp(17px,5.2vw,23px);margin:0}
+.kit-toca .kit-nav,.kit-toca .kit-cfg-btn{min-width:44px;min-height:44px}
+.kit-toca .kt-voltar{font-size:26px}
+.kit-toca .kt-grid{display:grid;gap:8px;min-width:0}
+.kit-toca .kt-a,.kit-toca .kt-b{display:grid;gap:8px;align-content:start;min-width:0}
+.kit-toca .kt-b{position:relative}
+
+/* Billie */
+.kit-toca .kt-billie{display:flex;align-items:center;gap:10px;min-height:46px}
+.kit-toca .kt-billie-img{flex:0 0 auto;width:clamp(46px,13vw,56px);height:auto;filter:drop-shadow(0 3px 2px rgb(0 0 0 / .45))}
+.kit-toca .kt-fala{min-width:0}
+.kit-toca .kt-fala b{display:block;font:800 clamp(16px,4.6vw,20px)/1.15 'Hanken Grotesk',system-ui,sans-serif;color:#fff4dc}
+.kit-toca .kt-fala small{display:block;margin-top:2px;font:800 12px/1.3 'Hanken Grotesk',system-ui,sans-serif;color:#f7c652}
+
+/* painel de modo e andamento */
+.jg-toca .kit-toca .kt-ctl{display:grid;gap:6px;padding:10px 12px;background:var(--k-cream);color:var(--k-ink);border:2px solid #d7a344;border-radius:14px;box-shadow:0 3px #080e1b}
+.kit-toca .kt-ctl h3{margin:0}
+.kit-toca .kt-como{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0}
+.jg-toca .kit-toca .kt-como .kit-pill{min-height:48px;font-size:clamp(15px,4.2vw,17px);display:flex;align-items:center;justify-content:center;gap:6px;border-radius:10px;color:var(--k-ink)}
+.kit-toca .kt-como .kit-pill[aria-checked="true"]::before{content:"✓";font-weight:900}
+.kit-toca .kt-discos{display:flex;justify-content:space-between;align-items:center;gap:4px;padding:2px 0 4px}
+.jg-toca .kit-toca .kt-discos .kit-disc{width:clamp(44px,13vw,56px);min-width:44px;min-height:44px;font-size:clamp(13px,3.6vw,15px);text-shadow:0 1px 2px #000;padding:0}
+.jg-toca .kit-toca .kt-discos .kit-disc.sel,.jg-toca .kit-toca .kt-discos .kit-disc[aria-checked="true"]{text-shadow:none;box-shadow:0 0 0 3px var(--k-cream),0 0 0 5px #8b2639}
+.kit-toca .tr-mais{margin:0}
+.kit-toca .tr-mais summary{display:flex;align-items:center;min-height:44px;cursor:pointer;font:700 14px/1.2 'Hanken Grotesk',system-ui,sans-serif;color:var(--k-ink)}
+.kit-toca .tr-mais summary:focus-visible{outline:3px solid #3b8cff;outline-offset:2px}
+.kit-toca .kt-ctl .tp-line{grid-template-columns:auto 1fr;gap:8px}
+.kit-toca .kt-ctl .tp-lab,.kit-toca .kt-ctl .tp-unit{color:var(--k-ink)}
+.jg-toca .kit-toca .kt-ctl .bl-step,.kit-toca .kt-ctl .bl-step{width:44px;min-height:44px;height:44px;border:2px solid var(--k-ink);border-radius:10px;background:#fff1cf;color:var(--k-ink);font:900 22px/1 'Hanken Grotesk',system-ui,sans-serif;box-shadow:0 3px var(--k-red);cursor:pointer}
+.jg-toca .kit-toca .kt-ctl .bl-bpm,.kit-toca .kt-ctl .bl-bpm{height:44px;min-width:60px;color:var(--k-ink);background:#fff;border:2px solid var(--k-ink);border-radius:10px;font:900 22px/1 'Hanken Grotesk',system-ui,sans-serif}
+.kit-toca .kt-ctl .tp-bpm{grid-template-columns:44px minmax(60px,1fr) 44px auto}
+.kit-toca .kt-ctl .bl-step:focus-visible{outline:3px solid #3b8cff;outline-offset:3px}
+
+/* partitura na folha creme (a pauta e as subdivisões são as mesmas de antes) */
+.jg-toca .kit-toca .tr-score{display:block;padding:8px 10px;background:var(--k-cream);border:2px solid #d7a344;border-radius:14px;box-shadow:0 3px #080e1b;color:var(--k-ink)}
+.kit-toca .tr-score .tr-bar{margin:0;padding:0;background:transparent;border:0;color:var(--k-ink)}
+.kit-toca .tr-score svg{display:block;width:100%;height:auto}
+
+/* ouvir e contagem */
+.jg-toca .kit-toca .kt-modos{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0}
+.jg-toca .kit-toca .kt-modos .tr-card{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:8px 10px;background:#fff1cf;color:var(--k-ink);border:2px solid var(--k-ink);border-radius:11px;box-shadow:0 4px var(--k-red);font:900 clamp(15px,4.4vw,17px)/1.1 'Hanken Grotesk',system-ui,sans-serif}
+.jg-toca .kit-toca .kt-modos .tr-card.go{background:#ffc74a;color:var(--k-ink)}
+.jg-toca .kit-toca .kt-modos .tr-card:active{transform:translateY(3px);box-shadow:0 1px var(--k-red)}
+.kit-toca .kt-ic{flex:0 0 auto;width:30px;height:30px;object-fit:contain}
+.kit-toca .kt-cap{display:inline-block}.kit-toca .kt-cap::first-letter{text-transform:uppercase}
+.kit-toca .kt-modos .tr-card:focus-visible,.kit-toca .kt-pad:focus-visible{outline:3px solid #3b8cff;outline-offset:3px}
+
+/* os 4 tempos da contagem (só visual; o clique vem do motor) */
+.kit-toca .kt-tempos{position:absolute;z-index:2;top:10px;left:0;right:0;display:flex;justify-content:center;gap:12px;margin:0;padding:0;list-style:none;pointer-events:none}
+.kit-toca .kt-tempos li{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#0a1528;border:2px solid #52617c;color:#c9d6e8;font:800 15px/1 'Hanken Grotesk',system-ui,sans-serif;transition:transform .12s ease,background .12s ease}
+.kit-toca .kt-tempos li.feito{border-color:var(--k-gold);color:#fff0ca}
+.kit-toca .kt-tempos li.on{background:var(--k-gold);border-color:#fff4dc;color:#14233b;transform:scale(1.22)}
+.kit-toca .kt-tempos.go li{background:var(--k-gold);border-color:#fff4dc;color:#14233b;box-shadow:0 0 0 3px rgb(251 194 70 / .35)}
+
+/* pad de estudo ilustrado: a área de toque é o botão INTEIRO (independente do PNG) */
+.jg-toca .kit-toca .tr-pad.kt-pad{display:grid;place-items:center;align-content:center;gap:4px;width:100%;margin:0;min-height:clamp(156px,20vh,250px);padding:42px 10px 8px;background:#0a1426;border:2px solid #3b5688;border-radius:18px;box-shadow:none;color:#fff4dc;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;animation:none;text-align:center}
+.jg-toca .kit-toca .tr-pad.kt-pad.live{background:#0e1c36;border-color:var(--k-gold);box-shadow:0 0 0 3px rgb(251 194 70 / .3)}
+.jg-toca .kit-toca .tr-pad.kt-pad.hit{animation:none}
+.kit-toca .kt-pad-img{position:relative;display:block;width:clamp(100px,34%,180px);aspect-ratio:1;pointer-events:none}
+.kit-toca .kt-pad-img img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 4px 3px rgb(0 0 0 / .55))}
+.jg-toca .kit-toca .kt-pad .kt-pad-txt{position:absolute;inset:0;display:grid;place-items:center;font:900 clamp(15px,4.4vw,20px)/1 'Hanken Grotesk',system-ui,sans-serif;letter-spacing:.02em;color:#15233b;text-shadow:0 1px 0 rgb(255 240 210 / .85);text-transform:uppercase;pointer-events:none}
+.jg-toca .kit-toca .kt-pad .kt-pad-leg{font:800 14px/1.2 'Hanken Grotesk',system-ui,sans-serif;color:#fff4dc;text-transform:none;letter-spacing:0}
+.jg-toca .kit-toca .tr-pad.kt-pad small{font:600 12px/1.3 'Hanken Grotesk',system-ui,sans-serif;color:#cdd9ea}
+.kit-toca .kt-pad.hit .kt-pad-img{animation:kt-bate .14s ease-out}
+@keyframes kt-bate{from{transform:scale(.92)}to{transform:none}}
+
+/* rodapé: aviso de estado + Histórico */
+.kit-toca .kt-foot{margin:0;align-items:center}
+.jg-toca .kit-toca .tr-status{flex:1;min-width:0;margin:0;padding:0;min-height:0;font:600 13px/1.35 'Hanken Grotesk',system-ui,sans-serif;color:#e9eef8}
+.jg-toca .kit-toca .tr-status.good{color:#a6efbd}
+.jg-toca .kit-toca .tr-status.bad{color:#ffc1c9}
+.jg-toca .kit-toca .kt-hist-btn,.jg-toca .kit-toca .tr-testmic{min-height:44px;padding:6px 14px;font:800 14px/1.1 'Hanken Grotesk',system-ui,sans-serif;border-radius:10px;color:var(--k-ink);background:#fff1cf;border:2px solid var(--k-ink);box-shadow:0 3px var(--k-red)}
+.kit-toca .kt-hist-btn{flex:0 0 auto}
+.jg-toca .kit-toca .tr-micerro{display:grid;gap:6px;padding:10px 12px;background:var(--k-cream);color:var(--k-ink);border:2px solid #a92436;border-radius:14px;box-shadow:0 3px #080e1b}
+.jg-toca .kit-toca .tr-micerro .muted{color:#46566a;margin:0}
+.jg-toca .kit-toca .tr-micerro .btn{justify-self:start;min-height:44px}
+
+/* resultado (nota, estrelas, próximo passo) */
+.jg-toca .kit-toca .tr-quick{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:0;padding:10px 12px;background:var(--k-cream);color:var(--k-ink);border:2px solid #d7a344;border-radius:14px;box-shadow:0 3px #080e1b}
+.jg-toca .kit-toca .tr-quick.ok{background:#eaf7ee;border-color:#1f7a3f}
+.kit-toca .tr-quick .tr-big b{font-size:44px;color:#a92436}
+.kit-toca .tr-quick .tr-big span{color:var(--k-ink);font-weight:700}
+.kit-toca .tr-stars{color:#b36a00}.kit-toca .tr-stars i{color:#a9a08a}
+.jg-toca .kit-toca .tr-quick .tr-next{flex:1 1 190px;min-height:48px;white-space:normal;padding:8px 14px;font:900 15px/1.15 'Hanken Grotesk',system-ui,sans-serif;color:var(--k-ink);background:#fff1cf;border:2px solid var(--k-ink);border-radius:11px;box-shadow:0 4px var(--k-red)}
+.jg-toca .kit-toca .tr-quick .tr-next.primary{background:#ffc74a}
+.jg-toca .kit-toca .tr-res{display:grid;gap:4px;padding:12px;background:var(--k-cream);color:var(--k-ink);border:2px solid #d7a344;border-radius:14px;box-shadow:0 3px #080e1b}
+.kit-toca .tr-res .muted{color:#46566a}
+.kit-toca .tr-res .tr-status{color:var(--k-ink)}.jg-toca .kit-toca .tr-res .tr-status.good{color:#14683a}
+.kit-toca .tr-res p{font-size:14px}
+
+/* efeitos: a abertura nunca bloqueia o toque; vitória/derrota somem sozinhas e têm botões grandes */
+.jg-toca .kit-toca .kit-abertura{pointer-events:none}
+.kit-toca .kit-fim .kit-btn{min-width:44px}
+.jg-toca .kit-toca .kit-fim{align-content:start;padding-top:clamp(20px,5vh,48px)}
+.kit-toca .kt-b>.kit-fx{border-radius:18px}
+
+/* histórico (janela separada: fica fora do jogo, em #overlay) */
+.kt-hist .kt-hist-melhor{margin:0 0 8px;font-weight:700}
+.kt-hist .kt-hist-lista{display:grid;gap:6px;margin:0;padding:0;list-style:none;max-height:min(52vh,420px);overflow:auto}
+.kt-hist .kt-hist-lista li{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px;padding:8px 10px;border:2px solid currentColor;border-radius:10px}
+.kt-hist .kt-hist-lista b{font-size:20px}
+.kt-hist .kt-hist-lista time{margin-left:auto;font-size:13px;opacity:.85}
+.kt-hist .kt-hist-vazio{margin:0;font-weight:600}
+
+/* telas largas: controles de um lado e o pad do outro */
+@media (min-width:700px){
+  .kit-toca .kt-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}
+  .jg-toca .kit-toca .tr-pad.kt-pad{min-height:clamp(250px,38vh,340px)}
+  .kit-toca .kt-pad-img{width:clamp(150px,46%,230px)}
+  .kit-toca .kt-billie-img{width:64px}
+}
+/* celular deitado (pouca altura): duas colunas e peças mais baixas, sem empurrar o pad pra fora */
+@media (max-height:560px) and (orientation:landscape){
+  .kit-toca .kt-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:start}
+  .kit-toca .kt-billie{min-height:44px}.kit-toca .kt-billie-img{width:44px}.kit-toca .kt-fala small{display:none}
+  .jg-toca .kit-toca .tr-pad.kt-pad{min-height:clamp(120px,40vh,190px)}
+  .kit-toca .kt-pad-img{width:clamp(80px,34%,130px)}
+  .kit-toca .kt-ctl{gap:4px}
+}
+@media (max-height:700px) and (orientation:portrait){
+  .kit-toca .kt-fala small{display:none}.kit-toca .kt-billie{min-height:40px}.kit-toca .kt-billie-img{width:40px}
+  .jg-toca .kit-toca .tr-pad.kt-pad{min-height:150px}.kit-toca .kt-pad-img{width:clamp(90px,34%,140px)}
+}
+@media (max-width:359px){
+  .kit-toca .kt-tempos{gap:8px}
+  .kit-toca .kt-foot{flex-wrap:wrap}
+}
+@media (prefers-reduced-motion:reduce){.kit-toca .kt-tempos li,.kit-toca .kt-pad-img{transition:none!important;animation:none!important}}
+
+/* o app zera border-radius de tudo (app.css, !important): o kit é arredondado, então devolvo só nas peças do Toca Aqui */
+.jg-toca .kit-toca{border-radius:24px!important}
+.jg-toca .kit-toca :is(.kit-nav,.kit-pill,.kit-btn,.kit-cfg-btn,.tr-card,.bl-step,.bl-bpm,.tr-next,.kt-hist-btn,.tr-testmic){border-radius:10px!important}
+.jg-toca .kit-toca :is(.kit-panel,.kt-ctl,.tr-score,.tr-quick,.tr-res,.tr-micerro,.kit-cfg-box){border-radius:14px!important}
+.jg-toca .kit-toca .tr-pad.kt-pad{border-radius:18px!important}
+.jg-toca .kit-toca :is(.kit-disc,.kt-tempos li){border-radius:50%!important}
+.jg-toca .kit-toca .kt-hist-lista li{border-radius:10px}
+.kt-hist .kt-hist-lista li{border-radius:10px!important}
+
+/* a fase cresce quando o resultado aparece: sem "ancoragem" do navegador empurrando a rolagem do quadro */
+.jg-body:has(.kit-toca),.kit-toca,.kit-toca *{overflow-anchor:none}

@@ -1,0 +1,91 @@
+/* ====== HERO DRUM no kit (css/kit.css é a base). Tudo escopado em .kit-hd / .hd-*. Só o visual: o motor segue o mesmo. ====== */
+body:not(.rz-lock) .rg-host.hd-host{position:relative}
+/* jogando: o cartão do kit ocupa a tela cheia do jogo (a moldura .rg-host já cuida das safe areas do iPhone) */
+body.rz-lock .rg-host.hd-host>#jogos,body.rz-lock .rg-host.hd-host .bmr-stage{height:100%;min-height:0}
+.rzv.kit-hd{--kit-tex:url(../assets/jogos/kit/textura-azul.webp);color:#fff4dc;margin:0;padding:clamp(8px,2.4vw,14px)}
+.rzv.kit-hd.hd{display:grid;grid-template-rows:auto auto auto auto minmax(0,1fr) auto auto;gap:8px;height:100%;min-height:0;transition:box-shadow .4s ease}
+.rzv.kit-hd.hd[data-tier="1"]{box-shadow:inset 0 0 26px #fbc24633}
+.rzv.kit-hd.hd[data-tier="2"]{box-shadow:inset 0 0 36px #fbc24666}
+.rzv.kit-hd.hd[data-tier="3"]{box-shadow:inset 0 0 48px #ffd247aa}
+.kit-hd .hd-top{display:flex;align-items:center;gap:8px}
+.kit-hd .hd-top{grid-row:1}.kit-hd .hd-kicker{grid-row:2}.kit-hd .hd-metrics{grid-row:3}.kit-hd .hd-palco{grid-row:4}.kit-hd .hd-pista{grid-row:5}.kit-hd .hd-pads{grid-row:6}.kit-hd .hd-foot{grid-row:7}
+.kit-hd .hd-top .kit-heading{min-width:0}
+.bmr .kit-hd .kit-nav{color:#111b2c;font:900 19px/1 system-ui,sans-serif}
+.bmr .kit-hd .kit-pill{color:#15233b;font:800 14px/1.1 'Hanken Grotesk',system-ui,sans-serif}
+.kit-hd .hd-sair{position:relative}
+.kit-hd .hd-pausa{flex:0 0 auto;min-width:76px;padding:9px 10px;font-size:14px}
+.kit-hd .hd-kicker{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kit-hd .hd-metrics{margin:0}
+.kit-hd .hd-metrics b{display:block;font:700 clamp(20px,6.4vw,30px)/1.1 'Hanken Grotesk',system-ui,sans-serif;color:#fff4dc;font-variant-numeric:tabular-nums}
+.kit-hd .hd-metrics b.hd-combo{color:#fbc246}
+.kit-hd .hd-metrics b.hd-combo::before{content:"×"}
+/* palco: Paul tocando, amplificadores nas laterais, feixes de luz que acendem com o combo */
+.kit-hd .hd-palco{position:relative;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;height:clamp(96px,19dvh,190px);min-height:0;border:1px solid #4d6484;border-radius:14px;background:radial-gradient(ellipse at 50% 100%,#b52e3d 0,transparent 70%),linear-gradient(120deg,#142642,#0b182a);transition:background .4s ease}
+.kit-hd .hd-palco[data-tier="2"],.kit-hd .hd-palco[data-tier="3"]{background:radial-gradient(ellipse at 50% 100%,#e0475a 0,transparent 74%),linear-gradient(120deg,#1b3157,#0f2038)}
+.kit-hd .hd-paul{position:relative;z-index:2;height:96%;width:auto;max-width:56%;object-fit:contain;transform-origin:50% 100%;filter:drop-shadow(0 5px 3px rgb(0 0 0 / .45))}
+.kit-hd .hd-paul.bate{animation:hd-bate .22s ease-out}
+.kit-hd .hd-paul.erra{animation:hd-erra .3s ease-in-out}
+.kit-hd .hd-amp{position:absolute;z-index:1;left:3%;bottom:6%;height:42%;width:auto;filter:drop-shadow(0 3px 2px rgb(0 0 0 / .4))}
+.kit-hd .hd-amp.d{left:auto;right:3%}
+.kit-hd .hd-palco[data-tier="2"] .hd-amp,.kit-hd .hd-palco[data-tier="3"] .hd-amp{filter:drop-shadow(0 0 8px #fbc246)}
+.kit-hd .hd-feixe{position:absolute;z-index:0;top:-6%;left:14%;width:30%;height:112%;background:linear-gradient(#ffd24788,transparent 90%);clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);opacity:.38;transform-origin:50% 0;transition:opacity .4s ease;animation:hd-varre 5s ease-in-out infinite alternate}
+.kit-hd .hd-feixe.d{left:auto;right:14%;background:linear-gradient(#32b0ffaa,transparent 90%);animation-direction:alternate-reverse}
+.kit-hd .hd-palco[data-tier="1"] .hd-feixe{opacity:.6}
+.kit-hd .hd-palco[data-tier="2"] .hd-feixe{opacity:.82}
+.kit-hd .hd-palco[data-tier="3"] .hd-feixe{opacity:1;animation-duration:2.2s}
+/* combo/reação dentro do palco (não cobrem as pistas) */
+.kit-hd .hd-palco .kit-combo{padding-top:2%}.kit-hd .hd-palco .kit-combo img{width:clamp(72px,24%,110px)}.kit-hd .hd-palco .kit-combo b{bottom:auto;top:30%;font-size:clamp(24px,7vw,34px)}
+/* pista (canvas do motor) */
+.kit-hd .hd-pista{position:relative;min-height:0;border:2px solid #5f7699;border-radius:14px;overflow:hidden;background:#0a1528}
+.rzv.kit-hd .hd-pista .rz-stage{height:100%!important;min-height:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.kit-hd .hd-pista canvas{display:block;width:100%;height:100%}
+.kit-hd .hd-julga{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.kit-hd .hd-j{position:absolute;bottom:17%;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:3px 8px 3px 4px;border-radius:999px;font:900 clamp(11px,3.4vw,14px)/1 'Hanken Grotesk',system-ui,sans-serif;letter-spacing:.4px;white-space:nowrap;background:#0a1528e6;color:#fff4dc;border:2px solid #70dc89;animation:hd-sobe .6s ease-out both}
+.kit-hd .hd-j.erro{border-color:#ff6a78;color:#ffd0d4}
+.kit-hd .hd-j-i{width:20px;height:auto}
+/* pads ilustrados: o botão inteiro é a hitbox; a imagem é só enfeite */
+.kit-hd .hd-pads{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px!important;margin:0!important;height:clamp(70px,11dvh,104px)}
+.rzv.kit-hd .hd-pad{position:relative;display:grid;place-items:center;min-height:56px!important;height:100%;padding:2px 2px 18px;border:3px solid var(--c)!important;border-radius:14px!important;background:#0f1d33!important;box-shadow:0 3px #080e1b!important;opacity:1!important;overflow:hidden;color:#fff4dc;transition:transform .08s ease,box-shadow .08s ease,filter .08s ease}
+.kit-hd .hd-pad img{width:100%;max-height:100%;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
+.kit-hd .hd-pad img.hd-laranja{filter:hue-rotate(-22deg) saturate(1.2)}
+.kit-hd .hd-pad-t{position:absolute;left:50%;bottom:3px;transform:translateX(-50%);display:flex;justify-content:center;align-items:center;gap:2px;max-width:98%;padding:2px 4px;border-radius:7px;background:#0a1528e6;font:800 clamp(7px,2.3vw,11px)/1 'Hanken Grotesk',system-ui,sans-serif;letter-spacing:0;text-transform:uppercase;color:#fff4dc;white-space:nowrap;pointer-events:none}
+.rzv.kit-hd .hd-pad .hd-pad-t{font-size:var(--pt,clamp(7px,2.3vw,11px))!important;font-weight:800!important}
+.kit-hd .hd-pad-t kbd{font:900 clamp(7px,2.3vw,11px)/1 'Hanken Grotesk',system-ui,sans-serif;padding:1px 3px;border-radius:4px;background:#fff1cf;color:#15233b}
+.rzv.kit-hd .hd-pad.on,.rzv.kit-hd .hd-pad:active{transform:translateY(3px) scale(.97);box-shadow:0 0 14px var(--c),inset 0 0 0 2px #fff!important;filter:brightness(1.15)}
+.rzv.kit-hd .hd-pad.ok{animation:hd-pad-ok .22s ease-out}
+.rzv.kit-hd .hd-pad.bad{animation:hd-pad-bad .26s ease-in-out}
+.kit-hd :is(.hd-pad,.hd-pausa,.kit-nav):focus-visible{outline:3px solid #3b8cff;outline-offset:3px}
+.kit-hd .hd-foot{margin:0}
+.kit-hd .hd-foot span{min-width:0}
+.kit-hd .hd-meta{flex:0 0 auto;color:#fbc246;font-weight:800;letter-spacing:1px}
+/* telas baixas: some o texto de apoio (a pista e os pads têm prioridade, sem rolagem) */
+@media (max-height:680px){.kit-hd .hd-kicker,.kit-hd .hd-foot{display:none}.rzv.kit-hd.hd{gap:6px}}
+@media (max-height:600px){.kit-hd .hd-palco{height:clamp(72px,15dvh,120px)}.kit-hd .hd-metrics{padding:5px 0}.kit-hd .hd-metrics b{font-size:20px}}
+@media (max-width:359px){.kit-hd .hd-top .kit-heading{font-size:16px;padding:9px 2px}.kit-hd .hd-pausa{min-width:64px;padding:9px 6px;font-size:13px}}
+/* celular deitado: duas colunas (placar e palco à esquerda; pista e pads à direita) */
+@media (max-height:520px) and (orientation:landscape){
+  .rzv.kit-hd.hd{grid-template-columns:minmax(150px,34%) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;grid-template-areas:"top pista" "met pista" "palco pista" "foot pads";gap:6px 10px}
+  .kit-hd .hd-top{grid-area:top}.kit-hd .hd-metrics{grid-area:met}.kit-hd .hd-palco{grid-area:palco;height:auto;min-height:0}.kit-hd .hd-pista{grid-area:pista}.kit-hd .hd-pads{grid-area:pads;height:64px}.kit-hd .hd-foot{grid-area:foot;display:flex;font-size:10px}
+  .kit-hd .hd-kicker{display:none}
+  .kit-hd .hd-top{justify-content:space-between}.kit-hd .hd-top .kit-heading{display:none}
+  .kit-hd .hd-paul{height:100%;max-width:90%}.kit-hd .hd-amp{display:none}
+  .rzv.kit-hd{--pt:9px}.kit-hd .hd-pad-t kbd{font-size:9px}
+}
+/* tela de resultado no kit */
+.rzv.kit-hd.hd-end{height:auto;min-height:0;padding:clamp(10px,3vw,16px)}
+.rzv.kit-hd.hd-end .pl-card.rz-end{margin-bottom:24px!important}
+.kit-hd.hd-end .pl-card .btn{min-height:46px}
+/* fim: camada fixa por cima de tudo (vitória / derrota com incentivo) */
+.kit.hd-endroot{position:fixed!important;inset:0;z-index:120;border:0;border-radius:0;padding:0;background:transparent;overflow:visible;pointer-events:none}
+.kit.hd-endroot::before{content:none}
+.hd-endroot .kit-fim{padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom))}
+@keyframes hd-bate{0%{transform:translateY(0) scale(1)}40%{transform:translateY(-8%) scale(1.04)}100%{transform:none}}
+@keyframes hd-erra{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+@keyframes hd-varre{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@keyframes hd-sobe{0%{opacity:0;transform:translate(-50%,8px) scale(.8)}25%{opacity:1;transform:translate(-50%,0) scale(1.08)}100%{opacity:0;transform:translate(-50%,-26px) scale(1)}}
+@keyframes hd-pad-ok{0%{box-shadow:0 0 0 0 var(--c),0 3px #080e1b}100%{box-shadow:0 0 0 12px transparent,0 3px #080e1b}}
+@keyframes hd-pad-bad{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+@media (prefers-reduced-motion:reduce){.kit-hd *,.kit-hd .hd-feixe,.hd-endroot *{animation:none!important;transition:none!important}}
+/* vitória/derrota do kit: a fala e o Paul do motor (.fb-paul, sobem no fim da música) não ficam por cima dos botões; a camada fica quase opaca */
+body:has(.hd-endroot) .fb-paul{display:none!important}
+.hd-endroot .kit-fim{background:rgb(9 17 31 / .97)}

@@ -108,7 +108,9 @@ export function leitura(host, opts = {}) {
   const body = h('div');
   const S = session(); // contagem, cliques, fim da rodada: se parou, trocou de compasso ou saiu, S.reset()/dispose() cancela tudo e cala o som
   let testeAtivo = null; // microfone do "testar" (precisa fechar ao sair da tela)
-  const stop = () => { S.reset(); if (testeAtivo) { try { testeAtivo.stop(); } catch { /* ok */ } testeAtivo = null; } if (run) { run.off(); run.pad.classList.remove('live'); run = null; } };
+  // Toca Aqui do jogo (opts.kit = fábrica do kit visual, js/jogos/kit-toca-aqui.js): só muda aparência e efeitos; a lógica abaixo é a mesma. Partitura e outros usos não passam opts.kit.
+  const K = opts.kit ? opts.kit(body, { S, aoVoltar: () => opts.onBack && opts.onBack(), subtitulo: opts.livre ? 'treino' : (fixedStep != null && PATH[fixedStep] ? `fase ${PATH[fixedStep].n}` : '') }) : null;
+  const stop = () => { if (K) K.parou(); S.reset(); if (testeAtivo) { try { testeAtivo.stop(); } catch { /* ok */ } testeAtivo = null; } if (run) { run.off(); run.pad.classList.remove('live'); run = null; } };
   const draw = (fresh) => {
     stop(); const c = cfg(); const nb = 1; // cada compasso é 1 (a fase do mapa junta 3)
     const livre = opts.mapa ? !!opts.livre : c.mode === 'livre'; const fase3 = !!opts.mapa && !livre; if (opts.mapa && opts.livre) c.lv = opts.lv || 1;
@@ -119,11 +121,14 @@ export function leitura(host, opts = {}) {
     if (fresh || !beats || beats.length !== nb * 4) { beats = livre ? genBar(c.lv) : (fase3 && rodada > 0 ? (PATH[step].gen === 'facil' ? genBar(2, Math.random, 4, true) : genBar(PATH[step].gen || PATH[step].lv)) : [...PATH[step].bar]); beats.key = key; lastResult = null; }
     const expected = onsets(beats, c.bpm);
     const marks = lastResult ? lastResult.notes.map((n) => MARK[n.st]) : [];
-    const pad = useMic ? h('div', { class: 'tr-pad mic', 'aria-label': 'O microfone escuta o seu pad ou a sua bateria' }, h('span', {}, '🎙 toque no seu pad ou bateria'), h('small', {}, 'o app escuta depois da contagem'))
-      : h('button', { class: 'tr-pad', type: 'button', 'aria-label': 'Toque aqui no ritmo' }, h('small', {}, 'pode tocar com as duas mãos na tela · ou aperte qualquer tecla'));
-    const status = h('p', { class: 'tr-status', 'aria-live': 'polite' }, lastResult ? '' : '▶ “contagem”: conta 4 tempos e aí é a sua vez (toque depois do “4”), sem metrônomo · “ouvir” toca o ritmo antes.');
+    const pad = useMic ? h('div', { class: `tr-pad mic${K ? ' kt-pad' : ''}`, 'aria-label': 'O microfone escuta o seu pad ou a sua bateria' }, ...(K ? K.padFilhos(true) : [h('span', {}, '🎙 toque no seu pad ou bateria'), h('small', {}, 'o app escuta depois da contagem')]))
+      : h('button', { class: `tr-pad${K ? ' kt-pad' : ''}`, type: 'button', 'aria-label': 'Toque aqui no ritmo' }, ...(K ? K.padFilhos(false) : [h('small', {}, 'pode tocar com as duas mãos na tela · ou aperte qualquer tecla')]));
+    const status = h('p', { class: 'tr-status', 'aria-live': 'polite' }, lastResult ? '' : K ? 'Toque depois do quarto tempo, sem metrônomo.' : '▶ “contagem”: conta 4 tempos e aí é a sua vez (toque depois do “4”), sem metrônomo · “ouvir” toca o ritmo antes.');
+    const bill = K ? K.billie(lastResult ? (lastResult.score >= 90 ? 'otimo' : lastResult.score >= 60 ? 'bom' : 'tenta') : 'ini') : null; // Billie incentivando; os 4 tempos da contagem acendem em `tempos`
+    const tempos = K ? K.tempos() : null;
     const conclude = async (taps) => {
-      const g = S.gen; run = null;
+      const g = S.gen; run = null; if (K) K.tocando(false);
+      const melhorAntes = bestOf(c)[step] || 0; // (recorde REAL: só vale se já existia uma nota antes e esta a superou)
       lastResult = evaluate(taps, expected, c.bpm, { mic: useMic });
       let final = true;
       if (fase3) { // fase do mapa: junta os 3 compassos; só no último vale nota, estrelas e passar de fase
@@ -140,20 +145,22 @@ export function leitura(host, opts = {}) {
       if (!livre && final) { const antes = (c.pstars || {})[step] ?? ((bestOf(c)[step] || 0) >= PASS_SCORE ? 1 : 0); const ganho = ganhoEstrelas(est, antes); if (est > antes) await save({ pstars: { ...(c.pstars || {}), [step]: est } }); { const ps = { ...(c.pstars || {}), [step]: Math.max(est, antes) }; if (PATH.every((x, i) => x.tier !== PATH[step].tier || (ps[i] ?? 0) >= 3)) import('../figurinhas/mundos-premio.js').then((X) => X.premiarMundo(`toca:${PATH[step].tier}`)).catch(() => {}); /* mundo (nível) com 3 ★ em TODAS as 12 fases = pacote de bandas e artistas */ } if (passedNow) import('../figurinhas/mesa.js').then((M) => M.vitoria('toca', 1, `toca:${step}:${faixaVel(c.bpm)}`)).catch(() => {}); } // 1 figurinha por fase em cada faixa de velocidade (lento, rápido, turbo): tocar certo em todas = 3
       if (!livre && final && lastResult.score > (bestOf(c)[step] || 0)) await save({ pbest: { ...bestOf(c), [step]: lastResult.score }, pstep: step }); // fica neste exercício vendo o resultado; o próximo abre no menu
       if (!S.alive || g !== S.gen) return; // saiu da tela (ou recomeçou) enquanto gravava: não mexe na tela de agora
-      tocarEfeito('toca', passedNow ? 'passou de fase' : lastResult.score >= 70 ? 'acertou o tempo' : lastResult.score >= 40 ? 'quase' : 'errou'); // batucada: pandeiro, tamborim e surdo
+      const kitFim = !!K && final && !livre && !K.efeitosMudos(); // no fim de fase o kit toca o próprio jingle (vitória/derrota/recorde): não soma com a batucada
+      if (!kitFim) tocarEfeito('toca', passedNow ? 'passou de fase' : lastResult.score >= 70 ? 'acertou o tempo' : lastResult.score >= 40 ? 'quase' : 'errou'); // batucada: pandeiro, tamborim e surdo
       draw(false);
+      if (K) { K.fim({ score: lastResult.score, final, livre, passou: passedNow, est, recordeReal: final && !livre && melhorAntes > 0 && lastResult.score > melhorAntes, aoMapa: passedNow && opts.mapa ? () => opts.onBack && opts.onBack({ andou: step }) : null }); return; }
       const tgt = body.querySelector('.tr-res') || body;
       if (lastResult.score >= 90) FB.great(tgt); else if (lastResult.score >= 60) FB.win(tgt); else FB.lose(tgt);
     };
     const start = () => {
       stop(); const ac = audio(); const q = 60 / c.bpm;
       if (useMic) {
-        const cap = capture({ mode: 'mic', pad: null, bpm: c.bpm, beats: beats.length, clickBeats: false, onCount: (n) => { status.textContent = n < 4 ? `conta: ${n + 1}…` : '🎯 agora!'; } });
-        pad.classList.add('live'); status.textContent = 'abrindo o microfone…';
+        const cap = capture({ mode: 'mic', pad: null, bpm: c.bpm, beats: beats.length, clickBeats: false, onCount: (n) => { status.textContent = n < 4 ? `conta: ${n + 1}…` : '🎯 agora!'; if (K) { tempos.on(n < 4 ? n + 1 : 5); bill.fala(n < 4 ? 'conta' : 'mic'); } } });
+        pad.classList.add('live'); status.textContent = 'abrindo o microfone…'; if (K) { K.tocando(true); tempos.on(0); }
         run = { pad, off: () => cap.cancel() };
         const g = S.gen;
         cap.done.then((r) => { if (!S.alive || g !== S.gen) return; conclude(r.onsets); }, (e) => {
-          if (!S.alive || g !== S.gen) return; run = null; micBlocked = true; micErro = e; toast(`${micToast(e)} vou usar a tela`); draw(false);
+          if (!S.alive || g !== S.gen) return; run = null; if (K) K.tocando(false); micBlocked = true; micErro = e; toast(`${micToast(e)} vou usar a tela`); draw(false);
         });
         return;
       }
@@ -167,12 +174,16 @@ export function leitura(host, opts = {}) {
       pad.classList.add('live'); status.textContent = 'conta: 1, 2, 3, 4…';
       const end = (t0 - ac.currentTime + beats.length * q + 0.4) * 1000;
       run = { pad, off, timer: S.later(() => { off(); conclude(taps); }, end) };
-      S.later(() => { if (run && run.pad === pad) status.textContent = 'agora!'; }, (t0 - ac.currentTime) * 1000);
+      S.later(() => { if (run && run.pad === pad) { status.textContent = 'agora!'; if (K) { tempos.on(5); bill.fala('vez'); } } }, (t0 - ac.currentTime) * 1000);
+      if (K) { K.tocando(true); bill.fala('conta'); tempos.on(0); for (let i = 0; i < 4; i++) S.later(() => { if (run && run.pad === pad) tempos.on(i + 1); }, (t0 - (4 - i) * q - ac.currentTime) * 1000); } // só visual: os cliques da contagem vêm do schedule() acima
     };
-    const listen = () => { stop(); const t0 = schedule(beats, c.bpm, { play: true }); acenderDemo(S, body, beats, c.bpm, t0); status.textContent = 'ouvindo como é…'; };
+    const listen = () => {
+      stop(); const t0 = schedule(beats, c.bpm, { play: true }); acenderDemo(S, body, beats, c.bpm, t0); status.textContent = 'ouvindo como é…';
+      if (K) { K.tocando(true); bill.fala('ouvir'); tempos.on(0); S.later(() => { K.tocando(false); bill.fala('agora'); status.textContent = 'Agora é com você: toque em “contagem”.'; }, (t0 + beats.length * (60 / c.bpm) - audio().currentTime) * 1000 + 250); }
+    };
     // ouvir primeiro e, quando acabar, já entra a vez da Bea (contagem + clique + o som de cada toque)
     // "testar o microfone": 10 s ouvindo, e cada batida que o app escuta acende o pad (pra saber se o aparelho está ouvindo antes de jogar)
-    const testeMic = !useMic ? null : h('button', { class: 'btn small ghost tr-testmic', type: 'button', onclick: async (ev) => {
+    const testeMic = !useMic ? null : h('button', { class: `btn small ghost tr-testmic${K ? ' kit-pill' : ''}`, type: 'button', onclick: async (ev) => {
       const b = ev.currentTarget; if (testeAtivo) { testeAtivo.stop(); testeAtivo = null; b.textContent = '🎙 testar o microfone'; status.textContent = ''; return; }
       stop(); b.textContent = 'abrindo…'; let n = 0;
       try { testeAtivo = await openMic(() => { n++; status.textContent = `ouvi! ✓ (${n})`; pad.classList.remove('hit'); void pad.offsetWidth; pad.classList.add('hit'); }); } catch (e) { testeAtivo = null; b.textContent = '🎙 testar o microfone'; toast(micToast(e)); return; }
@@ -189,7 +200,7 @@ export function leitura(host, opts = {}) {
       const temProx = passedNow && step < PATH.length - 1 && (!opts.mapa || PATH[step + 1].tier === PATH[step].tier); const nest = r.est || 0;
       quick = h('section', { class: `tr-quick${passedNow ? ' ok' : ''}`, 'aria-live': 'polite' },
         h('div', { class: 'tr-big' }, h('b', {}, `${r.score}%`), h('span', {}, 'precisão'), !livre && !r.parcial ? h('em', { class: 'tr-stars', 'aria-label': `${nest} de 3 estrelas` }, '★'.repeat(nest), h('i', {}, '★'.repeat(3 - nest))) : null),
-        r.parcial ? h('button', { class: 'btn primary tr-next', type: 'button', onclick: () => { rodada++; lastResult = null; draw(true); } }, `próximo compasso ▶ (${notasFase.length + 1} de ${RODADAS_FASE})`)
+        r.parcial ? h('button', { class: 'btn primary tr-next', type: 'button', onclick: () => { rodada++; lastResult = null; draw(true); if (K) K.proximo(); } }, `próximo compasso ▶ (${notasFase.length + 1} de ${RODADAS_FASE})`)
           : temProx && !opts.mapa ? h('button', { class: 'btn primary tr-next', type: 'button', onclick: () => { save({ pstep: step + 1 }).then(() => { lastResult = null; draw(true); }); } }, 'próxima fase ▶')
           : passedNow && opts.mapa ? h('button', { class: 'btn primary tr-next tr-andou', type: 'button', onclick: () => opts.onBack && opts.onBack({ andou: step }) }, 'você andou no mundinho! ver o mapa ▶') // pedido da Bea: passou de fase = avisa e mostra o mapa (não pula direto pra próxima)
           : h('button', { class: 'btn tr-next', type: 'button', onclick: () => { if (livre) draw(true); else if (fase3) { rodada = 0; notasFase = []; lastResult = null; draw(true); } else start(); } }, livre ? '🔀 outro compasso' : fase3 ? '↻ tentar a fase de novo' : '↻ tentar de novo'));
@@ -218,6 +229,26 @@ export function leitura(host, opts = {}) {
     if (opts.mapa) ctl.querySelectorAll(':scope > .tp-line, :scope > .tr-path').forEach((e) => e.remove()); // quem escolhe fase e nível é o mapa
     const topo = opts.mapa ? h('div', { class: 'tr-fasehead' }, h('button', { class: 'btn small ghost', type: 'button', onclick: () => opts.onBack && opts.onBack() }, '‹ mapa'),
       null) : null; // sem texto de fase: só o botão de voltar ao mapa
+    if (K) { // Toca Aqui no kit visual: mesmas escolhas, mesmos botões e a mesma lógica, só reorganizados e ilustrados (pills, discos, folha de partitura, pad de estudo, histórico em janela)
+      const modoAtual = c.input === 'mic' ? 'mic' : 'tela';
+      const como = h('div', { class: 'tr-como kt-como', role: 'radiogroup', 'aria-label': 'Como você toca' }, ...[['tela', 'na tela'], ['mic', 'microfone']].map(([k, t]) => h('button', { type: 'button', role: 'radio', class: `kit-pill${modoAtual === k ? ' sel' : ''}`, 'aria-checked': String(modoAtual === k),
+        onclick: () => { if (k === 'mic') { micBlocked = false; micErro = null; } save({ input: k }).then(() => draw(false)); } }, K.rotulo(t))));
+      const discos = h('div', { class: 'tr-vel kt-discos', role: 'radiogroup', 'aria-label': 'Velocidade' }, ...VELOCIDADES.map(([k, v]) => h('button', { type: 'button', role: 'radio', class: `kit-disc${velocidadeDe(c.bpm) === k ? ' sel' : ''}`, 'aria-checked': String(velocidadeDe(c.bpm) === k), 'aria-label': `${k}, ${v} BPM`, onclick: () => save({ bpm: v }).then(() => draw(false)) }, String(v))));
+      const painel = h('section', { class: 'kit-panel tr-ctrl kt-ctl' }, como, h('h3', {}, 'andamento · bpm'), discos,
+        h('details', { class: 'tr-mais', open: maisAberto ? true : null, ontoggle: (e) => { maisAberto = e.target.open; } }, h('summary', {}, 'mais opções (andamento)'),
+          line('andamento', bpmRow(c, (v) => save({ bpm: clampBpm(Math.min(BPM_MAX, v)) }).then(() => draw(false))))));
+      const modos = h('div', { class: 'tr-modos kt-modos', role: 'group', 'aria-label': 'Como começar' },
+        h('button', { class: 'tr-card kit-btn', type: 'button', onclick: listen }, K.icone('icone-fones'), K.rotulo('ouvir')),
+        h('button', { class: 'tr-card go kit-btn pri', type: 'button', onclick: start }, K.icone('metronomo'), K.rotulo('contagem')));
+      const histBtn = h('button', { class: 'kit-pill kt-hist-btn', type: 'button', 'aria-haspopup': 'dialog', onclick: () => { stop(); status.textContent = 'Toque depois do quarto tempo, sem metrônomo.'; tempos.on(0); bill.fala('ini'); K.historico(); } }, K.rotulo('histórico'));
+      const reiniciar = () => { stop(); lastResult = null; if (fase3) { rodada = 0; notasFase = []; } draw(true); };
+      const erroMic = micBlocked && c.input === 'mic' ? h('div', { class: 'tr-status bad tr-micerro', role: 'alert' }, h('b', {}, (micMessage(micErro)[0] || 'microfone indisponível agora') + ' vou usar a tela.'), h('p', { class: 'muted' }, `${micMessage(micErro)[1]}${micErro && micErro.name ? ` (${micErro.name})` : ''}`),
+        h('button', { class: 'btn small kit-pill', type: 'button', onclick: () => { micBlocked = false; micErro = null; draw(false); } }, '🎙 tentar o microfone de novo')) : null;
+      body.replaceChildren(K.cabecalho({ reiniciar }), h('div', { class: 'kt-grid' },
+        h('div', { class: 'kt-a' }, bill.el, painel, score(chunk(beats), marks), erroMic, modos),
+        h('div', { class: 'kt-b' }, tempos.el, pad, h('div', { class: 'kit-foot kt-foot' }, status, histBtn), testeMic, quick, summary)));
+      K.abre(); return;
+    }
     body.replaceChildren(...[topo, ctl, score(chunk(beats), marks),
       micBlocked && c.input === 'mic' ? h('div', { class: 'tr-status bad tr-micerro', role: 'alert' }, h('b', {}, (micMessage(micErro)[0] || 'microfone indisponível agora') + ' vou usar a tela.'), h('p', { class: 'muted' }, `${micMessage(micErro)[1]}${micErro && micErro.name ? ` (${micErro.name})` : ''}`),
         h('button', { class: 'btn small', type: 'button', onclick: () => { micBlocked = false; micErro = null; draw(false); } }, '🎙 tentar o microfone de novo')) : null,
@@ -228,7 +259,9 @@ export function leitura(host, opts = {}) {
       status, pad, testeMic, quick, summary, history('leitura')].filter(Boolean));
   };
   host.append(body); draw(true);
-  return () => { stop(); S.dispose(); };
+  const off = () => { stop(); S.dispose(); if (K) K.dispose(); };
+  off.pausa = () => { if (run || testeAtivo || (K && K.estaTocando())) draw(false); }; // pausa do jogo: corta a contagem/exercício/escuta do microfone (nada de timer ou som ficar vivo) e volta à tela de antes
+  return off;
 }
 
 /* ---------- escuta (ditado rítmico) ---------- */

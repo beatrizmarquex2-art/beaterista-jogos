@@ -1,0 +1,131 @@
+/* ====== RUDIMENTIX, kit visual da Bea (por cima de css/kit.css e do LED antigo de css/jogos.css). Tudo escopado em .jg-rud.kit-rud: a lista de fases não muda. ======
+   Esquerda = E = caixa (vermelho) · direita = D = bumbo (azul). Texto escuro no creme, claro no azul. Alvos de toque >= 44 px. */
+.jg-rud.kit-rud{--kit-tex:url(../assets/jogos/kit/textura-azul.webp);--rd-lane-play:clamp(140px,calc(100dvh - 520px),520px);--rd-lane-idle:clamp(120px,22dvh,220px);--rd-pad-h:clamp(84px,15dvh,128px);
+  display:block;max-width:600px;margin-inline:auto;overflow:hidden;color:#fff4dc;border:3px solid var(--k-line);border-radius:24px;box-shadow:0 6px 0 rgb(8 14 27 / .55);
+  padding:clamp(10px,3vw,16px);padding-left:max(clamp(10px,3vw,16px),env(safe-area-inset-left));padding-right:max(clamp(10px,3vw,16px),env(safe-area-inset-right));padding-bottom:max(14px,env(safe-area-inset-bottom));
+  background:radial-gradient(ellipse at 15% 12%,#233d64 0,transparent 56%),linear-gradient(145deg,#102642,#101827 65%)}
+.jg-rud.kit-rud .rd{display:grid;gap:8px;justify-items:stretch}
+.jg-rud.kit-rud .rd>*{width:auto;max-width:none;min-width:0}
+.jg-rud.kit-rud :is(button,input){font-family:'Hanken Grotesk',system-ui,-apple-system,sans-serif}
+
+/* topo: voltar · fase · efeitos ⚙ ; embaixo o selo "treino de precisão" e as estrelas da fase */
+.jg-rud.kit-rud .rd-topo{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center}
+.jg-rud.kit-rud .rd-volta{min-width:44px;min-height:44px;padding:0 12px;color:#111b2c;background:#fff1cc;border:2px solid #101522;box-shadow:0 3px var(--k-red);border-radius:10px;font:900 15px/1 'Hanken Grotesk',system-ui,sans-serif;transform:none;cursor:pointer}
+.jg-rud.kit-rud .rd-volta:active{transform:translateY(2px);box-shadow:0 1px var(--k-red)}
+.jg-rud.kit-rud .rd-titulo{flex:none;font:italic 400 clamp(17px,5.4vw,24px)/1 'Anton',Impact,sans-serif;color:#101d33;text-shadow:none;letter-spacing:.01em}
+.jg-rud.kit-rud .rd-sub{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.jg-rud.kit-rud .rd-sub .kit-kicker{margin:0}
+.jg-rud.kit-rud .rd-topo .rd-est{color:var(--k-gold);font:800 13px/1 'Hanken Grotesk',sans-serif;letter-spacing:.06em;text-shadow:none}
+.jg-rud.kit-rud .kit-cfg-box{right:0}
+
+/* placar */
+.jg-rud.kit-rud .rd-metrics{margin-top:0;padding:6px 0}
+.jg-rud.kit-rud .rd-metrics b.quente{color:var(--k-gold)}
+
+/* Paul (mascote, só enfeite) + fala + padrão escrito */
+.jg-rud.kit-rud .rd-mascote{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;min-height:64px}
+.jg-rud.kit-rud .rd-paulbox{display:grid;place-items:center;width:60px;height:68px}
+.jg-rud.kit-rud .rd-paul{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;filter:drop-shadow(0 4px 3px rgb(0 0 0 / .45))}
+.jg-rud.kit-rud .rd-paul.quica{animation:kit-quica .45s cubic-bezier(.3,1.5,.5,1) both}
+.jg-rud.kit-rud .rd-fala{display:grid;gap:6px;min-width:0}
+.jg-rud.kit-rud .rd-info{margin:0;text-align:left;font:900 15px/1.2 'Hanken Grotesk',sans-serif;color:#fff4dc;text-shadow:none}
+.jg-rud.kit-rud .rd-seq{display:flex;flex-wrap:wrap;gap:4px 9px;margin:0;justify-content:flex-start}
+.jg-rud.kit-rud .rd-g{display:inline-flex;gap:3px}
+.jg-rud.kit-rud .rd-l{min-width:21px;height:24px;padding:0 2px;font:900 14px/1 'Hanken Grotesk',system-ui,sans-serif;font-style:normal;border-radius:6px;color:#10182a;opacity:.9;box-shadow:none;border:1.5px solid rgb(255 255 255 / .55)}
+.jg-rud.kit-rud .rd-l.E{background:linear-gradient(#ff8d9b,#ff4a62)}.jg-rud.kit-rud .rd-l.D{background:linear-gradient(#9fceff,#4a9bff)}
+.jg-rud.kit-rud .rd-l.now{opacity:1;transform:translateY(-3px) scale(1.15);box-shadow:0 0 0 2px #fff}
+.jg-rud.kit-rud .rd-l.E.now,.jg-rud.kit-rud .rd-l.D.now{box-shadow:0 0 0 2px #fff,0 0 12px 2px rgb(255 255 255 / .6)}
+.jg-rud.kit-rud .rd-seq[data-n="32"] .rd-l{min-width:17px;height:20px;font-size:12px}.jg-rud.kit-rud .rd-seq[data-n="32"]{gap:3px 7px}
+
+/* painel de ajustes (creme: texto escuro) */
+.jg-rud.kit-rud .rd-ctrl{display:grid;gap:10px;padding:12px;background:var(--k-cream);color:var(--k-ink);border:2px solid #d7a344;border-radius:14px;box-shadow:0 3px #080e1b;backdrop-filter:none}
+.jg-rud.kit-rud .rd-lab{font:800 11px/1.2 'Hanken Grotesk',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#46566a}
+.jg-rud.kit-rud .rd-linha,.jg-rud.kit-rud .rd-andamento{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.jg-rud.kit-rud .rd-chip{min-height:44px;padding:9px 14px;background:#fff1cf;color:var(--k-ink);border:2px solid var(--k-ink);border-radius:10px;box-shadow:0 3px var(--k-red);font:800 14px/1.1 'Hanken Grotesk',sans-serif;letter-spacing:0;text-shadow:none;transition:transform .15s ease,filter .15s ease}
+.jg-rud.kit-rud .rd-chip.on{background:#ffc84d;color:var(--k-ink);border-color:var(--k-ink);box-shadow:0 3px #963648;text-shadow:none}
+.jg-rud.kit-rud .rd-chip.on::before{content:'✓ '}
+.jg-rud.kit-rud .rd-vin{min-width:64px;min-height:56px;padding:6px 6px 4px;background:#fff1cf;color:var(--k-ink);border:2px solid var(--k-ink);border-radius:12px;box-shadow:0 3px var(--k-red);font:800 12px/1.1 'Hanken Grotesk',sans-serif;text-shadow:none}
+.jg-rud.kit-rud .rd-vin.on{background:#ffc84d;color:var(--k-ink);border-color:var(--k-ink);box-shadow:0 3px #963648}
+.jg-rud.kit-rud .rd-vin .vinil{filter:none}.jg-rud.kit-rud .rd-vin.on .vinil{filter:none}
+.jg-rud.kit-rud .rd-micaviso{display:grid;gap:8px;text-align:left}
+.jg-rud.kit-rud .rd-micaviso b{font:900 15px/1.2 'Hanken Grotesk',sans-serif;color:var(--k-ink)}
+.jg-rud.kit-rud .rd-micaviso small{font:600 13px/1.4 'Hanken Grotesk',sans-serif;color:#33425a}
+
+/* botão jogar, progresso, resultado */
+.jg-rud.kit-rud .rd-go{justify-self:center;width:auto;min-height:52px;padding:10px 34px;color:var(--k-ink);background:#ffc74a;border:2px solid var(--k-ink);border-radius:12px;box-shadow:0 4px var(--k-red);font:900 17px/1.1 'Hanken Grotesk',sans-serif;letter-spacing:.04em;text-transform:uppercase;text-shadow:none;cursor:pointer}
+.jg-rud.kit-rud .rd-go:disabled{opacity:.5;box-shadow:0 2px var(--k-red)}.jg-rud.kit-rud .rd-go:not(:disabled):active{transform:translateY(3px);box-shadow:0 1px var(--k-red)}
+.jg-rud.kit-rud .rd-prog{height:6px;border-radius:99px;background:rgb(255 255 255 / .12);overflow:hidden;box-shadow:none}
+.jg-rud.kit-rud .rd-prog i{background:linear-gradient(90deg,var(--rd-e),#ffcf4a,var(--rd-d));box-shadow:none}
+.jg-rud.kit-rud .rd-res{text-align:center;padding:12px;background:var(--k-cream);color:var(--k-ink);border:2px solid #d7a344;border-radius:14px;box-shadow:0 3px #080e1b}
+.jg-rud.kit-rud .rd-res[hidden]{display:none}
+.jg-rud.kit-rud .rd-res b{display:block;font:italic 400 40px/1.1 'Anton',Impact,sans-serif;color:var(--k-ink);text-shadow:none}
+.jg-rud.kit-rud .rd-res p{margin:3px 0;font:800 15px/1.3 'Hanken Grotesk',sans-serif;color:var(--k-ink)}.jg-rud.kit-rud .rd-res small{display:block;font:700 13px/1.4 'Hanken Grotesk',sans-serif;color:#33425a}
+.jg-rud.kit-rud .rd-ok{color:#8a1f30!important;text-shadow:none}
+.jg-rud.kit-rud .rd-extra{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.jg-rud.kit-rud .rd-extra .btn{min-height:46px;padding:10px 16px;background:#fff1cf;color:var(--k-ink);border:2px solid var(--k-ink);border-radius:11px;box-shadow:0 4px var(--k-red);font:900 15px/1.1 'Hanken Grotesk',sans-serif}
+
+/* palco: pista de notas (canvas) + pads ilustrados, sempre juntos na tela */
+.jg-rud.kit-rud .rd-stage{display:grid;gap:8px;min-width:0}
+.jg-rud.kit-rud .rd-wrap{height:var(--rd-lane-idle);border:2px solid #6b82a6;border-radius:14px;box-shadow:inset 0 0 24px rgb(0 0 0 / .55);overflow:hidden}
+.jg-rud.kit-rud .rd-cv{width:100%;height:100%;display:block;touch-action:none}
+.jg-rud.kit-rud .rd-pads{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.jg-rud.kit-rud .rd-pad{position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto;place-items:center;gap:2px;min-height:var(--rd-pad-h);padding:6px 6px 8px;border-radius:14px;color:#fff4dc;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;cursor:pointer;transition:filter .1s ease}
+.jg-rud.kit-rud .rd-pad.E{border:2px solid var(--rd-e);background:linear-gradient(rgb(255 61 87 / .18),rgb(255 61 87 / .06)),#101c33;box-shadow:0 0 14px rgb(255 61 87 / .28)}
+.jg-rud.kit-rud .rd-pad.D{border:2px solid var(--rd-d);background:linear-gradient(rgb(45 140 255 / .18),rgb(45 140 255 / .06)),#101c33;box-shadow:0 0 14px rgb(45 140 255 / .28)}
+.jg-rud.kit-rud .rd-drum{display:grid;place-items:center;width:100%;height:100%;min-height:0;filter:none}
+.jg-rud.kit-rud .rd-pad.E .rd-drum,.jg-rud.kit-rud .rd-pad.D .rd-drum{filter:none}
+.jg-rud.kit-rud .rd-img{display:block;width:auto;height:auto;max-width:78%;max-height:clamp(46px,9.5dvh,84px);object-fit:contain;pointer-events:none;-webkit-user-drag:none;filter:drop-shadow(0 3px 2px rgb(0 0 0 / .5))}
+.jg-rud.kit-rud .rd-letra{font:900 clamp(14px,4.2vw,17px)/1 'Hanken Grotesk',sans-serif;color:#fff4dc;text-transform:uppercase;letter-spacing:.02em;text-shadow:none}
+.jg-rud.kit-rud .rd-pad::after{content:"";position:absolute;inset:-2px;border-radius:inherit;pointer-events:none;opacity:0}
+.jg-rud.kit-rud .rd-pad.hit{filter:brightness(1.35);outline:3px solid rgb(255 255 255 / .85);outline-offset:-4px;transform:none;animation:rd-bate .16s ease-out}
+.jg-rud.kit-rud .rd-pad.E.hit{box-shadow:0 0 30px rgb(255 61 87 / .8),inset 0 0 26px rgb(255 61 87 / .45)}.jg-rud.kit-rud .rd-pad.D.hit{box-shadow:0 0 30px rgb(45 140 255 / .8),inset 0 0 26px rgb(45 140 255 / .45)}
+.jg-rud.kit-rud .rd-pad.hit::after{animation:rd-onda .38s ease-out both}.jg-rud.kit-rud .rd-pad.E.hit::after{--c:255 61 87}.jg-rud.kit-rud .rd-pad.D.hit::after{--c:45 140 255}
+.jg-rud.kit-rud .rd-pad.hit .rd-img{animation:rd-quique .16s ease-out}
+.jg-rud.kit-rud .rd-pad:focus-visible{outline:3px solid #3b8cff;outline-offset:3px}
+.jg-rud.kit-rud .rd-micbar{display:grid;place-items:center;min-height:64px;padding:10px;text-align:center;font:800 13px/1.3 'Hanken Grotesk',sans-serif;color:#dbe8ff;border:2px dashed #6b82a6;border-radius:12px}
+.jg-rud.kit-rud .rd-foot{margin-top:2px}.jg-rud.kit-rud .rd-estcel{color:var(--k-gold);font-size:15px;letter-spacing:.1em}
+@keyframes rd-bate{0%{transform:scale(1)}40%{transform:scale(.95)}100%{transform:scale(1)}}
+@keyframes rd-onda{0%{opacity:1;box-shadow:0 0 0 0 rgb(var(--c) / .8)}100%{opacity:0;box-shadow:0 0 0 16px rgb(var(--c) / 0)}}
+@keyframes rd-quique{0%{transform:scale(1)}40%{transform:scale(.88)}100%{transform:scale(1)}}
+
+/* durante a contagem e a tocada: some o que não é do jogo e a pista ganha a altura toda (linha de acerto e pads juntos, sem rolagem entre eles) */
+.jg-rud.kit-rud .rd:is([data-estado="play"],[data-estado="intro"]) :is(.rd-ctrl,.rd-micaviso,.rd-go,.rd-res,.rd-extra,.rd-sub .kit-kicker){display:none}
+.jg-rud.kit-rud .rd:is([data-estado="play"],[data-estado="intro"]) .rd-wrap{height:var(--rd-lane-play)}
+.jg-rud.kit-rud .rd[data-estado="idle"] .rd-micbar{display:none}
+
+/* camadas de efeito cobrem a TELA (a raiz fica alta quando os ajustes aparecem) */
+.jg-rud.kit-rud>:is(.kit-abertura,.kit-fim,.kit-transicao){position:fixed;inset:0;z-index:70}
+.jg-rud.kit-rud>.kit-fim{align-content:center;justify-items:center;gap:6px;background:linear-gradient(#0c1730,#0a1224);padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+.jg-rud.kit-rud>.kit-fim .kit-fim-img{width:min(46%,160px)}.jg-rud.kit-rud>.kit-fim .kit-fim-mascote{width:min(24%,84px)}.jg-rud.kit-rud>.kit-fim .kit-fim-mascote.grande{width:min(34%,120px)}.jg-rud.kit-rud>.kit-fim .kit-fim-recorde{width:min(28%,100px)}
+.jg-rud.kit-rud>.kit-fim .kit-estrelas span{width:clamp(34px,10vw,46px)}.jg-rud.kit-rud>.kit-fim .kit-fim-sub{font-size:14px}
+.jg-rud.kit-rud>.kit-fim .kit-acoes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;max-width:340px}
+.jg-rud.kit-rud>.kit-fim .kit-btn{min-height:46px;padding:8px 10px;font-size:14px;color:var(--k-ink)}
+.jg-rud.kit-rud>.kit-combo{inset:0 0 auto 0;height:42%}
+
+/* telas baixas (iPhone SE, 320x568, barra do Safari): tudo mais compacto, a pista continua inteira junto dos pads */
+@media (max-height:700px) and (orientation:portrait){
+  .jg-rud.kit-rud{--rd-lane-play:clamp(120px,calc(100dvh - 400px),520px);--rd-pad-h:clamp(72px,13dvh,100px)}
+  .jg-rud.kit-rud .rd{gap:6px}.jg-rud.kit-rud .rd-sub .kit-kicker,.jg-rud.kit-rud .rd-foot{display:none}.jg-rud.kit-rud .rd-sub{justify-content:center}
+  .jg-rud.kit-rud .rd-mascote{min-height:0}.jg-rud.kit-rud .rd-paulbox{width:44px;height:50px}.jg-rud.kit-rud .rd-metrics b{font-size:18px}
+  .jg-rud.kit-rud .rd-img{max-height:clamp(36px,8dvh,56px)}
+}
+@media (max-width:350px){
+  .jg-rud.kit-rud .rd-volta{padding:0 8px;font-size:13px}.jg-rud.kit-rud .rd-chip{padding:9px 10px;font-size:13px}
+  .jg-rud.kit-rud .rd-l{min-width:18px;height:22px;font-size:12px}.jg-rud.kit-rud .rd-seq{gap:4px 6px}.jg-rud.kit-rud .rd-info{font-size:14px}
+}
+/* celular deitado: pista e pads lado a lado */
+@media (orientation:landscape) and (max-height:540px){
+  .jg-rud.kit-rud{max-width:none;--rd-lane-play:max(120px,calc(100dvh - 230px));--rd-lane-idle:max(120px,calc(100dvh - 250px))}
+  .jg-rud.kit-rud .rd-sub .kit-kicker,.jg-rud.kit-rud .rd-foot,.jg-rud.kit-rud .rd-paulbox{display:none}
+  .jg-rud.kit-rud .rd-sub{justify-content:center}.jg-rud.kit-rud .rd-mascote{grid-template-columns:1fr;min-height:0}
+  .jg-rud.kit-rud .rd-metrics{padding:2px 0;margin:0}.jg-rud.kit-rud .rd-metrics>div{display:flex;justify-content:center;align-items:baseline;gap:6px}.jg-rud.kit-rud .rd-metrics b{font-size:16px}
+  .jg-rud.kit-rud .rd-fala{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px}.jg-rud.kit-rud .rd-info{font-size:13px}.jg-rud.kit-rud .rd-l{min-width:19px;height:21px;font-size:12px}
+  .jg-rud.kit-rud .rd-stage{grid-template-columns:minmax(0,1fr) minmax(170px,30%);align-items:stretch}
+  .jg-rud.kit-rud .rd-pads{grid-template-columns:1fr;grid-template-rows:1fr 1fr;height:var(--rd-lane-idle)}
+  .jg-rud.kit-rud .rd:is([data-estado="play"],[data-estado="intro"]) .rd-pads{height:var(--rd-lane-play)}
+  .jg-rud.kit-rud .rd-pad{min-height:44px;grid-template-columns:auto auto;grid-template-rows:none;place-content:center;gap:10px;padding:4px 8px}.jg-rud.kit-rud .rd-drum{width:auto}.jg-rud.kit-rud .rd-img{max-width:100%;max-height:clamp(30px,13dvh,56px)}
+  .jg-rud.kit-rud>.kit-fim{align-content:start;overflow:auto}.jg-rud.kit-rud>.kit-fim .kit-fim-mascote,.jg-rud.kit-rud>.kit-fim .kit-fim-recorde{display:none}.jg-rud.kit-rud>.kit-fim .kit-fim-img{width:96px}.jg-rud.kit-rud>.kit-fim .kit-estrelas span{width:34px}
+  .jg-rud.kit-rud>.kit-fim .kit-acoes{grid-template-columns:repeat(4,auto);max-width:none;justify-content:center}
+}
+@media (min-width:900px) and (min-height:700px){.jg-rud.kit-rud{--rd-lane-play:clamp(240px,calc(100dvh - 470px),560px)}}
+@media (prefers-reduced-motion:reduce){.jg-rud.kit-rud .rd-pad.hit,.jg-rud.kit-rud .rd-pad.hit::after,.jg-rud.kit-rud .rd-pad.hit .rd-img,.jg-rud.kit-rud .rd-paul.quica{animation:none!important}}
