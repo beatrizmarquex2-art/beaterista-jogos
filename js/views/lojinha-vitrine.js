@@ -210,6 +210,20 @@ function hero() {
     h('button', { type: 'button', class: 'ljv-cta2', 'data-id': 'passe-cartao', onclick: comprarCartao }, `ou no cartão · ${pr.cartao}`));
 }
 
+/** Link da Lojinha dos alunos (quem recebe abre direto na aba do passe). */
+const LINK_AMIGO = 'https://jogos.beaterista.com.br/#/lojinha/passe';
+/** Pra quem já tem o passe: manda o convite pra um amigo (folha de compartilhar do celular; sem ela, copia o link). */
+function convidar() {
+  const texto = 'Olha o passe do Beaterista Play: jogos, aulas e figurinhas pra aprender música brincando com o Paul 🎧';
+  const enviar = async () => {
+    try { if (navigator.share) { await navigator.share({ title: 'Beaterista Play', text: texto, url: LINK_AMIGO }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+    try { await navigator.clipboard.writeText(`${texto} ${LINK_AMIGO}`); toast('link copiado: cole na conversa do seu amigo'); } catch (e) { toast(LINK_AMIGO); }
+  };
+  return h('section', { class: 'ljv-convite', id: 'lj-convite', 'aria-label': 'mandar pra um amigo' },
+    h('div', {}, h('small', { class: 'ljv-kick' }, 'passe aberto ✓'), h('b', {}, 'Manda pra um amigo'), h('p', {}, 'compartilhe o link do passe e ele escolhe Pix ou cartão.')),
+    h('button', { type: 'button', class: 'ljv-cta', 'data-id': 'passe-compartilhar', onclick: enviar }, 'compartilhar'));
+}
+
 /** As 6 figurinhas lendárias (preto e dourado): só quem compra o combo ganha. */
 function lendarias() {
   return h('section', { class: 'ljv-lend', id: 'lj-lendarias', 'aria-labelledby': 'lj-lendarias-t' },
@@ -242,23 +256,24 @@ export function vitrine(secao_ = '', { abrirCodigo, inicio = '#/inicio' } = {}) 
     h('ul', {}, h('li', {}, AVISO_DIGITAL), h('li', {}, 'o passe: 12 meses de acesso, pagamento único por pix ou cartão, direto no link de pagamento (sem precisar do WhatsApp). os materiais são vendidos à parte, cada um na sua página da Hotmart.'), h('li', {}, CONTATO)),
     h('a', { class: 'ljv-link', href: '#/jogos/relatorio' }, 'ver o que cada jogo desenvolve ›'));
   const prem = premios(); // só quem tem o passe (código válido) vê os prêmios; quem não tem vê o Passe à venda
-  const nav = [['participe', 'Participe'], ['lendarias', 'Lendárias'], ...(prem ? [] : [['acesso', 'Passe']]), ['gratis', 'Grátis']];
+  const nav = [['participe', 'Participe'], ['lendarias', 'Lendárias'], ['acesso', 'Passe'], ['gratis', 'Grátis']];
   const topo = h('div', { class: 'ljv-topo' },
     h('div', { class: 'ljv-topo-l' }, h('a', { class: 'ljv-link', href: inicio }, '‹ voltar ao início'), h('button', { type: 'button', class: 'ljv-link', onclick: () => (abrirCodigo ? abrirCodigo() : toast('digite o código no fim da página')) }, 'já tenho um código')),
-    h('nav', { class: 'ljv-nav', 'aria-label': 'seções da lojinha' }, ...nav.map(([id, t]) => h('button', { type: 'button', onclick: () => { if (id === 'premios') abrirAba('premios'); if (id === 'lendarias') abrirAba('robo'); rolar(document.getElementById(`lj-${id}`)); } }, t))));
+    h('nav', { class: 'ljv-nav', 'aria-label': 'seções da lojinha' }, ...nav.map(([id, t]) => h('button', { type: 'button', onclick: () => { if (id === 'premios') abrirAba('premios'); if (id === 'lendarias') abrirAba('robo'); if (id === 'acesso' && prem) { abrirAba('passe'); return; } rolar(document.getElementById(`lj-${id}`)); } }, t))));
   const faixaParticipe = participe();
   // 2 abas (pedido da Bea): "Comece por aqui" (do zero, adolescentes e adultos) e "Robôterista Ensina" (combos, banca e apostilas pra crianças)
   const painelComece = h('div', { class: 'ljv-painel-aba', id: 'lj-aba-comece', role: 'tabpanel', hidden: true }, comece);
   const painelRobo = h('div', { class: 'ljv-painel-aba', id: 'lj-aba-robo', role: 'tabpanel' }, areaRobo(combos, banca()), universo);
   const painelPrem = prem ? h('div', { class: 'ljv-painel-aba', id: 'lj-aba-premios', role: 'tabpanel', hidden: true }, prem) : null; // 3ª aba, só pra quem tem o passe
+  const painelPasse = prem ? h('div', { class: 'ljv-painel-aba', id: 'lj-aba-passe', role: 'tabpanel', hidden: true }, convidar(), hero(), passe()) : null; // 4ª aba, só pra quem já tem o passe: adquirir de novo + compartilhar
   const lend = lendarias(); // só aparece na aba Robôterista Ensina (só o combo do Robôterista libera essas figurinhas)
-  const ABAS = [['comece', 'Comece por aqui', painelComece], ['robo', 'Robôterista Ensina', painelRobo], ...(prem ? [['premios', 'Bônus', painelPrem]] : [])];
+  const ABAS = [['comece', 'Comece por aqui', painelComece], ['robo', 'Robôterista Ensina', painelRobo], ...(prem ? [['premios', 'Bônus', painelPrem], ['passe', 'Passe', painelPasse]] : [])];
   const botoes = ABAS.map(([id, t]) => h('button', { type: 'button', class: 'ljv-aba', role: 'tab', 'data-aba': id, onclick: () => abrirAba(id) }, t));
   function abrirAba(id) { lend.hidden = id !== 'robo'; /* as lendárias vêm só com o combo do Robôterista */ ABAS.forEach(([k, , p], i) => { const on = k === id; p.hidden = !on; botoes[i].classList.toggle('on', on); botoes[i].setAttribute('aria-selected', String(on)); }); }
   const abasEl = h('div', { class: 'ljv-abas', role: 'tablist', 'aria-label': 'escolha por onde começar' }, ...botoes);
   const heroEl = prem ? null : hero(); // quem já tem o passe vê os prêmios no topo; quem não tem vê o passe depois das abas
-  const raiz = h('div', { class: 'ljv ljv-azul bmr' }, topo, faixaParticipe, abasEl, painelRobo, painelComece, painelPrem, lend, heroEl, heroEl ? passe() : null, banners(), gratis(), resp);
-  const NA_ABA = { premios: 'premios', comece: 'comece', evoluir: 'comece', musicos: 'comece', adultos: 'comece', robo: 'robo', combos: 'robo', banca: 'robo', universo: 'robo', ensina: 'robo', cards: 'robo' };
+  const raiz = h('div', { class: 'ljv ljv-azul bmr' }, topo, faixaParticipe, abasEl, painelRobo, painelComece, painelPrem, painelPasse, lend, heroEl, heroEl ? passe() : null, banners(), gratis(), resp);
+  const NA_ABA = { premios: 'premios', passe: prem ? 'passe' : 'robo', acesso: prem ? 'passe' : 'robo', comece: 'comece', evoluir: 'comece', musicos: 'comece', adultos: 'comece', robo: 'robo', combos: 'robo', banca: 'robo', universo: 'robo', ensina: 'robo', cards: 'robo' };
   abrirAba(NA_ABA[secao_] || 'robo'); // abre a aba onde está o que a pessoa pediu (padrão: Robôterista Ensina, com os combos)
   const alvo = ALVO[secao_] || (secao_ && document.getElementById ? secao_ : '');
   if (alvo) setTimeout(() => rolar(raiz.querySelector(`#lj-${alvo}`)), 350);
