@@ -407,3 +407,9 @@ html.kb-open .rz-jogar{bottom:8px}
 .rz-rd b{font-size:10.5px;margin-top:3px}
 .rz-bigbtn{min-height:46px;font-size:16px}
 @media(prefers-reduced-motion:reduce){.rz-part{transition:none}}
+
+/* CONTRASTE: o nível escolhido (fundo claro/dourado) tem texto escuro; o resumo dos Ajustes não fica apagado no fundo escuro */
+.rz-g.on,.rz-g.on b,.rz-g.on span,.rz-g.on .rz-dif-k{color:#14101a!important}
+.rz-g.on .rz-dif-s,.bmr .rz-dif.on .rz-dif-s{color:#14101a!important}
+.rz-acc-t small{opacity:.92!important;color:var(--ivory)!important}
+.rz-off{opacity:.8}

@@ -129,3 +129,8 @@
 }
 @media (min-width:900px) and (min-height:700px){.jg-rud.kit-rud{--rd-lane-play:clamp(240px,calc(100dvh - 470px),560px)}}
 @media (prefers-reduced-motion:reduce){.jg-rud.kit-rud .rd-pad.hit,.jg-rud.kit-rud .rd-pad.hit::after,.jg-rud.kit-rud .rd-pad.hit .rd-img,.jg-rud.kit-rud .rd-paul.quica{animation:none!important}}
+/* aviso do microfone no kit: painel creme com texto escuro (o fundo escuro com brilho do visual antigo, css/jogos.css, deixava o texto escuro ilegível) */
+.jg-rud.kit-rud .rd-micaviso{background:var(--k-cream,#fff0d2)!important;color:var(--k-ink,#15233b)!important;border:2px solid #d7a344!important;border-radius:14px!important;box-shadow:0 3px #080e1b!important;padding:12px!important}
+.jg-rud.kit-rud .rd-micaviso b{font:900 15px/1.2 'Hanken Grotesk',sans-serif!important;letter-spacing:.02em!important;text-shadow:none!important;color:var(--k-ink,#15233b)!important;text-transform:uppercase}
+.jg-rud.kit-rud .rd-micaviso small{color:#33425a!important;text-shadow:none!important}
+.jg-rud.kit-rud .rd-micaviso .rd-lab,.jg-rud.kit-rud .rd-micaviso :is(span,label){color:var(--k-ink,#15233b)!important;text-shadow:none!important}
