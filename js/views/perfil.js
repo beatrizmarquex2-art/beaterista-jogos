@@ -12,6 +12,7 @@ import * as FN from '../foto-perfil-nuvem.js';
 import * as EstCard from '../figurinhas/estrelas-card.js';
 import * as PROG from '../kids/progress.js';
 import * as PS from '../jogos/perfil-sala.js';
+import { validarTexto } from '../palavras-bloqueadas.js';
 import { artesAgora } from '../foto-opcoes.js';
 import { cartaoMeuPasse } from '../meu-passe.js';
 import * as IDM from './identidade-musical.js';
@@ -52,7 +53,7 @@ export function mount(host) {
   const avatar = h('div', { class: 'pf-avatar', 'aria-label': 'Sua foto' });
   const moldPerfil = h('img', { class: 'pf-mold', alt: '', hidden: true, draggable: 'false', 'aria-hidden': 'true' }); let offMold = () => {}; import('../molduras.js').then((M) => { offMold = M.ligarImg(moldPerfil); }).catch(() => {});
   const avatarWrap = h('div', { class: 'pf-av-wrap' }, avatar, moldPerfil);
-  const nome = h('input', { class: 'field', type: 'text', maxlength: 20, autocomplete: 'off', 'aria-label': 'Seu nome na figurinha', placeholder: 'seu nome', value: nomeAtual(), oninput: (ev) => { cfg.nome = ev.target.value; salvarCfg(); cri && cri.refresh(); } });
+  const nome = h('input', { class: 'field', type: 'text', maxlength: 20, autocomplete: 'off', 'aria-label': 'Seu nome na figurinha', placeholder: 'seu nome', value: nomeAtual(), oninput: (ev) => { const vt = validarTexto(ev.target.value); if (!vt.ok) { toast(vt.msg, { ms: 5000, id: 'nome-linguagem' }); ev.target.value = cfg.nome || ''; return; } cfg.nome = ev.target.value; salvarCfg(); cri && cri.refresh(); } });
   const fotoInput = h('input', { type: 'file', accept: 'image/*', hidden: true, onchange: (ev) => escolher(ev.target.files[0], ev.target) });
   const selfie = h('input', { type: 'file', accept: 'image/*', capture: 'user', hidden: true, onchange: (ev) => escolher(ev.target.files[0], ev.target) });
   async function escolher(file, input) {

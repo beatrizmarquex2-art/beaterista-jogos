@@ -9,7 +9,7 @@ otario otaria idiota imbecil retardado retardada mongol babaca escroto escrota b
 sexo sexy porno pornografia nude nudes tesao transar estupro estuprador pedofilo pedofilia
 nazista nazismo hitler racista crioulo
 suicidio suicida cocaina maconha heroina
-67 sixseven seissete aura farmaaura farmador farmadora farmar farmando farmei sigma skibidi gyatt gyat rizz mewing brainrot ohio
+sixseven seissete aura farmaaura farmador farmadora farmar farmando farmei sigma skibidi gyatt gyat rizz mewing brainrot cringe cringy ohio
 fuck fucking shit bitch dick pussy cunt asshole nigger nigga faggot porn sex
 `.split(/\s+/).filter(Boolean);
 const SET = new Set(BLOQUEADAS);
@@ -22,7 +22,7 @@ const semRepetir = (t) => t.replace(/(.)\1+/g, '$1');
 /** O texto tem alguma palavra que não pode? */
 export function bloqueada(texto) {
   const base = normaliza(texto);
-  if (/(?:^|\D)6\s*[-.,_]?\s*7(?!\d)/.test(String(texto || ''))) return true; // "67" (também "6 7", "6-7")
+  if (/^\s*6\s*[-.,_ ]?\s*7\s*$/.test(String(texto || ''))) return true; // o meme "67" sozinho (também "6 7", "6-7"); números de verdade (67 bpm, página 67, compasso 6/7) passam
   const brutas = base.split(/[^a-z]+/).filter(Boolean);
   const palavras = []; let letras = ''; // letras soltas seguidas (p u t a) viram uma palavra só
   for (const t of brutas) { if (t.length === 1) letras += t; else { if (letras) { palavras.push(letras); letras = ''; } palavras.push(t); } }
@@ -31,3 +31,8 @@ export function bloqueada(texto) {
   const grudado = semRepetir(base.replace(/[^a-z]+/g, ''));
   return LONGAS.some((w) => grudado.includes(semRepetir(w)));
 }
+
+/** O recado padrão quando um texto livre não pode ser publicado. */
+export const MSG_LINGUAGEM = 'Que tal escolher outras palavras? Queremos manter nosso universo musical agradável para todos.';
+/** { ok, msg }: o texto serve? (msg = o recado pra mostrar) */
+export const validarTexto = (texto) => (bloqueada(texto) ? { ok: false, msg: MSG_LINGUAGEM } : { ok: true, msg: '' });
