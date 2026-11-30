@@ -5,7 +5,7 @@ import { audio } from '../audio.js';
 import { banner, toast } from '../ui.js';
 import { mallet, backing, MALLETS, percHit } from '../instruments.js';
 import { PADS_FOTO, PAD_ANIM, PERC_ANIM } from './tocar-art.js';
-import { tocarTabs } from './tocar-nav.js';
+import { palcoCab } from './tocar-nav.js';
 import { rolar } from './rolar-opcoes.js';
 import { pago, GRATIS, pedir, faixaPlano, aoLiberar, cadeado } from '../tocar-plano.js';
 import { demoMallet } from '../palco-demo.js';
@@ -86,11 +86,12 @@ export function mount(host) {
     apagaTudo: () => xy.querySelectorAll('.au-luz,.au-certa').forEach((e) => e.classList.remove('au-luz', 'au-certa')),
     ver: () => { try { aulasHost.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch { /* sem rolagem */ } },
   };
-  const abreAulas = () => { if (aulasCtl) return; if (mode !== 'barras') { toast('as aulas usam as barras afinadas: volte pra "barras afinadas"'); return; } aulasCtl = melodiaPainel(inst, { voltar: fechaAulas }); aulasHost.replaceChildren(aulasCtl.el); aulasBtn.classList.add('on'); aulasBtn.setAttribute('aria-pressed', 'true'); aulasBtn.firstChild.textContent = 'aulas ✓'; raiz.classList.add('au-ativa'); };
+  const abreAulas = () => { if (aulasCtl) return; if (mode !== 'barras') { toast('as aulas usam as barras afinadas: volte pra "barras afinadas"'); return; } aulasCtl = melodiaPainel(inst, { voltar: () => { fechaAulas(); cab.setModo('livre'); } }); aulasHost.replaceChildren(aulasCtl.el); aulasBtn.classList.add('on'); aulasBtn.setAttribute('aria-pressed', 'true'); aulasBtn.firstChild.textContent = 'aulas ✓'; raiz.classList.add('au-ativa'); };
   const fechaAulas = () => { if (!aulasCtl) return; aulasCtl.destroy(); aulasCtl = null; aulaTap = null; aulaNotas = null; drawXy(); aulasHost.replaceChildren(); aulasBtn.classList.remove('on'); aulasBtn.setAttribute('aria-pressed', 'false'); aulasBtn.firstChild.textContent = 'aulas'; raiz.classList.remove('au-ativa'); };
   const aulasBtn = h('button', { type: 'button', class: `kd-chip kd-aulas${!pago() ? ' travado' : ''}`, 'aria-pressed': 'false', onclick: () => { if (!pago()) { pedir('as aulas de música'); return; } aulasCtl ? fechaAulas() : abreAulas(); } }, h('span', {}, 'aulas'), !pago() ? cadeado() : null);
   const aulasRow = h('div', { class: 'row kd-modes kd-modelos' }, h('small', {}, 'treinar'), aulasBtn);
-  const raiz = host.appendChild(h('div', { class: 'bmr tocar-raiz', 'data-skin': (() => { try { return localStorage.getItem('beaterista-palco-skin') || 'c'; } catch { return 'c'; } })() })); raiz.append(banner('Percussão', 'xilofone, vibrafone, congas, pandeiro e mais'), tocarTabs('xilofone'), ...(faixaPlano(GRATIS.xilofone.texto) ? [faixaPlano(GRATIS.xilofone.texto)] : []), rolar(modeRow), rolar(soundRow), rolar(aulasRow), aulasHost, stage,
+  const cab = palcoCab('xilofone', { modo: 'livre', onLivre: () => { fechaAulas(); cab.setModo('livre'); }, onAulas: () => { if (!aulasCtl) aulasBtn.click(); cab.setModo(aulasCtl ? 'aulas' : 'livre'); } });
+  const raiz = host.appendChild(h('div', { class: 'bmr tocar-raiz', 'data-skin': (() => { try { return localStorage.getItem('beaterista-palco-skin') || 'c'; } catch { return 'c'; } })() })); raiz.append(cab, ...(faixaPlano(GRATIS.xilofone.texto) ? [faixaPlano(GRATIS.xilofone.texto)] : []), rolar(modeRow), rolar(soundRow), aulasHost, stage,
     h('section', { class: 'card pad ti-panel' }, rolar(scaleRow)),
     h('p', { class: 'pad-x lib-note' }, 'na pentatônica nenhuma nota soa errada: pode deslizar o dedo e inventar melodia. cada nota tem a sua cor em qualquer oitava (dó vermelho, ré laranja, mi amarelo, fá verde, sol azul-claro, lá azul-escuro, si rosa), então dá pra reconhecer a nota pela cor. no computador: A S D F G H J K L Ç tocam as barras. o som é gerado no aparelho; no iPhone pode ter um pequeno atraso.'));
   drawXy(); drawRows(); drawTheme(); drawMode();

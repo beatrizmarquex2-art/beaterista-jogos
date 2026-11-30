@@ -9,13 +9,12 @@ import * as B from '../beats.js';
 import * as N from '../notation.js';
 import { clampBpm } from '../music.js';
 import { audio, click, perfToCtx } from '../audio.js';
-import { banner, toast, stars } from '../ui.js';
+import { banner, toast, stars, sheet } from '../ui.js';
 import { kitSom, warmKit, MODELOS_BATERIA, velAt, backing } from '../instruments.js';
 import { arte, NOME_PECA } from '../kids/kit-modelos.js';
 import { pago, GRATIS, pedir, faixaPlano, aoLiberar, cadeado } from '../tocar-plano.js';
 import { demoBateria } from '../palco-demo.js';
-import { tocarTabs } from './tocar-nav.js';
-import { rolar } from './rolar-opcoes.js';
+import { palcoCab, palcoModo } from './tocar-nav.js';
 import { playDoc, stopAll } from './partitura.js';
 import { quantize, countNotes } from '../touchkit.js';
 import { svgEl } from '../kids/art.js';
@@ -71,9 +70,12 @@ export function mount(host) {
   };
   const abreAulas = () => {
     if (aulasCtl) return;
+    if (!pago()) { pedir('as aulas da bateria'); cab.setModo('livre'); return; }
     if (SEM_AULA.includes(modeloAtual)) { toast('as aulas usam a bateria acústica ou a eletrônica'); setConf({ modelo: 'acustica' }).then(() => { drawKit(); abreAulas(); }); return; } // o cajón só tem agudo e grave
-    cancel(); stopAll(); aulasCtl = aulasPainel({ modelo: () => modeloAtual, luz, aoBater: (fn) => { aulaTap = fn; }, ver: () => { try { kit.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch { /* sem rolagem */ } }, jogando: (v) => kit.classList.toggle('au-jogando', !!v) }, { voltar: fechaAulas }); kit.classList.add('aulas'); drawKit(); drawPanel(); };
-  const fechaAulas = () => { if (!aulasCtl) return; aulasCtl.destroy(); aulasCtl = null; aulaTap = null; kit.classList.remove('aulas'); drawKit(); drawPanel(); };
+    cancel(); stopAll(); aulasCtl = aulasPainel({ modelo: () => modeloAtual, luz, aoBater: (fn) => { aulaTap = fn; }, ver: () => {}, jogando: (v) => kit.classList.toggle('au-jogando', !!v), kitEl: kit }, { voltar: fechaAulas });
+    kit.classList.add('aulas'); raiz.classList.add('pc-aulas'); cab.setModo('aulas'); drawKit(); drawPanel();
+  };
+  const fechaAulas = () => { if (!aulasCtl) { cab.setModo('livre'); return; } aulasCtl.destroy(); aulasCtl = null; aulaTap = null; kit.classList.remove('aulas'); raiz.classList.remove('pc-aulas'); cab.setModo('livre'); drawKit(); drawPanel(); };
   /** Onda que sai do ponto do toque, na cor da peça. */
   const spark = (x, y, el) => {
     const r = kit.getBoundingClientRect(); const d = h('i', { class: 'ti-rip' }); d.style.left = `${x - r.left}px`; d.style.top = `${y - r.top}px`; d.style.borderColor = (el && el.style.getPropertyValue('--c')) || '#b5162b'; kit.append(d);
@@ -86,6 +88,21 @@ export function mount(host) {
     const q = Math.hypot((e.clientX - (r.left + r.width / 2)) / (r.width / 2), (e.clientY - (r.top + r.height / 2)) / (r.height / 2));
     return q > 1.15 ? 0.55 : Math.min(1, q); // fora do tampo (no casco ou no pé) vale como toque médio
   };
+  /** Janela "ajustes da bateria": modelo (acústica / eletrônica / cajón) e mão (destro / canhota). Era duas filas fixas embaixo do kit. */
+  const ajustes = () => {
+    sheet('ajustes da bateria', (close) => {
+      const c = conf();
+      const modelos = h('div', { class: 'row kd-modes kd-modelos', role: 'radiogroup', 'aria-label': 'Modelo da bateria' }, h('small', {}, 'modelo'),
+        ...MODELOS_BATERIA.map(([v, l]) => { const trav = !pago() && !GRATIS.bateria.modelos.includes(v); return h('button', { type: 'button', class: `kd-chip${c.modelo === v ? ' on' : ''}${trav ? ' travado' : ''}`, role: 'radio', 'aria-checked': String(c.modelo === v), onclick: () => { if (trav) { demoBateria(v); pedir(`a bateria ${l} (você está ouvindo uma demonstração)`); return; } if (aulasCtl && SEM_AULA.includes(v)) { toast('o cajón não tem tom, surdo nem pratos: feche as aulas pra usar'); return; } setConf({ modelo: v }).then(() => { drawKit(); drawPanel(); close(); }); } }, l, trav ? cadeado() : null); }));
+      // mão: destro ou canhota (inverte o lado da bateria). Fica numa linha com nome, não mais em cima do desenho
+      const maoRow = h('div', { class: 'row kd-modes kd-mao', role: 'radiogroup', 'aria-label': 'Mão' }, h('small', {}, 'mão'),
+        ...[[false, 'destro'], [true, 'canhota']].map(([v, l]) => h('button', { type: 'button', role: 'radio', class: `kd-chip${!!c.left === v ? ' on' : ''}${v ? ' kd-canhota' : ''}`, 'aria-checked': String(!!c.left === v), 'aria-pressed': String(!!c.left === v), onclick: () => { if (!!c.left === v) return; setConf({ left: v }).then(() => { drawKit(); drawPanel(); close(); }); } }, l)));
+      const aulasBtn = h('button', { type: 'button', class: `kd-aulas kd-aulas-big${aulasCtl ? ' on' : ''}${!pago() ? ' travado' : ''}`, 'aria-pressed': String(!!aulasCtl), onclick: () => { if (!pago()) { pedir('as aulas da bateria'); return; } aulasCtl ? fechaAulas() : abreAulas(); } },
+        h('span', { class: 'kab-ic', 'aria-hidden': 'true' }, '🎓'), h('span', { class: 'kab-t' }, h('b', {}, aulasCtl ? 'aulas abertas' : 'aulas da bateria'), h('small', {}, aulasCtl ? 'toque pra fechar' : 'o Paul toca, você repete · 16 ritmos')), !pago() ? cadeado() : h('span', { class: 'kab-go', 'aria-hidden': 'true' }, aulasCtl ? '✓' : '▶'));
+
+      return h('div', { class: 'sheet-body pc-ajustes' }, modelos, maoRow, h('small', { class: 'muted' }, 'o modelo e a mão ficam guardados neste aparelho.'));
+    });
+  };
   // a bateria é o mesmo desenho do "explorar a bateria": cada dedo vale um toque, então dá pra tocar com vários ao mesmo tempo
   let modeloAtual = conf().modelo;
   const drawKit = () => {
@@ -96,14 +113,10 @@ export function mount(host) {
     logoFora(art, c.modelo);
     kit.dataset.kitTheme = 'colagem'; // um fundo só (a Bea não quer escolher tema na bateria de toque)
     art.addEventListener('pointerdown', (e) => { const g = pieceAt(art, e, 58); if (!g) return; e.preventDefault(); hit(g.dataset.p, e.timeStamp || performance.now(), drOf(g, e), { x: e.clientX, y: e.clientY }); });
-    const modelos = h('div', { class: 'row kd-modes kd-modelos', role: 'radiogroup', 'aria-label': 'Modelo da bateria' }, h('small', {}, 'modelo'),
-      ...MODELOS_BATERIA.map(([v, l]) => { const trav = !pago() && !GRATIS.bateria.modelos.includes(v); return h('button', { type: 'button', class: `kd-chip${c.modelo === v ? ' on' : ''}${trav ? ' travado' : ''}`, role: 'radio', 'aria-checked': String(c.modelo === v), onclick: () => { if (trav) { demoBateria(v); pedir(`a bateria ${l} (você está ouvindo uma demonstração)`); return; } if (aulasCtl && SEM_AULA.includes(v)) { toast('o cajón não tem tom, surdo nem pratos: feche as aulas pra usar'); return; } setConf({ modelo: v }).then(() => { drawKit(); drawPanel(); }); } }, l, trav ? cadeado() : null); }));
-    // mão: destro ou canhota (inverte o lado da bateria). Fica numa linha com nome, não mais em cima do desenho
-    const maoRow = h('div', { class: 'row kd-modes kd-mao', role: 'radiogroup', 'aria-label': 'Mão' }, h('small', {}, 'mão'),
-      ...[[false, 'destro'], [true, 'canhota']].map(([v, l]) => h('button', { type: 'button', role: 'radio', class: `kd-chip${!!c.left === v ? ' on' : ''}${v ? ' kd-canhota' : ''}`, 'aria-checked': String(!!c.left === v), 'aria-pressed': String(!!c.left === v), onclick: () => { if (!!c.left === v) return; setConf({ left: v }).then(() => { drawKit(); drawPanel(); }); } }, l)));
-    const aulasBtn = h('button', { type: 'button', class: `kd-aulas kd-aulas-big${aulasCtl ? ' on' : ''}${!pago() ? ' travado' : ''}`, 'aria-pressed': String(!!aulasCtl), onclick: () => { if (!pago()) { pedir('as aulas da bateria'); return; } aulasCtl ? fechaAulas() : abreAulas(); } },
-      h('span', { class: 'kab-ic', 'aria-hidden': 'true' }, '🎓'), h('span', { class: 'kab-t' }, h('b', {}, aulasCtl ? 'aulas abertas' : 'aulas da bateria'), h('small', {}, aulasCtl ? 'toque pra fechar' : 'o Paul toca, você repete · 16 ritmos')), !pago() ? cadeado() : h('span', { class: 'kab-go', 'aria-hidden': 'true' }, aulasCtl ? '✓' : '▶'));
-    kit.replaceChildren(h('div', { class: 'tk-palco' }, art), nomeEl, rolar(modelos), rolar(maoRow), h('div', { class: 'kd-aulas-linha' }, aulasBtn));
+    const nomeModelo = (MODELOS_BATERIA.find(([v]) => v === c.modelo) || [, c.modelo])[1];
+    const resumo = h('button', { type: 'button', class: 'pc-resumo', 'aria-label': `Ajustes da bateria: ${nomeModelo}, ${c.left ? 'canhota' : 'destro'}. Abrir`, onclick: ajustes }, h('img', { class: 'pc-ic', src: 'assets/palco/settings.webp', alt: '', width: 26, height: 26, draggable: 'false' }), h('span', {}, h('b', {}, nomeModelo), ` · ${c.left ? 'canhota' : 'destro'}`), h('i', {}, 'mudar'));
+    kit.replaceChildren(h('div', { class: 'tk-palco' }, art, nomeEl), resumo);
+
   };
   const onKey = (e) => {
     if (e.repeat || e.metaKey || e.ctrlKey || e.altKey || /input|textarea|select/i.test(e.target.tagName)) return;
@@ -212,9 +225,11 @@ export function mount(host) {
     ].filter(Boolean));
   };
 
-  const raiz = host.appendChild(h('div', { class: 'bmr tocar-raiz', 'data-skin': (() => { try { return localStorage.getItem('beaterista-palco-skin') || 'c'; } catch { return 'c'; } })() })); raiz.append(banner('Bateria de Toque', 'acústica, eletrônica e cajón'), tocarTabs('toque'), ...(faixaPlano(GRATIS.bateria.texto) ? [faixaPlano(GRATIS.bateria.texto)] : []), kit, panel,
+  const cab = palcoCab('toque', { modo: 'livre', onLivre: () => fechaAulas(), onAulas: () => abreAulas() });
+  const raiz = host.appendChild(h('div', { class: 'bmr tocar-raiz pc-bat', 'data-skin': (() => { try { return localStorage.getItem('beaterista-palco-skin') || 'c'; } catch { return 'c'; } })() })); raiz.append(cab, ...(faixaPlano(GRATIS.bateria.texto) ? [faixaPlano(GRATIS.bateria.texto)] : []), kit, panel,
     h('p', { class: 'pad-x lib-note' }, 'dá pra tocar com vários dedos ao mesmo tempo. “gravar” conta 4 e grava até 30 segundos; ao parar, o que você tocou fica em loop (parar / recomeçar). no computador: U prato, I condução, J chimbal, H aberto, K tom 1, O tom 2, F caixa, L surdo, espaço bumbo. no iPhone o som pode atrasar um pouquinho: é do aparelho. o loop toca do jeitinho que você tocou; a partitura (quando cabe em 1, 2 ou 4 compassos) arredonda pra semicolcheia mais perto: confere antes de usar em aula.'));
   drawKit(); drawPanel(); tipBox(host, 'toque');
+  if (palcoModo() === 'aulas' && pago() && !SEM_AULA.includes(modeloAtual)) abreAulas(); // o Palco abre no último modo escolhido (Tocar livre por padrão)
   const solta = aoLiberar(() => { drawKit(); drawPanel(); document.querySelectorAll('.tp-faixa').forEach((x) => x.remove()); });
   return () => { solta(); if (aulasCtl) { aulasCtl.destroy(); aulasCtl = null; aulaTap = null; } cancel(); stopAll(); stopTempo(); document.removeEventListener('keydown', onKey); backing.leave(); };
 }

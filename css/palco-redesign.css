@@ -1,0 +1,125 @@
+/* Palco · redesenho de 30/nov/2026 (kit "Palco" da Bea). Cabeçalho compacto, janela de ajustes, lista de aulas e tela de aula.
+   Tudo dentro de .bmr (cantos redondos liberados). Ícones: assets/palco/*.webp (kit da Bea, 96px). Texto sempre em HTML. */
+.pc-ic{display:block;flex:none;object-fit:contain;pointer-events:none;user-select:none}
+.px-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- cabeçalho do Palco ---------- */
+.pc-cab{display:grid;gap:6px;padding:4px 12px 4px}
+.pc-l1{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pc-tit{flex:none;display:inline-block;padding:7px 20px 6px;background:url(../assets/palco/brush.webp) center/100% 100% no-repeat;transform:rotate(-2deg)}
+.pc-tit b{font:22px/1 'Anton',Impact,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#fff;text-shadow:0 2px 0 #00000040}
+.pc-modo{display:flex;gap:6px;min-width:0}
+.pc-modo-b{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:0 12px;border:2.5px solid #1b1818;border-radius:99px;background:#fffdf7;color:#1b1818;font:800 13px/1 var(--body,system-ui);text-transform:uppercase;letter-spacing:.02em;box-shadow:0 3px 0 #1b181833;cursor:pointer}
+.pc-modo-b.on{background:#ffd23f;box-shadow:0 3px 0 #1b1818}
+.pc-modo-b:focus-visible,.pc-tool:focus-visible,.px-item:focus-visible,.px-ib:focus-visible,.px-tg:focus-visible,.px-go:focus-visible,.px-ouvir:focus-visible,.px-parar:focus-visible,.pc-resumo:focus-visible,.px-mini:focus-visible{outline:3px solid #a31d30;outline-offset:2px}
+.pc-inst.ti-tabs{padding:0;gap:6px}
+.pc-inst .ti-tab{min-height:42px;font-size:13px}
+.pc-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pc-tool{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:3px 4px;border:2.5px solid #1b1818;border-radius:16px;background:#fffdf7;color:#1b1818;text-decoration:none;box-shadow:0 3px 0 #1b181833}
+.pc-tool b{font:800 11px/1 var(--body,system-ui);text-transform:uppercase;letter-spacing:.03em;color:#a31d30}
+.pc-tool:active{transform:translateY(2px);box-shadow:none}
+@media (max-height:640px){.pc-tit b{font-size:19px}.pc-tool{min-height:48px;flex-direction:row;gap:6px}.pc-tool img{width:26px;height:26px}.pc-cab{gap:4px}}
+
+/* resumo do modelo (sob a bateria) + janela de ajustes */
+.pc-resumo{display:flex;align-items:center;gap:8px;width:calc(100% - 16px);margin:6px 8px 0;min-height:46px;padding:4px 12px;border:2.5px solid #1b1818;border-radius:16px;background:#fffdf7;color:#1b1818;font:600 14px/1.1 var(--body,system-ui);text-align:left;cursor:pointer;box-shadow:0 3px 0 #1b181833}
+.pc-resumo span{flex:1;min-width:0}.pc-resumo b{font-weight:800}
+.pc-resumo i{font:800 12px/1 var(--body,system-ui);font-style:normal;text-transform:uppercase;color:#fff;background:#a31d30;border-radius:99px;padding:7px 11px}
+.pc-ajustes{display:grid;gap:12px}
+.pc-ajustes .kd-modes{flex-wrap:wrap}
+.pc-aulas .lib-note{display:none}
+/* nome da peça: boiando em cima da bateria (antes ocupava uma linha inteira embaixo) */
+.tk-palco .tk-nome{position:absolute;left:0;right:0;bottom:6px;margin:0 auto;z-index:4;pointer-events:none}
+.tocar-raiz.pc-aulas .tk-kit.aulas{display:none}
+
+/* ---------- lista de aulas (compacta) ---------- */
+.px-lista-box{display:grid;gap:6px;padding:10px 12px!important}
+.px-mini{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 10px 0 4px;border:0;background:none;color:#1b1818;font:700 13px var(--body,system-ui);cursor:pointer}
+.px-lista{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.px-item{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;width:100%;min-height:64px;padding:8px 10px 8px 14px;border:2.5px solid #1b1818;border-radius:16px;background:#fffdf7;color:#1b1818;text-align:left;cursor:pointer;box-shadow:0 3px 0 #1b181833}
+.px-item:active{transform:translateY(2px);box-shadow:none}
+.px-item-t{display:grid;gap:2px;min-width:0}
+.px-item-t b{font:700 16px/1.15 var(--body,system-ui)}.px-item-t small{font-size:12px;opacity:.75}
+.px-stars{display:inline-flex;gap:2px;align-items:center}
+.px-ir{display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:0 14px 0 8px;border-radius:99px;background:#d92031;color:#fff;font:800 13px/1 var(--body,system-ui);text-transform:uppercase;box-shadow:0 3px 0 #6d1220}
+.px-ir .pc-ic{filter:none}
+
+/* ---------- tela da aula ---------- */
+body.px-on{overflow:hidden}
+.px-exec{position:fixed;inset:0;height:100vh;height:100dvh;z-index:90;display:flex;flex-direction:column;gap:6px;overflow:hidden;overscroll-behavior:contain;padding:calc(6px + env(safe-area-inset-top,0px)) 10px calc(8px + env(safe-area-inset-bottom,0px));background:#f6edda url(../assets/palco/papel.webp) center/cover;color:#1b1818}
+.px-exec>*{flex:none;min-width:0}
+.px-top{display:flex;align-items:center;gap:4px}
+.px-ib{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer;border-radius:50%}
+.px-ib[disabled]{opacity:.4}
+.px-nome{flex:1;min-width:0;margin:0;text-align:left}
+.px-nome span{display:inline-block;max-width:100%;padding:6px 20px 5px;background:url(../assets/palco/brush.webp) center/100% 100% no-repeat;color:#fff;font:24px/1.05 'Anton',Impact,sans-serif;text-transform:uppercase;letter-spacing:.03em;text-shadow:0 2px 0 #00000040;transform:rotate(-1.5deg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
+.px-nome.long span{font-size:15px;white-space:normal;line-height:1.1;padding:7px 18px 6px}
+.px-est{flex:none}
+.px-info{display:flex;align-items:center;justify-content:center;gap:8px;font:700 14px/1 var(--body,system-ui);flex-wrap:wrap}
+.px-tempo{display:inline-flex;align-items:center;gap:2px}
+.px-tempo small{font-size:11px;opacity:.7;margin:0 2px 0 1px}
+.px-bpm{min-width:38px;text-align:center;font:22px/1 'Anton',Impact,sans-serif;background:none!important;border:0!important;box-shadow:none!important;color:#1b1818;padding:0!important;min-height:0!important;height:auto!important}
+.px-bpm-b{width:40px;height:40px}
+.px-sep{width:2px;height:18px;background:#1b181855;border-radius:2px}
+.px-score{background:#fffdf8;border:2.5px solid #1b1818;border-radius:14px;padding:4px 6px;box-shadow:0 3px 0 #1b181833}
+.px-pautas .au-pauta{margin:0;border:0;background:none;padding:0}
+.px-pautas .au-pauta[hidden]{display:none}
+.px-pautas .au-pauta svg{display:block;width:100%;height:auto;max-height:min(18vh,150px)}
+.px-score .au-leg{margin-top:2px;font-size:11px;gap:2px 10px}.px-score .au-leg[hidden]{display:none}
+.px-tgs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.px-tg{display:inline-flex;align-items:center;gap:5px;min-height:40px;padding:0 14px;border:2.5px solid #1b1818;border-radius:99px;background:#fffdf7;color:#1b1818;font:800 12px/1 var(--body,system-ui);text-transform:uppercase;cursor:pointer}
+.px-tg.on{background:#ffd23f;box-shadow:0 2px 0 #1b1818}
+.px-rec{padding-left:6px}
+.px-sem-pauta .px-score{display:none}
+.px-passos{display:flex;align-items:stretch;gap:4px}
+.px-p b{font-weight:800}
+.px-p{flex:1;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px 5px;min-height:42px;padding:4px 6px;border:2.5px solid #1b1818;border-radius:14px;background:#fffdf7;color:#1b1818;font:800 12px/1 var(--body,system-ui);text-transform:uppercase;opacity:.8}
+.px-n{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#1b1818;color:#fff;font:800 12px/1 var(--body,system-ui);font-style:normal}
+.px-p.on{opacity:1;color:#fff;box-shadow:0 3px 0 #1b1818}
+.px-p-ouvir.on{background:#d92031}.px-p-tocar.on{background:#1f6f78}.px-p-conta.on{background:#ffd23f;color:#1b1818}
+.px-p-conta.on .px-n{background:#1b1818;color:#fff}
+.px-msgrow{display:flex;align-items:center;justify-content:center;gap:10px;min-height:30px}
+.px-conta{flex:none;display:inline-flex;gap:4px}
+.px-conta i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:2px solid #1b181866;font:800 14px/1 var(--body,system-ui);font-style:normal;color:#1b181899;background:#fffdf7}
+.px-conta i.on{border-color:#1b1818;background:#ffd23f;color:#1b1818;transform:scale(1.15)}
+.px-rod{flex:none;min-width:44px;display:grid;place-items:center;font:20px/1 'Anton',Impact,sans-serif;color:#a31d30}
+.px-msg{flex:1;min-width:0;margin:0;text-align:center;font:15px/1.05 'Gochi Hand','Comic Sans MS',cursive;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.px-kit{flex:1 1 0!important;min-height:0;display:flex}
+.px-kit .tk-kit{display:flex!important;flex-direction:column;flex:1;min-width:0;min-height:0;padding:0!important;gap:0}
+.px-kit .tk-palco{flex:1;min-height:0;display:flex;position:relative}
+.px-kit .tk-art{flex:1;min-width:0;min-height:0;max-width:none!important;display:flex;align-items:center;justify-content:center;margin:0;padding:2px!important}
+.px-kit .tk-art svg{width:100%;height:100%;max-height:100%}
+.px-kit .pc-resumo{display:none}
+.px-fimbox:empty{display:none}
+.px-res{display:grid;gap:4px;justify-items:center;text-align:center;padding:8px 10px;border:2.5px solid #1b1818;border-radius:16px;background:#fffdf7;box-shadow:0 3px 0 #1b181833}
+.px-res p{margin:0;font-weight:700}.px-res small{font-size:12px;opacity:.8}
+.px-res-b{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:4px}
+.px-res-b .btn{min-height:44px}
+.px-fim .px-score,.px-fim .px-tgs,.px-fim .px-passos{display:none}
+.px-bar{display:flex;align-items:stretch;gap:10px;padding-top:2px}
+.px-bar button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:58px;border:2.5px solid #1b1818;border-radius:18px;cursor:pointer;text-transform:uppercase}
+.px-bar button[hidden]{display:none}
+.px-ouvir{flex:none;padding:0 16px;background:#fffdf7;color:#1b1818;font:800 14px/1 var(--body,system-ui);box-shadow:0 4px 0 #1b181840}
+.px-go{flex:1;background:linear-gradient(180deg,#e0283c,#b5162b);color:#fff;font:24px/1 'Anton',Impact,sans-serif;letter-spacing:.04em;box-shadow:0 4px 0 #6d1220;text-shadow:0 2px 0 #00000040}
+.px-parar{flex:1;background:#1b1818;color:#fff;font:24px/1 'Anton',Impact,sans-serif;letter-spacing:.04em}
+.px-go:active,.px-ouvir:active{transform:translateY(3px);box-shadow:none}
+.px-ajuda .au-passos{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+@media (max-width:350px){.px-tempo>.pc-ic{display:none}.px-tg{padding:0 9px;font-size:11px;gap:3px}.px-tgs{gap:4px}.px-p{font-size:11px;padding:4px 4px}.px-nome span{font-size:20px}}
+@media (max-height:620px){.px-exec{gap:4px}.px-nome span{font-size:20px}.px-bar button{min-height:52px}.px-tg{min-height:36px}.px-p{min-height:38px}}
+/* celular deitado: partitura e etapas na esquerda, bateria na direita, barra embaixo */
+@media (orientation:landscape) and (max-height:520px){
+  .px-exec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:repeat(6,auto) minmax(0,1fr) auto;grid-template-areas:"top kit" "info kit" "score kit" "tgs kit" "passos kit" "msg kit" "res kit" "bar bar";column-gap:12px;row-gap:4px}
+  .px-top{grid-area:top}.px-info{grid-area:info}.px-score{grid-area:score}.px-tgs{grid-area:tgs}.px-passos{grid-area:passos}.px-msgrow{grid-area:msg}.px-fimbox{grid-area:res}.px-kit{grid-area:kit}.px-bar{grid-area:bar}
+  .px-pautas .au-pauta svg{max-height:26vh}
+  /* se a partitura for aberta e a coluna da esquerda passar da altura, rola só ela: a barra [Ouvir][Jogar] fica colada embaixo */
+  .px-exec{overflow-y:auto;grid-template-rows:repeat(6,auto) minmax(0,1fr) auto}
+  .px-bar{position:sticky;bottom:calc(-1 * (8px + env(safe-area-inset-bottom,0px)));z-index:3;margin:0 -10px;padding:6px 10px calc(8px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,#f6edda00,#f6edda 22%)}
+  .px-kit{align-self:start;height:calc(100dvh - 92px);min-height:0}
+}
+@media (prefers-reduced-motion:reduce){.pc-tool:active,.px-item:active,.px-go:active,.px-ouvir:active{transform:none}}
+@media (min-width:900px){.px-exec{padding-left:max(10px,calc(50% - 360px));padding-right:max(10px,calc(50% - 360px))}}
+
+/* celular deitado, bateria livre: cabeçalho mais baixo (a bateria sobe); a tela da aula tem layout próprio (acima) */
+@media (orientation:landscape) and (max-height:520px){
+  .pc-cab{gap:4px;padding-top:0}.pc-tit{display:none}.pc-l1{justify-content:flex-start}.pc-modo-b{min-height:40px}.pc-inst .ti-tab{min-height:38px}
+  .pc-tool{min-height:40px;flex-direction:row;gap:6px}.pc-tool img{width:24px;height:24px}.pc-tool b{font-size:10px}
+}

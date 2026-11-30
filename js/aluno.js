@@ -352,7 +352,9 @@ function errosView(view) {
 }
 
 function tocarView(view) {
-  view.append(banner('Palco', 'bateria, cordas, teclas e percussão'), h('div', { class: 'pad-x' }, deckView()));
+  // Redesenho do Palco (30/nov/2026): abre direto no instrumento (o último que a pessoa usou; bateria na 1ª vez), sem a tela do toca-discos no meio do caminho.
+  // `replace` pra o "voltar" do celular não cair de novo aqui e ficar preso.
+  import('./views/tocar-nav.js').then((M) => { location.replace(location.href.split('#')[0] + M.palcoUltimo()); });
 }
 
 /** Trocar de aluno no mesmo aparelho: voltar a uma conta já conectada, conectar outro código ou entrar com outro nome. */

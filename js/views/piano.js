@@ -6,7 +6,7 @@ import * as store from '../store.js';
 import { audio, out } from '../audio.js';
 import { banner, toast } from '../ui.js';
 import { backing } from '../instruments.js';
-import { tocarTabs } from './tocar-nav.js';
+import { palcoCab } from './tocar-nav.js';
 import { rolar } from './rolar-opcoes.js';
 import { pago, GRATIS, pedir, faixaPlano, aoLiberar, cadeado } from '../tocar-plano.js';
 import { layout, isBlack, nameOf, hzOf, keyToMidi, clampOct } from '../piano-logic.js';
@@ -154,11 +154,12 @@ export function mount(host) {
     apagaTudo: () => kb.querySelectorAll('.au-luz,.au-certa').forEach((e) => e.classList.remove('au-luz', 'au-certa')),
     ver: () => { try { aulasHost.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch { /* sem rolagem */ } },
   };
-  const abreAulas = () => { if (aulasCtl) return; stopPlay(); recording = false; aulasCtl = melodiaPainel(inst, { voltar: fechaAulas }); aulasHost.replaceChildren(aulasCtl.el); panel.hidden = true; takeBox.hidden = true; aulasBtn.classList.add('on'); aulasBtn.setAttribute('aria-pressed', 'true'); aulasBtn.firstChild.textContent = 'aulas ✓'; raiz.classList.add('au-ativa'); };
+  const abreAulas = () => { if (aulasCtl) return; stopPlay(); recording = false; aulasCtl = melodiaPainel(inst, { voltar: () => { fechaAulas(); cab.setModo('livre'); } }); aulasHost.replaceChildren(aulasCtl.el); panel.hidden = true; takeBox.hidden = true; aulasBtn.classList.add('on'); aulasBtn.setAttribute('aria-pressed', 'true'); aulasBtn.firstChild.textContent = 'aulas ✓'; raiz.classList.add('au-ativa'); };
   const fechaAulas = () => { if (!aulasCtl) return; aulasCtl.destroy(); aulasCtl = null; aulaTap = null; aulasHost.replaceChildren(); panel.hidden = false; takeBox.hidden = false; aulasBtn.classList.remove('on'); aulasBtn.setAttribute('aria-pressed', 'false'); aulasBtn.firstChild.textContent = 'aulas'; raiz.classList.remove('au-ativa'); };
   const aulasBtn = h('button', { type: 'button', class: `kd-chip kd-aulas${!pago() ? ' travado' : ''}`, 'aria-pressed': 'false', onclick: () => { if (!pago()) { pedir('as aulas de música'); return; } aulasCtl ? fechaAulas() : abreAulas(); } }, h('span', {}, 'aulas'), !pago() ? cadeado() : null);
   const aulasRow = h('div', { class: 'row kd-modes kd-modelos' }, h('small', {}, 'treinar'), aulasBtn);
-  const raiz = host.appendChild(h('div', { class: 'bmr tocar-raiz', 'data-skin': (() => { try { return localStorage.getItem('beaterista-palco-skin') || 'c'; } catch { return 'c'; } })() })); raiz.append(banner('Teclas', 'piano, elétrico, órgão e cordas: tire melodia e confira a nota'), tocarTabs('piano'), ...(faixaPlano(GRATIS.teclas.texto) ? [faixaPlano(GRATIS.teclas.texto)] : []), rolar(modelos), rolar(aulasRow), aulasHost, shown, kb, takeBox, panel,
+  const cab = palcoCab('piano', { modo: 'livre', onLivre: () => { fechaAulas(); cab.setModo('livre'); }, onAulas: () => { if (!aulasCtl) aulasBtn.click(); cab.setModo(aulasCtl ? 'aulas' : 'livre'); } });
+  const raiz = host.appendChild(h('div', { class: 'bmr tocar-raiz', 'data-skin': (() => { try { return localStorage.getItem('beaterista-palco-skin') || 'c'; } catch { return 'c'; } })() })); raiz.append(cab, ...(faixaPlano(GRATIS.teclas.texto) ? [faixaPlano(GRATIS.teclas.texto)] : []), rolar(modelos), aulasHost, shown, kb, takeBox, panel,
     h('p', { class: 'pad-x lib-note' }, 'toca com vários dedos ao mesmo tempo e dá pra deslizar o dedo pelas teclas. no computador: fileira A S D F G H J K L = teclas brancas, W E T Y U O P = pretas; Z e X mudam a oitava. o som é gerado no aparelho; no iPhone pode ter um pequeno atraso. vire o aparelho de lado pra ter mais teclas.'));
   drawKb(); drawModelos(); drawPanel(); drawTake();
   const solta = aoLiberar(() => { drawPanel(); document.querySelectorAll('.tp-faixa').forEach((x) => x.remove()); });
