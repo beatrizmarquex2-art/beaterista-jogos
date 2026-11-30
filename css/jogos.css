@@ -2682,3 +2682,7 @@ body:has(.jg-pausa) .fl-btn,body:has(.jg-pausa) .fl-painel,body:has(.jg-pausa) .
 /* Escalas: nomes das notas coloridas com contorno escuro (letra branca em verde, laranja e azul-claro ficava fraca) */
 .vv-escala .vv-n,.vv-n{color:#fff;text-shadow:0 0 3px #000,0 1px 2px #000,1px 1px 0 #000,-1px -1px 0 #000}
 .vv-escala .vv-tecla span,.vv-escala .vv-tecla i{text-shadow:0 1px 0 rgb(255 255 255 / .6)}
+/* ranking: textos de apoio (valor sob o nome, subtítulo, "você:", legendas) mais claros no fundo escuro */
+.rk-lugar small,.rk-tit small,.rk-fora,.rk-vazio,.rk-eu{opacity:1!important;color:#fff0cf}
+.rk-lugar.eu .rk-nome{background:rgb(247 183 51/.35);color:#fff7e6}
+.rk-lista li small,.rk-lista li span{color:inherit}

@@ -1,5 +1,5 @@
 // Cartão do meu passe pra postar (opção B "palco à noite", escolha da Bea): imagem 1080×1350 (post) ou 1080×1920 (story) com a foto de perfil
-// (ou o Paul que a pessoa escolheu), o nome, instrumento · estilo · meta, até 5 favoritos e a marca do Robôterista Paul com o endereço.
+// (ou o Paul que a pessoa escolheu), o nome, instrumento · estilo · meta, até 5 favoritos e a marca Beaterista Play com o endereço jogos.beaterista.com.br.
 // Gera o PNG no próprio aparelho: nada sobe pra servidor, e a foto é a que a pessoa escolheu no Perfil.
 import { SITE, ESCOLA } from './postar.js';
 import { FORMATOS } from './estrelas-card.js';
@@ -59,8 +59,8 @@ export async function desenhar({ nome = '', foto = null, sobre = {}, favs = [], 
     y += r + (story ? 50 : 44);
   }
   const topoLogo = y;
-  // marca do Robôterista Paul + endereço
-  const logo = await load('assets/paul/colorido/paul-logo.webp'); const baseY = H - (story ? 120 : 80); const lh = Math.min(story ? 330 : 200, baseY - 60 - topoLogo - 6);
+  // marca Beaterista Play + endereço
+  const logo = await load('assets/logo-beaterista-play.webp'); const baseY = H - (story ? 120 : 80); const lh = Math.min(story ? 330 : 200, baseY - 60 - topoLogo - 6);
   if (logo) { const lw = (logo.width / logo.height) * lh; ctx.drawImage(logo, W / 2 - lw / 2, baseY - 60 - lh, lw, lh); }
   ctx.fillStyle = CREME; ctx.font = `800 40px ${HANKEN}`; ctx.fillText(SITE, W / 2, baseY - 10);
   ctx.fillStyle = 'rgba(255,247,230,.75)'; ctx.font = `700 28px ${HANKEN}`; ctx.fillText(ESCOLA, W / 2, baseY + 32);

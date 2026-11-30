@@ -210,7 +210,7 @@ const desenhaPills = () => { const p = PERF.perfil(); const v = (c) => (c.k === 
     bt.disabled = false;
   };
   const dividir = h('div', { class: 'in-share', role: 'group', 'aria-label': 'compartilhar meu passe' }, h('span', {}, 'compartilhar meu passe'),
-    ...[['compartilhar', false], ['salvar', true]].map(([t, baixar]) => h('button', { type: 'button', class: 'in-share-bt', 'data-acao': t, onclick: (e) => { const bt = e.currentTarget; import('../figurinhas/formato-sheet.js').then((M) => M.escolherFormato(t, (f) => compartilharPasse(f, bt, baixar))); } }, t)));
+    ...[['compartilhar', false], ['baixar', true]].map(([t, baixar]) => h('button', { type: 'button', class: 'in-share-bt', 'data-acao': t, onclick: (e) => compartilharPasse('story', e.currentTarget, baixar) }, t))); // sempre no formato story (9:16), sem perguntar
 
   const tres = h('div', { class: 'in-tres' },
     h('div', {}, h('b', {}, String(seq)), h('small', {}, seq === 1 ? 'dia seguido' : 'dias seguidos')),
