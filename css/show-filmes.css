@@ -1,0 +1,26 @@
+/* Show Beaterista · filmes (js/show-filmes.js). Prefixo sf- ; cores do palco: preto cinema, ouro, vinho. */
+.sf-bt { position: fixed; right: 12px; bottom: calc(92px + var(--safe-b, 0px)); z-index: 28; display: flex; align-items: center; gap: 6px; padding: 4px 12px 4px 4px; border: 0; border-radius: 999px; background: #17120f; color: #f6dfa4; font: 700 12px/1 system-ui, sans-serif; letter-spacing: .02em; box-shadow: 0 0 0 1.5px #d9a93a, 0 8px 18px -6px rgb(0 0 0 / .6); cursor: pointer; animation: sf-pulo 3.2s ease-in-out infinite; }
+.sf-bt[hidden] { display: none; }
+.sf-bt img { width: 40px; height: 44px; object-fit: contain; margin-top: -10px; }
+html.kb-open .sf-bt, body.rz-lock .sf-bt { display: none !important; }
+@keyframes sf-pulo { 0%, 86%, 100% { transform: translateY(0); } 92% { transform: translateY(-5px); } }
+.sf-fundo { position: fixed; inset: 0; z-index: 120; display: flex; align-items: center; justify-content: center; padding: 14px; background: rgb(8 5 4 / .78); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); animation: sf-fade .25s; }
+.sf-card { position: relative; width: 100%; max-width: 400px; max-height: 94dvh; overflow-y: auto; padding: 14px 16px calc(16px + var(--safe-b, 0px)); border-radius: 22px; text-align: center; color: #f6ecd8; background: radial-gradient(120% 70% at 50% 0, #4a1d1d 0, #1b1210 55%, #0e0a09 100%); box-shadow: 0 0 0 2px #d9a93a, 0 30px 60px -20px #000; animation: sf-sobe .35s cubic-bezier(.2, .8, .2, 1); }
+.sf-x { position: absolute; top: 8px; right: 8px; width: 32px; height: 32px; border: 0; border-radius: 50%; background: rgb(255 255 255 / .12); color: #f6ecd8; font-size: 15px; cursor: pointer; }
+.sf-paul { display: block; margin: 4px auto 0; width: auto; height: 190px; max-width: 80%; object-fit: contain; filter: drop-shadow(0 8px 10px rgb(0 0 0 / .5)); animation: sf-paul 3s ease-in-out infinite; }
+.sf-fala { margin: 4px 6px 8px; padding: 8px 12px; border-radius: 14px; background: #f6ecd8; color: #1b1210; text-align: left; font: 14px/1.3 system-ui, sans-serif; }
+.sf-fala small { display: block; font-size: 11px; opacity: .65; } .sf-fala b { font-weight: 700; }
+.sf-tit { margin: 6px 0 2px; display: flex; flex-direction: column; font: 800 30px/1 Georgia, 'Times New Roman', serif; letter-spacing: .01em; color: #f3d98f; text-transform: uppercase; }
+.sf-tit em { font: italic 800 22px/1.1 Georgia, serif; color: #ff5a4d; text-transform: none; }
+.sf-faltam { margin: 6px 0 10px; display: inline-block; padding: 4px 12px; border-radius: 999px; background: #b3262b; color: #fff; font: 800 13px/1.2 system-ui, sans-serif; }
+.sf-dias { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; text-align: left; }
+.sf-dia { padding: 9px 10px; border-radius: 12px; background: rgb(255 255 255 / .07); box-shadow: inset 0 0 0 1px rgb(217 169 58 / .5); }
+.sf-dia small { display: block; font: 700 10px/1 system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #d9a93a; }
+.sf-dia b { display: block; margin: 3px 0 6px; font: 800 15px/1.1 Georgia, serif; }
+.sf-turno { margin: 0 0 5px; font: 12px/1.25 system-ui, sans-serif; } .sf-turno span { display: block; font-weight: 700; } .sf-turno i { font-style: normal; color: #f3d98f; }
+.sf-lanc { margin: 10px 0 2px; font: 800 12px/1.2 system-ui, sans-serif; letter-spacing: .04em; color: #f3d98f; }
+.sf-loc { margin: 4px 0 12px; font: 12px/1.35 system-ui, sans-serif; opacity: .85; }
+.sf-ok { width: 100%; padding: 12px; border: 0; border-radius: 14px; background: #d9a93a; color: #1b1210; font: 800 15px/1 system-ui, sans-serif; box-shadow: 0 4px 0 #8a6516; cursor: pointer; }
+@keyframes sf-fade { from { opacity: 0; } } @keyframes sf-sobe { from { transform: translateY(24px) scale(.97); opacity: 0; } }
+@keyframes sf-paul { 0%, 100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-6px) rotate(1.5deg); } }
+@media (prefers-reduced-motion: reduce) { .sf-bt, .sf-paul, .sf-card, .sf-fundo { animation: none; } }

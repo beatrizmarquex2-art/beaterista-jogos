@@ -1,0 +1,96 @@
+// Show Beaterista · tema FILMES (7 e 8 de dezembro de 2026, Alice's Rock Pub, Araçatuba/SP).
+// Os 6 Pauls de fantasia se revezam POR HORA (hora do aparelho % 6) num aviso do show: popup 1x por hora + botão redondo no Início e na aba Jogos.
+// Script comum (sem módulo), igual ao sazonal-boot.js: serve ao app da Bea (index.html), à área dos alunos (aluno.html) e aos testes (module.exports).
+// Sai sozinho depois de 8/dez (ATE). Pra desligar antes: ?show=off. Artes: assets/show-filmes/<id>.webp (fundo transparente).
+(function (raiz) {
+  var ATE = new Date(2026, 11, 9, 0, 0, 0); // 9/dez 00:00 (local): depois do show
+  var LOCAL = "Alice's Rock Pub · Av. Mário Covas, 3.975 (ao lado da Oeste Baterias) · Araçatuba/SP";
+  var DIAS = [
+    { dia: new Date(2026, 11, 7), nome: 'segunda-feira', num: '07', turnos: [['Bateria Kids', '19:30']] },
+    { dia: new Date(2026, 11, 8), nome: 'terça-feira', num: '08', turnos: [['Cordas e teclas', '19h às 20h'], ['Adolescentes · jovens · adultos', '20h às 21h30']] },
+  ];
+  // ordem = hora % 6. `fala` é o Paul convidando, no jeito do personagem.
+  var PAULS = [
+    { id: 'jedi', nome: 'Paul Jedi', fala: 'que a força do ritmo esteja com você! vai ter show de filmes e você tem que estar lá' },
+    { id: 'bruxo', nome: 'Paul Bruxo', fala: 'abracadabra! mágica boa: show de filmes dia 7 e 8, a escola toda no palco' },
+    { id: 'xerife', nome: 'Paul Xerife', fala: 'tem um amigo em você! chama a família: show Beaterista de filmes tá chegando' },
+    { id: 'chapeleiro', nome: 'Paul Chapeleiro', fala: 'é hora do chá… e do show! vem ver a festa maluca de filmes da Beaterista' },
+    { id: 'morcego', nome: 'Paul Morcego', fala: 'a noite chama: show Beaterista dia 7 e 8. eu já estou lá, e você?' },
+    { id: 'aventureiro', nome: 'Paul Aventureiro', fala: 'a maior aventura da semana: show de filmes da Beaterista. bora chegar cedo!' },
+  ];
+  /** Qual Paul fala numa data: um por hora, volta ao 1º depois do 6º (24 é múltiplo de 6, então a roda não quebra à meia-noite). */
+  function paulDe(d) { return PAULS[d.getHours() % PAULS.length]; }
+  /** Ainda vale mostrar? (até o fim do dia 8/dez) */
+  function ativo(d) { return d.getTime() < ATE.getTime(); }
+  function meiaNoite(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  /** Quanto falta pro 1º dia do show, em palavras curtas. */
+  function faltam(d) {
+    var n = Math.round((DIAS[0].dia.getTime() - meiaNoite(d).getTime()) / 86400000);
+    if (n > 1) return 'faltam ' + n + ' dias';
+    if (n === 1) return 'é amanhã!';
+    if (n === 0) return 'é hoje!';
+    return n === -1 ? 'rola hoje também!' : 'últimas horas!';
+  }
+  /** Chave da hora (o popup abre de novo a cada hora, quando o Paul muda). */
+  function chaveHora(d) { return d.getFullYear() * 1000000 + (d.getMonth() + 1) * 10000 + d.getDate() * 100 + d.getHours(); }
+  var api = { PAULS: PAULS, DIAS: DIAS, LOCAL: LOCAL, ATE: ATE, paulDe: paulDe, ativo: ativo, faltam: faltam, chaveHora: chaveHora };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  if (!raiz || !raiz.document) return;
+  raiz.BtShowFilmes = api;
+
+  var doc = raiz.document, KEY = 'bt-show-filmes-visto';
+  function el(tag, cls, txt) { var e = doc.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function ls(f) { try { return f(raiz.localStorage); } catch (e) { return null; } }
+  var q = /[?&]show=(\w+)/.exec(raiz.location.search || ''); if (q && q[1] === 'off') return;
+  if (!ativo(new Date())) return;
+  var rota = /^#?\/?(inicio|jogos|home)?\/?$/; // só nas telas de entrada (nunca por cima de jogo ou instrumento)
+  var botao = null, aberto = null;
+
+  function fechar() {
+    if (!aberto) return;
+    ls(function (s) { s.setItem(KEY, String(chaveHora(new Date()))); });
+    aberto.remove(); aberto = null; atualizaBotao();
+  }
+  function abrir() {
+    if (aberto) return;
+    var d = new Date(), p = paulDe(d);
+    var fundo = el('div', 'sf-fundo'); fundo.setAttribute('role', 'dialog'); fundo.setAttribute('aria-modal', 'true'); fundo.setAttribute('aria-label', 'Show Beaterista, tema filmes');
+    var card = el('div', 'sf-card');
+    var x = el('button', 'sf-x', '✕'); x.type = 'button'; x.setAttribute('aria-label', 'fechar'); x.onclick = fechar;
+    var img = el('img', 'sf-paul'); img.src = 'assets/show-filmes/' + p.id + '.webp'; img.alt = p.nome; img.width = 220; img.height = 240;
+    var fala = el('p', 'sf-fala'); fala.append(el('small', '', p.nome + ' diz:'), el('b', '', p.fala));
+    var tit = el('h2', 'sf-tit'); tit.append(el('span', '', 'Show Beaterista'), el('em', '', 'tema: filmes'));
+    var cont = el('p', 'sf-faltam', '🎬 ' + faltam(d));
+    var dias = el('div', 'sf-dias');
+    DIAS.forEach(function (dd) {
+      var c = el('div', 'sf-dia'); c.append(el('small', '', dd.nome), el('b', '', dd.num + ' de dezembro'));
+      dd.turnos.forEach(function (t) { var l = el('p', 'sf-turno'); l.append(el('span', '', t[0]), el('i', '', t[1])); c.append(l); });
+      dias.append(c);
+    });
+    var lanc = el('p', 'sf-lanc', '★ lançamento oficial do Beaterista Play');
+    var loc = el('p', 'sf-loc', '📍 ' + LOCAL);
+    var ok = el('button', 'sf-ok', 'bora! já anotei'); ok.type = 'button'; ok.onclick = fechar;
+    card.append(x, img, fala, tit, cont, dias, lanc, loc, ok); fundo.append(card);
+    fundo.addEventListener('click', function (e) { if (e.target === fundo) fechar(); });
+    doc.body.append(fundo); aberto = fundo; atualizaBotao(); ok.focus({ preventScroll: true });
+  }
+  function atualizaBotao() {
+    var d = new Date(), p = paulDe(d), vis = rota.test(raiz.location.hash || '') && !aberto && ativo(d);
+    if (!vis) { if (botao) botao.hidden = true; return; }
+    if (!botao) {
+      botao = el('button', 'sf-bt'); botao.type = 'button'; botao.onclick = abrir;
+      botao.append(el('img'), el('span', '', 'show 7 e 8/dez'));
+      doc.body.append(botao);
+    }
+    var im = botao.firstChild; if (im.getAttribute('data-id') !== p.id) { im.src = 'assets/show-filmes/' + p.id + '.webp'; im.alt = ''; im.setAttribute('data-id', p.id); }
+    botao.setAttribute('aria-label', 'Show Beaterista de filmes: ' + p.nome + ' convida'); botao.hidden = false;
+  }
+  raiz.addEventListener('hashchange', atualizaBotao);
+  raiz.setInterval(function () { if (!ativo(new Date())) { fechar(); if (botao) botao.remove(); botao = null; return; } atualizaBotao(); }, 60000); // troca o Paul na virada da hora
+  function inicia() {
+    atualizaBotao();
+    var visto = ls(function (s) { return s.getItem(KEY); });
+    if (String(chaveHora(new Date())) !== visto) raiz.setTimeout(function () { if (!aberto && rota.test(raiz.location.hash || '')) abrir(); else if (!aberto) atualizaBotao(); }, 1500);
+  }
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', inicia); else inicia();
+})(typeof window !== 'undefined' ? window : null);
