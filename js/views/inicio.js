@@ -17,6 +17,8 @@ import * as FO from '../foto-opcoes.js';
 import { cartaoPasse } from '../promo-passe.js';
 import { presenteCard } from '../presente-paul.js';
 import { abrirMetas } from '../metas-ui.js';
+import * as IDM from './identidade-musical.js';
+import { rotulo as rotuloEstilo } from '../estilos-musicais.js';
 import { resumo as resumoMetas } from '../metas.js';
 
 const DIAS_KEY = 'bt-inicio-dias'; const LUGAR_KEY = 'bt-inicio-lugar';
@@ -180,7 +182,11 @@ export function mount(host, { nome = '' } = {}) {
     if (atual) caixa.append(h('button', { type: 'button', class: 'btn small ghost', onclick: () => pega('') }, 'tirar'));
     return caixa;
   });
-  const desenhaPills = () => { const p = PERF.perfil(); const v = (c) => (c.k === 'm' ? resumoMetas(PERF.metas().map((x) => x.g)) : p[c.k]); pills.replaceChildren(...PERF.CAMPOS.map((c) => h('button', { type: 'button', class: `in-pill${v(c) ? ' tem' : ''}`, 'aria-label': v(c) ? `${c.k === 'm' ? 'metas' : c.nome}: ${v(c)}. tocar pra trocar` : `escolher ${c.k === 'm' ? 'minhas metas' : c.nome}`, onclick: () => (c.k === 'm' ? abrirMetas(desenhaPills) : escolherCampo(c)) }, v(c) ? `${c.k === 'm' ? 'metas' : c.nome}: ${v(c)}` : `+ ${c.k === 'm' ? 'metas' : c.nome}`))); };
+    // estilos musicais: escolhidos AQUI no Início (até 3, 27 estilos oficiais); o Perfil só mostra o resultado
+  const resumoEstilos = (l) => { const t = (l || []).map(rotuloEstilo); return t.length ? (t.length > 1 ? `${t[0]} +${t.length - 1}` : t[0]) : ''; };
+  const abrirEstilos = () => sheet('Estilos musicais', () => { const sec = IDM.secao(); const el = sec.el; el.cleanup = sec.cleanup; return el; }, { onClose: () => desenhaPills() });
+  window.addEventListener('bt-estilos', () => { try { desenhaPills(); } catch { /* tela já saiu */ } });
+const desenhaPills = () => { const p = PERF.perfil(); const v = (c) => (c.k === 'm' ? resumoMetas(PERF.metas().map((x) => x.g)) : c.k === 'e' ? resumoEstilos(PERF.estilos()) : p[c.k]); pills.replaceChildren(...PERF.CAMPOS.map((c) => h('button', { type: 'button', class: `in-pill${v(c) ? ' tem' : ''}`, 'aria-label': v(c) ? `${c.k === 'm' ? 'metas' : c.nome}: ${v(c)}. tocar pra trocar` : `escolher ${c.k === 'm' ? 'minhas metas' : c.nome}`, onclick: () => (c.k === 'm' ? abrirMetas(desenhaPills) : c.k === 'e' ? abrirEstilos() : escolherCampo(c)) }, v(c) ? `${c.k === 'm' ? 'metas' : c.nome}: ${v(c)}` : `+ ${c.k === 'm' ? 'metas' : c.nome}`))); };
   desenhaPills();
   const passe = h('section', { class: 'in-passe', 'aria-label': 'passe do aluno' },
     h('i', { class: 'in-furo', 'aria-hidden': 'true' }),

@@ -16,6 +16,8 @@ import { validarTexto } from '../palavras-bloqueadas.js';
 import { artesAgora } from '../foto-opcoes.js';
 import { cartaoMeuPasse } from '../meu-passe.js';
 import * as IDM from './identidade-musical.js';
+import * as PASSE from './passe-status.js';
+import * as ACESSO from '../acesso.js';
 import * as PERF from '../inicio-perfil.js';
 
 const NOME_ALUNO = 'beaterista-aluno-nome', CFG = 'beaterista-perfil-cfg', FOTO = 'perfil-foto';
@@ -70,7 +72,7 @@ export function mount(host) {
   const cod = codigoDoAluno();
   const codBox = h('div', { class: 'pf-codigo', role: 'group', 'aria-label': 'Seu código de acesso' }, h('small', {}, cod ? (cod.ok ? 'seu código' : 'seu código (aguardando a professora)') : 'seu código'),
     cod ? h('b', { class: 'pf-codnum', 'aria-label': 'código escondido por segurança' }, CODE.mascarar(cod.c)) : h('a', { class: 'pf-codnone', href: '#/lojinha' }, 'ainda sem código · toque pra pegar na lojinha'),
-    cod ? h('button', { type: 'button', class: 'btn small ghost pf-codguardar', onclick: () => import('../salvar-codigo.js').then((M) => M.guardarAgora(nomeAtual ? nomeAtual() : '')) }, 'guardar meu código') : null);
+    cod ? h('button', { type: 'button', class: 'pf-btn-art pf-codguardar', 'aria-label': 'guardar meu código', onclick: () => import('../salvar-codigo.js').then((M) => M.guardarAgora(nomeAtual ? nomeAtual() : '')) }, h('img', { class: 'pf-btn-img', src: 'assets/perfil/guardar-codigo.webp', alt: '', width: 200, height: 41, draggable: 'false' }), h('span', { class: 'pf-so-leitor' }, 'guardar meu código')) : null);
   // Onde fica a foto: "só nesse aparelho" (padrão) ou "em todos os meus aparelhos" (só pra quem tem código; a foto sobe em miniatura, ver foto-perfil-nuvem.js).
   const priv = h('p', { class: 'muted pf-priv' });
   const todos = (() => {
@@ -89,18 +91,18 @@ export function mount(host) {
     h('div', { class: 'pf-paules-lista' }, ...artesAgora().map(([id, nomeArte, src]) => h('button', { type: 'button', class: 'pf-paul-op', 'aria-label': nomeArte, onclick: async () => { try { const blob = await (await fetch(src)).blob(); await escolher(new File([blob], `${id}.webp`, { type: 'image/webp' }), { value: '' }); } catch { toast('não consegui abrir essa foto agora'); } } }, h('img', { src, alt: '', width: 52, height: 52, loading: 'lazy' })))));
   const topo = h('section', { class: 'card pad pf-top' }, h('div', { class: 'pf-left' }, avatarWrap, codBox, paules),
     h('div', { class: 'pf-info' }, h('label', { class: 'muted', for: 'pf-nome' }, 'nome na figurinha'), nome,
-      h('div', { class: 'pf-btns' }, h('button', { type: 'button', class: 'btn small', onclick: () => fotoInput.click() }, 'escolher foto'), h('button', { type: 'button', class: 'btn small', onclick: () => selfie.click() }, 'tirar selfie'), h('button', { type: 'button', class: 'btn small ghost', onclick: remover }, 'tirar foto')),
+      h('div', { class: 'pf-btns' }, h('button', { type: 'button', class: 'pf-btn-art', 'aria-label': 'escolher foto', onclick: () => fotoInput.click() }, h('img', { class: 'pf-btn-img', src: 'assets/perfil/escolher-foto.webp', alt: '', width: 182, height: 40, draggable: 'false' }), h('span', { class: 'pf-so-leitor' }, 'escolher foto')), h('button', { type: 'button', class: 'pf-btn-art', 'aria-label': 'tirar selfie', onclick: () => selfie.click() }, h('img', { class: 'pf-btn-img', src: 'assets/perfil/tirar-selfie.webp', alt: '', width: 182, height: 40, draggable: 'false' }), h('span', { class: 'pf-so-leitor' }, 'tirar selfie')), h('button', { type: 'button', class: 'pf-btn-art', 'aria-label': 'tirar foto', onclick: remover }, h('img', { class: 'pf-btn-img', src: 'assets/perfil/tirar-foto.webp', alt: '', width: 182, height: 40, draggable: 'false' }), h('span', { class: 'pf-so-leitor' }, 'tirar foto'))),
       priv, salaOpt), fotoInput, selfie, todos);
   nome.id = 'pf-nome';
   // "minha identidade musical": os estilos favoritos aparecem no cartão do perfil e a seção abaixo deixa escolher/alterar
   const resumoBox = h('div', { class: 'pf-estilos' }); const pintaResumo = () => { const r = IDM.resumoEl(PERF.estilos()); resumoBox.replaceChildren(...(r ? [r] : [])); };
   pintaResumo(); window.addEventListener('bt-estilos', pintaResumo); topo.querySelector('.pf-info').append(resumoBox);
-  const identidade = IDM.atalho(); // a escolha dos estilos abre numa janela quando toca no botão
+  const identidade = PASSE.secao(); // no lugar do bloco "minha identidade musical" entra o "meu passe" (ativo ou não); os estilos agora se escolhem no Início
 
   /* ---- a minha figurinha ---- */
   const mc = Minhas.colecao({ titulo: 'minha coleção' });
   cri = criador({ cfg, salvar: salvarCfg, nome: nomeAtual, aoGuardar: async (e) => { try { await Minhas.guardar(e); toast('guardada na sua coleção!'); mc.refresh(); return true; } catch (err) { toast(err.message === 'cheia' ? 'a coleção está cheia (40). apague alguma.' : err.message === 'repetida' ? 'essa figurinha já está na sua coleção. mude a foto, o modelo ou o nome pra criar outra.' : err.message === 'limite2' ? 'só dá pra ter 2 figurinhas da mesma foto no mesmo modelo de card. troque a foto ou o modelo.' : 'não consegui guardar agora.'); return err.message === 'repetida' || err.message === 'limite2'; } } }); const area = cri.el;
-  body.append(topo, ...[cartaoMeuPasse()].filter(Boolean), identidade.el, area, mc.el);
+  body.append(topo, identidade.el, ...[ACESSO.liberado() ? null : cartaoMeuPasse()].filter(Boolean), area, mc.el); // passe ativo: só o cartão novo; inativo: ele + a oferta de renovação (ex-aluno)
   (async () => { try { const b = await D.metaLer(FOTO); if (b && alive) { fotoBlob = b; fotoImg = await blobImg(b); } } catch { /* ok */ } if (!alive) return; desenhaAvatar(); cri.setFoto(fotoImg, { resetar: false }); })();
   // títulos que ganhou terminando trilhas da Fuga do Estúdio (aparece quando tem algum)
   (async () => { try { const B = await import('../jogos/base.js'); const lista = (B.getGame('fuga').titulos || []); if (!lista.length || !alive) return;

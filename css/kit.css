@@ -51,3 +51,16 @@
 @keyframes kit-passa{0%{opacity:0;transform:translateX(-80%) rotate(-6deg)}30%{opacity:1;transform:translateX(0) rotate(0)}70%{opacity:1;transform:translateX(0)}100%{opacity:0;transform:translateX(80%) rotate(6deg)}}
 @keyframes kit-confete{0%{opacity:0;transform:scale(.5)}25%{opacity:1}100%{opacity:0;transform:scale(1.15) translateY(18px)}}
 @media (prefers-reduced-motion:reduce){.kit *,.kit-fx,.kit-fx *{animation:none!important;transition:none!important}}
+
+/* ===== Cartões de fim de jogo (artes da Bea): vitória, novo recorde, não foi dessa vez e derrota ===== */
+.kit-fim.kit-com-cartao{gap:10px;align-content:center;justify-items:center}
+.kit-cartao{position:relative;width:min(86%,330px);aspect-ratio:560/700;filter:drop-shadow(0 10px 14px rgb(0 0 0/.55))}
+.kit-cartao-img{display:block;width:100%;height:100%;object-fit:contain;animation:kit-pop .55s cubic-bezier(.3,1.5,.5,1) both}
+/* o botão principal fica em cima do botão desenhado: invisível, só o foco aparece */
+.kit-btn.kit-cartao-btn{position:absolute;min-height:46px;padding:0;border:0;border-radius:16px;background:transparent;box-shadow:none;color:transparent;font-size:0;overflow:hidden;transition:none}
+.kit-btn.kit-cartao-btn:hover{filter:none;transform:none;background:rgb(255 255 255/.08)}.kit-btn.kit-cartao-btn:active{transform:none;background:rgb(0 0 0/.12);box-shadow:none}
+.kit-fim .kit-cartao-btn:focus-visible{outline:3px solid rgb(255 255 255/.85);outline-offset:-3px}
+.kit-so-leitor{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.kit-com-cartao>.kit-fim-mascote,.kit-com-cartao>.kit-estrelas:not(.kit-estrelas-mini){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);opacity:0;pointer-events:none}
+.kit-estrelas.kit-estrelas-mini span{width:clamp(30px,9vw,40px)}
+.kit-cartao-sub{max-width:330px;font-size:14px}.kit-cartao-outras{margin:0}

@@ -3,7 +3,7 @@
 import * as D from './figurinhas/dono.js';
 const FOTO = 'perfil-foto';
 /** [id, texto do aria-label, arquivo] das artes prontas, na ordem de exibição. */
-export const ARTES = [...[1, 2, 3, 4, 5, 6].map((n) => [`paul-${n}`, `Paul ${n}`, `assets/paul/perfil/paul-${n}.webp`]), ...[1, 2, 3].map((n) => [`billie-${n}`, `Billie ${n}`, `assets/paul/perfil/billie-${n}.webp`])];
+export const ARTES = [...[1, 2, 3, 4, 5, 6].map((n) => [`paul-${n}`, `Paul ${n}`, `assets/paul/perfil/paul-${n}.webp`]), ...[1, 2, 3].map((n) => [`billie-${n}`, `Billie ${n}`, `assets/paul/perfil/billie-${n}.webp`]), ['paul-skate', 'Paul de skate', 'assets/paul/perfil/paul-skate.webp']];
 /** Paul da época (Natal, Páscoa, Dia das Mães…): vem primeiro na lista durante o período. Fora dele não existe. */
 export const epoca = () => { try { const e = window.BtSazonal && window.BtSazonal.estacaoDe(new Date()); return e ? { id: e.id, rotulo: e.rotulo, oi: e.oi, rosto: `assets/sazonal/rosto-${e.id}.webp`, corpo: `assets/sazonal/paul-${e.id}.webp` } : null; } catch { return null; } };
 /** Artes pra escolher agora: a da época (se houver) + as de sempre. */

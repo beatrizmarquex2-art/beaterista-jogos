@@ -121,20 +121,31 @@ export function contagem(raiz, { passos = 3, intervaloMs = 750, final = true } =
   });
   return { promessa: p, cancela() { parou = true; timers.forEach(clearTimeout); el.remove(); } };
 }
-/** Tela de vitória (fim de fase): vitória + confete + estrelas ganhas + mascote. `acoes` = [[texto, fn, 'primario'?]]. */
+/** Cartões de fim de jogo (artes da Bea, 30/nov/2026): a arte traz título, mascote, estrelas e botão desenhados. O texto e as ações de verdade continuam no HTML:
+ *  o botão principal fica por cima do botão desenhado (transparente, só o foco aparece) e as outras ações viram botões embaixo do cartão. `bx`/`by`/`bw`/`bh` = onde está o botão desenhado (% do cartão). */
+const CARTAO = { vitoria: { bx: 17, by: 78, bw: 63, bh: 11 }, recorde: { bx: 25, by: 85, bw: 47, bh: 12 }, 'nao-foi': { bx: 14, by: 80, bw: 71, bh: 12 }, derrota: { bx: 18, by: 77, bw: 63, bh: 13 } };
+function cartaoFim(el, arte, { estrelas = 0, acoes = [], sub = '', titulo = '' }) {
+  const m = CARTAO[arte] || CARTAO.vitoria; const nome = arte === 'vitoria' ? `fim-vitoria-${Math.min(3, Math.max(1, estrelas))}` : `fim-${arte}`;
+  const [prim, ...outras] = acoes; const mk = ([t, fn, pri], extra = '') => h('button', { type: 'button', class: `kit-btn${pri ? ' pri' : ''}${extra}`, onclick: () => { som('clique', { forca: true }); fn(); } }, t);
+  const btn = prim ? mk([prim[0], prim[1], true], ' kit-cartao-btn') : null; if (btn) btn.setAttribute('style', `left:${m.bx}%;top:${m.by}%;width:${m.bw}%;height:${m.bh}%`);
+  el.classList.add('kit-com-cartao');
+  const card = h('div', { class: 'kit-cartao', role: 'img', 'aria-label': titulo }, h('img', { class: 'kit-cartao-img', src: src(nome), alt: '', width: 560, height: 700, decoding: 'async', draggable: 'false' }), btn);
+  return { card, extras: [sub ? h('p', { class: 'kit-fim-sub kit-cartao-sub' }, sub) : null, outras.length ? h('div', { class: 'kit-acoes kit-cartao-outras' }, ...outras.map((a) => mk(a))) : null] };
+}
+/** Tela de vitória: o cartão "VITÓRIA!" (1 a 3 estrelas acesas) ou, se bateu o recorde, "NOVO RECORDE!". */
 export function vitoria(raiz, { estrelas = 0, titulo = 'vitória!', sub = '', mascote = 'paul-bateria-vitoria', acoes = [], novoRecorde = false } = {}) {
   const el = camada(raiz, 'kit-fim kit-vitoria'); el.removeAttribute('aria-hidden'); el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', titulo);
-  el.append(peca('confete', 'kit-confete', ''), peca('vitoria', 'kit-fim-img', titulo), h('p', { class: 'kit-fim-sub' }, sub),
-    h('div', { class: 'kit-estrelas', role: 'img', 'aria-label': `${estrelas} de 3 estrelas` }, ...[0, 1, 2].map((k) => h('span', { class: k < estrelas ? 'on' : '', style: `--k:${k}` }, peca('estrela', '', '')))),
-    peca(mascote, 'kit-fim-mascote', ''), novoRecorde ? peca('recorde', 'kit-fim-recorde', 'novo recorde!') : null,
-    h('div', { class: 'kit-acoes' }, ...acoes.map(([t, fn, pri]) => h('button', { type: 'button', class: `kit-btn${pri ? ' pri' : ''}`, onclick: () => { som('clique', { forca: true }); fn(); } }, t))));
+  const { card, extras } = cartaoFim(el, novoRecorde ? 'recorde' : 'vitoria', { estrelas, acoes, sub, titulo });
+  el.append(peca('confete', 'kit-confete', ''), card, h('b', { class: 'kit-so-leitor' }, titulo),
+    h('div', { class: `kit-estrelas${novoRecorde ? ' kit-estrelas-mini' : ''}`, role: 'img', 'aria-label': `${estrelas} de 3 estrelas` }, ...[0, 1, 2].map((k) => h('span', { class: k < estrelas ? 'on' : '', style: `--k:${k}` }, peca('estrela', '', '')))),
+    peca(mascote, 'kit-fim-mascote', ''), novoRecorde ? h('span', { class: 'kit-fim-recorde kit-so-leitor' }, 'novo recorde!') : null, ...extras);
   som('vitoria', { forca: true }); avisa(raiz, titulo); const b = el.querySelector('button'); if (b) b.focus(); return el;
 }
-/** Tela de derrota: só incentivo (sem punir). */
-export function derrota(raiz, { titulo = 'quase lá!', sub = 'tenta de novo, você consegue.', mascote = 'paul-incentivo', acoes = [] } = {}) {
+/** Tela de derrota: só incentivo (sem punir) com o cartão "NÃO FOI DESSA VEZ" (`arte: 'derrota'` usa o cartão "DERROTA, mas você pode melhorar"). */
+export function derrota(raiz, { titulo = 'quase lá!', sub = 'tenta de novo, você consegue.', mascote = 'paul-incentivo', acoes = [], arte = 'nao-foi' } = {}) {
   const el = camada(raiz, 'kit-fim kit-derrota'); el.removeAttribute('aria-hidden'); el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', titulo);
-  el.append(peca(mascote, 'kit-fim-mascote grande', ''), h('b', { class: 'kit-fim-tit' }, titulo), h('p', { class: 'kit-fim-sub' }, sub),
-    h('div', { class: 'kit-acoes' }, ...acoes.map(([t, fn, pri]) => h('button', { type: 'button', class: `kit-btn${pri ? ' pri' : ''}`, onclick: () => { som('clique', { forca: true }); fn(); } }, t))));
+  const { card, extras } = cartaoFim(el, arte, { acoes, sub, titulo });
+  el.append(card, peca(mascote, 'kit-fim-mascote grande', ''), h('b', { class: 'kit-fim-tit kit-so-leitor' }, titulo), ...extras);
   som('fim_tempo', { forca: true }); avisa(raiz, titulo); const b = el.querySelector('button'); if (b) b.focus(); return el;
 }
 /** Tira todas as camadas de efeito e os avisos (ao sair, reiniciar ou pausar). */

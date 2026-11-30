@@ -8,7 +8,7 @@ const KEY = 'beaterista-aluno-codigo';
 const OK_KEY = 'beaterista-aluno-codigo-ok'; // última vez que o código foi confirmado (vale offline)
 const OFFLINE_DAYS = 365; // passe pago
 const TURMA_OFFLINE_DAYS = 1; // matrícula gratuita: revalidar em até 24h
-const TIPO_KEY = 'beaterista-aluno-tipo';
+const TIPO_KEY = 'beaterista-aluno-tipo'; const INFO_KEY = 'beaterista-aluno-passe-info'; // só tipo e datas do acesso (pro cartão "meu passe"); nada secreto
 
 export const norm = (s) => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12);
 /** O código escondido pra mostrar na tela (pedido da Bea, 15/nov/2026: o código não fica inteiro à vista, nem num print): só o 1º e o último caractere. Desde 19/nov/2026 o topo tem um olhinho que mostra o código inteiro por 8 segundos (escolha da Bea). */
@@ -39,7 +39,7 @@ export async function verificar(code) {
   motivo = ''; const c = norm(code); if (c.length < 4) return false;
   const r = await fetch(`${base}/rpc/aluno_acesso`, { method: 'POST', headers: anon, body: JSON.stringify({ p_code: c, p_aparelho: aparelhoProf() ? null : aparelhoId(), p_ua: String(navigator.userAgent || '').slice(0, 160) }) });
   let j = null; if (r.ok) { try { j = await r.json(); } catch { j = null; } }
-  if (j && typeof j === 'object' && typeof j.ok === 'boolean') { ultimaResposta = j; if (j.ok) { guardarEscopo(j.jogos); try { if (j.tipo) localStorage.setItem(TIPO_KEY, j.tipo); } catch { /* ok */ } if (j.tipo === 'prof') { try { localStorage.setItem(PROF_KEY, '1'); } catch { /* ok */ } } return true; } motivo = j.motivo || 'codigo'; return false; }
+  if (j && typeof j === 'object' && typeof j.ok === 'boolean') { ultimaResposta = j; if (j.ok) { guardarEscopo(j.jogos); try { if (j.tipo) localStorage.setItem(TIPO_KEY, j.tipo); } catch { /* ok */ } try { localStorage.setItem(INFO_KEY, JSON.stringify({ tipo: j.tipo || '', expira_em: j.expira_em || null, matricula: j.matricula || null, passe_pago_ate: j.passe_pago_ate || null })); } catch { /* ok */ } if (j.tipo === 'prof') { try { localStorage.setItem(PROF_KEY, '1'); } catch { /* ok */ } } return true; } motivo = j.motivo || 'codigo'; return false; }
   if (r.ok || r.status === 404) { // servidor sem a função nova (ou resposta que não entendi): confere do jeito antigo
     const r2 = await fetch(`${base}/rpc/aluno_codigo_ok`, { method: 'POST', headers: anon, body: JSON.stringify({ p_code: c }) });
     if (!r2.ok) throw new Error(String(r2.status)); const ok = (await r2.json()) === true; if (!ok) motivo = 'codigo'; return ok;
@@ -239,3 +239,6 @@ export function entender(texto, jaExistem = new Set(), nomes = new Map()) {
   }
   return { rows: out, bad };
 }
+
+/** Tipo e datas do acesso que o servidor confirmou da última vez neste aparelho ({ tipo, expira_em, matricula, passe_pago_ate }) ou null. */
+export const infoAcesso = () => { try { const o = JSON.parse(localStorage.getItem(INFO_KEY) || 'null'); return o && typeof o === 'object' ? o : null; } catch { return null; } };
