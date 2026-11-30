@@ -112,3 +112,5 @@ html[data-alb] .fig-giro::after { content: ""; position: absolute; inset: -20% a
 @keyframes albPulso { 0%, 100% { box-shadow: 0 0 14px rgb(var(--d-a-rgb, 95 212 255) / .55), 0 0 30px rgb(var(--d-b-rgb, 95 212 255) / .25); transform: scale(1); } 50% { box-shadow: 0 0 26px rgb(var(--d-a-rgb, 95 212 255) / .95), 0 0 56px rgb(var(--d-b-rgb, 95 212 255) / .55); transform: scale(1.025); } }
 html[data-alb="prata"] .fig-giro { --d-a-rgb: 95 212 255; --d-b-rgb: 95 212 255; }
 @media (prefers-reduced-motion: reduce) { html[data-alb] .fig-giro, html[data-alb] .fig-giro::after, html[data-alb="holo"] .btn { animation: none !important; } }
+/* Aviso (toast) nos temas escuros do Álbum: o texto (--ink) fica claro, então o fundo também precisa ser escuro (antes ficava creme com letra branca, ilegível). */
+html:is([data-alb="neon"], [data-alb="holo"], [data-alb="ouro"], [data-alb="gelo"]) .toast { background: rgb(var(--d-card1-rgb)); color: var(--d-fg); border-left-color: var(--d-a); box-shadow: 0 0 0 1px rgb(var(--d-a-rgb) / .55), 0 0 18px rgb(var(--d-a-rgb) / .35), 0 18px 30px -12px rgb(0 0 0 / .8); }

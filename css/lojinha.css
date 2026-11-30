@@ -441,3 +441,7 @@ body:has(#view.lj-escura) { background: #070b19; }
 .ljv-part-giro { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 6px 10px 6px 6px; font: 800 13.5px/1 var(--body, system-ui); color: #f2c230; text-decoration: none; min-height: 40px; } .ljv-part-giro img { width: 26px; height: auto; }
 .ljv-part-op:focus-visible, .ljv-part-giro:focus-visible { outline: 3px solid #f2c230; outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .ljv-part-op { transition: none; } }
+/* mais legível no fundo azul escuro (pedido da Bea): textos de apoio mais claros e o rótulo das faixas em branco */
+.ljv.ljv-azul { --mut: #e3e9ff; }
+.ljv-faixa-t small { color: rgb(255 255 255 / .96); opacity: 1; font-size: 11px; }
+.ljv-gratis small { font-size: 11.5px; }
