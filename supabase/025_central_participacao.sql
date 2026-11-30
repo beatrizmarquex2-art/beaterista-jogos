@@ -1,7 +1,7 @@
 -- CENTRAL DE PARTICIPAÇÃO do Beaterista Play (nov/2026): pesquisa de satisfação (a cada 30 dias), depoimentos (texto, áudio, vídeo), pedidos de atualização
 -- com votos e status, "quem você quer ver no Play?" (bandas e artistas) e o GIRO ESPECIAL (Paul & Billie), a recompensa surpresa.
 --
--- >>> NÃO FOI APLICADA EM PRODUÇÃO. Só roda depois que a Bea aprovar (o banco "beaterista-app" é protegido). <<<
+-- >>> Aplicada no Supabase "beaterista-app" em 30/nov/2026, com a aprovação da Bea (o banco é protegido). Seguro rodar de novo. <<<
 --
 -- Regras de segurança (mesmo desenho das migrações 011/018/023):
 --  * TODAS as tabelas são fechadas (RLS ligado, nada liberado pra anon/authenticated). O site só chama funções cp_* (security definer).
@@ -29,6 +29,8 @@ create or replace function public.cp_norm(t text) returns text language sql immu
     regexp_replace(translate(lower(btrim(coalesce(t, ''))), 'áàâãäéèêëíìîïóòôõöúùûüçñ', 'aaaaaeeeeiiiiooooouuuucn'), '[^a-z0-9 ]', '', 'g'),
     '^(the|a|o|as|os|banda|grupo|conjunto) +', ''), ' +', '', 'g');
 $$;
+
+alter function public.cp_norm(text) set search_path = public;
 
 -- ---------- pesquisa de satisfação ----------
 create table if not exists public.cp_pesquisas (
@@ -530,5 +532,13 @@ revoke all on function public.cp_norm(text), public.cp_pesquisa_estado(text), pu
 grant execute on function public.cp_pesquisa_estado(text), public.cp_pesquisa_enviar(text, int, text, text, text, int, text, text, text), public.cp_giros_pendentes(text), public.cp_giro_abrir(text, bigint), public.cp_giros_abertos(text),
   public.cp_dep_reservar(text, text, text, bigint), public.cp_dep_enviar(text, text, text, jsonb, text, bigint, boolean, text, text), public.cp_dep_autorizar(text, bigint, boolean), public.cp_dep_meus(text), public.cp_dep_excluir(text, bigint), public.cp_dep_publicos(),
   public.cp_pedido_enviar(text, text, text, text), public.cp_pedidos_lista(text), public.cp_pedido_votar(text, bigint, boolean), public.cp_artista_pedir(text, text, text, text, text), public.cp_artistas_lista(text) to anon, authenticated;
+grant execute on function public.cp_admin_resumo(timestamptz, timestamptz, text, text), public.cp_admin_pesquisas(timestamptz, timestamptz, text, text), public.cp_admin_depoimentos(), public.cp_admin_dep_verificar_responsavel(bigint, boolean), public.cp_admin_dep_publicar(bigint, boolean, text),
+  public.cp_admin_dep_arquivo_apagado(bigint), public.cp_admin_pedidos(), public.cp_admin_pedido_status(bigint, text, boolean), public.cp_admin_artistas(), public.cp_admin_artista_status(bigint, text, text), public.cp_admin_artista_juntar(bigint, bigint) to authenticated;
+
+-- O Supabase dá EXECUTE a anon/authenticated por padrão em toda função nova do schema public (default privileges), e "revoke ... from public" não tira isso.
+-- Então tiramos de forma EXPLÍCITA: as funções internas (_cp_*) não são chamáveis por ninguém de fora, e as cp_admin_* não são chamáveis por anônimo.
+revoke all on function public._cp_guarda(text), public._cp_categoria(text), public._cp_dar_giro(text, text, text), public._cp_qtd() from anon, authenticated;
+revoke all on function public.cp_admin_resumo(timestamptz, timestamptz, text, text), public.cp_admin_pesquisas(timestamptz, timestamptz, text, text), public.cp_admin_depoimentos(), public.cp_admin_dep_verificar_responsavel(bigint, boolean), public.cp_admin_dep_publicar(bigint, boolean, text),
+  public.cp_admin_dep_arquivo_apagado(bigint), public.cp_admin_pedidos(), public.cp_admin_pedido_status(bigint, text, boolean), public.cp_admin_artistas(), public.cp_admin_artista_status(bigint, text, text), public.cp_admin_artista_juntar(bigint, bigint) from anon;
 grant execute on function public.cp_admin_resumo(timestamptz, timestamptz, text, text), public.cp_admin_pesquisas(timestamptz, timestamptz, text, text), public.cp_admin_depoimentos(), public.cp_admin_dep_verificar_responsavel(bigint, boolean), public.cp_admin_dep_publicar(bigint, boolean, text),
   public.cp_admin_dep_arquivo_apagado(bigint), public.cp_admin_pedidos(), public.cp_admin_pedido_status(bigint, text, boolean), public.cp_admin_artistas(), public.cp_admin_artista_status(bigint, text, text), public.cp_admin_artista_juntar(bigint, bigint) to authenticated;
