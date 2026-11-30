@@ -18,6 +18,13 @@ export async function chamar(nome, args = {}, { comCodigo = true, ms = 15000 } =
   } catch { return { ok: false, motivo: 'rede' }; } finally { if (t) clearTimeout(t); }
 }
 
+/** A Central só aparece pra quem usa se o banco já tem as funções cp_* (migração 025). Sem elas (404), a Lojinha esconde a faixa "Participe". */
+let _disp = null;
+export async function disponivel() {
+  if (_disp !== null) return _disp;
+  try { const r = await fetch(`${base()}/rpc/cp_dep_publicos`, { method: 'POST', headers: cab(), body: '{}' }); _disp = r.ok; } catch { _disp = false; }
+  return _disp;
+}
 export const pesquisaEstado = () => chamar('cp_pesquisa_estado');
 export const pesquisaEnviar = (r) => chamar('cp_pesquisa_enviar', { p_nota: r.nota, p_jogo: r.jogo || null, p_aprendendo: r.aprendendo, p_instrumento: r.instrumento || null, p_nps: r.nps, p_melhorar: r.melhorar || null, p_conteudo: r.conteudo || null, p_curso: r.curso || null });
 export const girosPendentes = () => chamar('cp_giros_pendentes');

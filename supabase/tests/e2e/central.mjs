@@ -59,6 +59,11 @@ const texto = (page) => page.evaluate(() => document.body.innerText.replace(/\s+
   await page.click('.ljv-part-op[href="#/participa/pesquisa"]'); await sleep(1500); ok('Lojinha → Pesquisa abre', /Pesquisa de Satisfação/.test(await texto(page)));
   await ctx.close();
 }
+{ // banco SEM a migração 025 (a função não existe → 404): a faixa "Participe" não aparece pros alunos
+  const { ctx, page } = await aparelho('ANA001'); await ctx.route('**/rest/v1/rpc/cp_dep_publicos', (r) => r.fulfill({ status: 404, contentType: 'application/json', body: '{"message":"not found"}' })); await ir(page, '#/lojinha', 3200);
+  ok('sem a migração no banco: a faixa Participe fica escondida (nada quebrado pros alunos)', await page.evaluate(() => document.getElementById('lj-participe').hidden === true)); await ctx.close();
+}
+ok('com a migração: a faixa Participe aparece', await (async () => { const { ctx, page } = await aparelho('ANA001'); await ir(page, '#/lojinha', 3200); const v = await page.evaluate(() => document.getElementById('lj-participe').hidden === false); await ctx.close(); return v; })());
 // ================= 2) Sem código: pede o código =================
 { const { ctx, page } = await aparelho(''); await ir(page, '#/participa', 2800); const t = await texto(page); ok('sem código: a Central pede o código (não mostra formulários)', /entre com o seu código/.test(t) && !(await page.$('.cp-menu'))); await ctx.close(); }
 // ================= 3) Hub =================

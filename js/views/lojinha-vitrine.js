@@ -224,10 +224,12 @@ const ALVO = { cards: 'banca', ensina: 'universo', evoluir: 'comece' }; // rotas
 /** CENTRAL DE PARTICIPAÇÃO na Lojinha (no lugar do "Bônus" repetido lá em cima): 4 opções pequenas + o Giro Especial. Os prêmios do passe continuam na aba Bônus. */
 function participe() {
   const op = (href, ico, t, s) => h('a', { class: 'ljv-part-op', href }, h('img', { src: `assets/participacao/${ico}.webp`, alt: '', decoding: 'async', loading: 'lazy' }), h('span', {}, h('b', {}, t), h('small', {}, s)));
-  return h('section', { class: 'ljv-participe', id: 'lj-participe', 'aria-label': 'Central de Participação' },
+  const sec = h('section', { class: 'ljv-participe', id: 'lj-participe', hidden: true, 'aria-label': 'Central de Participação' },
     h('div', { class: 'ljv-part-cab' }, h('h2', {}, 'Participe do Play'), h('small', {}, 'responda, conte e peça: ganhe um Giro Especial surpresa')),
     h('div', { class: 'ljv-part-grade' }, op('#/participa/pesquisa', 'ico-pesquisa', 'Pesquisa', 'ganhe um Giro Especial'), op('#/participa/depoimento', 'ico-experiencia', 'Sua experiência', 'texto, áudio ou vídeo'), op('#/participa/pedidos', 'ico-pedidos', 'Pedidos', 'novos jogos e fases'), op('#/participa/artistas', 'ico-artistas', 'Bandas e artistas', 'quem você quer ver')),
     h('a', { class: 'ljv-part-giro', href: '#/participa/giro' }, h('img', { src: 'assets/participacao/estrela.webp', alt: '', decoding: 'async' }), 'ver meu Giro Especial ›'));
+  import('../participacao/api.js').then((m) => m.disponivel()).then((ok) => { sec.hidden = !ok; }).catch(() => {}); // só aparece quando o banco já tem a Central (migração 025)
+  return sec;
 }
 
 /** `secao` = rota antiga (cards | ensina | evoluir) ou id de seção: abre a vitrine já rolada até lá. `opts.abrirCodigo` = folha "já tenho meu código". */
