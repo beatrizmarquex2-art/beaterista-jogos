@@ -109,3 +109,70 @@
 }
 @media (max-width:340px){.jg-figurix.kit .tr-fasehead .kit-heading{font-size:15px;padding:8px 2px}.jg-figurix.kit .fx-peca{font-size:13px;gap:4px}.jg-figurix.kit .fxk-ico{width:24px;height:24px}}
 @media (prefers-reduced-motion:reduce){.jg-figurix.kit *,.jg-figurix.kit .fb-pop,.jg-figurix.kit .fb-shake{animation:none!important;transition:none!important}.jg-figurix.kit .fx-tempo i{animation-name:fx-tempo!important;animation-timing-function:linear!important;animation-fill-mode:forwards!important}}/* a barra de tempo é informação, não enfeite: continua andando */
+
+/* ===== Kit visual novo do Figurix (Drive "Figurix/figurix_assets"): guia das figuras, botões e fases em 4 estados ===== */
+.jg-figurix{--fxn-azul:#14253F;--fxn-creme:#FFF3D7;--fxn-vermelho:#E52743;--fxn-amarelo:#FFC23C}
+.fxn-titulo{display:block;margin:2px auto 6px;max-width:70%;height:auto}
+.fxn-aula{display:grid;gap:8px;justify-items:center;margin:4px 0}
+.fxn-card{display:flex;align-items:center;gap:6px;width:100%;max-width:340px;padding:8px 12px 8px 6px;border-radius:16px;background:var(--fxn-creme);box-shadow:0 5px 0 rgb(20 37 63/.5);color:var(--fxn-azul)}
+.fxn-paul{flex:none;width:112px;height:auto;max-height:118px;object-fit:contain;filter:drop-shadow(0 3px 3px rgb(0 0 0/.25))}.fxn-card-t{display:grid;gap:6px;justify-items:start}.fxn-card-t p{margin:0;font:800 14px/1.25 'Hanken Grotesk',system-ui,sans-serif}
+.fxn-faixa{display:inline-block;padding:5px 12px 6px;background:var(--fxn-vermelho);color:#fff;font:400 20px/1.05 'Gochi Hand',cursive;transform:rotate(-2deg);clip-path:polygon(0 8%,4% 0,97% 4%,100% 0,98% 92%,100% 100%,3% 96%,0 100%);box-shadow:0 3px 0 rgb(0 0 0/.15)}
+.fxn-aula .fx-aula-fala{margin:0;max-width:332px;text-align:center;font-size:14px}
+/* guia das figuras: símbolo, nome, duração e bolinhas (a semibreve tem 4) */
+.fx-colinha.fxn-guia{max-width:340px;border:0;background:var(--fxn-creme);border-radius:16px;box-shadow:0 5px 0 rgb(20 37 63/.5);border-collapse:separate;border-spacing:0 6px;padding:0 8px 6px;color:var(--fxn-azul)}
+.fxn-guia caption{margin:0 -8px;padding:9px 6px;border-radius:16px 16px 6px 6px;background:var(--fxn-azul);color:#fff;font:800 17px 'Hanken Grotesk',system-ui,sans-serif;text-transform:none;letter-spacing:0}
+.fxn-guia tr{background:#fffaf0}.fxn-guia td,.fxn-guia th{border:0;padding:5px 4px;font-size:14px}.fxn-guia tr>*:first-child{border-radius:10px 0 0 10px;box-shadow:0 2px 0 rgb(20 37 63/.18)}.fxn-guia tr>*:last-child{border-radius:0 10px 10px 0}
+.fxn-guia .fx-col-fig{width:54px;min-width:54px;text-align:center}.fxn-simbolo{display:block;margin:0 auto;width:36px!important;height:36px;max-width:none!important;object-fit:contain}.fxn-dura{white-space:nowrap}
+.fxn-bolas{display:inline-flex;gap:3px;padding:3px 5px;border-radius:999px!important;background:#ece3cd}.fxn-bolas i{display:block;width:13px;height:13px;border-radius:50%!important;background:conic-gradient(var(--fxn-amarelo) calc(var(--f)*360deg),#d9d1bf 0);border:1.5px solid rgb(20 37 63/.25)}
+/* botões do kit: bases vermelho / creme (texto em HTML por cima) */
+.fxn-acoes{display:grid;gap:10px;max-width:340px;margin:10px auto 0}
+.fxn-btn{display:flex!important;align-items:center;justify-content:space-between;gap:8px;min-height:56px;padding:6px 22px 12px!important;border:0!important;border-radius:0!important;background:center/100% 100% no-repeat!important;box-shadow:none!important;font:800 18px 'Hanken Grotesk',system-ui,sans-serif!important;text-transform:none!important;letter-spacing:0!important;text-decoration:none;cursor:pointer}
+.fxn-btn span{flex:1;text-align:center}.fxn-btn i{font-style:normal;font-size:16px}
+.fxn-vermelho{background-image:url(../assets/jogos/figurix/botoes/vermelho.webp)!important;color:#fff!important}
+.fxn-creme{background-image:url(../assets/jogos/figurix/botoes/creme.webp)!important;color:var(--fxn-azul)!important}.fxn-creme .fx-pergunta-p{height:30px;width:auto;margin-left:-4px}
+.fxn-btn:active{transform:translateY(2px)}.fxn-btn:focus-visible{outline:3px dashed var(--fxn-amarelo);outline-offset:3px}
+/* fases do mapa no visual do kit (refeito em CSS: o kit só trazia as fases 1 a 12 desenhadas, e o jogo tem 62) */
+.jg-figurix .fxn-fase .mp-disc{border:0!important;border-radius:50%!important;filter:none!important;background:var(--fxn-creme)!important;box-shadow:0 0 0 3px var(--fxn-azul),0 6px 0 3px #d9c79b!important}
+.jg-figurix .fxn-fase .mp-disc::before{display:none!important}.jg-figurix .fxn-fase .mp-disc::after{content:""!important;position:absolute;inset:0;border-radius:50%;background:none!important;pointer-events:none}
+.jg-figurix .fxn-fase .mp-lab{opacity:1!important;font:900 7.6cqw/1 'Hanken Grotesk',system-ui,sans-serif!important;color:var(--fxn-azul)!important;text-shadow:none!important}
+.jg-figurix .fxn-fase.st-current .mp-disc{background:var(--fxn-vermelho)!important;box-shadow:0 0 0 3px #a81a30,0 6px 0 3px #8c1226!important;animation:mp-pulse 1.6s ease-in-out infinite}
+.jg-figurix .fxn-fase.st-current .mp-disc::after{inset:9%;border:3px solid var(--fxn-amarelo)}.jg-figurix .fxn-fase.st-current .mp-lab{color:#fff!important}
+.jg-figurix .fxn-fase.st-done .mp-disc{background:var(--fxn-azul)!important;box-shadow:0 0 0 3px #0b172a,0 6px 0 3px #0b172a!important}.jg-figurix .fxn-fase.st-done .mp-disc::after{inset:9%;border:3px solid var(--fxn-amarelo)}
+.jg-figurix .fxn-fase.st-done .mp-lab{color:#fff!important}
+.jg-figurix .fxn-fase.st-done .mp-disc::before{display:grid!important;place-items:center;content:"✓"!important;position:absolute;inset:auto -4% -4% auto!important;width:34%;height:34%;border-radius:50%!important;background:var(--fxn-amarelo)!important;border:2px solid var(--fxn-azul)!important;color:var(--fxn-azul);font:900 4.6cqw/1 'Hanken Grotesk',sans-serif;z-index:3}
+.jg-figurix .fxn-fase.st-locked .mp-disc{background:#d9cfb8!important;box-shadow:0 0 0 3px #bdb299,0 6px 0 3px #a89d83!important;filter:none!important}.jg-figurix .fxn-fase.st-locked .mp-lab{opacity:1!important;color:#8c8472!important}
+.jg-figurix .fxn-fase.st-locked .mp-disc::before{display:grid!important;place-items:center;content:"🔒"!important;position:absolute;inset:auto -4% -4% auto!important;width:34%;height:34%;border-radius:50%!important;background:#bdb299!important;border:2px solid #fff!important;font-size:4.4cqw;z-index:3}
+
+/* ===== Aulinha em tela cheia, como o mockup do kit: topo azul com a logo, papel creme, Paul grande, rótulos de pincel ===== */
+.jg-figurix.fxn-tela{border:0!important;border-radius:22px!important;padding:0 0 8px!important;background:radial-gradient(120% 60% at 50% 0,#233d64,#14253F 60%)!important;overflow:hidden}
+.fxn-tela .tr-fasehead{display:grid!important;grid-template-columns:auto 1fr auto;padding:6px 10px 10px;gap:8px;align-items:center}
+.fxn-logo-row{grid-column:1/-1;display:grid;place-items:center}.fxn-logo{display:block;width:auto;max-width:210px;max-height:78px;height:auto}
+.fxn-titulo-h{display:block;height:44px;width:auto}.fxn-tela .tr-fasehead .kit-heading{flex:1;display:grid;place-items:center;background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+.fxn-tela .tr-fasehead .kit-nav{background:var(--fxn-creme)!important;color:var(--fxn-azul)!important;border:0!important;border-radius:14px!important;box-shadow:0 3px 0 rgb(0 0 0/.35)}
+.fxn-tela .tr-fasehead .kit-cfg .kit-cfg-btn,.fxn-tela .tr-fasehead .kit-cfg button{background:var(--fxn-creme)!important;color:var(--fxn-azul)!important;border:0!important;border-radius:14px!important}
+.fxn-tela .kit-panel{position:relative;overflow:hidden;margin:0 6px;padding:14px 12px 16px;border:0;border-radius:24px;background:#FFF3D7 url(../assets/jogos/figurix/textura-creme.webp) center/360px;box-shadow:0 4px 0 rgb(0 0 0/.35)}
+.fxn-tela .kit-panel::after{content:"";position:absolute;right:-26px;bottom:-14px;width:150px;height:56px;background:var(--fxn-vermelho);transform:rotate(-18deg);border-radius:10px;opacity:.95;z-index:0}
+.fxn-tela .kit-panel>*{position:relative;z-index:1}
+.fxn-tela .kit-foot{display:none}
+/* card do Paul: ele "sai" do card pela esquerda */
+.fxn-tela .fxn-aula{margin-top:30px}
+.fxn-tela .fxn-card{position:relative;overflow:visible;min-height:118px;padding:12px 12px 12px 124px;background:rgb(255 255 255/.4);border-radius:18px;box-shadow:0 3px 0 rgb(20 37 63/.28),inset 0 0 0 1.5px rgb(20 37 63/.1)}
+.fxn-tela .fxn-paul{position:absolute;left:-8px;bottom:-6px;width:136px;max-height:none;filter:drop-shadow(0 3px 3px rgb(0 0 0/.3))}
+.fxn-tela .fxn-faixa{margin-top:-30px;margin-left:-4px;font-size:23px;padding:6px 16px 8px}
+.fxn-tela .fxn-card-t p{position:relative;padding-bottom:10px;font-size:15px}.fxn-tela .fxn-card-t p::after{content:"";position:absolute;left:8%;right:8%;bottom:0;height:4px;border-radius:4px;background:var(--fxn-amarelo);transform:rotate(-1.5deg)}
+.fxn-tela .fx-aula-fala{display:none}
+/* guia: rótulo azul de pincel com nota amarela */
+.fxn-tela .fx-colinha.fxn-guia{background:rgb(255 255 255/.45);padding:0 8px 8px;margin-top:14px;box-shadow:0 3px 0 rgb(20 37 63/.22);border-radius:16px}
+.fxn-tela .fxn-guia caption{margin:-16px auto 8px;width:78%;padding:9px 6px 10px;border-radius:0;clip-path:polygon(0 12%,3% 0,97% 6%,100% 0,98% 88%,100% 100%,4% 94%,0 100%);background:var(--fxn-azul);font:900 20px 'Hanken Grotesk',system-ui,sans-serif}
+.fxn-tela .fxn-guia caption::before{content:"♫ ";color:var(--fxn-amarelo)}
+.fxn-tela .fxn-guia th,.fxn-tela .fxn-guia .fxn-dura,.fxn-tela .fxn-guia .fxn-bolas-td{border-left:1.5px solid rgb(20 37 63/.14)}
+.fxn-tela .fxn-guia tr{background:#fffaf0;box-shadow:0 2px 0 rgb(20 37 63/.12)}
+/* botões grandes com faíscas amarelas */
+.fxn-tela .fxn-btn{position:relative}
+.fxn-tela .fxn-vermelho{min-height:64px;font-size:25px!important}.fxn-tela .fxn-vermelho span{font-size:26px}
+.fxn-tela .fxn-vermelho::before,.fxn-tela .fxn-vermelho::after{content:"";position:absolute;top:30%;width:15px;height:4px;border-radius:4px;background:var(--fxn-amarelo);box-shadow:0 11px 0 var(--fxn-amarelo)}
+.fxn-tela .fxn-vermelho::before{left:14px;transform:rotate(-28deg)}.fxn-tela .fxn-vermelho::after{right:62px;transform:rotate(28deg)}
+.fxn-tela .fxn-creme{min-height:58px}.fxn-tela .fxn-creme .fx-pergunta-p{height:44px;margin:-8px 0 -6px -10px}.fxn-tela .fxn-creme span{margin-right:30px}
+
+/* o selo de acerto/erro cobria o caça-palavras inteiro: no Figurix ele fica pequeno (pedido da Bea) */
+.jg-figurix .kit-selo img{width:min(20%,76px)!important}

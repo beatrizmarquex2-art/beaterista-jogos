@@ -73,7 +73,7 @@ const GAMES = [
   ['aula-ouvido', 'Aulinha: ouvido e escalas', 'copia.svg', aulaOuvido, 'graus, 3ª e 5ª, acordes, maior x menor e escalas · comece por aqui'],
   ['terca', '3ª ou 5ª?', 'copia.svg', terca, '12 fases fácil + 12 difícil · ouça e diga o grau'],
   ['acorde-ouvido', 'Que acorde é?', 'copia.svg', acordeOuvido, '12 fases fácil + 12 difícil · descubra o acorde'],
-  ['maior-menor', 'Maior ou menor?', 'copia.svg', maiorMenor, '12 fases fácil + 12 difícil · alegre ou triste?'],
+  ['maior-menor', 'Maior ou menor?', 'copia.svg', maiorMenor, '12 fases fácil + 12 difícil · ouça e diga maior ou menor'],
   ['escala', 'Escalas', '@escalas.webp', escala, '12 fases fácil + 12 difícil · escalas coloridas'],
   ['paulbox', 'PaulBox', '@paulbox.webp', paulbox, 'monte a banda do Paul · 10 instrumentos, 4 ritmos cada'],
   ['cartas', 'Uno Musical', '@uno_musical.webp', cartas, 'figuras rítmicas · contra o computador ou 2 celulares'],

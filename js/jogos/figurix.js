@@ -50,7 +50,7 @@ export function mount(host) {
   const motivo = (id) => { const ant = MUNDOS[MUNDOS.findIndex((x) => x.id === id) - 1]; const f = faltam3Mundo(getGame('figurix').est || {}, ant.id); return `faltam 3 ★ em ${f} fase${f === 1 ? '' : 's'} de ${ant.nome}`; };
   if (!aberto(mundo)) mundo = MUNDOS[0].id;
   const guarda = (n, v) => { const g = getGame('figurix'); setGame('figurix', { ...g, est: { ...(g.est || {}), [n]: v } }); };
-  let extra = null; const limpa = () => { entradaTok++; hookPausa = null; pausaAbre = false; sincroniza(); KF.paraPose(); K.limpaFx(root); if (off) { try { off(); } catch { /* ok */ } off = null; } if (extra) { try { extra(); } catch { /* ok */ } extra = null; } S.reset(); };
+  let extra = null; const limpa = () => { root.classList.remove('fxn-tela'); entradaTok++; hookPausa = null; pausaAbre = false; sincroniza(); KF.paraPose(); K.limpaFx(root); if (off) { try { off(); } catch { /* ok */ } off = null; } if (extra) { try { extra(); } catch { /* ok */ } extra = null; } S.reset(); };
   window.__figurix = { get erros() { return erros; }, get combo() { return seq; } }; // só pros testes automáticos
 
   /* ---------- mapa (abre aqui): 4 mundos, cada um com o seu cenário ---------- */
@@ -66,6 +66,8 @@ export function mount(host) {
     off = mountProgressionMap(box, { gameId: `figurix-${M.id}`, levels, profileId: 'figurix', unitName: 'Fase', tier: 0, stars: { have: estMundo(M), max: fases.length * 3 }, theme: { id: `mundo-${M.tema}`, name: M.nome, regions: M.regioes },
       starsOf: (id) => estOf(Number(id.split(':')[1])), unlockedOf: () => true, lockedMsg: '', onOpen: (lv) => comeca(fases[lv.index - 1].n) });
     const hd = box.querySelector('.mp-head'); const bar = h('div', { class: 'tm-bar' }, tabs); if (hd) hd.append(bar); else box.prepend(bar);
+    // visual das fases do kit novo (4 estados: disponível, atual, concluída, bloqueada), feito em CSS pra valer em todas as 62 fases; o número do disco é o da fase no jogo todo
+    box.querySelectorAll('.mp-node').forEach((el) => { const n = Number(String(el.dataset.id || '').split(':')[1]); if (!n) return; el.classList.add('fxn-fase'); const lab = el.querySelector('.mp-lab'); if (lab) lab.textContent = String(n); });
   };
   const telaT = () => {
     limpa(); jogando = false; treino = false; rodadasT = 0; kitOff(); root.dataset.skin = 'a'; if (tTipo !== 'misto' && !tiposDo(tNivel).includes(tTipo)) tTipo = 'misto';
@@ -97,9 +99,14 @@ export function mount(host) {
   /** Aulinha das 3 primeiras fases: a colinha das figuras, a dica do Paul e o caminho pras aulas nos Estudos (lá vale estrela). */
   const aulinha = (n) => {
     limpa(); jogando = false; kitOn(); const p = PHASES[n - 1];
-    root.replaceChildren(topo(0, 0), h('h2', { class: 'jg-h hand' }, 'aulinha rápida do Paul'), h('p', { class: 'jg-p fx-aula-fala' }, FALA_AULINHA[p.tipo] || ''),
-      h('table', { class: 'fx-colinha' }, h('caption', {}, 'colinha das figuras'), h('tbody', {}, ...COLINHA.map(([id, dura]) => h('tr', {}, h('td', { class: 'fx-col-fig' }, fig(id, 'fx-fig fx-fig-mini')), h('th', { scope: 'row' }, FIG_NAME[id]), h('td', {}, dura))))),
-      h('div', { class: 'jg-actions' }, h('button', { class: 'btn primary fx-aula-jogar', type: 'button', onclick: () => joga(n, true) }, `jogar a fase ${n} ▶`), h('a', { class: 'btn fx-pergunta', href: '#/estudos/aulas' }, h('img', { class: 'fx-pergunta-p', src: corSrc('duvida'), alt: '', draggable: 'false' }), ' perguntar pro Paul')));
+    const IMG = 'assets/jogos/figurix/'; const DURA = { colcheia: '½ tempo', semicolcheia: '¼ de tempo' }; // texto do kit novo (a lógica continua com os rótulos de sempre)
+    const FRACAO = { semibreve: 1, minima: 0.5, seminima: 0.25, colcheia: 0.125, semicolcheia: 0.0625 }; // bolinhas: quanto cada figura dura perto da semibreve (4 bolinhas)
+    const bolinhas = (id) => h('span', { class: 'fxn-bolas', 'aria-hidden': 'true' }, ...[0, 1, 2, 3].map((i) => h('i', { style: `--f:${Math.max(0, Math.min(1, FRACAO[id] * 4 - i))}` })));
+    root.classList.add('fxn-tela'); const cab = topo(0, 0); const kh = cab.querySelector('.kit-heading'); if (kh) kh.replaceChildren(h('img', { class: 'fxn-titulo-h', src: `${IMG}titulo.webp`, alt: 'Figurix', width: 188, height: 42, draggable: 'false' })); cab.prepend(h('div', { class: 'fxn-logo-row' }, h('img', { class: 'fxn-logo', src: 'assets/logo-beaterista-play.webp', alt: 'Beaterista Play', width: 200, height: 70, draggable: 'false' })));
+    root.replaceChildren(cab,
+      h('div', { class: 'fxn-aula' }, h('div', { class: 'fxn-card' }, h('img', { class: 'fxn-paul', src: corSrc('maestro'), alt: '', width: 118, height: 118, draggable: 'false' }), h('div', { class: 'fxn-card-t' }, h('b', { class: 'fxn-faixa' }, 'Aulinha rápida do Paul'), h('p', {}, 'Quando a semínima vale 1 tempo, as outras figuras duram mais ou menos que ela.'))), h('p', { class: 'jg-p fx-aula-fala' }, FALA_AULINHA[p.tipo] || '')),
+      h('table', { class: 'fx-colinha fxn-guia' }, h('caption', {}, 'Guia das figuras'), h('tbody', {}, ...COLINHA.map(([id, dura]) => h('tr', {}, h('td', { class: 'fx-col-fig' }, h('img', { class: 'fxn-simbolo', src: `${IMG}figuras/${id}.webp`, alt: '', width: 40, height: 40, draggable: 'false' })), h('th', { scope: 'row' }, FIG_NAME[id]), h('td', { class: 'fxn-dura' }, DURA[id] || dura), h('td', { class: 'fxn-bolas-td' }, bolinhas(id)))))),
+      h('div', { class: 'jg-actions fxn-acoes' }, h('button', { class: 'btn primary fx-aula-jogar fxn-btn fxn-vermelho', type: 'button', onclick: () => joga(n, true) }, h('span', {}, `Jogar a fase ${n}`), h('i', { 'aria-hidden': 'true' }, '▶')), h('a', { class: 'btn fx-pergunta fxn-btn fxn-creme', href: '#/estudos/aulas' }, h('img', { class: 'fx-pergunta-p', src: corSrc('duvida'), alt: '', draggable: 'false' }), h('span', {}, 'Perguntar pro Paul'))));
   };
   const comeca = (n, abre = true) => { treino = false; if (!aberto(mundoDe(n).id)) { toast(`mundo trancado: ${motivo(mundoDe(n).id)}`, { ms: 3400 }); mapa(); return; } if (temAulinha(n)) aulinha(n); else joga(n, abre); };
 
