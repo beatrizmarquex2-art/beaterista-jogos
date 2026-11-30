@@ -37,10 +37,15 @@ export function shareUI(entry0, { titulo = 'baixar pra postar' } = {}) {
       } catch { if (alive && n === seq) { msg.textContent = 'não consegui montar a prévia.'; prev.classList.remove('carregando'); } }
     }, 120);
   }
-  const bt = h('button', { type: 'button', class: 'btn primary wide', onclick: async () => {
-    bt.disabled = true; msg.textContent = 'gerando a imagem…';
-    try { const r = await P.compartilhar({ ...entry, fundoPerfil: fundo }, formato, modelo); msg.textContent = r === 'baixado' ? 'imagem baixada! é só postar 🎉' : r === 'compartilhado' ? 'pronto!' : ''; } catch { msg.textContent = 'não consegui gerar agora. tente de novo.'; }
-    bt.disabled = false; } }, 'baixar / compartilhar');
+  // dois botões: "compartilhar" abre o menu do celular (Instagram, status do WhatsApp…) e "salvar" guarda a imagem; o formato e o modelo já foram escolhidos acima
+  const acao = async (baixar, botao) => {
+    bts.forEach((x) => { x.disabled = true; }); msg.textContent = 'gerando a imagem…';
+    try { const r = await P.compartilhar({ ...entry, fundoPerfil: fundo }, formato, modelo, { baixar }); msg.textContent = r === 'baixado' ? 'imagem salva! é só postar 🎉' : r === 'compartilhado' ? 'pronto!' : ''; } catch { msg.textContent = 'não consegui gerar agora. tente de novo.'; }
+    bts.forEach((x) => { x.disabled = false; });
+  };
+  const btShare = h('button', { type: 'button', class: 'btn primary', 'data-acao': 'compartilhar', onclick: (ev) => acao(false, ev.currentTarget) }, 'compartilhar');
+  const btSalvar = h('button', { type: 'button', class: 'btn', 'data-acao': 'salvar', onclick: (ev) => acao(true, ev.currentTarget) }, 'salvar');
+  const bts = [btShare, btSalvar]; const bt = h('div', { class: 'fig-acoes row' }, btShare, btSalvar);
   const el = h('div', { class: 'fig-share' }, h('b', {}, titulo), formatos, modelos, fundos, h('div', { class: 'fig-prev-box' }, prev), bt, msg);
   el.cleanup = () => { alive = false; clearTimeout(t); clearTimeout(tm); };
   el.refresh = (novo) => { if (novo) entry = novo; desenhar(); }; // a figurinha mudou (nome, foto, modelo): refaz a prévia

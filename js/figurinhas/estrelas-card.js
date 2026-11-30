@@ -50,7 +50,7 @@ export const nomeArquivo = (formato, total) => `BEATERISTA_ESTRELAS_${Math.max(0
 /** Celular: abre a folha de compartilhar. Senão baixa o PNG. Devolve 'compartilhado' | 'baixado' | 'cancelado'. */
 export async function compartilhar(args) {
   const b = await blob(await desenhar(args)); const nome = nomeArquivo(args.formato || 'post', args.total); const file = new File([b], nome, { type: 'image/png' });
-  if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: 'Beaterista' }); return 'compartilhado'; } catch (err) { if (err && err.name === 'AbortError') return 'cancelado'; } }
+  if (!args.baixar && navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: 'Beaterista' }); return 'compartilhado'; } catch (err) { if (err && err.name === 'AbortError') return 'cancelado'; } }
   const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = nome; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   return 'baixado';
 }

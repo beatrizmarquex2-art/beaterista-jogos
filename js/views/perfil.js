@@ -14,6 +14,7 @@ import * as PROG from '../kids/progress.js';
 import * as PS from '../jogos/perfil-sala.js';
 import { validarTexto } from '../palavras-bloqueadas.js';
 import { artesAgora } from '../foto-opcoes.js';
+import { escolherFoto } from '../figurinhas/foto-origem.js';
 import { cartaoMeuPasse } from '../meu-passe.js';
 import * as IDM from './identidade-musical.js';
 import * as PASSE from './passe-status.js';
@@ -48,7 +49,7 @@ export function mount(host) {
     let me = null; try { me = PROG.active(); } catch { /* sem perfil */ } if (!me) return null;
     const total = async () => { try { const E = await import('../figurinhas/estrelas.js'); return E.estrelasTotais(me.id); } catch { return 0; } };
     return h('section', { class: 'card pad pf-share-est' }, h('b', {}, 'compartilhar minhas ★'), h('p', { class: 'muted' }, 'gera uma imagem com as suas estrelas pra postar.'),
-      h('div', { class: 'row' }, ...[['post', 'post'], ['story', 'story']].map(([f, t]) => h('button', { type: 'button', class: 'btn', onclick: async (ev) => { const b = ev.currentTarget; b.disabled = true; try { const r = await EstCard.compartilhar({ nome: nomeAtual() || me.name, total: await total(), formato: f }); if (r === 'baixado') toast('imagem baixada: é só postar!'); else if (r === 'compartilhado') toast('compartilhado!'); } catch { toast('não consegui montar a imagem agora.'); } b.disabled = false; } }, t))));
+      h('div', { class: 'row' }, ...[['compartilhar', false], ['salvar', true]].map(([t, baixar]) => h('button', { type: 'button', class: 'btn', 'data-acao': t, onclick: (ev) => { const b = ev.currentTarget; import('../figurinhas/formato-sheet.js').then((M) => M.escolherFormato(t, async (f) => { b.disabled = true; try { const r = await EstCard.compartilhar({ nome: nomeAtual() || me.name, total: await total(), formato: f, baixar }); if (r === 'baixado') toast(baixar ? 'imagem salva!' : 'imagem baixada: é só postar!'); else if (r === 'compartilhado') toast('compartilhado!'); } catch { toast('não consegui montar a imagem agora.'); } b.disabled = false; })); } }, t))));
   };
   setTimeout(() => { if (alive) { const s = compartilhaEst(); if (s) body.append(s); } }, 0);
 
@@ -56,13 +57,10 @@ export function mount(host) {
   const moldPerfil = h('img', { class: 'pf-mold', alt: '', hidden: true, draggable: 'false', 'aria-hidden': 'true' }); let offMold = () => {}; import('../molduras.js').then((M) => { offMold = M.ligarImg(moldPerfil); }).catch(() => {});
   const avatarWrap = h('div', { class: 'pf-av-wrap' }, avatar, moldPerfil);
   const nome = h('input', { class: 'field', type: 'text', maxlength: 20, autocomplete: 'off', 'aria-label': 'Seu nome na figurinha', placeholder: 'seu nome', value: nomeAtual(), oninput: (ev) => { const vt = validarTexto(ev.target.value); if (!vt.ok) { toast(vt.msg, { ms: 5000, id: 'nome-linguagem' }); ev.target.value = cfg.nome || ''; return; } cfg.nome = ev.target.value; salvarCfg(); cri && cri.refresh(); } });
-  const fotoInput = h('input', { type: 'file', accept: 'image/*', hidden: true, onchange: (ev) => escolher(ev.target.files[0], ev.target) });
-  const selfie = h('input', { type: 'file', accept: 'image/*', capture: 'user', hidden: true, onchange: (ev) => escolher(ev.target.files[0], ev.target) });
   async function escolher(file, input) {
     if (!file) return; try { fotoBlob = await reduzir(file); fotoImg = await blobImg(fotoBlob); await D.metaGravar(FOTO, fotoBlob); window.dispatchEvent(new Event('bt-foto-perfil')); import('../foto-perfil-nuvem.js').then((m) => m.guardou(fotoBlob)).catch(() => {}); cfg.zoom = 1; cfg.ox = 0; cfg.oy = 0; salvarCfg(); desenhaAvatar(); cri.setFoto(fotoImg); toast('foto salva neste aparelho'); } catch { toast('não consegui abrir essa foto, tente outra'); }
     input.value = '';
   }
-  async function remover() { fotoImg = null; fotoBlob = null; try { await D.metaApagar(FOTO); } catch { /* ok */ } window.dispatchEvent(new Event('bt-foto-perfil')); import('../foto-perfil-nuvem.js').then((m) => m.guardou(null)).catch(() => {}); desenhaAvatar(); cri.setFoto(null); }
   function desenhaAvatar() {
     avatar.replaceChildren();
     if (fotoBlob) { const u = URL.createObjectURL(fotoBlob); avatar.append(h('img', { src: u, alt: '', onload: () => URL.revokeObjectURL(u) })); } else avatar.append(icon('id', 44));
@@ -91,8 +89,8 @@ export function mount(host) {
     h('div', { class: 'pf-paules-lista' }, ...artesAgora().map(([id, nomeArte, src]) => h('button', { type: 'button', class: 'pf-paul-op', 'aria-label': nomeArte, onclick: async () => { try { const blob = await (await fetch(src)).blob(); await escolher(new File([blob], `${id}.webp`, { type: 'image/webp' }), { value: '' }); } catch { toast('não consegui abrir essa foto agora'); } } }, h('img', { src, alt: '', width: 52, height: 52, loading: 'lazy' })))));
   const topo = h('section', { class: 'card pad pf-top' }, h('div', { class: 'pf-left' }, avatarWrap, codBox, paules),
     h('div', { class: 'pf-info' }, h('label', { class: 'muted', for: 'pf-nome' }, 'nome na figurinha'), nome,
-      h('div', { class: 'pf-btns' }, h('button', { type: 'button', class: 'pf-btn-art', 'aria-label': 'escolher foto', onclick: () => fotoInput.click() }, h('img', { class: 'pf-btn-img', src: 'assets/perfil/escolher-foto.webp', alt: '', width: 182, height: 40, draggable: 'false' }), h('span', { class: 'pf-so-leitor' }, 'escolher foto')), h('button', { type: 'button', class: 'pf-btn-art', 'aria-label': 'tirar selfie', onclick: () => selfie.click() }, h('img', { class: 'pf-btn-img', src: 'assets/perfil/tirar-selfie.webp', alt: '', width: 182, height: 40, draggable: 'false' }), h('span', { class: 'pf-so-leitor' }, 'tirar selfie')), h('button', { type: 'button', class: 'pf-btn-art', 'aria-label': 'tirar foto', onclick: remover }, h('img', { class: 'pf-btn-img', src: 'assets/perfil/tirar-foto.webp', alt: '', width: 182, height: 40, draggable: 'false' }), h('span', { class: 'pf-so-leitor' }, 'tirar foto'))),
-      priv, salaOpt), fotoInput, selfie, todos);
+      h('div', { class: 'pf-btns' }, h('button', { type: 'button', class: 'pf-btn-art', 'data-acao': 'escolher-foto', 'aria-label': 'escolher foto: selfie, câmera ou galeria', onclick: () => escolherFoto((f) => escolher(f, { value: '' })) }, h('img', { class: 'pf-btn-img', src: 'assets/perfil/escolher-foto.webp', alt: '', width: 182, height: 40, draggable: 'false' }), h('span', { class: 'pf-so-leitor' }, 'escolher foto'))),
+      priv, salaOpt), todos);
   nome.id = 'pf-nome';
   // "minha identidade musical": os estilos favoritos aparecem no cartão do perfil e a seção abaixo deixa escolher/alterar
   const resumoBox = h('div', { class: 'pf-estilos' }); const pintaResumo = () => { const r = IDM.resumoEl(PERF.estilos()); resumoBox.replaceChildren(...(r ? [r] : [])); };
@@ -100,9 +98,16 @@ export function mount(host) {
   const identidade = PASSE.secao(); // no lugar do bloco "minha identidade musical" entra o "meu passe" (ativo ou não); os estilos agora se escolhem no Início
 
   /* ---- a minha figurinha ---- */
-  const mc = Minhas.colecao({ titulo: 'minha coleção' });
-  cri = criador({ cfg, salvar: salvarCfg, nome: nomeAtual, aoGuardar: async (e) => { try { await Minhas.guardar(e); toast('guardada na sua coleção!'); mc.refresh(); return true; } catch (err) { toast(err.message === 'cheia' ? 'a coleção está cheia (40). apague alguma.' : err.message === 'repetida' ? 'essa figurinha já está na sua coleção. mude a foto, o modelo ou o nome pra criar outra.' : err.message === 'limite2' ? 'só dá pra ter 2 figurinhas da mesma foto no mesmo modelo de card. troque a foto ou o modelo.' : 'não consegui guardar agora.'); return err.message === 'repetida' || err.message === 'limite2'; } } }); const area = cri.el;
-  body.append(topo, identidade.el, ...[ACESSO.liberado() ? null : cartaoMeuPasse()].filter(Boolean), area, mc.el); // passe ativo: só o cartão novo; inativo: ele + a oferta de renovação (ex-aluno)
+  // As figurinhas próprias agora são criadas, coladas e organizadas no Meu álbum. Só quem não tem acesso ao Álbum ainda cria aqui no Perfil.
+  let mc, area;
+  if (!AC.trancado('#/album')) {
+    cri = { setFoto() {}, refresh() {}, cleanup() {} }; mc = { el: null, refresh() {}, cleanup() {} };
+    area = h('section', { class: 'card pad pf-album-link' }, h('b', {}, 'minhas figurinhas'), h('p', { class: 'muted' }, 'você cria, cola e organiza as suas figurinhas lá no Meu álbum: escolhe a foto, o momento, a legenda e a data.'), h('a', { class: 'btn primary wide', href: '#/album/Minhas', 'data-acao': 'ir-pro-album' }, 'ir pro meu álbum'));
+  } else {
+  mc = Minhas.colecao({ titulo: 'minha coleção' });
+  cri = criador({ cfg, salvar: salvarCfg, nome: nomeAtual, aoGuardar: async (e) => { try { await Minhas.guardar(e); toast('guardada na sua coleção!'); mc.refresh(); return true; } catch (err) { toast(err.message === 'cheia' ? 'a coleção está cheia (40). apague alguma.' : err.message === 'repetida' ? 'essa figurinha já está na sua coleção. mude a foto, o modelo ou o nome pra criar outra.' : err.message === 'limite2' ? 'só dá pra ter 2 figurinhas da mesma foto no mesmo modelo de card. troque a foto ou o modelo.' : 'não consegui guardar agora.'); return err.message === 'repetida' || err.message === 'limite2'; } } }); area = cri.el;
+  }
+  body.append(topo, identidade.el, ...[ACESSO.liberado() ? null : cartaoMeuPasse()].filter(Boolean), area, ...(mc.el ? [mc.el] : [])); // passe ativo: só o cartão novo; inativo: ele + a oferta de renovação (ex-aluno)
   (async () => { try { const b = await D.metaLer(FOTO); if (b && alive) { fotoBlob = b; fotoImg = await blobImg(b); } } catch { /* ok */ } if (!alive) return; desenhaAvatar(); cri.setFoto(fotoImg, { resetar: false }); })();
   // títulos que ganhou terminando trilhas da Fuga do Estúdio (aparece quando tem algum)
   (async () => { try { const B = await import('../jogos/base.js'); const lista = (B.getGame('fuga').titulos || []); if (!lista.length || !alive) return;

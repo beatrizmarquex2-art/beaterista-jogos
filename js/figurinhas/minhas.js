@@ -8,12 +8,17 @@ import { cartaCanvas } from './postar.js';
 import * as AC from '../acesso.js';
 import { shareUI } from './share-ui.js';
 import { livroMeu, paginaDoEspaco } from './livro-meu.js';
+import { abrirCriador, legendaCompleta, dataCurta } from './criar-album.js';
 import { LIMITE_IGUAIS, contaIguais, ESPACOS, proximoEspaco, colar, descolar, praColar, coladas } from './minhas-regras.js';
 export { LIMITE_IGUAIS, contaIguais };
 
 const LISTA = 'minhas-cartinhas', IMG = (id) => `minha-carta:${id}`, MAX = 40;
 export const listar = async () => { try { return (await D.metaLer(LISTA)) || []; } catch { return []; } };
 const gravaLista = (l) => D.metaGravar(LISTA, l);
+const FAVS = 'minhas-favoritas', MAX_FAVS = 3; // até 3 figurinhas na capa do álbum (ids), só neste aparelho
+export const favoritas = async () => { try { const f = (await D.metaLer(FAVS)) || []; return Array.isArray(f) ? f.slice(0, MAX_FAVS) : []; } catch { return []; } };
+/** Põe ou tira a figurinha das favoritas. Devolve { fav, cheia }: `cheia` = já tem 3 e esta não entrou. */
+export async function alternaFavorita(id) { const f = await favoritas(); if (f.includes(id)) { await D.metaGravar(FAVS, f.filter((x) => x !== id)); return { fav: false, cheia: false }; } if (f.length >= MAX_FAVS) return { fav: false, cheia: true }; await D.metaGravar(FAVS, [...f, id]); return { fav: true, cheia: false }; }
 const blob = (c) => new Promise((ok, no) => c.toBlob((b) => (b ? ok(b) : no(new Error('png'))), 'image/png'));
 const imgDe = (b) => new Promise((ok, no) => { const u = URL.createObjectURL(b), i = new Image(); i.onload = () => ok({ i, u }); i.onerror = () => no(new Error('imagem')); i.src = u; });
 
@@ -29,17 +34,17 @@ export function assinaturaFoto(img) {
   } catch { return ''; }
 }
 /** Guarda a cartinha (já montada) na coleção. Devolve o item, ou lança erro se a coleção está cheia. */
-export async function guardar(entry) {
+export async function guardar(entry, meta = {}) {
   const l = await listar(); if (l.length >= MAX) throw new Error('cheia');
   const c = await cartaCanvas(entry, { escala: 2 }), b = await blob(c), sig = await assinatura(b);
   if (l.some((x) => x.sig && x.sig === sig)) throw new Error('repetida'); // a mesma figurinha (mesma foto, modelo, nome e enquadramento) não entra duas vezes
   const fotoSig = assinaturaFoto(entry.fotoImg); if (contaIguais(l, fotoSig, entry.modelo2) >= LIMITE_IGUAIS) throw new Error('limite2'); // no máximo 2 da mesma foto e do mesmo card
   const id = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
-  await db.metaSet(IMG(id), b); const item = { id, sig, fotoSig, nome: String(entry.artista_banda || '').slice(0, 24), modelo: entry.modelo2, em: Date.now() };
+  await db.metaSet(IMG(id), b); const item = { id, sig, fotoSig, nome: String(entry.artista_banda || '').slice(0, 24), modelo: entry.modelo2, em: Date.now(), legenda: String(meta.legenda || '').slice(0, 32), data: /^\d{4}-\d{2}-\d{2}$/.test(meta.data || '') ? meta.data : '' };
   await gravaLista([item, ...l]); return item;
 }
 export async function apagarTudo() { for (const it of await listar()) { try { await db.metaDel(IMG(it.id)); } catch { /* ok */ } } await gravaLista([]); }
-export async function apagar(id) { await gravaLista((await listar()).filter((x) => x.id !== id)); try { await db.metaDel(IMG(id)); } catch { /* ok */ } }
+export async function apagar(id) { try { const f = await favoritas(); if (f.includes(id)) await D.metaGravar(FAVS, f.filter((x) => x !== id)); } catch { /* ok */ } await gravaLista((await listar()).filter((x) => x.id !== id)); try { await db.metaDel(IMG(id)); } catch { /* ok */ } }
 
 /** Grade com as cartinhas guardadas. `onMudou` roda quando guarda/apaga (o chamador pode atualizar contagens). */
 export function colecao({ titulo = 'minha coleção', vazio = 'ainda não tem nenhuma. crie uma cartinha e toque em "guardar na minha coleção".' } = {}) {
@@ -78,7 +83,9 @@ export function album({ nome = '' } = {}) {
   const livro = livroMeu({ reduzir: typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches }); // as páginas, em formato de livro (igual aos álbuns oficiais)
   const titulo = h('h2', { class: 'ma-tit' }, nome ? `álbum de ${nome}` : 'meu álbum'); const cont = h('p', { class: 'ma-cont' });
   const mao = h('div', { class: 'ma-mao' });
-  const el = h('section', { class: 'ma' }, titulo, cont, mao, livro.el, h('p', { class: 'muted pf-priv' }, 'este álbum fica só neste celular e é só seu: não aparece em outro aparelho nem pra outra pessoa. se limpar os dados do navegador, ele some — baixe as cartinhas que quiser guardar pra sempre.'));
+  const criarFig = () => abrirCriador({ nome, guardar, aoGuardou: async (item) => { escolhida = item.id; await desenha(); } }); // a figurinha nova já vem escolhida: é só tocar no espaço onde quer colar
+  const btnCriar = h('button', { type: 'button', class: 'btn primary ma-criar', 'data-acao': 'criar-figurinha', onclick: criarFig }, 'criar figurinha');
+  const el = h('section', { class: 'ma' }, titulo, cont, h('div', { class: 'ma-acoes' }, btnCriar), mao, livro.el, h('p', { class: 'muted pf-priv' }, 'este álbum fica só neste celular e é só seu: não aparece em outro aparelho nem pra outra pessoa. se limpar os dados do navegador, ele some — baixe as cartinhas que quiser guardar pra sempre.'));
   const urlDe = async (it) => { const b = await db.metaGet(IMG(it.id)); if (!b) return null; const u = URL.createObjectURL(b); urls.push(u); return { b, u }; };
   async function colaEm(l, id, slot) { const n = colar(l, id, slot); if (n === l) return false; await gravaLista(n); escolhida = null; const it = n.find((x) => x.id === id); await desenha(it.slot); return true; }
   async function desenha(novo = 0) {
@@ -95,16 +102,22 @@ export function album({ nome = '' } = {}) {
     const blobs = {}, urlMap = {};
     for (const it of presas) { const r = await urlDe(it); if (!r || !alive) continue; blobs[it.id] = r.b; urlMap[it.id] = r.u; }
     if (!alive) return;
-    livro.render({ nome, presas, urls: urlMap, escolhida, novo,
+    const favIds = (await favoritas()).filter((id) => urlMap[id]);
+    livro.render({ nome, presas: presas.map((x) => ({ ...x, cap: legendaCompleta(x) })), urls: urlMap, escolhida, novo, favs: favIds.map((id) => urlMap[id]), aoCriar: criarFig,
       aoAbrir: (it) => blobs[it.id] && abrir(it, blobs[it.id]),
-      aoEspaco: async (n) => { const cur = await listar(); if (escolhida) { await colaEm(cur, escolhida, n); return; } const sl = praColar(cur)[0]; if (sl) await colaEm(cur, sl.id, n); else toast('crie uma cartinha no Perfil pra colar aqui'); } });
+      aoEspaco: async (n) => { const cur = await listar(); if (escolhida) { await colaEm(cur, escolhida, n); return; } const sl = praColar(cur)[0]; if (sl) await colaEm(cur, sl.id, n); else toast('toque em “criar figurinha” pra ter o que colar aqui'); } });
     if (novo) livro.jump(paginaDoEspaco(novo));
   }
   function abrir(it, b) {
     sheet(it.nome || 'cartinha', (close) => {
       const box = h('div', { class: 'fig-detail' }); let share = null;
-      imgDe(b).then(({ i, u }) => { URL.revokeObjectURL(u); share = shareUI({ cartaPronta: i, modelo2: it.modelo, artista_banda: it.nome, raridade: 'Comum', secao: 'Comum', codigo: '' }, { titulo: 'baixar / postar' }); box.append(share); }).catch(() => box.append(h('p', { class: 'fig-note' }, 'não consegui abrir essa cartinha.')));
-      box.append(h('button', { type: 'button', class: 'btn', onclick: async () => { await gravaLista(descolar(await listar(), it.id)); close(); desenha(); toast('descolada: ela voltou pra “pra colar”'); } }, 'descolar do álbum'),
+      const quando = legendaCompleta(it); if (quando && quando !== (it.nome || '')) box.append(h('p', { class: 'ma-info' }, quando));
+      imgDe(b).then(({ i, u }) => { URL.revokeObjectURL(u); share = shareUI({ cartaPronta: i, modelo2: it.modelo, artista_banda: it.nome, raridade: 'Comum', secao: 'Comum', codigo: '' }, { titulo: 'compartilhar ou salvar' }); box.append(share); }).catch(() => box.append(h('p', { class: 'fig-note' }, 'não consegui abrir essa cartinha.')));
+      const btFav = h('button', { type: 'button', class: 'btn', 'data-acao': 'favorita', onclick: async () => { const r = await alternaFavorita(it.id); if (r.cheia) { toast('já tem 3 favoritas na capa. tire uma antes.'); return; } toast(r.fav ? 'foi pra capa do álbum!' : 'saiu da capa'); close(); desenha(); } }, '☆ pôr na capa (favorita)');
+      favoritas().then((f) => { if (f.includes(it.id)) btFav.textContent = '★ tirar da capa'; });
+      box.append(btFav,
+        h('button', { type: 'button', class: 'btn', 'data-acao': 'mudar-de-lugar', onclick: async () => { await gravaLista(descolar(await listar(), it.id)); escolhida = it.id; close(); desenha(); toast('toque num espaço vazio pra colar de novo'); } }, 'mudar de lugar'),
+        h('button', { type: 'button', class: 'btn', onclick: async () => { await gravaLista(descolar(await listar(), it.id)); close(); desenha(); toast('descolada: ela voltou pra “pra colar”'); } }, 'descolar do álbum'),
         h('button', { type: 'button', class: 'btn ghost', onclick: async () => { if (await confirmSheet('apagar a cartinha?', 'ela some do seu álbum neste aparelho.', 'apagar')) { await apagar(it.id); close(); desenha(); toast('cartinha apagada'); } } }, 'apagar a cartinha'));
       box.cleanup = () => share && share.cleanup(); return box;
     });

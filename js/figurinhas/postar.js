@@ -247,9 +247,9 @@ export async function desenhar(e, formato, modelo) {
 }
 export async function gerar(e, formato, modelo) { return blob(await desenhar(e, formato, modelo)); }
 /** Celular: abre a folha de compartilhar (Instagram, WhatsApp, Fotos…). Senão baixa o arquivo. Devolve 'compartilhado' | 'baixado' | 'cancelado'. */
-export async function compartilhar(e, formato, modelo = 'colagem') {
+export async function compartilhar(e, formato, modelo = 'colagem', { baixar = false } = {}) {
   const b = await gerar(e, formato, modelo), nome = nomeArquivo(e, formato, modelo), file = new File([b], nome, { type: 'image/png' });
-  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+  if (!baixar && navigator.canShare && navigator.canShare({ files: [file] })) {
     try { await navigator.share({ files: [file], title: 'Beaterista' }); return 'compartilhado'; } catch (err) { if (err && err.name === 'AbortError') return 'cancelado'; }
   }
   const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = nome; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);

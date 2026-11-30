@@ -681,3 +681,29 @@
 .es2-top h1{display:inline-block;padding:3px 14px 5px;color:#fff;background:#d6102b;border:3px solid #14111a;border-radius:6px 14px 6px 14px!important;transform:rotate(-2deg);box-shadow:4px 4px 0 #14284b;font-size:34px}
 @media (min-width:560px){.es2-secs{grid-template-columns:1fr 1fr}.hj-big{max-width:520px}}
 @media (prefers-reduced-motion:reduce){.hj-tile.es2-card,.es2-sec{transition:none}}
+
+/* escolher foto (selfie · câmera · galeria) e escolher formato (story · post): folhas curtas, botões grandes */
+.fo, .fmt { display: grid; gap: 9px; padding: 2px 0 6px; }
+.fo-op, .fmt-op { display: grid; gap: 2px; justify-items: start; min-height: 58px; padding: 10px 16px; text-align: left; background: #fffaf0; color: #14111a; border: 2.5px solid #14111a; border-radius: 14px !important; box-shadow: 3px 3px 0 #14111a; cursor: pointer; font: inherit; }
+.fo-op b, .fmt-op b { font: 800 17px/1.1 var(--body, system-ui); text-transform: lowercase; }
+.fo-op small, .fmt-op small { font: 600 12.5px/1.2 var(--body, system-ui); color: #5a5368; }
+.fo-op:active, .fmt-op:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #14111a; }
+.fo-op:focus-visible, .fmt-op:focus-visible { outline: 3px solid #c4182c; outline-offset: 2px; }
+.fmt-dica { margin: 2px 0 0; font-size: 12.5px; }
+.fig-acoes { display: flex; gap: 8px; } .fig-acoes .btn { flex: 1; min-height: 46px; }
+
+/* Meu álbum: criar figurinha (foto, momento, legenda, data), legenda embaixo do espaço e folha da figurinha */
+.ma-acoes { display: flex; justify-content: center; margin: 4px 0 8px; } .ma-criar { min-height: 48px; padding: 0 22px; font-weight: 800; }
+.ma-info { margin: 0 0 8px; font: 800 14px/1.3 var(--body, system-ui); color: #17224a; text-align: center; }
+.ca { display: grid; gap: 8px; } .ca-t { margin: 8px 0 0; font: 800 12px/1 var(--body, system-ui); letter-spacing: .1em; text-transform: uppercase; color: #6b5f48; }
+.ca-chips { display: flex; flex-wrap: wrap; gap: 6px; } .ca-chips .chip-btn { min-height: 38px; }
+.ca-l { display: grid; gap: 4px; font: 700 12px/1.2 var(--body, system-ui); } .ca .field { min-height: 44px; }
+.ca-priv { margin: 4px 0 0; font-size: 12.5px; } .ca-foto { min-height: 48px; }
+.pf-album-link { display: grid; gap: 8px; text-align: center; }
+/* folha de criar: texto escuro em cima do papel (o tema escuro do Álbum deixava os chips e rótulos apagados) */
+.ca .chip-btn { min-height: 38px; padding: 0 12px; background: #fffaf0; color: #14111a; border: 2px solid #14111a; border-radius: 99px !important; box-shadow: 2px 2px 0 #14111a; font: 800 12.5px/1 var(--body, system-ui); }
+.ca .chip-btn.on { background: #c4182c; color: #fff; }
+.ca .ca-l, .ca .muted { color: #4a4256; }
+.ca .field { background: #fff; color: #14111a; border: 2.5px solid #14111a; border-radius: 10px; }
+.ca .field::placeholder { color: #6b6578; }
+.ca .pf-zoom, .ca .pf-zoom span { color: #4a4256; }

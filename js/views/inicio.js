@@ -199,18 +199,18 @@ const desenhaPills = () => { const p = PERF.perfil(); const v = (c) => (c.k === 
     h('div', { class: 'in-selos', 'aria-hidden': 'true' }, h('i', {}, '★'), h('i', {}, '♪'), h('i', {}, '●')));
 
   // compartilhar o passe (post e story): imagem gerada no aparelho, com a foto que a pessoa escolheu no Perfil (ou o Paul)
-  const compartilharPasse = async (formato, bt) => {
+  const compartilharPasse = async (formato, bt, baixar = false) => {
     bt.disabled = true;
     try {
       const M = await import('../figurinhas/passe-card.js'); const bl = await D.metaLer('perfil-foto').catch(() => null);
       const favs = FAV.favoritos().slice(0, 5).map((n) => { const a = todas.get(n); return { nome: n, foto: a ? a.foto : '', rosto: a ? a.rosto : null }; });
-      const r = await M.compartilhar({ nome: nome || '', foto: bl, sobre: { ...PERF.perfil(), m: resumoMetas(PERF.metas().map((x) => x.g)) }, favs, formato });
-      if (r === 'baixado') toast('imagem baixada: é só postar!'); else if (r === 'compartilhado') toast('compartilhado!');
+      const r = await M.compartilhar({ nome: nome || '', foto: bl, sobre: { ...PERF.perfil(), m: resumoMetas(PERF.metas().map((x) => x.g)) }, favs, formato, baixar });
+      if (r === 'baixado') toast(baixar ? 'imagem salva!' : 'imagem baixada: é só postar!'); else if (r === 'compartilhado') toast('compartilhado!');
     } catch { toast('não consegui montar a imagem agora.'); }
     bt.disabled = false;
   };
   const dividir = h('div', { class: 'in-share', role: 'group', 'aria-label': 'compartilhar meu passe' }, h('span', {}, 'compartilhar meu passe'),
-    ...[['post', 'post'], ['story', 'story']].map(([f, t]) => h('button', { type: 'button', class: 'in-share-bt', onclick: (e) => compartilharPasse(f, e.currentTarget) }, t)));
+    ...[['compartilhar', false], ['salvar', true]].map(([t, baixar]) => h('button', { type: 'button', class: 'in-share-bt', 'data-acao': t, onclick: (e) => { const bt = e.currentTarget; import('../figurinhas/formato-sheet.js').then((M) => M.escolherFormato(t, (f) => compartilharPasse(f, bt, baixar))); } }, t)));
 
   const tres = h('div', { class: 'in-tres' },
     h('div', {}, h('b', {}, String(seq)), h('small', {}, seq === 1 ? 'dia seguido' : 'dias seguidos')),
