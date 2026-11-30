@@ -66,7 +66,7 @@ export function mount(host, opts) {
   function startOnline(c, state) {
     conn = c; lob = null; badge.set(true); c.on.link = (v) => badge.set(v);
     c.on.nomes = () => { if (!gone && g) draw(); };
-    c.on.state = (st) => { const was = g && g.over; g = st; msg = ''; if (g.over && !was) finish(); else draw(); };
+    c.on.state = (st) => { const was = g && g.over; const errou = !!g && st.errors > g.errors && !!st.last && st.last.ok === false && st.last.by !== me0(); g = st; msg = errou ? `${outroN()} errou a pergunta` : ''; if (errou) sfx('bad'); /* o outro celular também ouve o erro (quem errou já ouviu o próprio) */ if (g.over && !was) finish(); else draw(); };
     g = state; msg = '';
     if (g.pausa && g.pausa.by === me0()) { g = { ...g, pausa: null }; sync(); } // voltei pra sala: o aviso de saída some e a partida segue na mesma pergunta
     draw();

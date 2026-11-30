@@ -2643,3 +2643,7 @@ body:has(.jg-pausa) .fl-btn,body:has(.jg-pausa) .fl-painel,body:has(.jg-pausa) .
 .jg-rush .rs-inf span{font:400 24px/1 Anton,Impact,sans-serif;letter-spacing:.03em}.jg-rush .rs-inf small{font:600 11px "Hanken Grotesk",sans-serif;opacity:.95}
 .jg-rush .rs-inf:active{transform:translateY(3px);box-shadow:0 1px 0 #123a78}
 .jg-rush .rs-p-dist{background:#fffdf6;color:#1b1818}
+/* no cartão do perfil da sala (palco à noite) */
+.ps-estilos{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0 0;padding:0;list-style:none}
+.ps-estilos li{display:inline-flex;align-items:center;gap:5px;padding:2px 9px 2px 5px;border:2px solid #f2a91b;border-radius:999px;background:rgb(255 247 230 / .12);color:#fff7e6}
+.ps-estilos li>span{display:inline-grid;line-height:0}.ps-estilos em{font:800 12px/1.2 'Hanken Grotesk',system-ui,sans-serif;font-style:normal}
