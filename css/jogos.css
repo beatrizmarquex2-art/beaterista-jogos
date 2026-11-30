@@ -2652,3 +2652,25 @@ body:has(.jg-pausa) .fl-btn,body:has(.jg-pausa) .fl-painel,body:has(.jg-pausa) .
 .ps-reagir{display:grid;gap:6px;justify-items:center;width:100%;margin-top:4px}.ps-reacoes{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .ps-reacoes button{width:56px;height:56px;padding:4px;border-radius:50%;border:2px solid rgb(255 255 255/.35);background:rgb(255 255 255/.1);cursor:pointer;transition:transform .15s}
 .ps-reacoes button img{width:100%;height:100%;object-fit:contain}.ps-reacoes button:active,.ps-reacoes button.foi{transform:scale(1.2);border-color:#f2a91b}.ps-reacoes button:disabled{opacity:.6}
+
+/* ===== CONTRASTE (30/nov/2026, pedido da Bea: "não dá pra ler"): textos claros em fundo claro e escuros em fundo escuro, achados por uma varredura automática de contraste ===== */
+/* Mundo do Ouvido: fase e frase de abertura em amarelo */
+.vv-fasetit,.vv-mundo .vv-fasetit{color:#142036!important;font-style:normal}
+.mo-hero p{color:#142036!important}
+/* sub-textos que ficavam apagados em fundo escuro */
+.rk-tit small{color:var(--rk-fg,#fff7e6)!important;opacity:1!important}
+.pm-card small{color:#e9efff!important;opacity:1!important}
+.pl-aulinha small{color:#e9efff!important}
+.kd-aulas-big .kab-t small{color:#2a1a05!important;opacity:1!important}
+.dc-list .dc-head small,.dc-list .dc-cat{color:#dcdaf0!important;opacity:1!important}
+/* Genius/Eco do Paul e xilofone: nome da nota legível em cada barra colorida (texto escuro com contorno claro) */
+.gn-bar,.jg-genius .gn-bar{color:#fff!important;text-shadow:0 0 3px #000,0 1px 2px #000,1px 1px 0 #000,-1px -1px 0 #000}
+.jg-genius .gn-bar.clara,.jg-genius .gn-key{color:#142036!important;text-shadow:0 1px 0 rgb(255 255 255 / .7)}
+/* botão desligado: continua legível (o apagado não pode sumir) */
+.btn:disabled,.btn[aria-disabled="true"]{opacity:.7}
+.im-card .im-salvar:disabled{opacity:.75!important;color:#fbe3a3!important;background:#5a3a10!important}
+/* Roleta: "Girar" desabilitado com texto escuro */
+.rl-spin:disabled,.rl-spin[disabled]{opacity:1;background:#e6b7bd!important;color:#4a1220!important;text-shadow:none}
+/* Escalas: nomes das notas coloridas com contorno escuro (letra branca em verde, laranja e azul-claro ficava fraca) */
+.vv-escala .vv-n,.vv-n{color:#fff;text-shadow:0 0 3px #000,0 1px 2px #000,1px 1px 0 #000,-1px -1px 0 #000}
+.vv-escala .vv-tecla span,.vv-escala .vv-tecla i{text-shadow:0 1px 0 rgb(255 255 255 / .6)}
