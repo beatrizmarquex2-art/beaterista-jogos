@@ -173,3 +173,6 @@
 .fxn-tela .fxn-vermelho::before,.fxn-tela .fxn-vermelho::after{content:"";position:absolute;top:30%;width:15px;height:4px;border-radius:4px;background:var(--fxn-amarelo);box-shadow:0 11px 0 var(--fxn-amarelo)}
 .fxn-tela .fxn-vermelho::before{left:14px;transform:rotate(-28deg)}.fxn-tela .fxn-vermelho::after{right:62px;transform:rotate(28deg)}
 .fxn-tela .fxn-creme{min-height:58px}.fxn-tela .fxn-creme .fx-pergunta-p{height:44px;margin:-8px 0 -6px -10px}.fxn-tela .fxn-creme span{margin-right:30px}
+
+/* o selo de acerto/erro cobria o caça-palavras inteiro: no Figurix ele fica pequeno (pedido da Bea) */
+.jg-figurix .kit-selo img{width:min(20%,76px)!important}
