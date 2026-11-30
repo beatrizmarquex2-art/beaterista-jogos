@@ -95,7 +95,7 @@ export function mount(host) {
   // "minha identidade musical": os estilos favoritos aparecem no cartão do perfil e a seção abaixo deixa escolher/alterar
   const resumoBox = h('div', { class: 'pf-estilos' }); const pintaResumo = () => { const r = IDM.resumoEl(PERF.estilos()); resumoBox.replaceChildren(...(r ? [r] : [])); };
   pintaResumo(); window.addEventListener('bt-estilos', pintaResumo); topo.querySelector('.pf-info').append(resumoBox);
-  const identidade = IDM.secao();
+  const identidade = IDM.atalho(); // a escolha dos estilos abre numa janela quando toca no botão
 
   /* ---- a minha figurinha ---- */
   const mc = Minhas.colecao({ titulo: 'minha coleção' });

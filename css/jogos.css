@@ -2652,3 +2652,9 @@ body:has(.jg-pausa) .fl-btn,body:has(.jg-pausa) .fl-painel,body:has(.jg-pausa) .
 .ps-reagir{display:grid;gap:6px;justify-items:center;width:100%;margin-top:4px}.ps-reacoes{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .ps-reacoes button{width:56px;height:56px;padding:4px;border-radius:50%;border:2px solid rgb(255 255 255/.35);background:rgb(255 255 255/.1);cursor:pointer;transition:transform .15s}
 .ps-reacoes button img{width:100%;height:100%;object-fit:contain}.ps-reacoes button:active,.ps-reacoes button.foi{transform:scale(1.2);border-color:#f2a91b}.ps-reacoes button:disabled{opacity:.6}
+
+/* Paul Rush: botão de TURBO (aperta e corre mais rápido; aperta de novo e volta ao normal) */
+.jg-rush .rs-turbo{display:grid;place-items:center;gap:0;width:44px;height:44px;flex:none;padding:0;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.14);color:#fff;cursor:pointer;backdrop-filter:blur(6px);box-shadow:0 2px 10px rgba(0,0,0,.35);-webkit-tap-highlight-color:transparent}
+.jg-rush .rs-turbo span{font-size:15px;line-height:1}.jg-rush .rs-turbo small{font:800 9px/1 "Hanken Grotesk",sans-serif;margin-top:-1px}
+.jg-rush .rs-turbo.on{background:#ff9a3b;border-color:#fff;color:#1b1818;box-shadow:0 0 0 3px rgba(255,154,59,.45),0 2px 10px rgba(0,0,0,.35)}
+.jg-rush .rs-turbo:active{transform:scale(.92)}.jg-rush .rs-turbo:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}

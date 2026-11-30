@@ -16,8 +16,8 @@ export function setMuted(v) {
 }
 /** "Misturar com outros apps" (Spotify, YouTube, Apple Music, áudio do WhatsApp…): o som do app toca POR CIMA do que já está tocando, sem pausar nada.
  *  Usa a sessão "ambient" do iPhone (mistura, mas respeita o botão de silencioso). Ligações e o microfone aberto continuam tendo prioridade (o iPhone decide). */
-let mistura = false;
-try { mistura = localStorage.getItem('bt-mistura') === '1'; } catch (e) {}
+let mistura = true; // PADRÃO LIGADO (pedido da Bea, 30/nov/2026): o Spotify/YouTube que já está tocando continua e o jogo toca junto, sem a pessoa ter que ligar nada. Quem desligou antes (bt-mistura = 0) continua desligado.
+try { mistura = localStorage.getItem('bt-mistura') !== '0'; } catch (e) {}
 export const misturaLigada = () => mistura;
 export function setMistura(v) {
   mistura = !!v;
@@ -100,8 +100,12 @@ export function destino() {
   return lim;
 }
 
+/** iPhone/iPad: no modo "misturar" (padrão) o botão lateral de silencioso cala o app. Na 1ª vez que algo pede som, avisa a tela (aluno.js) pra oferecer a saída em 1 toque. */
+let avisouSilencio = false;
+const ehIOS = () => { try { return /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); } catch (e) { return false; } };
 export function audio(mark = true) {
   if (mark) lastUse = Date.now();
+  if (mark && mistura && !muted && !avisouSilencio && ehIOS()) { avisouSilencio = true; try { setTimeout(() => window.dispatchEvent(new CustomEvent('bt-dica-silencio')), 1500); } catch (e) {} }
   if (!ctx) {
     playbackMode();
     const AC = window.AudioContext || window.webkitAudioContext;

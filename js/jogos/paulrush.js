@@ -44,8 +44,10 @@ export function mount(host, opcoes = {}) {
   const canvas = h('canvas', { class: 'rs-canvas', 'aria-label': 'corrida do Paul: arraste para os lados, para cima e para baixo', role: 'img' });
   const ctx = canvas.getContext('2d');
   const st = {}; const pill = (k, rot) => { const b = h('b', {}, '0'); st[k] = b; return h('div', { class: 'rs-pill', 'aria-label': rot }, h('small', {}, rot), b); };
+  let turbo = false; const MULT_TURBO = 1.5; const ALCANCE_IMA = 7;
+  const bTurbo = h('button', { type: 'button', class: 'rs-turbo', 'aria-pressed': 'false', 'aria-label': 'acelerar: velocidade rápida', onclick: () => alternaTurbo() }, h('span', { 'aria-hidden': 'true' }, '⏩'), h('small', {}, 'x1'));
   const barra = h('i', { class: 'rs-barra-i' }); const bPausa = h('button', { type: 'button', class: 'rs-pausa', 'aria-label': 'pausar', onclick: () => alternaPausa() }, '❚❚');
-  const hud = h('div', { class: 'rs-hud' }, bPausa, h('div', { class: 'rs-hud-mid' }, h('div', { class: 'rs-barra', role: 'progressbar', 'aria-label': 'progresso da fase' }, barra), h('div', { class: 'rs-pills' }, pill('pts', 'pontos'), pill('est', 'estrelas'), pill('combo', 'combo'), pill('vidas', 'vidas'))));
+  const hud = h('div', { class: 'rs-hud' }, bPausa, bTurbo, h('div', { class: 'rs-hud-mid' }, h('div', { class: 'rs-barra', role: 'progressbar', 'aria-label': 'progresso da fase' }, barra), h('div', { class: 'rs-pills' }, pill('pts', 'pontos'), pill('est', 'estrelas'), pill('combo', 'combo'), pill('vidas', 'vidas'))));
   const banner = h('div', { class: 'rs-banner', role: 'status', 'aria-live': 'polite' }); const poderes = h('div', { class: 'rs-poderes' }); const aviso = h('div', { class: 'rs-aviso', role: 'status', 'aria-live': 'polite' });
   const palco = h('div', { class: 'rs-palco' }, canvas, banner, poderes, aviso); const overlay = h('div', { class: 'rs-overlay' });
   root.append(hud, palco, overlay);
@@ -71,7 +73,7 @@ export function mount(host, opcoes = {}) {
   const limpaFx = () => { if (S && S.cont) { try { S.cont.cancelar(); } catch { /* ok */ } S.cont = null; } if (S && S.trans) { clearTimeout(S.trans); S.trans = 0; } palco.querySelectorAll('.bfx-fig').forEach((e) => e.remove()); };
   const liberar = () => { if (!S || gone || tela !== 'jogo') return; S.pronto = true; S.cont = null; trocarFaixa(`rush-${S.f.mundo.id}`); musicaVolta(); ultimoTs = 0; };
   function comecar(n, rapido, infinito) {
-    limpaFx(); audio(); FX.carregar(); FX.preImagens(); const inf = !!infinito; let f; let eventos; let segs = null;
+    alternaTurbo(false); limpaFx(); audio(); FX.carregar(); FX.preImagens(); const inf = !!infinito; let f; let eventos; let segs = null;
     if (inf) { const t0 = L.percursoTrecho(0, 0); const t1 = L.percursoTrecho(1, t0.fim); f = t0.f; eventos = [...t0.eventos, ...t1.eventos]; segs = [t0, t1]; } else { ({ fase: f, eventos } = L.percurso(n)); }
     S = { inf, segs, seg: 0, f, ev: eventos, idx: 0, z: 0, lane: 1, laneX: 1, jumpT: 0, slideT: 0, y: 0, vidas: L.VIDAS[modo], score: 0, estCol: 0, estSeguidas: 0, combo: 0, comboMax: 0, certas: 0, erradas: 0, desvios: 0, escudo: 0, ima: 0, lenta: 0, dobro: 0, stun: 0, tempo: 0, flash: 0, flashCor: '#fff', tremer: 0, dica: null, fimMotivo: null, popups: [], entrada: 0, parts: [], poeira: 0, rastro: [], pronto: false, cont: null, trans: 0 };
     tela = 'jogo'; pausado = false; overlay.replaceChildren(); overlay.classList.remove('on'); hud.classList.add('on'); palco.classList.add('jogando'); atualizaHud(); atualizaBanner(); ajusta(); ultimoTs = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(quadro);
@@ -105,6 +107,12 @@ export function mount(host, opcoes = {}) {
     S.vidas--; S.combo = 0; S.estSeguidas = 0; S.stun = 0.9; S.tremer = 0.4; S.flash = 0.4; S.flashCor = '#ff3b3b'; somBateu(); popup('ai!', '#ff6b6b'); burst(16, '#ff6b6b', { vel: 220 });
     if (S.vidas <= 0) acabar('bateu');
   }
+  function pegaEstrela(e) { e.pega = true; S.estCol = Math.min(L.ESTRELAS_PERCURSO, S.estCol + 1); S.estSeguidas++; pontua(L.PONTOS.estrela); somEstrela(); popup('+★', '#ffd23f'); burst(10, '#ffd23f', { vel: 130, r: 2.6 }); }
+  function pegaPoder(e) { e.pega = true; S[e.poder] = L.DURACAO_PODER[e.poder]; somPoder(); popup(L.NOME_PODER[e.poder], '#c8a2ff'); burst(16, COR_PODER[e.poder]); }
+  /** ÍMÃ de verdade: com o ímã ligado, as estrelas e os poderes que estão a até 7 m à frente (em QUALQUER pista) voam pro Paul e são pegos na hora. */
+  function puxaComIma() {
+    if (!(S.ima > 0)) return; for (let i = S.idx; i < S.ev.length; i++) { const e = S.ev[i]; const d = e.d - S.z; if (d > ALCANCE_IMA) break; if (!e.pega && (e.k === 'star' || e.k === 'pu')) { if (e.k === 'star') pegaEstrela(e); else pegaPoder(e); } }
+  }
   function resolve(e) {
     const l = Math.round(S.laneX);
     if (e.k === 'obst') {
@@ -113,9 +121,9 @@ export function mount(host, opcoes = {}) {
       if (t === 'alto' && S.slideT > 0) { S.desvios++; return; }
       bateu();
     } else if (e.k === 'star') {
-      if (S.ima > 0 || l === e.pista) { S.estCol = Math.min(L.ESTRELAS_PERCURSO, S.estCol + 1); S.estSeguidas++; pontua(L.PONTOS.estrela); somEstrela(); popup('+★', '#ffd23f'); burst(10, '#ffd23f', { vel: 130, r: 2.6 }); e.pega = true; } else S.estSeguidas = 0;
+      if (e.pega) return; if (S.ima > 0 || l === e.pista) pegaEstrela(e); else S.estSeguidas = 0;
     } else if (e.k === 'pu') {
-      if (l === e.pista || S.ima > 0) { S[e.poder] = L.DURACAO_PODER[e.poder]; somPoder(); popup(L.NOME_PODER[e.poder], '#c8a2ff'); burst(16, COR_PODER[e.poder]); }
+      if (e.pega) return; if (l === e.pista || S.ima > 0) pegaPoder(e);
     } else if (e.k === 'esp') {
       if (l !== e.pista) return; e.pega = true; const info = L.ESPECIAIS[e.tipo];
       if (e.tipo === 'rampa') { S.jumpT = 1.05; S.jumpDur = 1.05; S.altoEsc = 1.55; S.slideT = 0; pontua(info.pontos); somPulo(); popup(`rampa! +${info.pontos}`, '#ffd23f'); burst(14, '#ffd23f', { vel: 200 }); }
@@ -136,11 +144,12 @@ export function mount(host, opcoes = {}) {
     S.poeira += dt; if (S.poeira > 0.045 && S.jumpT <= 0 && S.entrada > 0.2) { S.poeira = 0; const g0 = geo(); S.parts.push({ x: px(S.laneX, 1, g0) + (Math.random() - 0.5) * 16, y: g0.base + 2, vx: (Math.random() - 0.5) * 40, vy: -30 - Math.random() * 40, life: 0.35, max: 0.35, cor: 'rgba(255,255,255,.5)', r: 2.5 + Math.random() * 2, forma: 'c' }); }
     S.rastro.unshift({ x: S.laneX, y: S.y }); if (S.rastro.length > 5) S.rastro.pop();
     if (bot) robo();
-    const vel = f.vel * (S.lenta > 0 ? 0.6 : 1) * (S.stun > 0 ? 0.55 : 1) * (0.55 + 0.45 * S.entrada);
+    const vel = f.vel * (turbo ? MULT_TURBO : 1) * (S.lenta > 0 ? 0.6 : 1) * (S.stun > 0 ? 0.55 : 1) * (0.55 + 0.45 * S.entrada);
     S.z += vel * dt; S.score += vel * dt * 0.4 * L.PONTOS.porMetro * 0.25;
     S.laneX += (S.lane - S.laneX) * Math.min(1, dt * 14);
     if (S.jumpT > 0) { S.jumpT = Math.max(0, S.jumpT - dt); S.y = Math.sin(Math.PI * (1 - S.jumpT / (S.jumpDur || 0.75))); } else { S.y = 0; S.jumpDur = 0.75; S.altoEsc = 1; }
     if (S.slideT > 0) S.slideT = Math.max(0, S.slideT - dt);
+    puxaComIma();
     while (S.idx < S.ev.length && S.ev[S.idx].d <= S.z) { resolve(S.ev[S.idx]); S.idx++; if (tela !== 'jogo') return; }
     if (S.inf) avancaTrecho(); else if (S.z >= f.dist) acabar('completo');
     atualizaHud();
@@ -230,6 +239,8 @@ export function mount(host, opcoes = {}) {
     overlay.classList.add('on'); ajusta();
   }
 
+  /** TURBO: aperta e o Paul corre 1,5x mais rápido; aperta de novo e volta à velocidade normal (também a tecla T). Vale só na corrida atual. */
+  function alternaTurbo(v) { turbo = typeof v === 'boolean' ? v : !turbo; bTurbo.classList.toggle('on', turbo); bTurbo.setAttribute('aria-pressed', String(turbo)); bTurbo.setAttribute('aria-label', turbo ? 'voltar à velocidade normal' : 'acelerar: velocidade rápida'); bTurbo.lastChild.textContent = turbo ? 'x1,5' : 'x1'; }
   const sair = () => { try { location.hash = '#/jogos'; } catch { /* sem endereço */ } };
   /* ---------- pausa ---------- */
   function pausar() {
@@ -258,7 +269,7 @@ export function mount(host, opcoes = {}) {
   const tecla = (e) => {
     if (tela !== 'jogo') return; const k = e.key;
     if (k === 'ArrowLeft' || k === 'a' || k === 'A') { e.preventDefault(); move(-1); } else if (k === 'ArrowRight' || k === 'd' || k === 'D') { e.preventDefault(); move(1); }
-    else if (k === 'ArrowUp' || k === 'w' || k === 'W' || k === ' ') { e.preventDefault(); pula(); } else if (k === 'ArrowDown' || k === 's' || k === 'S') { e.preventDefault(); abaixa(); } else if (k === 'p' || k === 'P' || k === 'Escape') alternaPausa();
+    else if (k === 'ArrowUp' || k === 'w' || k === 'W' || k === ' ') { e.preventDefault(); pula(); } else if (k === 'ArrowDown' || k === 's' || k === 'S') { e.preventDefault(); abaixa(); } else if (k === 'p' || k === 'P' || k === 'Escape') alternaPausa(); else if (k === 't' || k === 'T') alternaTurbo();
   };
   window.addEventListener('keydown', tecla);
   let ptr = null;
@@ -401,9 +412,9 @@ export function mount(host, opcoes = {}) {
     for (let i = vis.length - 1; i >= 0; i--) {
       const [e, d] = vis[i]; const { q, y } = proj(d, g); const s = g.ls * q;
       if (e.k === 'obst') e.lanes.forEach((t, l) => { if (t) obstaculo(m[t], t, px(l, q, g), y, s, Math.floor(e.d / 3) + l); });
-      else if (e.k === 'star' && !e.pega) estrela(px(e.pista, q, g), y - s * 0.4 - (S.ima > 0 && d < 30 ? 0 : 0), s * 0.22);
+      else if (e.k === 'star' && !e.pega) { const t = S.ima > 0 ? Math.max(0, 1 - d / 22) : 0; estrela(px(e.pista, q, g) + (px(S.laneX, q, g) - px(e.pista, q, g)) * t * t, y - s * 0.4, s * 0.22); } // ímã: a estrela anda até a pista do Paul
       else if (e.k === 'esp' && !e.pega) desenhaArte(e.tipo === 'bonus' ? 'case' : e.tipo, px(e.pista, q, g), y, s, e.tipo === 'rampa' ? null : e.tipo === 'arco' ? '#6ee7ff' : '#ffd23f');
-      else if (e.k === 'pu' && !(d < 0.3 && Math.round(S.laneX) === e.pista)) poder(e.poder, px(e.pista, q, g), y - s * 0.4, s * 0.24);
+      else if (e.k === 'pu' && !e.pega && !(d < 0.3 && Math.round(S.laneX) === e.pista)) poder(e.poder, px(e.pista, q, g), y - s * 0.4, s * 0.24);
       else if (e.k === 'gate') portal(e, d, g, d < 0);
     }
     paul(g);
@@ -427,7 +438,7 @@ export function mount(host, opcoes = {}) {
     destroy() { gone = true; limpaFx(); trocarFaixa(null); musicaVolta(); cancelAnimationFrame(raf); raf = 0; window.removeEventListener('keydown', tecla); window.removeEventListener('resize', ajusta); if (ro) ro.disconnect(); },
     /* ganchos de teste (só leitura/atalho; o jogo normal não usa) */
     _estado: () => (S ? { tela, inf: !!S.inf, seg: S.seg, mundo: S.f.mundo.id, fase: S.f.n, pronto: S.pronto, z: S.z, dist: S.f.dist, score: S.score, estCol: S.estCol, combo: S.combo, comboMax: S.comboMax, vidas: S.vidas, certas: S.certas, erradas: S.erradas, escudo: S.escudo > 0, idx: S.idx, motivo: S.fimMotivo, lane: S.lane, est: S.est, pago: S.pago, giro: S.giro } : { tela }),
-    _bot: (v) => { bot = !!v; }, _poder: (nome) => { if (S && L.DURACAO_PODER[nome]) S[nome] = L.DURACAO_PODER[nome]; }, _bater: () => { for (let i = 0; i < 6 && S && tela === 'jogo'; i++) { S.escudo = 0; bateu(); } }, _lane: (l) => { if (S) S.lane = clamp(l, 0, 2); }, _portal: () => { const g = S && S.ev.slice(S.idx).find((e) => e.k === 'gate'); return g ? { certa: g.q.certa, dist: g.d - S.z, dica: textoOpcao(g.q.opts[g.q.certa]) } : null; }, _acelera: (k) => { acel = Math.max(1, Math.min(8, k || 1)); }, _comecar: (n, rapido) => comecar(n, rapido), _maratona: (rapido) => comecar(1, rapido, true),
+    _bot: (v) => { bot = !!v; }, _turbo: (v) => alternaTurbo(v), _colidir: () => { if (S && tela === 'jogo') bateu(); }, _estrela: (pista, dist) => { if (S) { S.ev.splice(S.idx, S.ev.length - S.idx, ...[...S.ev.slice(S.idx), { k: 'star', d: S.z + dist, pista }].sort((x, y) => x.d - y.d)); } }, _lane: (l) => { if (S) { S.lane = l; S.laneX = l; } }, _poder: (nome) => { if (S && L.DURACAO_PODER[nome]) S[nome] = L.DURACAO_PODER[nome]; }, _bater: () => { for (let i = 0; i < 6 && S && tela === 'jogo'; i++) { S.escudo = 0; bateu(); } }, _lane: (l) => { if (S) S.lane = clamp(l, 0, 2); }, _portal: () => { const g = S && S.ev.slice(S.idx).find((e) => e.k === 'gate'); return g ? { certa: g.q.certa, dist: g.d - S.z, dica: textoOpcao(g.q.opts[g.q.certa]) } : null; }, _acelera: (k) => { acel = Math.max(1, Math.min(8, k || 1)); }, _comecar: (n, rapido) => comecar(n, rapido), _maratona: (rapido) => comecar(1, rapido, true),
   };
   root.__rush = api; return api;
 }

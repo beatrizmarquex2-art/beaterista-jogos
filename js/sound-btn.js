@@ -30,4 +30,4 @@ export function misturaOption(cls = 'btn wide') {
   paint(); window.addEventListener('bt-mistura', paint);
   return b;
 }
-export const MISTURA_AJUDA = 'Com isso ligado o som do app toca JUNTO com o que já está tocando no celular (Spotify, YouTube, Apple Music, áudio do WhatsApp…), sem pausar. Atenção: nesse modo o app fica mudo se o botão de silencioso do iPhone estiver ligado. Ligação e microfone aberto continuam passando na frente.';
+export const MISTURA_AJUDA = 'Com isso ligado o som do app toca JUNTO com o que já está tocando no celular (Spotify, YouTube, Apple Music, áudio do WhatsApp…), sem pausar. Atenção: nesse modo o app fica mudo se o botão de silencioso do iPhone estiver ligado (é do iPhone). Se preferir ouvir o jogo mesmo no silencioso, desligue esta opção: aí o Spotify pausa enquanto joga. Ligação e microfone aberto continuam passando na frente.';

@@ -1,7 +1,7 @@
 // "MINHA IDENTIDADE MUSICAL" (aba Perfil): a pessoa escolhe até 3 estilos favoritos entre os oficiais (com ícone ilustrado) ou escreve um estilo dela (moderado).
 // Salva no perfil do aluno (inicio-perfil.js: neste aparelho e, pra quem tem código, na nuvem junto do progresso). Só personaliza sugestões: nada é bloqueado.
 import { h } from '../util.js';
-import { toast } from '../ui.js';
+import { toast, sheet } from '../ui.js';
 import * as PERF from '../inicio-perfil.js';
 import { GRUPOS, MAX_ESTILOS, limpaLista, rotulo, iconeDe, sugestoes } from '../estilos-musicais.js';
 import { svgIcone } from '../estilos-icones.js';
@@ -80,4 +80,15 @@ export function secao() {
   const aoNuvem = () => { if (!vivo) return; const novo = PERF.estilos(); if (!mudou()) { sel = novo; salvo = novo.join('|'); atualiza(); sugestoesDaPessoa(); } };
   window.addEventListener('bt-perfil-nuvem', aoNuvem);
   return { el: raiz, cleanup() { vivo = false; window.removeEventListener('bt-perfil-nuvem', aoNuvem); } };
+}
+
+/** Atalho do Perfil: um cartão pequeno com o botão. A escolha dos estilos abre numa janela (sheet) só quando a pessoa toca; antes ela ficava aberta, ocupando a tela toda. */
+export function atalho() {
+  carregaCss();
+  const txt = h('span', { class: 'im-atalho-t' }); const btn = h('button', { type: 'button', class: 'btn primary im-atalho-b' });
+  const pinta = () => { const n = PERF.estilos().length; btn.textContent = n ? 'alterar meus estilos' : 'escolher meus estilos'; txt.textContent = n ? `${n} de ${MAX_ESTILOS} escolhidos` : 'quais estilos fazem parte da sua história?'; };
+  btn.addEventListener('click', () => { sheet('Minha identidade musical', () => { const s = secao(); s.el.cleanup = s.cleanup; return s.el; }); });
+  pinta(); window.addEventListener('bt-estilos', pinta);
+  const raiz = h('section', { class: 'card pad im-atalho', 'aria-label': 'minha identidade musical' }, h('div', { class: 'im-atalho-l' }, h('b', { class: 'im-atalho-h' }, 'MINHA IDENTIDADE MUSICAL'), txt), btn);
+  return { el: raiz, cleanup() { window.removeEventListener('bt-estilos', pinta); } };
 }

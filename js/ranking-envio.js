@@ -25,9 +25,10 @@ export function coletar(agora = new Date()) {
   const estudos = contaEstudos(['beaterista-teoria-feitas', 'beaterista-estudos-vistos', 'beaterista-caminhos-feitos'].map(json));
   const recs = (jogos.genius && jogos.genius.recs) || {}; const eco = Math.max(0, ...Object.values(recs).map(Number).filter(Number.isFinite));
   let estrelas = 0; try { const me = P.active(); if (me) estrelas = ESTRELAS.estrelasTotais(me.id) || 0; } catch { /* sem perfil */ }
+  const prRec = (jogos.paulrush && jogos.paulrush.recordes) || {}; const paulrush = Math.max(0, ...Object.values(prRec).map(Number).filter(Number.isFinite)); // melhor pontuação numa corrida (fases ou maratona)
   const dias = sequenciaDeDias(json('bt-inicio-dias'), agora);
   const m = baseDoMes(json(K_BASE), mesDe(agora), { figurinhas, estudos, estrelas }); lsSet(K_BASE, JSON.stringify(m.base));
-  return { mundos: pj.mundos, longe: pj.fases, figurinhas, estudos, estrelas, dias, eco, mes: m.mes };
+  return { mundos: pj.mundos, longe: pj.fases, figurinhas, estudos, estrelas, dias, eco, paulrush, mes: m.mes };
 }
 /** Valor do aluno em cada quadro (pra mostrar "você: 7"). */
 export const meu = (n, catId, periodo) => (periodo === 'mes' ? (n.mes[catId] ?? 0) : (n[catId] ?? 0));

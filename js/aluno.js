@@ -75,7 +75,9 @@ import { banner, closeSheets, confirmSheet, sheet, toast } from './ui.js';
 import * as CONTAS from './contas.js';
 import { listaCurta } from './lista-curta.js';
 import * as ALBUMACESSO from './figurinhas/acesso.js';
-import { silence } from './audio.js';
+import { silence, setMistura } from './audio.js';
+// iPhone no modo "misturar com o Spotify" (padrão): o botão lateral de silencioso cala o jogo. Uma dica só, com a saída em 1 toque (tocar mesmo no silencioso).
+window.addEventListener('bt-dica-silencio', () => { try { if (localStorage.getItem('bt-dica-silencio')) return; localStorage.setItem('bt-dica-silencio', '1'); } catch { /* sem armazenamento: avisa */ } toast('sem som no jogo? o botão lateral do iPhone (silencioso) cala o modo "junto com o Spotify".', { action: 'tocar mesmo no silencioso', onAction: () => { setMistura(false); toast('pronto: agora o jogo toca mesmo no silencioso (o Spotify pausa enquanto joga)', { ms: 5000 }); }, ms: 14000, id: 'dica-silencio' }); });
 import { startScroller } from './scroller.js';
 import { startPaul } from './paul-talk.js';
 import { TERMO_DE_USO } from './termo-de-uso.js';
