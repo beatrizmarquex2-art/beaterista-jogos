@@ -41,7 +41,7 @@ const PREVIAS = {
     imgs: [['rudimentos-1', 'o mapa das 11 fases'], ['rudimentos-2', 'toque E e D no tempo']], video: 'rudimentos' },
   treino: { titulo: 'Treino livre', frase: 'os jogos de estudar, soltos, pra jogar à vontade',
     sobre: '10 jogos de estudo reunidos: genius de sons, caminho de notas, memória, notas caindo, monte o ritmo, complete o compasso, intruso, caça-palavras e cruzadinha. Escolha o nível e jogue rodadas novas sem parar: ótimo pra aula e pra treinar em casa.',
-    faz: ['escolha o jogo e o nível (fácil, médio ou difícil)', 'jogue quantas rodadas quiser, sempre novas', 'sem trilha e sem estrela: só treinar'],
+    faz: ['escolha o jogo e o nível (fácil, médio ou difícil)', 'jogue quantas rodadas quiser, sempre novas', 'cada rodada completa vale 1 ★ (até 60 por dia)'],
     desenvolve: ['leitura de figuras e de compasso', 'ouvido e memória musical', 'vocabulário musical (palavras e cruzadinha)'],
     imgs: [['treino-1', 'os 10 jogos'], ['treino-2', 'uma rodada: caça-palavras']], video: 'treino' },
   album: { titulo: 'Álbum de figurinhas', frase: 'colecione bandas e artistas de verdade',

@@ -1,5 +1,8 @@
-// Treino livre (pedido da Bea, nov/2026): todos os jogos de dentro da Fuga do Estúdio, soltos, pra jogar à vontade: sem trilha, sem porta, sem estrela e sem figurinha.
+// Treino livre (pedido da Bea, nov/2026): todos os jogos de dentro da Fuga do Estúdio, soltos, pra jogar à vontade: sem trilha e sem porta. Desde 30/nov/2026 cada RODADA completa vale 1 ★ (limite diário de 60 ★, o dos jogos de mesa).
 // Aqui só a lista (nome, descrição, ícone) e a conta dos níveis. A tela fica em treino-livre.js. Testes em tests/treino-livre.test.mjs.
+/** Estrelas do treino livre: 1 por rodada completa, no contador `treino` (mesa-logic: 60 ★ por dia). */
+export const JOGO_ESTRELA = 'treino';
+export const ESTRELAS_RODADA = 1;
 export const NIVEIS = [['facil', 'fácil'], ['medio', 'médio'], ['dificil', 'difícil']];
 /** id = tipo da Fuga (fuga-logic.js TIPOS). `mini` = vem de fuga-mini.js; `duelo` = caça-palavras e cruzadinha (dicas.js). */
 export const JOGOS = [

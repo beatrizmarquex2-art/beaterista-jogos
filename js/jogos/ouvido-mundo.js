@@ -5,7 +5,8 @@ import { getGame, setGame } from './base.js';
 import { mountProgressionMap } from '../kids/mapa.js';
 import { temaDoMundo } from './mundos-tema.js';
 import { toast } from '../ui.js';
-import { premiar, quadro } from './vivo-ui.js';
+import { premiar } from './vivo-ui.js';
+import { resultado as telaKit } from '../ui-kit/kit.js';
 import { NIVEIS, fasesDe, FASES_POR_NIVEL } from './ouvido-logic.js';
 import { corSrc } from '../paul-cor.js';
 
@@ -70,9 +71,8 @@ export function montaMundo(host, J) {
     const frase = r.est === 3 ? 'perfeito! 🤘' : r.est >= 1 ? 'passou! boa.' : (r.total != null ? 'ainda não passou: acerte 60% pra abrir a próxima.' : 'tenta de novo: dá pra errar menos.');
     const prox = f.num < FASES_POR_NIVEL && r.est >= 1; const todas = fasesDe(J.id, nv);
     root.replaceChildren(h('div', { class: 'tr-fasehead' }, h('button', { class: 'btn small ghost', type: 'button', onclick: mapa }, '‹ mapa'), h('b', { class: 'vv-fasetit' }, `fase ${f.num}`)),
-      quadro(grande, r.est, frase, h('small', {}, r.total != null ? 'todas certas = 3 ★ · 80% = 2 ★ · 60% = 1 ★ (abre a próxima)' : 'sem erros = 3 ★ · até 2 erros = 2 ★ · concluir = 1 ★')),
-      h('div', { class: 'jg-actions' }, prox ? h('button', { class: 'btn primary', type: 'button', onclick: () => joga(nv, todas[f.num]) }, 'próxima fase ▶') : null,
-        h('button', { class: `btn${prox ? '' : ' primary'}`, type: 'button', onclick: () => joga(nv, f) }, 'tentar de novo'), h('button', { class: 'btn ghost', type: 'button', onclick: mapa }, 'ver o mapa')));
+      telaKit({ tipo: r.est >= 1 ? 'vitoria' : 'derrota', estrelas: r.est, titulo: grande, linhas: [frase, r.total != null ? 'todas certas = 3 ★ · 80% = 2 ★ · 60% = 1 ★ (abre a próxima)' : 'sem erros = 3 ★ · até 2 erros = 2 ★ · concluir = 1 ★'], classes: { titulo: 'vv-res-n', estrelas: 'vv-res-est' },
+        botoes: [...(prox ? [['próxima fase ▶', () => joga(nv, todas[f.num]), 'amar']] : []), ['tentar de novo', () => joga(nv, f), prox ? 'crem' : 'amar'], ['ver o mapa', mapa, 'crem']] }));
   }
 
   mapa(); // abre direto no mapa; a aulinha é opcional (botão no topo do mapa)

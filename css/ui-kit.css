@@ -1,0 +1,38 @@
+/* KIT UI 02 (arte da Bea): resultado vitória/derrota, combos, contagem 3-2-1-PLAY, etiquetas e barra. Cantos arredondados (a regra de cantos retos do app não vale aqui). */
+.uk-res { position: relative; isolation: isolate; overflow: hidden; display: grid; place-items: center; min-height: min(78dvh, 640px); padding: 22px 14px; border-radius: 26px !important; box-shadow: 0 10px 26px rgb(0 0 0 / .4), 0 0 0 3px #f2c230; color: #fbf3df; text-align: center; animation: uk-entra .4s cubic-bezier(.2, .9, .3, 1.2); }
+.uk-res .uk-fundo { position: absolute; inset: 0; z-index: -2; background-size: cover; background-position: center; border-radius: inherit !important; }
+.uk-res.uk-derrota { box-shadow: 0 10px 26px rgb(0 0 0 / .4), 0 0 0 3px #8a95b8; }
+.uk-miolo { display: grid; justify-items: center; gap: 10px; width: min(100%, 340px); }
+.uk-card { width: min(78%, 250px); filter: drop-shadow(0 8px 10px rgb(0 0 0 / .45)); } .uk-card-img { display: block; width: 100%; height: auto; }
+.uk-vitoria .uk-card-img { animation: uk-pula 1.1s ease-in-out infinite alternate; }
+.uk-estrelas { display: flex; gap: 6px; justify-content: center; } .uk-est { width: 56px; transform: scale(.82); opacity: .55; filter: grayscale(1) brightness(.75); } .uk-est img { width: 100%; height: auto; display: block; }
+.uk-est.on { transform: scale(1); animation: uk-estrela .5s cubic-bezier(.3, 1.6, .5, 1) both; animation-delay: calc(.35s + var(--i) * .22s); filter: drop-shadow(0 0 8px rgb(255 214 80 / .9)); }
+.uk-res .uk-titulo { margin: 2px 0 0; font: 400 clamp(26px, 8vw, 36px)/1.05 Anton, Impact, sans-serif !important; letter-spacing: .02em; color: #fff !important; text-shadow: 0 3px 0 rgb(0 0 0 / .5); text-align: center; }
+.uk-linha { margin: 0; font: 700 15px/1.4 var(--body, system-ui); text-shadow: 0 1px 2px rgb(0 0 0 / .65); } .uk-linha:last-of-type { opacity: .95; }
+.uk-botoes { display: grid; gap: 10px; width: 100%; margin-top: 8px; }
+.uk-btn { min-height: 50px; padding: 8px 18px; font: 400 19px/1 Anton, Impact, sans-serif; letter-spacing: .03em; text-transform: uppercase; color: #1b1818; background: linear-gradient(#ffd75a, #f2c230); border: 3px solid #1b1818; border-radius: 999px !important; box-shadow: 0 4px 0 rgb(0 0 0 / .55); cursor: pointer; transition: transform .12s, box-shadow .12s; -webkit-tap-highlight-color: transparent; }
+.uk-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 rgb(0 0 0 / .55); } .uk-btn.verm { background: linear-gradient(#ee4455, #d6283a); color: #fff; } .uk-btn.crem { background: #fbf3df; } .uk-btn.azul { background: linear-gradient(#4a82df, #2457b5); color: #fff; }
+.uk-btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.uk-brilhos { position: absolute; inset: 0; z-index: -1; pointer-events: none; } .uk-brilhos span { position: absolute; width: 34px; opacity: .85; left: calc(8% + var(--i) * 15%); top: calc(6% + (var(--i) % 3) * 8%); animation: uk-flutua 3.4s ease-in-out infinite; animation-delay: calc(var(--i) * -.6s); } .uk-brilhos img { width: 100%; height: auto; }
+@keyframes uk-entra { from { opacity: 0; transform: scale(.94) translateY(10px); } }
+@keyframes uk-pula { to { transform: translateY(-7px) rotate(-1deg); } }
+@keyframes uk-estrela { 0% { transform: scale(.4) rotate(-25deg); opacity: .2; } 70% { transform: scale(1.18) rotate(6deg); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+@keyframes uk-flutua { 50% { transform: translateY(-12px) rotate(8deg); } }
+
+/* combos, etiquetas e contagem (sobre a área do jogo, que precisa ser position: relative) */
+.uk-combo { position: absolute; right: 8px; top: 8px; z-index: 40; width: 112px; pointer-events: none; animation: uk-combo 1.1s cubic-bezier(.2, 1.4, .4, 1) both; filter: drop-shadow(0 4px 6px rgb(0 0 0 / .45)); } .uk-combo img { width: 100%; height: auto; display: block; } .uk-combo.k5 { width: 132px; }
+@keyframes uk-combo { 0% { transform: scale(.2) rotate(-14deg); opacity: 0; } 30% { transform: scale(1.15) rotate(4deg); opacity: 1; } 70% { transform: scale(1) rotate(0); opacity: 1; } 100% { transform: translateY(-10px) scale(.9); opacity: 0; } }
+.uk-tag { position: absolute; left: 50%; top: 14px; z-index: 40; width: 98px; margin-left: -49px; pointer-events: none; animation: uk-tag .9s ease-out both; } .uk-tag img { width: 100%; height: auto; display: block; }
+@keyframes uk-tag { 0% { transform: scale(.4) rotate(-8deg); opacity: 0; } 25% { transform: scale(1.1) rotate(2deg); opacity: 1; } 75% { opacity: 1; } 100% { transform: translateY(-14px); opacity: 0; } }
+.uk-contagem { position: absolute; inset: 0; z-index: 60; display: grid; place-items: center; background: rgb(9 14 40 / .72); cursor: pointer; border-radius: inherit !important; } .uk-cont-img { height: min(34vh, 200px); width: auto; animation: uk-cont .65s cubic-bezier(.2, 1.4, .4, 1) both; filter: drop-shadow(0 6px 10px rgb(0 0 0 / .55)); } .uk-contagem[data-p="play"] .uk-cont-img { height: min(30vh, 180px); }
+@keyframes uk-cont { 0% { transform: scale(2.2); opacity: 0; } 35% { transform: scale(.95); opacity: 1; } 100% { transform: scale(1); opacity: 1; } } .uk-contagem.quieto .uk-cont-img { animation: none; }
+
+/* barra de progresso */
+.uk-barra { display: grid; grid-template-columns: 34px 1fr auto; gap: 8px; align-items: center; } .uk-barra-ico img { width: 34px; height: auto; display: block; }
+.uk-trilha { display: block; height: 16px; background: #0f1633; border: 2px solid #fbf3df; border-radius: 999px !important; overflow: hidden; box-shadow: inset 0 2px 3px rgb(0 0 0 / .5); }
+.uk-fill { display: block; height: 100%; width: 0; background: linear-gradient(#ffd75a, #e9a90f); border-radius: 999px !important; transition: width .45s cubic-bezier(.3, 1.2, .5, 1); } .uk-barra.verm .uk-fill { background: linear-gradient(#ff6a78, #d6283a); } .uk-barra.azul .uk-fill { background: linear-gradient(#58b6ff, #2a75d6); }
+.uk-barra-txt { font: 800 12px/1 var(--body, system-ui); opacity: .9; min-width: 34px; text-align: right; }
+
+@media (prefers-reduced-motion: reduce) {
+  .uk-res, .uk-vitoria .uk-card-img, .uk-brilhos span, .uk-combo, .uk-tag, .uk-cont-img { animation: none; } .uk-est.on { animation: none; transform: none; opacity: 1; } .uk-est { transform: none; } .uk-fill { transition: none; } .uk-btn { transition: none; }
+}
