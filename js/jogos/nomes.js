@@ -1,10 +1,11 @@
 // Nomes de quem joga no mesmo aparelho (pedido da Bea): "jogador 1 ____". O jogo chama cada um pelo nome na vez e no placar.
 // Ficam guardados no aparelho e valem pra todos os jogos (memória, Uno, velha). Vazio = "jogador N".
 import { h } from '../util.js';
+import { bloqueada } from '../palavras-bloqueadas.js';
 
 const KEY = 'beaterista-nomes-jogadores';
 const ler = () => { try { const l = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(l) ? l.map((x) => String(x || '')) : []; } catch { return []; } };
-const limpo = (s) => String(s || '').replace(/\s+/g, ' ').trim().slice(0, 14);
+const limpo = (s) => { const t = String(s || '').replace(/\s+/g, ' ').trim().slice(0, 14); return bloqueada(t) ? '' : t; }; // nome com palavra que não pode volta a ser "jogador N"
 
 /** O nome digitado do jogador `i` (0 = primeiro) ou '' se ficou em branco. */
 export const nomeDigitado = (i) => limpo(ler()[i]);

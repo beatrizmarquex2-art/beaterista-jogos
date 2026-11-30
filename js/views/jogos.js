@@ -9,7 +9,7 @@ import { dragSort } from '../dragsort.js';
 import { attachFesta } from '../jogos/festa.js';
 import { soundOn, setSound } from '../jogos/base.js';
 import { silence } from '../audio.js';
-import { salaAtual, esquecerSala, PAUSA_TIPOS, PAUSA_RESP } from '../jogos/online.js';
+import { salaAtual, esquecerSala, PAUSA_TIPOS, PAUSA_RESP, REACOES } from '../jogos/online.js';
 import { abrirPerfil } from '../jogos/perfil-sala.js';
 import { montarFalas } from '../jogos/falas-sala.js';
 import * as CODE from '../codigo.js';
@@ -318,7 +318,7 @@ function game(host, entry) {
   // faixa "na sala": um chip com o nome de cada outra pessoa; tocar abre o perfil dela (foto e 3 favoritos, se ela ligou "mostrar meu perfil na sala")
   const faixa = h('div', { class: 'jg-seg ps-faixa', role: 'group', 'aria-label': 'quem está na sala', hidden: true });
   const desenhaFaixa = () => { const s = salaAtual(); const c = s && s.conn; if (!c) { faixa.hidden = true; return; } const ns = c.nomes(); const outros = ns.map((_, i) => i).filter((i) => i !== c.me); if (!outros.length) { faixa.hidden = true; return; }
-    faixa.replaceChildren(...outros.map((i) => { const n = c.nomeDe(i, ns.length > 2 ? `jogador ${i + 1}` : 'o outro'); return h('button', { type: 'button', class: `ps-chip${c.perfilDe(i) ? ' tem' : ''}`, 'aria-label': `ver o perfil de ${n}`, onclick: () => abrirPerfil(n, c.perfilDe(i)) }, n, h('i', { 'aria-hidden': 'true' }, '›')); })); faixa.hidden = false; };
+    faixa.replaceChildren(...outros.map((i) => { const n = c.nomeDe(i, ns.length > 2 ? `jogador ${i + 1}` : 'o outro'); return h('button', { type: 'button', class: `ps-chip${c.perfilDe(i) ? ' tem' : ''}`, 'aria-label': `ver o perfil de ${n}`, onclick: () => abrirPerfil(n, c.perfilDe(i), { reacoes: REACOES, enviar: (id) => c.falar(`r:${id}`) }) }, n, h('i', { 'aria-hidden': 'true' }, '›')); })); faixa.hidden = false; };
   document.addEventListener('bt-perfis-sala', desenhaFaixa); document.addEventListener('bt-pausa-sala', desenhaFaixa);
   const falas = montarFalas(); // botão redondo do Paul + coluna de reações e avisos que chegam (só aparece dentro de sala por código)
   const btnPausa = h('button', { class: 'btn small ghost jg-pausa-btn', type: 'button', 'aria-label': 'pausar o jogo', onclick: pausar }, h('span', { 'aria-hidden': 'true' }, '⏸'), h('span', { class: 'jg-lbl' }, ' pausa'));

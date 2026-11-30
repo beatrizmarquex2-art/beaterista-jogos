@@ -16,6 +16,8 @@ import { toast } from '../ui.js';
 import * as FO from '../foto-opcoes.js';
 import { cartaoPasse } from '../promo-passe.js';
 import { presenteCard } from '../presente-paul.js';
+import { abrirMetas } from '../metas-ui.js';
+import { resumo as resumoMetas } from '../metas.js';
 
 const DIAS_KEY = 'bt-inicio-dias'; const LUGAR_KEY = 'bt-inicio-lugar';
 const dia = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -178,7 +180,7 @@ export function mount(host, { nome = '' } = {}) {
     if (atual) caixa.append(h('button', { type: 'button', class: 'btn small ghost', onclick: () => pega('') }, 'tirar'));
     return caixa;
   });
-  const desenhaPills = () => { const p = PERF.perfil(); pills.replaceChildren(...PERF.CAMPOS.map((c) => h('button', { type: 'button', class: `in-pill${p[c.k] ? ' tem' : ''}`, 'aria-label': p[c.k] ? `${c.nome}: ${p[c.k]}. tocar pra trocar` : `escolher ${c.nome}`, onclick: () => escolherCampo(c) }, p[c.k] ? `${c.nome}: ${p[c.k]}` : `+ ${c.nome}`))); };
+  const desenhaPills = () => { const p = PERF.perfil(); const v = (c) => (c.k === 'm' ? resumoMetas(PERF.metas().map((x) => x.g)) : p[c.k]); pills.replaceChildren(...PERF.CAMPOS.map((c) => h('button', { type: 'button', class: `in-pill${v(c) ? ' tem' : ''}`, 'aria-label': v(c) ? `${c.k === 'm' ? 'metas' : c.nome}: ${v(c)}. tocar pra trocar` : `escolher ${c.k === 'm' ? 'minhas metas' : c.nome}`, onclick: () => (c.k === 'm' ? abrirMetas(desenhaPills) : escolherCampo(c)) }, v(c) ? `${c.k === 'm' ? 'metas' : c.nome}: ${v(c)}` : `+ ${c.k === 'm' ? 'metas' : c.nome}`))); };
   desenhaPills();
   const passe = h('section', { class: 'in-passe', 'aria-label': 'passe do aluno' },
     h('i', { class: 'in-furo', 'aria-hidden': 'true' }),
@@ -196,7 +198,7 @@ export function mount(host, { nome = '' } = {}) {
     try {
       const M = await import('../figurinhas/passe-card.js'); const bl = await D.metaLer('perfil-foto').catch(() => null);
       const favs = FAV.favoritos().slice(0, 5).map((n) => { const a = todas.get(n); return { nome: n, foto: a ? a.foto : '', rosto: a ? a.rosto : null }; });
-      const r = await M.compartilhar({ nome: nome || '', foto: bl, sobre: PERF.perfil(), favs, formato });
+      const r = await M.compartilhar({ nome: nome || '', foto: bl, sobre: { ...PERF.perfil(), m: resumoMetas(PERF.metas().map((x) => x.g)) }, favs, formato });
       if (r === 'baixado') toast('imagem baixada: é só postar!'); else if (r === 'compartilhado') toast('compartilhado!');
     } catch { toast('não consegui montar a imagem agora.'); }
     bt.disabled = false;

@@ -560,7 +560,7 @@ export function mount(host, opts) {
     const euGanhei = w != null && (g.mode === 'paul' ? w === 0 : g.mode === 'online' ? w === me0() : true);
     return placar({ classe: 'cx-result', estado: w == null ? 'tie' : euGanhei ? 'win' : 'lose', pose: w == null ? poseDisponivel('agua', 'ouvindo') : euGanhei ? poseDisponivel('maestro', 'baquetas-pra-cima') : poseDisponivel('meditando', 'ouvindo'), titulo: title,
       sub: w == null ? 'jogo travado com o mesmo número de cartas' : r.reason === 'mao-vazia' ? `${PL(w)} descartou a última carta` : r.reason === 'saiu' ? `${PL(w)} ficou sozinho(a) na mesa: os outros saíram` : `jogo travado: ${PL(w)} ficou com menos cartas`,
-      quadros: r.counts.map((n, i) => ({ n, l: PL(i), win: i === w })),
+      quadros: r.counts.map((_, i) => ({ n: i === w ? 1 : 0, l: `${PL(i)} · vitória`, win: i === w })), // só as vitórias (1 x 0), sem o número de cartas que sobraram (confundia os jogadores)
       estrelas: !adv && w != null && ((g.mode === 'online' && w === me0()) || (g.mode === 'paul' && w === 0)) ? '+1 ★ pra roleta' : '',
       acoes: adv ? [] : [h('button', { class: 'btn primary', type: 'button', onclick: again }, 'jogar de novo'), h('a', { class: 'btn', href: '#/jogos/quizuno' }, 'quiz do Uno Musical'), h('button', { class: 'btn ghost', type: 'button', onclick: intro }, 'voltar às opções')] });
   }

@@ -3,6 +3,7 @@
 // só com a caixinha "quero receber novidades" marcada eles podem receber anúncio. Servidor: supabase/023_presente_paul.sql (presente_registrar / presente_escolher).
 import { h } from './util.js';
 import { sheet } from './ui.js';
+import { validarTexto } from './palavras-bloqueadas.js';
 import * as AC from './acesso.js';
 import { CONFIG } from './config.js';
 import { FAIXAS, INSTRUMENTOS, ICONE_INSTRUMENTO } from './presente-config.js';
@@ -80,6 +81,7 @@ function telaForm(box, close) {
   const enviar = h('button', { type: 'button', class: 'btn primary wide', onclick: async () => {
     msg.textContent = '';
     if (nome.value.trim().length < 2) { msg.textContent = 'escreva seu nome'; nome.focus(); return; }
+    { const vt = validarTexto(`${nome.value} ${outro.value}`); if (!vt.ok) { msg.textContent = vt.msg; return; } }
     if (!email.value.trim() && !zap.value.trim()) { msg.textContent = 'coloque um e-mail ou um WhatsApp'; email.focus(); return; }
     if (!inst) { msg.textContent = 'escolha o instrumento'; return; }
     if (!faixa) { msg.textContent = 'escolha a faixa de idade'; return; }

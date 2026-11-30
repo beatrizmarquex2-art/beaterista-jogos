@@ -83,6 +83,7 @@ import { entradaNova } from './entrada.js';
 import * as PROG from './progresso-nuvem.js';
 import { corSrc, stkSrc, LOGO_PAUL } from './paul-cor.js';
 import { arteDoPaul } from './paul-dicas.js';
+import { validarTexto } from './palavras-bloqueadas.js';
 import { iconePaul } from './icone-paul.js';
 import { SITE, CHAMADAS, MARCA, pixAtivo } from './oferta.js';
 import { ligarCompra, abrirEscolha } from './escolha-pagamento.js';
@@ -552,6 +553,7 @@ function askName() {
   const entrar = async (nomeV, codV, comCodigo, err) => { if (indo) return; indo = true; try {
     const n = cleanName(nomeV);
     if (n.length < 2) { err.textContent = 'escreva pelo menos 2 letras.'; return; }
+    { const v = validarTexto(n); if (!v.ok) { err.textContent = v.msg; return; } } // nome com palavra que não pode: não entra
     const modo = (comCodigo && CODE.norm(codV).length >= 4) || CODE.pendente() ? 'codigo' : 'sem código';
     if (comCodigo && modo !== 'codigo') { err.textContent = 'digite o seu código de aluno (4 a 12 letras e números).'; return; }
     if (modo === 'codigo') {

@@ -12,8 +12,11 @@ import * as FN from '../foto-perfil-nuvem.js';
 import * as EstCard from '../figurinhas/estrelas-card.js';
 import * as PROG from '../kids/progress.js';
 import * as PS from '../jogos/perfil-sala.js';
-import { cartaoMeuPasse } from '../meu-passe.js';
+import { validarTexto } from '../palavras-bloqueadas.js';
 import { artesAgora } from '../foto-opcoes.js';
+import { cartaoMeuPasse } from '../meu-passe.js';
+import * as IDM from './identidade-musical.js';
+import * as PERF from '../inicio-perfil.js';
 
 const NOME_ALUNO = 'beaterista-aluno-nome', CFG = 'beaterista-perfil-cfg', FOTO = 'perfil-foto';
 const ls = (k) => (k === NOME_ALUNO ? (() => { try { return localStorage.getItem(k) || ''; } catch { return ''; } })() : D.lsLer(k)); // foto e configuração são de quem está com o nome agora
@@ -50,7 +53,7 @@ export function mount(host) {
   const avatar = h('div', { class: 'pf-avatar', 'aria-label': 'Sua foto' });
   const moldPerfil = h('img', { class: 'pf-mold', alt: '', hidden: true, draggable: 'false', 'aria-hidden': 'true' }); let offMold = () => {}; import('../molduras.js').then((M) => { offMold = M.ligarImg(moldPerfil); }).catch(() => {});
   const avatarWrap = h('div', { class: 'pf-av-wrap' }, avatar, moldPerfil);
-  const nome = h('input', { class: 'field', type: 'text', maxlength: 20, autocomplete: 'off', 'aria-label': 'Seu nome na figurinha', placeholder: 'seu nome', value: nomeAtual(), oninput: (ev) => { cfg.nome = ev.target.value; salvarCfg(); cri && cri.refresh(); } });
+  const nome = h('input', { class: 'field', type: 'text', maxlength: 20, autocomplete: 'off', 'aria-label': 'Seu nome na figurinha', placeholder: 'seu nome', value: nomeAtual(), oninput: (ev) => { const vt = validarTexto(ev.target.value); if (!vt.ok) { toast(vt.msg, { ms: 5000, id: 'nome-linguagem' }); ev.target.value = cfg.nome || ''; return; } cfg.nome = ev.target.value; salvarCfg(); cri && cri.refresh(); } });
   const fotoInput = h('input', { type: 'file', accept: 'image/*', hidden: true, onchange: (ev) => escolher(ev.target.files[0], ev.target) });
   const selfie = h('input', { type: 'file', accept: 'image/*', capture: 'user', hidden: true, onchange: (ev) => escolher(ev.target.files[0], ev.target) });
   async function escolher(file, input) {
@@ -89,11 +92,15 @@ export function mount(host) {
       h('div', { class: 'pf-btns' }, h('button', { type: 'button', class: 'btn small', onclick: () => fotoInput.click() }, 'escolher foto'), h('button', { type: 'button', class: 'btn small', onclick: () => selfie.click() }, 'tirar selfie'), h('button', { type: 'button', class: 'btn small ghost', onclick: remover }, 'tirar foto')),
       priv, salaOpt), fotoInput, selfie, todos);
   nome.id = 'pf-nome';
+  // "minha identidade musical": os estilos favoritos aparecem no cartão do perfil e a seção abaixo deixa escolher/alterar
+  const resumoBox = h('div', { class: 'pf-estilos' }); const pintaResumo = () => { const r = IDM.resumoEl(PERF.estilos()); resumoBox.replaceChildren(...(r ? [r] : [])); };
+  pintaResumo(); window.addEventListener('bt-estilos', pintaResumo); topo.querySelector('.pf-info').append(resumoBox);
+  const identidade = IDM.secao();
 
   /* ---- a minha figurinha ---- */
   const mc = Minhas.colecao({ titulo: 'minha coleção' });
   cri = criador({ cfg, salvar: salvarCfg, nome: nomeAtual, aoGuardar: async (e) => { try { await Minhas.guardar(e); toast('guardada na sua coleção!'); mc.refresh(); return true; } catch (err) { toast(err.message === 'cheia' ? 'a coleção está cheia (40). apague alguma.' : err.message === 'repetida' ? 'essa figurinha já está na sua coleção. mude a foto, o modelo ou o nome pra criar outra.' : err.message === 'limite2' ? 'só dá pra ter 2 figurinhas da mesma foto no mesmo modelo de card. troque a foto ou o modelo.' : 'não consegui guardar agora.'); return err.message === 'repetida' || err.message === 'limite2'; } } }); const area = cri.el;
-  body.append(topo, ...[cartaoMeuPasse()].filter(Boolean), area, mc.el);
+  body.append(topo, ...[cartaoMeuPasse()].filter(Boolean), identidade.el, area, mc.el);
   (async () => { try { const b = await D.metaLer(FOTO); if (b && alive) { fotoBlob = b; fotoImg = await blobImg(b); } } catch { /* ok */ } if (!alive) return; desenhaAvatar(); cri.setFoto(fotoImg, { resetar: false }); })();
   // títulos que ganhou terminando trilhas da Fuga do Estúdio (aparece quando tem algum)
   (async () => { try { const B = await import('../jogos/base.js'); const lista = (B.getGame('fuga').titulos || []); if (!lista.length || !alive) return;
@@ -104,5 +111,5 @@ export function mount(host) {
     const pinta = () => caixa.querySelectorAll('button[data-mold]').forEach((b) => { const on = M.ativa() === b.dataset.mold; b.setAttribute('aria-pressed', String(on)); b.classList.toggle('on', on); });
     lista.forEach((m) => caixa.append(h('button', { type: 'button', class: 'pf-mold-btn', 'data-mold': m.id, onclick: () => { M.escolher(M.ativa() === m.id ? '' : m.id); pinta(); } }, h('img', { src: m.img, alt: '', width: 56, height: 56 }), h('span', {}, m.nome))));
     pinta(); topo.after(caixa); window.addEventListener('moldura-mudou', pinta); } catch { /* sem molduras */ } })();
-  return () => { alive = false; offMold(); cri.cleanup(); mc.cleanup(); };
+  return () => { alive = false; offMold(); cri.cleanup(); mc.cleanup(); identidade.cleanup(); window.removeEventListener('bt-estilos', pintaResumo); };
 }
