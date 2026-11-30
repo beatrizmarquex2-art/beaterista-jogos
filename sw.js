@@ -1,5 +1,5 @@
 // Service worker: cacheia só o "casco" do app (código + marca). Nenhum dado do usuário passa por aqui.
-const VERSION = 'beaterista-v829';
+const VERSION = 'beaterista-v830';
 const SHELL = [
   'js/paulta/livre.js', 'js/dicas-aluno.js', 'js/boas-vindas.js', 'js/inicio-perfil.js', 'js/figurinhas/passe-card.js', 'assets/velha/baquetas.webp', 'assets/velha/palheta.webp', 'js/icone-paul.js', 'js/palavras-bloqueadas.js',
   'js/paulta/mapa.js',
@@ -23,6 +23,13 @@ const SHELL = [
 
 // <extra-gerado> arquivos dos jogos e das artes, baixados depois do essencial (scripts/sw-extra.mjs refaz esta lista)
 const EXTRA = [
+  'assets/estudos-novo/acordes-ritmos.webp',
+  'assets/estudos-novo/barra-roleta.webp',
+  'assets/estudos-novo/curiosidades.webp',
+  'assets/estudos-novo/dicas.webp',
+  'assets/estudos-novo/dicionario.webp',
+  'assets/estudos-novo/jogos-ensinam.webp',
+  'assets/estudos-novo/roboterista.webp',
   'assets/aluno/bingo.webp',
   'assets/aluno/cara-a-cara.webp',
   'assets/aluno/cartas.webp',

@@ -661,3 +661,23 @@
 .pf-av-wrap{position:relative;width:96px;height:96px}.pf-mold{position:absolute;inset:-14px;width:124px;height:124px;max-width:none;pointer-events:none}
 .pf-molduras{display:grid;gap:8px}.pf-mold-btn{display:flex;align-items:center;gap:12px;border:2px solid rgb(0 0 0 / .2);border-radius:14px;background:#fff;padding:8px 12px;cursor:pointer;font:800 14px var(--body,system-ui);text-align:left}
 .pf-mold-btn.on{border-color:#ffd23f;box-shadow:0 0 0 2px #ffd23f66}.pf-mold-btn img{background:#0c1020;border-radius:50%}
+
+/* Estudos · design novo (30/nov/2026): cartões ilustrados do kit da Bea; texto de cada cartão vem na imagem, o nome fica em HTML só pra leitor de tela/testes */
+.es2-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hj-tile.es2-card{position:relative;display:block;padding:0;min-height:0;background:none!important;border:0;box-shadow:none;border-radius:0!important;color:inherit;-webkit-tap-highlight-color:transparent;transition:transform .12s}
+.hj-tile.es2-card:active{transform:scale(.97)}
+.es2-img{display:block;width:100%;height:auto;filter:drop-shadow(0 3px 0 rgb(20 17 26/.28));-webkit-user-drag:none}
+.hj-tile.es2-card.locked,.es2-sec.locked{opacity:.78}
+.es2-lock,.es2-ok{position:absolute;top:8px;right:8px;width:26px;height:26px;display:grid;place-items:center;border-radius:50%;font:normal 800 14px/1 var(--body,system-ui);background:#fffdf7;border:2.5px solid #14111a;box-shadow:2px 2px 0 #14111a}
+.es2-ok{color:#fff;background:#2f9e5b}
+.es2-hit{position:absolute;left:12%;width:78%;border-radius:999px;z-index:1}
+.es2-hit-a{top:67%;height:13%}.es2-hit-r{top:82%;height:13%}
+.es2-hit:focus-visible,.es2-card:focus-visible,.es2-sec:focus-visible,.es2-roleta:focus-visible{outline:3px solid #14111a;outline-offset:3px}
+.es2-secs{display:grid;gap:8px;margin-bottom:10px}
+.es2-sec{position:relative;display:block;text-decoration:none;transition:transform .12s}.es2-sec:active{transform:scale(.98)}
+.es2-roleta{position:relative;display:block;padding:0;background:none;border:0;box-shadow:none;border-radius:0!important;text-decoration:none;color:#14111a}
+.es2-roleta .hj-rt{position:absolute;left:23%;right:17%;top:50%;transform:translateY(-52%);white-space:nowrap;font:400 clamp(12px,4.4vw,21px)/1.05 Anton,var(--display,sans-serif);text-transform:uppercase;letter-spacing:.3px;text-align:center}
+.es2-h2{display:inline-block;margin:2px 0 10px;padding:4px 14px 5px;font:400 17px/1 Anton,var(--display,sans-serif);color:#14111a;background:#ffd166;border:2.5px solid #14111a;border-radius:6px 14px 8px 12px!important;transform:rotate(-1.5deg);box-shadow:3px 3px 0 #a6192e}
+.es2-top h1{display:inline-block;padding:3px 14px 5px;color:#fff;background:#d6102b;border:3px solid #14111a;border-radius:6px 14px 6px 14px!important;transform:rotate(-2deg);box-shadow:4px 4px 0 #14284b;font-size:34px}
+@media (min-width:560px){.es2-secs{grid-template-columns:1fr 1fr}.hj-big{max-width:520px}}
+@media (prefers-reduced-motion:reduce){.hj-tile.es2-card,.es2-sec{transition:none}}

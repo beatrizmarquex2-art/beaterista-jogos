@@ -239,15 +239,20 @@ function estudosView(view) {
   desenha();
   const hero = h('div', { class: 'hj-hero hj-fala' }, h('img', { src: corSrc('professor'), alt: '', draggable: 'false' }),
     h('div', { class: 'hj-bub', role: 'status', 'aria-live': 'polite' }, tag, txt, h('div', { class: 'hj-dica-b' }, outra)));
-  const tile = (href, pose, nome, sub, vid) => h('a', { class: `hj-tile${lock(href) ? ' locked' : ''}`, href, onclick: () => { if (vid) marcarVisto(vid); }, 'aria-label': lock(href) ? `${nome}, só pra alunos com código` : nome },
-    h('img', { class: 'hj-tp', src: corSrc(pose), alt: '', draggable: 'false', decoding: 'async' }), h('b', {}, nome, lock(href) ? ' 🔒' : '', vid && v.includes(vid) ? ' ✓' : ''), h('small', {}, sub));
-  const duplo = h('div', { class: 'hj-tile hj-duplo', role: 'group', 'aria-label': 'acordes e ritmos' }, h('img', { class: 'hj-tp', src: corSrc('guitarra'), alt: '', draggable: 'false', decoding: 'async' }), h('b', {}, 'acordes e ritmos'),
-    h('span', { class: 'hj-duplo-b' }, h('a', { href: '#/estudos/acordes/violao' }, 'acordes'), h('a', { href: '#/estudos/ritmos' }, 'ritmos')));
-  const chips = h('div', { class: 'hj-exp' }, h('h2', {}, 'estude agora'),
-    h('div', { class: 'hj-big' }, tile('#/dicionario', 'lendo-partitura', 'dicionário musical', 'busque um termo', 'dicionario'), tile('#/estudos/aulas', 'professor', 'robôterista ensina', 'teoria, bateria, teclado e violão', 'aulas'), duplo, tile('#/jogos/relatorio', 'oculos', 'jogos ensinam', 'pra que serve cada jogo', 'ensinam')),
-    h('div', { class: 'hj-chips' }, ...[['#/estudos/dicas', 'todas as dicas'], ['#/estudos/curiosidades', 'todas as curiosidades']].map(([href, nome]) => h('a', { class: `hj-chip${lock(href) ? ' locked' : ''}`, href, 'aria-label': lock(href) ? `${nome}, só pra alunos com código` : nome }, `${nome}${lock(href) ? ' 🔒' : ''}`))));
-  const sorte = h('div', { class: 'hj-roleta' }, h('span', { 'aria-hidden': 'true' }, iconePaul('roleta-paul', 34)), h('b', { class: 'hj-rt' }, 'a cada 15 ★ você ganha um giro na roleta'));
-  view.append(h('div', { class: 'pad-x hj', style: 'display:grid;gap:11px' }, h('div', { class: 'hj-top' }, h('h1', {}, 'ESTUDOS'), h('span', {}, `${DIAS[new Date().getDay()]}, bora?`)), hero, chips, sorte));
+  // Design novo (30/nov/2026, kit "Estudos e Abas" da Bea): cartões ilustrados em assets/estudos-novo/. O texto do cartão já vem desenhado na imagem;
+  // o nome fica em HTML (leitor de tela, foco e testes) e o ✓/🔒 também, porque mudam por aluno.
+  const IMG = (n) => `assets/estudos-novo/${n}.webp`;
+  const tile = (href, img, nome, vid) => h('a', { class: `hj-tile es2-card${lock(href) ? ' locked' : ''}`, href, onclick: () => { if (vid) marcarVisto(vid); }, 'aria-label': lock(href) ? `${nome}, só pra alunos com código` : nome },
+    h('img', { class: 'es2-img', src: IMG(img), alt: '', draggable: 'false', decoding: 'async' }), h('b', { class: 'es2-sr' }, nome, lock(href) ? ' 🔒' : '', vid && v.includes(vid) ? ' ✓' : ''),
+    lock(href) ? h('i', { class: 'es2-lock', 'aria-hidden': 'true' }, '🔒') : null, vid && v.includes(vid) ? h('i', { class: 'es2-ok', 'aria-hidden': 'true' }, '✓') : null);
+  const duplo = h('div', { class: 'hj-tile hj-duplo es2-card', role: 'group', 'aria-label': 'acordes e ritmos' }, h('img', { class: 'es2-img', src: IMG('acordes-ritmos'), alt: '', draggable: 'false', decoding: 'async' }), h('b', { class: 'es2-sr' }, 'acordes e ritmos'),
+    h('a', { class: 'es2-hit es2-hit-a', href: '#/estudos/acordes/violao', 'aria-label': 'acordes' }), h('a', { class: 'es2-hit es2-hit-r', href: '#/estudos/ritmos', 'aria-label': 'ritmos' }));
+  const sec = (href, img, nome) => h('a', { class: `es2-sec${lock(href) ? ' locked' : ''}`, href, 'aria-label': lock(href) ? `${nome}, só pra alunos com código` : nome }, h('img', { class: 'es2-img', src: IMG(img), alt: '', draggable: 'false', decoding: 'async' }), lock(href) ? h('i', { class: 'es2-lock', 'aria-hidden': 'true' }, '🔒') : null);
+  const chips = h('div', { class: 'hj-exp' }, h('h2', { class: 'es2-h2' }, 'estude agora'),
+    h('div', { class: 'hj-big' }, tile('#/dicionario', 'dicionario', 'dicionário musical', 'dicionario'), tile('#/estudos/aulas', 'roboterista', 'robôterista ensina', 'aulas'), duplo, tile('#/jogos/relatorio', 'jogos-ensinam', 'jogos ensinam', 'ensinam')),
+    h('div', { class: 'es2-secs' }, sec('#/estudos/dicas', 'dicas', 'dicas do Paul'), sec('#/estudos/curiosidades', 'curiosidades', 'curiosidades musicais')));
+  const sorte = h('a', { class: 'hj-roleta es2-roleta', href: '#/album/Pacotes', 'aria-label': 'roleta musical' }, h('img', { class: 'es2-img', src: IMG('barra-roleta'), alt: '', draggable: 'false', decoding: 'async' }), h('b', { class: 'hj-rt' }, 'a cada 15 ★ você ganha um giro'));
+  view.append(h('div', { class: 'pad-x hj', style: 'display:grid;gap:11px' }, h('div', { class: 'hj-top es2-top' }, h('h1', {}, 'ESTUDOS'), h('span', {}, `${DIAS[new Date().getDay()]}, bora?`)), hero, chips, sorte));
   import('./figurinhas/estrelas.js').then(async (E) => { try { const P = await import('./kids/progress.js'); const me = P.active(); if (!me) return; const f = E.faltamParaRoleta(E.estrelasTotais(me.id)); const el = sorte.querySelector('.hj-rt'); if (el && f) el.textContent = `faltam ${f} ★ pra roleta`; } catch { /* sem o álbum */ } }).catch(() => {});
 }
 
