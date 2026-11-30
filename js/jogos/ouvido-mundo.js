@@ -59,8 +59,8 @@ export function montaMundo(host, J) {
   /* ---------- uma fase ---------- */
   function joga(nv, f) {
     limpa(); jogando = true; const box = h('div', {}); const nomeNivel = NIVEIS.find((n) => n.id === nv).nome;
-    root.replaceChildren(h('div', { class: 'tr-fasehead' }, h('button', { class: 'btn small ghost', type: 'button', onclick: mapa }, '‹ mapa'), h('b', { class: 'vv-fasetit' }, `fase ${f.num} · ${nomeNivel}`)), box);
-    ativo = J.jogar(box, f, (r) => resultado(nv, f, r));
+    root.replaceChildren(h('div', { class: 'tr-fasehead' }, h('button', { class: 'btn small ghost ov-voltar', type: 'button', onclick: mapa, 'aria-label': 'voltar ao mapa de fases' }, '‹ mapa'), h('b', { class: 'vv-fasetit' }, `fase ${f.num} · ${nomeNivel}`)), box);
+    ativo = J.jogar(box, f, (r) => resultado(nv, f, r), { mapa, refazer: () => joga(nv, f) });
   }
   function resultado(nv, f, r) {
     if (gone) return; const antes = estOf(nv, f.num); const novo = Math.max(antes, r.est);
@@ -78,7 +78,7 @@ export function montaMundo(host, J) {
   mapa(); // abre direto no mapa; a aulinha é opcional (botão no topo do mapa)
   return {
     inProgress: () => jogando, restart: () => { if (!gone) mapa(); },
-    pause: () => { if (jogando) mapa(); },
+    pause: () => { if (jogando && ativo && ativo.pausar) ativo.pausar(); else if (jogando) mapa(); }, resume: () => { if (ativo && ativo.retomar) ativo.retomar(); },
     destroy() { gone = true; limpa(); },
   };
 }
