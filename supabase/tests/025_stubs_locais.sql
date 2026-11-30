@@ -22,3 +22,6 @@ create table if not exists storage.buckets (id text primary key, name text, publ
 create table if not exists storage.objects (id bigserial primary key, bucket_id text, name text, owner uuid);
 alter table storage.objects enable row level security;
 grant usage on schema storage to anon, authenticated; grant select, insert, delete on storage.objects to anon, authenticated; grant usage on sequence storage.objects_id_seq to anon, authenticated;
+-- (026) tabelas que o ranking por código lê: figurinhas dos alunos e progresso na nuvem
+create table if not exists public.fig_aluno (code text primary key, aluno text, nomes text[] not null default '{}', origem text, estado jsonb, primeiro_acesso timestamptz default now(), ultimo_acesso timestamptz default now(), acessos int default 1, coladas int not null default 0);
+create table if not exists public.aluno_progresso (code text primary key, dados jsonb not null default '{}'::jsonb, atualizado_em timestamptz default now(), salvos int default 0);

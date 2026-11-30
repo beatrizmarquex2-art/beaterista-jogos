@@ -65,7 +65,7 @@ export function mount(host, parts = [], opts = {}) {
 
   const save = (next) => { state = next; store.upsert('figurinhas', ID, state); guardarNaNuvem(); draw(); };
   let semanaFesta = false; let rsLista = [];
-  let area = null; // área aberta da aba roleta: null = automática (segue o que tem pra abrir) | 'roleta' | 'bau' | 'resgate'
+  let rkLimpa = null; let area = null; // área aberta da aba roleta: null = automática (segue o que tem pra abrir) | 'roleta' | 'bau' | 'resgate'
   /** Resgates por print aprovados pela Bea: entrega a recompensa neste aparelho (uma vez; o servidor confirma). Também atualiza os status mostrados. */
   async function resgatesDoAluno() {
     if (!CODE.saved()) return;
@@ -284,6 +284,7 @@ export function mount(host, parts = [], opts = {}) {
 
   /* ---------- pacotes ---------- */
   function packsView() {
+    try { if (rkLimpa) rkLimpa(); } catch { /* ok */ } rkLimpa = null;
     const ordem = { epico: 0, jogo: 1, roleta: 2, pacote: 3 }; // prêmio de jogo e roleta primeiro, depois os pacotes
     const pend = [...L.pendingPacks(state)].sort((a, b) => ordem[L.packKind(a)] - ordem[L.packKind(b)]), hand = Object.keys(state.inv).map((c) => catalog.find((x) => x.codigo === c)).filter(Boolean);
     const pastable = hand.filter((e) => L.canPaste(state, e.codigo));
@@ -321,13 +322,15 @@ export function mount(host, parts = [], opts = {}) {
         h('p', { class: 'fig-note' }, `${pastable.length} pra colar · ${rep} repetida${rep === 1 ? '' : 's'}`),
         pastable.length ? h('button', { type: 'button', class: 'btn primary', onclick: () => { save(L.pasteAll(state)); toast('tudo colado!'); } }, `colar tudo (${pastable.length})`) : null,
         h('div', { class: 'fig-hand-list' }, hand.map((e) => h('button', { type: 'button', class: 'fig-chip', onclick: () => (L.canPaste(state, e.codigo) ? doPaste(e) : detail(e)) }, h('b', {}, e.codigo), ` ${e.artista_banda}`, h('em', {}, state.pasted[e.codigo] ? ' · repetida' : ' · colar'))))));
+    } else if (qual === 'ranking') {
+      const box = h('div', { class: 'fig-ranking' }); corpo = box; import('./ranking-tela.js').then((m) => { if (box.isConnected || true) rkLimpa = m.mount(box, { semBanner: true }); }).catch(() => box.replaceChildren(h('p', { class: 'fig-note' }, 'não consegui abrir o ranking agora.')));
     } else {
       corpo = resgatarView();
     }
-    const ico = { roleta: '<img src="assets/play/roleta.webp" alt="" draggable="false" decoding="async">', bau: '<img src="assets/play/bau.webp" alt="" draggable="false" decoding="async">', resgate: '<svg viewBox="0 0 64 64"><defs><radialGradient id="irg" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff4b0"/><stop offset=".6" stop-color="#f6c93b"/><stop offset="1" stop-color="#c88a0b"/></radialGradient></defs><path d="M19 36l-9 22 10-4 5 8 6-24z" fill="#c4182c" stroke="#14111a" stroke-width="2.6" stroke-linejoin="round"/><path d="M45 36l9 22-10-4-5 8-6-24z" fill="#17224a" stroke="#14111a" stroke-width="2.6" stroke-linejoin="round"/><circle cx="32" cy="26" r="21" fill="url(#irg)" stroke="#14111a" stroke-width="3.2"/><circle cx="32" cy="26" r="15.5" fill="none" stroke="#14111a" stroke-width="1.6" stroke-dasharray="2.4 3"/><polygon points="32.0,15.5 34.7,22.8 42.5,23.1 36.4,27.9 38.5,35.4 32.0,31.1 25.5,35.4 27.6,27.9 21.5,23.1 29.3,22.8" fill="#fff6e0" stroke="#14111a" stroke-width="2.4" stroke-linejoin="round"/><circle cx="52" cy="11" r="9.5" fill="#c4182c" stroke="#14111a" stroke-width="2.6"/><path d="M53.5 5l-6 7.5h4l-1.5 6 6.5-8h-4.2z" fill="#ffe27a" stroke="#14111a" stroke-width="1.3" stroke-linejoin="round"/></svg>' };
+    const ico = { ranking: '<img src="assets/ranking/medalha-ouro.webp" alt="" draggable="false" decoding="async">', roleta: '<img src="assets/play/roleta.webp" alt="" draggable="false" decoding="async">', bau: '<img src="assets/play/bau.webp" alt="" draggable="false" decoding="async">', resgate: '<svg viewBox="0 0 64 64"><defs><radialGradient id="irg" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff4b0"/><stop offset=".6" stop-color="#f6c93b"/><stop offset="1" stop-color="#c88a0b"/></radialGradient></defs><path d="M19 36l-9 22 10-4 5 8 6-24z" fill="#c4182c" stroke="#14111a" stroke-width="2.6" stroke-linejoin="round"/><path d="M45 36l9 22-10-4-5 8-6-24z" fill="#17224a" stroke="#14111a" stroke-width="2.6" stroke-linejoin="round"/><circle cx="32" cy="26" r="21" fill="url(#irg)" stroke="#14111a" stroke-width="3.2"/><circle cx="32" cy="26" r="15.5" fill="none" stroke="#14111a" stroke-width="1.6" stroke-dasharray="2.4 3"/><polygon points="32.0,15.5 34.7,22.8 42.5,23.1 36.4,27.9 38.5,35.4 32.0,31.1 25.5,35.4 27.6,27.9 21.5,23.1 29.3,22.8" fill="#fff6e0" stroke="#14111a" stroke-width="2.4" stroke-linejoin="round"/><circle cx="52" cy="11" r="9.5" fill="#c4182c" stroke="#14111a" stroke-width="2.6"/><path d="M53.5 5l-6 7.5h4l-1.5 6 6.5-8h-4.2z" fill="#ffe27a" stroke="#14111a" stroke-width="1.3" stroke-linejoin="round"/></svg>' };
     const bloco = (id, titulo, sub, qtd) => { const b = h('button', { type: 'button', role: 'tab', class: `fig-bloco b-${id}${qual === id ? ' on' : ''}`, 'aria-selected': String(qual === id), onclick: () => { area = id; draw(); } }, h('span', { class: 'fig-bloco-ic', 'aria-hidden': 'true' }), h('b', {}, titulo), h('small', {}, sub), qtd ? h('i', {}, String(qtd)) : null); b.querySelector('.fig-bloco-ic').innerHTML = ico[id]; return b; };
     return h('section', { class: 'fig-packs' },
-      h('div', { class: 'fig-blocos', role: 'tablist', 'aria-label': 'roleta, baú e resgate' }, bloco('roleta', 'roleta', 'gire e ganhe', giros.length), bloco('bau', 'baú', 'pacotinhos e guardadas', bau.length + (hand.length ? 0 : 0)), bloco('resgate', 'resgatar', 'print + desafio', 0)),
+      h('div', { class: 'fig-blocos', role: 'tablist', 'aria-label': 'roleta, baú, ranking e resgate' }, bloco('roleta', 'roleta', 'gire e ganhe', giros.length), bloco('bau', 'baú', 'pacotinhos e guardadas', bau.length + (hand.length ? 0 : 0)), bloco('ranking', 'ranking', 'os melhores', 0), bloco('resgate', 'resgatar', 'print + desafio', 0)),
       corpo,
       h('label', { class: 'fig-opt' }, h('input', { type: 'checkbox', checked: state.reduzir ? true : null, onchange: (e) => save({ ...state, reduzir: e.target.checked }) }), ' animações reduzidas (sem giros ao abrir pacote)'));
   }
@@ -433,5 +436,5 @@ export function mount(host, parts = [], opts = {}) {
     });
   }
 
-  return () => { alive = false; clearTimeout(tSave); if (mcView) mcView.cleanup(); if (nuvem) opts.salvar(state); };
+  return () => { alive = false; clearTimeout(tSave); try { if (rkLimpa) rkLimpa(); } catch { /* ok */ } if (mcView) mcView.cleanup(); if (nuvem) opts.salvar(state); };
 }

@@ -604,7 +604,7 @@
 .fig-stars-bar { height: 14px; border-radius: 8px; background: #ffffff26; overflow: hidden; border: 1.5px solid #ffffff55; } .fig-stars-bar i { display: block; height: 100%; background: linear-gradient(90deg, #ffd23f, #ff9f1c); border-radius: 8px; }
 .fig-stars-meio p { margin: 6px 0 0; font: 600 14px/1.2 var(--body, system-ui); color: #e7e2ff; } .fig-stars-meio p b { color: #ffd23f; }
 .fig-stars-sem { grid-column: 1 / -1; margin: 0; text-align: center; font-weight: 700; }
-.fig-blocos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0 0 12px; }
+.fig-blocos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 0 0 12px; } .fig-blocos .fig-bloco b { font-size: 13px; } .fig-blocos .fig-bloco small { font-size: 10px; } .fig-ranking .rk { margin: 0; }
 .fig-bloco { position: relative; display: grid; justify-items: center; gap: 2px; padding: 10px 4px 8px; border-radius: 14px; border: 2.5px solid #14111a; background: #fff6e0; color: #14111a; font: inherit; cursor: pointer; box-shadow: 3px 3px 0 #14111a; -webkit-tap-highlight-color: transparent; transition: transform .12s; }
 .fig-bloco-ic { width: 52px; height: 52px; display: block; } .fig-bloco-ic svg { width: 100%; height: 100%; display: block; }
 .fig-bloco b { font: 400 19px/1 Anton, Impact, sans-serif; text-transform: uppercase; letter-spacing: .02em; } .fig-bloco small { font: 700 11px/1.1 var(--body, system-ui); opacity: .8; }

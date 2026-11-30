@@ -15,7 +15,7 @@ const json = (k) => { try { return JSON.parse(ls(k) || 'null'); } catch { return
 
 export const temCodigo = () => !!CODE.saved();
 export const aparecer = () => ls(K_ON) !== '0';
-export const ligarAparecer = (on) => { lsSet(K_ON, on ? '1' : '0'); if (on) agendar(0); };
+export const ligarAparecer = async (on) => { lsSet(K_ON, on ? '1' : '0'); const r = await RK.salvarPerfil(null, on); if (on) agendar(0); return r; }; // o servidor guarda a escolha (por código): quem desliga sai do ranking até dos quadros que o servidor calcula
 export const nomeDoAluno = () => nomePublico(ls(K_NOME) || window.__alunoNome || '');
 
 /** Os números de agora: { mundos, longe, figurinhas, estudos, estrelas, dias, eco, mes: { figurinhas, estudos, estrelas } }. */
@@ -39,8 +39,8 @@ export function agendar(ms = 4000) {
   t = setTimeout(() => {
     if (!temCodigo() || !aparecer()) return; const nome = nomeDoAluno(); if (!nome) return; const n = coletar(); const agora = new Date();
     for (const c of CATEGORIAS) {
-      const geral = meu(n, c.id, 'geral'); if (geral > 0) RK.add(quadro(c.id, 'geral', agora), nome, geral);
-      if (c.mensal) { const mes = meu(n, c.id, 'mes'); if (mes > 0) RK.add(quadro(c.id, 'mes', agora), nome, mes); }
+      const geral = meu(n, c.id, 'geral'); if (geral > 0) RK.enviar(quadro(c.id, 'geral', agora), geral);
+      if (c.mensal) { const mes = meu(n, c.id, 'mes'); if (mes > 0) RK.enviar(quadro(c.id, 'mes', agora), mes); }
     }
   }, ms);
 }

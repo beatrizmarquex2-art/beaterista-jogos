@@ -34,6 +34,25 @@ export async function add(board, name, score, acc = null, grade = null) {
   } catch { return false; }
 }
 
+/* ---------- RANKING POR CÓDIGO (30/nov/2026): conta PESSOAS, não nomes; o servidor calcula sozinho o que já sabe de todos os alunos ativos ---------- */
+import * as CODE from './codigo.js';
+const rpc = async (fn, body) => { const r = await fetch(url(fn), { method: 'POST', headers: head, body: JSON.stringify(body) }); if (!r.ok) throw new Error(String(r.status)); return r.json(); };
+const cacheC = new Map();
+/** Top 10 do quadro (uma linha por pessoa). Devolve [{ name, score, eu }]; [] sem internet ou sem código. */
+export async function topCodigo(board, { fresh = false } = {}) {
+  const c = cacheC.get(board); if (c && !fresh && Date.now() - c.at < 20000) return c.rows;
+  const code = CODE.saved(); if (!code) return c ? c.rows : [];
+  try { const rows = (await rpc('ranking_top_codigo', { p_code: code, p_board: board })).map((x) => ({ name: x.nome, score: x.score, eu: !!x.eu })); cacheC.set(board, { at: Date.now(), rows }); return rows; } catch { return c ? c.rows : []; }
+}
+/** Manda o número do aluno pelo CÓDIGO (o servidor aplica os limites). Falha em silêncio. */
+export async function enviar(board, score) {
+  const code = CODE.saved(); score = Math.round(Number(score) || 0); if (!code || score <= 0) return false;
+  try { const r = await rpc('ranking_enviar', { p_code: code, p_board: board, p_score: score }); const k = cacheC.get(board); if (k) k.at = 0; return !!(r && r.ok); } catch { return false; }
+}
+/** { ok, nome, aparecer, padrao, nomes:[...] } — os nomes que a pessoa já usou, pra escolher um. */
+export async function meuPerfil() { const code = CODE.saved(); if (!code) return { ok: false }; try { return await rpc('ranking_meu_perfil', { p_code: code }); } catch { return { ok: false }; } }
+export async function salvarPerfil(nome, aparecer = true) { const code = CODE.saved(); if (!code) return { ok: false }; try { const r = await rpc('ranking_perfil_salvar', { p_code: code, p_nome: nome || null, p_aparecer: !!aparecer }); cacheC.clear(); return r; } catch { return { ok: false }; } }
+
 /** Registra o acesso do aluno (id aleatório guardado no aparelho + nome + de onde veio). `novo` = conta uma visita nova. Falha em silêncio. */
 export async function visit(id, name, novo, origem = '') {
   const body = { p_id: id, p_name: name || '', p_ua: (navigator.userAgent || '').slice(0, 160), p_new: !!novo };
