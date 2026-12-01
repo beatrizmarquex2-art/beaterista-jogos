@@ -62,6 +62,8 @@ async function desenhaCartao(nome, slug) {
   return c;
 }
 const blobDe = (c) => new Promise((ok, no) => c.toBlob((x) => (x ? ok(x) : no(new Error('png'))), 'image/png'));
+// contador de visitas (só números por dia, nada pessoal): conta a abertura e, se for a primeira vez deste aparelho no dia, também uma "única"
+(() => { try { const hoje = new Date().toISOString().slice(0, 10); const nova = ls.get('beaterista-show-visto') !== hoje; ls.set('beaterista-show-visto', hoje); fetch(`${CONFIG.SUPABASE_URL}/rest/v1/rpc/show_visita`, { method: 'POST', headers: { apikey: CONFIG.SUPABASE_ANON_KEY, Authorization: `Bearer ${CONFIG.SUPABASE_ANON_KEY}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_nova: nova }), keepalive: true }).catch(() => {}); } catch { /* sem contador */ } })();
 let atual = null;   // { nome, paul: PAUL, blob, id }
 const RPC = (fn, body) => fetch(`${CONFIG.SUPABASE_URL}/rest/v1/rpc/${fn}`, { method: 'POST', headers: { apikey: CONFIG.SUPABASE_ANON_KEY, Authorization: `Bearer ${CONFIG.SUPABASE_ANON_KEY}`, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
 async function registra(nome) {  // guarda no Supabase (tabela show_ingressos); se falhar, o ingresso continua funcionando
