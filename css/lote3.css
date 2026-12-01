@@ -1221,3 +1221,11 @@ html[data-alb] .sheet .sheet-head .icon-btn svg { stroke: currentColor; }
 .en-jg .ph { position: relative; }
 .en-jg .ph img { border-width: 4px; border-radius: 17px 17px 0 0; }
 .en-jg .ph::after { content: ''; position: absolute; top: 15px; left: 50%; transform: translateX(-50%); width: 30px; height: 8px; border-radius: 8px; background: #14111a; box-shadow: 0 0 0 1px rgb(255 255 255 / .08); pointer-events: none; }
+
+.en-pqp b { color: #fff; }.en-pqp small { color: #dfe7ff; opacity: 1; }
+.en-uni .en-uni-c { flex: none; width: 210px; scroll-snap-align: center; background: #fff7e6; color: #162146; border-radius: 14px; padding: 14px 14px 16px; box-shadow: 0 4px 0 rgba(0,0,0,.4); }
+.en-uni .en-uni-c .em { display: inline-block; font: 800 10.5px/1 "Hanken Grotesk"; letter-spacing: .08em; text-transform: uppercase; background: #b8162b; color: #fff; border-radius: 999px; padding: 4px 9px; }
+.en-uni .en-uni-c .em.ja { background: #1f7a3d; }
+.en-uni .en-uni-c b { display: block; font: 400 19px/1.05 Anton; text-transform: uppercase; color: #b8162b; margin: 9px 0 5px; }
+.en-uni .en-uni-c p { margin: 0; font: 600 12.5px/1.4 "Hanken Grotesk"; }
+.en-uni .en-uni-c a { display: inline-block; margin-top: 10px; font: 800 12px/1 "Hanken Grotesk"; color: #162146; text-decoration: underline; }
