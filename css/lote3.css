@@ -1231,3 +1231,10 @@ html[data-alb] .sheet .sheet-head .icon-btn svg { stroke: currentColor; }
 .en-uni .en-uni-c b { display: block; font: 400 19px/1.05 Anton; text-transform: uppercase; color: #b8162b; margin: 9px 0 5px; }
 .en-uni .en-uni-c p { margin: 0; font: 600 12.5px/1.4 "Hanken Grotesk"; }
 .en-uni .en-uni-c a { display: inline-block; margin-top: 10px; font: 800 12px/1 "Hanken Grotesk"; color: #162146; text-decoration: underline; }
+
+/* rabisco: o nome do personagem, escrito à mão, com uma setinha pro Paul */
+.en-rabisco { position: absolute; right: 30px; bottom: 96px; display: flex; flex-direction: column; align-items: flex-start; color: #f2a91b; transform: rotate(-5deg); pointer-events: none; font-family: "Gochi Hand", cursive; line-height: .95; text-shadow: 0 2px 0 rgba(0,0,0,.35); }
+.en-rabisco svg { margin: 0 0 -2px -4px; filter: drop-shadow(0 2px 0 rgba(0,0,0,.35)); }
+.en-rabisco b { font-weight: 400; font-size: 22px; } .en-rabisco b.p { font-size: 30px; color: #fff7e6; }
+.en-logo { width: 290px; }
+.en-pqp img.det { object-fit: contain; object-position: center bottom; background: rgba(255,255,255,.1); }
