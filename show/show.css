@@ -37,3 +37,4 @@ input[type=text],input[type=email],input[type=tel]{width:100%;min-height:50px;pa
 .trio{display:grid;grid-template-columns:1fr 1fr;gap:10px}.trio #postar{grid-column:1/-1}
 .convite{margin:0;text-align:center;font-weight:800;color:var(--ouro);background:#2a1218;border:2px solid #f2c14e55;border-radius:14px;padding:10px 12px}
 .titulo{text-align:center;display:grid;gap:2px}.titulo h1{margin:0;font:400 clamp(30px,9vw,40px)/1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.03em;color:var(--ouro)}.titulo p{margin:0;font-weight:700;color:#ffe9b8}
+[hidden]{display:none!important}

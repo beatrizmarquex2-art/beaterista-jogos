@@ -8,6 +8,15 @@ const TITULO = 'Eu já garanti meu ingresso do Show Beaterista 2026! Garanta o s
 const $ = (id) => document.getElementById(id);
 const ls = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* sem armazenamento */ } } };
 
+/* ---- depois do show (8/dez, fim do dia): a página vira um agradecimento, sem ingresso nem convite ---- */
+const PASSOU = (() => { try { const q = new URLSearchParams(location.search).get('hoje'); const d = q ? new Date(`${q}T12:00:00`) : new Date(); return d.getTime() >= new Date(2026, 11, 9).getTime(); } catch { return false; } })();
+if (PASSOU) {
+  document.querySelector('.titulo h1').textContent = 'O show foi lindo!';
+  document.querySelector('.titulo p').textContent = 'Obrigada a todos que vieram. Foi uma noite inesquecível!';
+  for (const sel of ['.flyer-box', '#passo-ingresso']) { const e = document.querySelector(sel); if (e) e.hidden = true; }
+  document.title = 'Show Beaterista 2026: obrigada!'; liberaColorir();
+}
+
 /* ---- compartilhar o convite: o texto que chega no WhatsApp é o título + o link (o link mostra o flyer) ---- */
 $('compartilhar').addEventListener('click', async () => {
   const aviso = $('aviso-share'); aviso.textContent = '';
