@@ -12,17 +12,17 @@ export const BANNERS = [
 
 /** Telas reais do app (as mesmas da entrada). `k` = o que a tela mostra: jogo, instrumento, desafio ou figurinha. */
 export const TELAS_PASSE = [
-  { img: 'assets/entrada/s-beathero.jpg', legenda: 'Beat Hero', k: 'jogo', w: 300, h: 605 },
+  { img: 'assets/entrada/s-beathero.jpg', legenda: 'Beat Hero', k: 'jogo', w: 360, h: 569 },
   { img: 'assets/entrada/s-palco.jpg', legenda: 'Palco: bateria', k: 'instrumento', w: 300, h: 547 },
   { img: 'assets/entrada/s-aventura.jpg', legenda: 'Aventura: mapa de fases', k: 'desafio', w: 300, h: 589 },
-  { img: 'assets/entrada/s-figurinha.jpg', legenda: 'Figurinha da Bea', k: 'figurinha', w: 300, h: 589 },
-  { img: 'assets/entrada/s-uno.jpg', legenda: 'Uno Musical', k: 'jogo', w: 300, h: 547 },
-  { img: 'assets/entrada/s-violao.jpg', legenda: 'Violão', k: 'instrumento', w: 300, h: 589 },
-  { img: 'assets/entrada/s-pecas.jpg', legenda: 'Que peça é essa?', k: 'desafio', w: 300, h: 547 },
-  { img: 'assets/entrada/s-vinil.jpg', legenda: 'Tocar: instrumentos', k: 'instrumento', w: 300, h: 589 },
-  { img: 'assets/entrada/s-velha.jpg', legenda: 'Jogo da velha', k: 'jogo', w: 300, h: 589 },
-  { img: 'assets/entrada/s-memoria.jpg', legenda: 'Memória: cartas do álbum', k: 'figurinha', w: 300, h: 589 },
-  { img: 'assets/entrada/s-paulbox.jpg', legenda: 'PaulBox: monte a banda', k: 'instrumento', w: 300, h: 547 },
+  { img: 'assets/entrada/s-figurinha.jpg', legenda: 'Figurinha da Bea', k: 'figurinha', w: 360, h: 569 },
+  { img: 'assets/entrada/s-uno.jpg', legenda: 'Uno Musical', k: 'jogo', w: 360, h: 530 },
+  { img: 'assets/entrada/s-violao.jpg', legenda: 'Violão', k: 'instrumento', w: 360, h: 489 },
+  { img: 'assets/entrada/s-pecas.jpg', legenda: 'Que peça é essa?', k: 'desafio', w: 360, h: 562 },
+  { img: 'assets/entrada/s-vinil.jpg', legenda: 'Tocar: instrumentos', k: 'instrumento', w: 360, h: 531 },
+  { img: 'assets/entrada/s-velha.jpg', legenda: 'Jogo da velha', k: 'jogo', w: 360, h: 659 },
+  { img: 'assets/entrada/s-memoria.jpg', legenda: 'Memória: cartas do álbum', k: 'figurinha', w: 360, h: 636 },
+  { img: 'assets/entrada/s-paulbox.jpg', legenda: 'PaulBox: monte a banda', k: 'instrumento', w: 360, h: 608 },
   { img: 'assets/entrada/s-acordes.jpg', legenda: 'Acordes', k: 'instrumento', w: 300, h: 547 },
 ];
 export const PILARES_PASSE = [['jogo', 'jogos'], ['instrumento', 'instrumentos virtuais'], ['desafio', 'desafios'], ['figurinha', 'figurinhas']];
