@@ -12,6 +12,22 @@
     "ate": "2026-12-08"
   },
   {
+    "id": "jornal-semanal",
+    "tag": "em breve",
+    "titulo": "Jornal Semanal Robôterista",
+    "texto": "toda semana, as novidades da escola e do Paul em formato de jornal",
+    "botao": "em breve",
+    "cor": "azul"
+  },
+  {
+    "id": "episodios-animados",
+    "tag": "em breve",
+    "titulo": "Episódios Animados",
+    "texto": "o Paul em episódios animados, chegando no canal da Beaterista",
+    "botao": "em breve",
+    "cor": "roxo"
+  },
+  {
     "id": "lojinha-nova",
     "tag": "novidade",
     "titulo": "tem novidade na lojinha!",

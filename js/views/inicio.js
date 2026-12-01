@@ -241,7 +241,7 @@ const desenhaPills = () => { const p = PERF.perfil(); const v = (c) => (c.k === 
     const hoje = new Date(); const dia = Math.floor(Date.UTC(hoje.getFullYear(), hoje.getMonth(), hoje.getDate()) / 86400000);
     l = l.filter((n) => !(n.ate && hoje.getTime() > Date.parse(`${n.ate}T23:59:59-03:00`)) && !(n.desde && hoje.getTime() < Date.parse(`${n.desde}T00:00:00-03:00`))); // item com `ate`/`desde` (AAAA-MM-DD) sai/entra sozinho (ex.: o show some depois de 8/dez)
     l = l.map((n) => { if (!Array.isArray(n.rodizio)) return n; const ok = n.rodizio.filter((v) => (!v.desde || hoje.getTime() >= Date.parse(`${v.desde}T00:00:00-03:00`)) && (!v.ate || hoje.getTime() <= Date.parse(`${v.ate}T23:59:59-03:00`))); return ok.length ? { ...n, ...ok[dia % ok.length] } : n; });
-    rail.replaceChildren(...l.map((n) => h('a', { class: `in-nv c-${n.cor || 'azul'}`, role: 'listitem', href: n.href, target: n.externo ? '_blank' : null, rel: n.externo ? 'noopener' : null },
+    rail.replaceChildren(...l.map((n) => h(n.href ? 'a' : 'div', { class: `in-nv c-${n.cor || 'azul'}${n.href ? '' : ' in-nv-breve'}`, role: 'listitem', href: n.href || null, target: n.externo ? '_blank' : null, rel: n.externo ? 'noopener' : null },
       h('small', {}, n.tag), h('b', {}, n.titulo), n.data ? h('em', { class: 'in-nv-dt' }, n.data) : null, h('p', {}, n.texto), h('span', { class: 'in-nv-bt' }, n.botao || 'ver')))); novidades.hidden = false;
   }).catch(() => { /* sem internet: a seção fica escondida */ });
 

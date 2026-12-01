@@ -242,3 +242,6 @@ body:has(.inicio) .atualiza-bar { display: none !important; }
 /* ranking do Início: o resumo "1º ... 2º ..." ficava escuro em cima do vinho (pedido da Bea) */
 .in-rk .in-rk-top,.in-rk-tx>span,.in-rk-tx>small{color:#fff4dc!important;opacity:1!important;text-shadow:0 1px 0 rgb(0 0 0/.35)}
 .in-share-bt{color:#fff7e6}
+
+/* novidade "em breve": cartão sem link */
+.in-nv.in-nv-breve{cursor:default}.in-nv.in-nv-breve .in-nv-bt{color:#fff!important;background:rgb(255 255 255/.18)!important;box-shadow:none!important;border:1.5px dashed rgb(255 255 255/.6)}
