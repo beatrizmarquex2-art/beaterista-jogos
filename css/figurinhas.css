@@ -707,3 +707,13 @@
 .ca .field { background: #fff; color: #14111a; border: 2.5px solid #14111a; border-radius: 10px; }
 .ca .field::placeholder { color: #6b6578; }
 .ca .pf-zoom, .ca .pf-zoom span { color: #4a4256; }
+
+/* Dicas do método (design novo, dez/2026): um cartão colorido por dica, com o Paul, no mesmo estilo dos cartões da aba Estudos */
+.dc-tipbox{position:relative;display:block;margin:10px 16px 14px;padding:16px 16px 16px 16px;min-height:150px;border:3px solid #14111a!important;border-left-width:3px!important;border-radius:20px!important;box-shadow:5px 6px 0 #14111a;overflow:hidden;color:#14111a}
+.dc-tipbox.dc-cor0{background:linear-gradient(160deg,#ffd166,#f2b233)}.dc-tipbox.dc-cor1{background:linear-gradient(160deg,#f7f1e4,#efe3c8)}
+.dc-tipbox.dc-cor2{background:linear-gradient(160deg,#ff7d8c,#e03a50)}.dc-tipbox.dc-cor3{background:linear-gradient(160deg,#8fb6ff,#4f7fe0)}
+.dc-tipbox .dc-paul{position:absolute;right:8px;bottom:0;width:96px;height:auto;max-height:100px;object-fit:contain;filter:drop-shadow(0 3px 0 rgb(20 17 26/.3));pointer-events:none;-webkit-user-drag:none}
+.dc-tipbox .dc-n{display:inline-block;margin:0 0 8px;padding:3px 11px 4px;font:400 14px/1 Anton,var(--display,sans-serif);letter-spacing:.06em;color:#fff;background:#14111a;border-radius:999px!important;transform:rotate(-2deg)}
+.dc-tipbox .dc-text{margin:0 0 14px;font:21px/1.18 "Gochi Hand",var(--hand);color:#14111a}
+.dc-tipbox .dc-perg{display:inline-flex;min-height:44px;padding:0 14px;background:#fffdf7;color:#14111a;border:2.5px solid #14111a;border-radius:999px!important;box-shadow:0 3px 0 #14111a;font-weight:800;font-size:14px;white-space:nowrap;margin-bottom:6px}
+@media (max-width:360px){.dc-tipbox .dc-paul{width:80px}}

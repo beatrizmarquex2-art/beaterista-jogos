@@ -164,7 +164,7 @@ function atalhoCodigoAluno() {
 /** Só na área dos alunos e sem código: cartão que leva à vitrine dos jogos que ensinam (ver por dentro, sem jogar). */
 function atalhoVitrine() {
   if (!ALUNO() || AC.liberado()) return null;
-  const c = h('a', { class: 'card pad pm-atalho', href: '#/premium' }, h('span', { class: 'pm-ic', 'aria-hidden': 'true' }, '🎓'), h('span', { class: 'pm-tx' }, h('b', {}, 'jogos que ensinam de verdade'), h('small', {}, 'Toca Aqui, Detetive, Figurix, Rudimentix, pauLta e Treino livre: veja por dentro')), h('span', { 'aria-hidden': 'true' }, '▶'));
+  const c = h('a', { class: 'card pad pm-atalho', href: '#/premium' }, h('span', { class: 'pm-ic', 'aria-hidden': 'true' }, h('img', { src: 'assets/estudos-novo/jogos-ensinam.webp', alt: '', width: 40, height: 46, draggable: 'false' })), h('span', { class: 'pm-tx' }, h('b', {}, 'jogos que ensinam de verdade'), h('small', {}, 'Toca Aqui, Detetive, Figurix, Rudimentix, pauLta e Treino livre: veja por dentro')), h('span', { 'aria-hidden': 'true' }, '▶'));
   document.addEventListener('aluno-acesso', () => c.remove(), { once: true });
   return c;
 }

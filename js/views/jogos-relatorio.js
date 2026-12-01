@@ -2,10 +2,21 @@
 // Texto fixo (não depende de dados). "Salvar em PDF" usa a impressão do aparelho.
 import { h } from '../util.js';
 import { banner } from '../ui.js';
+import { dadosDaPrevia } from '../previas.js';
 
+// jogos que já têm a arte nova (assets/jogos/cartoes): o nome está escrito na própria imagem
+const ARTE = { 'Beat Hero': 'beat_hero', PaulBox: 'paulbox', 'Figurix (leitura de ritmo)': 'figurix', 'Jogo da memória': 'memoria', 'Uno Musical': 'uno_musical', 'Jogo da velha': 'jogo_da_velha', 'Quebra-cabeça': 'quebra_cabeca', 'Cara a cara': 'cara_a_cara', Stop: 'stop',
+  'Toca Aqui': 'toca_aqui', 'Detetive Note': 'detetive_note', Rudimentix: 'rudimentix', 'Paul Rush': 'paul_rush', 'Eco do Paul': 'eco_do_paul', 'Treino livre': 'treino_livre', 'Mundo do Ouvido': 'mundo_do_ouvido', Escalas: 'escalas', pauLta: 'paulta', 'A Fuga do Estúdio': 'fuga_estudio' };
+// a partir dos textos da vitrine (js/previas.js), pra não escrever duas vezes
+const dePrevia = (id, nome, how) => { const d = dadosDaPrevia(id); return d ? [nome, '', d.sobre, d.desenvolve, how] : null; };
 // [nome, ícone, o que é, [o que desenvolve], como ajuda na aprendizagem]
 const GROUPS = [
   ['Ritmo e bateria', [
+    dePrevia('toca', 'Toca Aqui', 'O jogo escuta o toque (tela ou microfone) e mostra na hora se foi no tempo. Ler, ouvir e tocar juntos é o que liga a figura escrita ao som que ela faz.'),
+    dePrevia('rudimentos', 'Rudimentix', 'Os rudimentos são a base técnica da bateria. Mostrar qual mão toca (E ou D) e pedir o tempo certo treina a alternância limpa, fase a fase, no ritmo de cada aluno.'),
+    ['Paul Rush', '', 'Corrida em 3 pistas: desvie dos obstáculos e escolha a resposta musical certa na hora, em 12 fases com velocidade crescente.', ['atenção e reflexo', 'decisão rápida sobre conteúdo musical', 'persistência por fases'], 'A pergunta aparece no meio da ação, então o aluno responde sobre música com o corpo em movimento. A velocidade escolhida deixa o desafio no tamanho de cada um.'],
+    ['Eco do Paul', '', 'O Paul toca e o aluno repete; a cada rodada entra mais uma nota (xilofone, piano, bateria e violão).', ['memória auditiva e sequencial', 'atenção', 'relação entre som e tecla ou peça'], 'Repetir de ouvido uma sequência que cresce treina a memória musical, a mesma que o aluno usa para tirar uma música de ouvido.'],
+    dePrevia('treino', 'Treino livre', 'Cada rodada completa vale estrela e deixa o aluno praticar sem pressão, escolhendo o jogo de estudo que quiser. A repetição espaçada é o que fixa o conteúdo.'),
     ['Beat Hero', 'ritmo.svg', 'Toque no tempo certo em músicas e fases (Ritmo/Melodia, Piano Tiles, Setinhas e leitura de ritmo), com pontos, estrelas e ranking.',
       ['coordenação motora e precisão de tempo', 'atenção sustentada e tempo de reação', 'percepção de pulso e andamento'],
       'O retorno imediato (acertou, adiantou, atrasou) mostra ao aluno o próprio tempo sem a fala do professor. Pontos e ranking dão motivo para repetir, e a repetição com meta é o que fixa o pulso.'],
@@ -23,12 +34,18 @@ const GROUPS = [
       'Sem certo ou errado: a criança descobre sozinha que a bateria e o baixo seguram o tempo, e que cada instrumento que entra muda a música. Gravar e mostrar o que criou dá orgulho e vontade de criar de novo.'],
   ]],
   ['Leitura musical', [
+    dePrevia('paulta', 'pauLta', 'Cada mundo apresenta um pedaço da leitura (bateria, clave de sol, clave de fá, duelo das claves) em fases curtas, sempre com o Paul explicando antes de cobrar.'),
+    ['Escalas', '', '12 fases fácil e 12 difícil de escalas coloridas: cada grau tem a sua cor, e o aluno monta e ouve a escala.', ['noção de escala e de graus', 'ouvido melódico', 'organização visual do pensamento musical'], 'A cor por grau liga o que se vê ao que se ouve, e o aluno enxerga a escala como um desenho que se repete em qualquer tom.'],
     ['Figurix (leitura de ritmo)', 'figuras.svg', 'Fases para reconhecer os símbolos que mostram quanto dura cada som (semínima, colcheia…) e os símbolos de silêncio (as pausas), saber quanto cada um dura e compará-los.',
       ['ler quanto dura cada som e cada silêncio na partitura', 'noção de metade, quarto e dobro (1, 1/2, 1/4…)', 'contar os tempos da música'],
       'Liga a matemática da duração à música: o aluno entende por que um som longo dura o mesmo que dois curtinhos. Isso sustenta a leitura de partitura e a contagem em voz alta.'],
     ['Onde mora na pauta?', 'pauta.svg', 'Cada peça da bateria tem a sua casinha na pauta; o aluno descobre qual é qual.',
       ['leitura de partitura de bateria', 'orientação espacial (linhas e espaços)', 'associação peça × posição'],
       'Dá o primeiro passo para ler partitura de bateria com a peça que o aluno já conhece. Ver e ouvir a peça junto da posição acelera a memorização.'],
+  ]],
+  ['Ouvido', [
+    dePrevia('detetive', 'Detetive Note', 'Reconhecer o que se escuta e ligar ao símbolo escrito faz o ouvido e a leitura andarem juntos. Os mundos temáticos (comida, parque, corpo, animais) deixam os ritmos fáceis de lembrar.'),
+    ['Mundo do Ouvido', '', 'Os jogos de ouvido num lugar só: aulinha, 3ª ou 5ª, que acorde é e maior ou menor.', ['ouvido harmônico', 'diferença entre maior e menor', 'reconhecer intervalos e acordes'], 'Começa pela aulinha e vai subindo de dificuldade. Ouvir antes de nomear é a ordem que o ouvido musical segue na vida real.'],
   ]],
   ['Cartas e tabuleiro', [
     ['Jogo da memória', 'memoria.svg', 'Cartas desenhadas (instrumentos, bandas, símbolos de som e de silêncio, profissões, palco e estúdio) para achar os pares, em 4, 8 ou 12 pares.',
@@ -65,6 +82,7 @@ const GROUPS = [
       'Os cruzamentos funcionam como confirmação: se uma letra não encaixa, o aluno revê a resposta. Boa para fixar termos de estudo e técnica.'],
   ]],
   ['Fases e estrelas', [
+    ['A Fuga do Estúdio', '', 'Uma fuga em fases: portas que só abrem com jogos de música, num caminho com o Paul.', ['revisão do conteúdo em desafios variados', 'raciocínio e persistência', 'conexão entre os temas estudados'], 'Cada porta é um jogo diferente, então o aluno revê vários assuntos no mesmo caminho. A meta de abrir a próxima porta mantém a vontade de continuar.'],
     ['Fases e estrelas', 'fases.svg', 'Jogadores com progresso: cada fase vale até 3 estrelas pela porcentagem de acerto, e as estrelas liberam as próximas fases e figurinhas.',
       ['persistência e meta pessoal', 'prática espaçada (voltar para melhorar as estrelas)', 'autoestima por progresso visível'],
       'O progresso por estrelas mostra o avanço sem comparar com os outros. Fases trancadas incentivam completar a anterior antes de seguir, na ordem em que o conteúdo se constrói.'],
@@ -72,9 +90,10 @@ const GROUPS = [
 ];
 
 export function relatorio(host) {
+  GROUPS.forEach((g) => { g[1] = g[1].filter(Boolean); });
   const total = GROUPS.reduce((n, g) => n + g[1].length, 0);
   const block = ([name, img, what, skills, how]) => h('article', { class: 'rel-game' },
-    h('img', { class: 'rel-ico', src: `assets/jogos/icones/${img}`, alt: '', decoding: 'async', draggable: 'false' }),
+    h('img', { class: ARTE[name] ? 'rel-ico novo' : 'rel-ico', src: ARTE[name] ? `assets/jogos/cartoes/${ARTE[name]}.webp` : `assets/jogos/icones/${img}`, alt: '', decoding: 'async', draggable: 'false' }),
     h('div', { class: 'rel-body' },
       h('h3', {}, name),
       h('p', { class: 'rel-what' }, what),

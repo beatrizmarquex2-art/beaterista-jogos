@@ -4,6 +4,8 @@ import { h } from '../util.js';
 import { banner } from '../ui.js';
 import { PREMIUM, previa, dadosDaPrevia, tituloDaPrevia } from '../previas.js';
 
+// capa de cada jogo com a arte nova dos cartões (a mesma da aba Jogos); álbum e ranking não têm cartão e seguem com a tela
+const CAPA = { toca: 'toca_aqui', detetive: 'detetive_note', figurix: 'figurix', rudimentos: 'rudimentix', paulta: 'paulta', treino: 'treino_livre' };
 const cta = () => h('section', { class: 'card pad pm-cta', role: 'note' }, h('b', {}, 'quer jogar de verdade?'), h('p', {}, 'esses jogos abrem com o código de aluno. com ele você também joga com amigos, em sala, e usa todos os instrumentos do Palco.'), h('a', { class: 'btn primary wide', href: '#/lojinha' }, 'gerar meu código'));
 
 export function mount(view, parts = []) {
@@ -14,7 +16,7 @@ export function mount(view, parts = []) {
   }
   const cards = PREMIUM.map((id) => { const d = dadosDaPrevia(id); if (!d) return null; const img = d.imgs[0][0];
     return h('a', { class: 'pm-card', href: `#/premium/${id}`, 'aria-label': `${d.titulo}: ver por dentro` },
-      h('img', { src: `assets/previa/${img}.webp`, alt: '', loading: 'lazy', width: 300, height: 520, draggable: 'false' }),
+      CAPA[id] ? h('img', { class: 'pm-arte', src: `assets/jogos/cartoes/${CAPA[id]}.webp`, alt: '', loading: 'lazy', width: 384, height: 384, draggable: 'false' }) : h('img', { src: `assets/previa/${img}.webp`, alt: '', loading: 'lazy', width: 300, height: 520, draggable: 'false' }),
       h('span', { class: 'pm-tx' }, h('b', {}, d.titulo), h('small', {}, d.frase), h('em', {}, 'ver por dentro ▶'))); }).filter(Boolean);
   view.append(banner('Jogos que ensinam', 'veja por dentro antes de ter o código'),
     h('div', { class: 'pad-x pm-vol' },

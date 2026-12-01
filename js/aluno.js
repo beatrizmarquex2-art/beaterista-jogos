@@ -301,13 +301,14 @@ async function perguntaDica(num) {
   const q = T.question(its, 'blank', () => (idx + 0.5) / its.length);
   P.abrirProva({ chave: `dica|${num}`, titulo: `dica ${num}`, max: 1, rodadas: [{ enun: h('span', {}, 'que palavra completa a dica?', h('em', { style: 'font-weight:600;font-style:normal;display:block;margin-top:6px' }, q.prompt)), opcoes: q.options.map((o) => ({ rot: o.label, ok: o.id === q.ans })) }] });
 }
+const DC_PAULS = ['paul-apontando', 'paul-violao', 'paul-selfie', 'paul-bateria', 'paul-skate', 'paul-paz'];
 function dicasEstudoView(view) {
   const box = h('div', { class: 'pad-x', style: 'display:grid;gap:10px' }, h('p', { class: 'muted' }, 'carregando as dicas…'));
   view.append(banner('Dicas do método', 'pra estudar com calma'), box); let dead = false;
   DA.carregar(CODE.saved()).finally(() => {
     if (dead) return; const list = tipList();
     box.replaceChildren(h('a', { class: 'jg-link', href: '#/estudos' }, '‹ estudos'),
-      ...(list.length ? list.map((t) => h('article', { class: 'card pad dc-tipbox' }, h('p', { class: 'dc-n' }, `dica ${t.n} de ${list.length}`), h('p', { class: 'dc-text' }, t.text), h('button', { type: 'button', class: 'btn small', onclick: () => perguntaDica(t.n) }, '🎯 pergunta rápida · 1 ★'))) : [h('p', { class: 'muted' }, 'as dicas ainda não chegaram. abra o app com internet e volte aqui.')]),
+      ...(list.length ? list.map((t, i) => h('article', { class: `card dc-tipbox dc-cor${i % 4}` }, h('img', { class: 'dc-paul', src: `assets/aluno/${DC_PAULS[i % DC_PAULS.length]}.webp`, alt: '', loading: 'lazy', decoding: 'async', draggable: 'false' }), h('p', { class: 'dc-n' }, `dica ${t.n} de ${list.length}`), h('p', { class: 'dc-text' }, t.text), h('button', { type: 'button', class: 'btn small dc-perg', onclick: () => perguntaDica(t.n) }, '🎯 pergunta rápida · 1 ★'))) : [h('p', { class: 'muted' }, 'as dicas ainda não chegaram. abra o app com internet e volte aqui.')]),
       h('a', { class: 'btn small', href: '#/dicas' }, 'jogar com as dicas (Letras)'));
   });
   return () => { dead = true; };

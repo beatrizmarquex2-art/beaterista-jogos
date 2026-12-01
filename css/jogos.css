@@ -2725,3 +2725,10 @@ body:has(.jg-pausa) .fl-btn,body:has(.jg-pausa) .fl-painel,body:has(.jg-pausa) .
 .pc-resumo button,.pc-resumo .btn{color:#fff!important}
 .pc-inst .ti-tab,.ti-tabs .ti-tab{color:#1b1818!important;opacity:1!important}.ti-tabs .ti-tab.on{color:#1b1818!important}
 .px-p{color:#1b1818!important}.px-p.on{color:#fff!important}
+
+/* Jogos Ensinam: arte nova dos cartões (o nome já vem escrito na imagem) */
+.rel-ico.novo{width:104px!important;background:none!important;padding:0!important;border-radius:18px;filter:drop-shadow(0 3px 0 rgb(20 17 26/.35))!important}
+
+/* vitrine Jogos que ensinam: capas com a arte nova dos cartões */
+.pm-card:has(.pm-arte){grid-template-rows:auto auto}.pm-card img.pm-arte{height:auto;aspect-ratio:1;object-fit:contain;padding:8px 8px 0;background:linear-gradient(160deg,#24406b,#142036)}
+.pm-atalho .pm-ic img{display:block;width:40px;height:auto;filter:drop-shadow(0 2px 0 rgb(0 0 0/.35))}
