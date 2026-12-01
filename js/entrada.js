@@ -14,6 +14,8 @@ const KEY = 'beaterista-entrada-paul';
 const sorteia = () => { let ult = -1; try { ult = Number(sessionStorage.getItem(KEY) ?? localStorage.getItem(KEY) ?? -1); } catch { /* sem storage */ } let i = Math.floor(Math.random() * PAULS.length); if (i === ult) i = (i + 1) % PAULS.length; try { localStorage.setItem(KEY, String(i)); sessionStorage.setItem(KEY, String(i)); } catch { /* ok */ } return PAULS[i]; };
 
 const JOGOS = [
+  ['s-herodrum', 'Hero Drum', 'toque nas notas que descem, no tempo certo: bumbo, caixa, chimbal e tom. quanto mais acerta, mais estrelas.'],
+  ['s-paulrush', 'Paul Rush', 'corra com o Paul, desvie dos obstáculos e escolha a pista da resposta certa. dá pra acelerar até 2x.'],
   ['s-beathero', 'Beat Hero', 'toque no tempo certo e ganhe XP, com músicas de vários estilos.'],
   ['s-uno', 'Uno Musical', 'jogue a carta da mesma cor ou da mesma figura. reconhecer as figuras é o segredo!'],
   ['s-paulbox', 'PaulBox', 'toque num Paul pra ele entrar, monte a banda e troque o ritmo. dá até pra gravar 20 segundos.'],
