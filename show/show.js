@@ -85,7 +85,7 @@ async function gerar(novo = true) {
 }
 $('gerar').addEventListener('click', () => gerar(true)); nomeEl.addEventListener('keydown', (e) => { if (e.key === 'Enter') gerar(true); });
 
-function liberaColorir() { $('passo-colorir').classList.add('liberado'); $('passo-colorir').classList.remove('trava'); $('baixar-colorir').removeAttribute('aria-disabled'); $('colorir-img').src = '../assets/show-filmes/colorir-show.png'; ls.set('beaterista-show-liberado', '1'); }
+function liberaColorir() { $('passo-colorir').classList.add('liberado'); $('passo-colorir').classList.remove('trava'); $('baixar-colorir').removeAttribute('aria-disabled'); $('colorir-img').src = '../assets/show-filmes/colorir-show-view.webp'; ls.set('beaterista-show-liberado', '1'); }
 if (ls.get('beaterista-show-liberado') === '1') liberaColorir();
 const arquivo = () => new File([atual.blob], `ingresso-beaterista-show-${atual.nome.replace(/[^A-Za-z0-9]+/g, '-').slice(0, 20)}.png`, { type: 'image/png' });
 function salvaArquivo() { const f = arquivo(); const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
