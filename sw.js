@@ -1,5 +1,5 @@
 // Service worker: cacheia só o "casco" do app (código + marca). Nenhum dado do usuário passa por aqui.
-const VERSION = 'beaterista-v841';
+const VERSION = 'beaterista-v842';
 const SHELL = [
   'css/show-filmes.css', 'js/show-filmes.js', 'assets/show-filmes/jedi.webp', 'assets/show-filmes/bruxo.webp', 'assets/show-filmes/xerife.webp', 'assets/show-filmes/chapeleiro.webp', 'assets/show-filmes/morcego.webp', 'assets/show-filmes/aventureiro.webp',
   'js/paulta/livre.js', 'js/dicas-aluno.js', 'js/boas-vindas.js', 'js/inicio-perfil.js', 'js/figurinhas/passe-card.js', 'assets/velha/baquetas.webp', 'assets/velha/palheta.webp', 'js/icone-paul.js', 'js/palavras-bloqueadas.js',

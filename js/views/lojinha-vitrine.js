@@ -238,8 +238,9 @@ const ALVO = { cards: 'banca', ensina: 'universo', evoluir: 'comece' }; // rotas
 /** CENTRAL DE PARTICIPAÇÃO na Lojinha (no lugar do "Bônus" repetido lá em cima): 4 opções pequenas + o Giro Especial. Os prêmios do passe continuam na aba Bônus. */
 function participe() {
   const op = (href, ico, t, s) => h('a', { class: 'ljv-part-op', href }, h('img', { src: `assets/participacao/${ico}.webp`, alt: '', decoding: 'async', loading: 'lazy' }), h('span', {}, h('b', {}, t), h('small', {}, s)));
-  const sec = h('section', { class: 'ljv-participe', id: 'lj-participe', hidden: true, 'aria-label': 'Central de Participação' },
-    h('div', { class: 'ljv-part-cab' }, h('h2', {}, 'Participe do Play'), h('small', {}, 'responda, conte e peça: ganhe um Giro Especial surpresa')),
+  // fechada por padrão (pedido da Bea): só o título e a frase aparecem; toca pra abrir as 4 opções. Assim a lojinha já aparece logo embaixo.
+  const sec = h('details', { class: 'ljv-participe', id: 'lj-participe', hidden: true, 'aria-label': 'Central de Participação' },
+    h('summary', { class: 'ljv-part-cab' }, h('h2', {}, 'Participe do Play'), h('small', {}, 'responda, conte e peça: ganhe um Giro Especial surpresa'), h('i', { class: 'ljv-part-seta', 'aria-hidden': 'true' }, '›')),
     h('div', { class: 'ljv-part-grade' }, op('#/participa/pesquisa', 'ico-pesquisa', 'Pesquisa', 'ganhe um Giro Especial'), op('#/participa/depoimento', 'ico-experiencia', 'Sua experiência', 'texto, áudio ou vídeo'), op('#/participa/pedidos', 'ico-pedidos', 'Pedidos', 'novos jogos e fases'), op('#/participa/artistas', 'ico-artistas', 'Bandas e artistas', 'quem você quer ver')),
     h('a', { class: 'ljv-part-giro', href: '#/participa/giro' }, h('img', { src: 'assets/participacao/estrela.webp', alt: '', decoding: 'async' }), 'ver meu Giro Especial ›'));
   import('../participacao/api.js').then((m) => m.disponivel()).then((ok) => { sec.hidden = !ok; }).catch(() => {}); // só aparece quando o banco já tem a Central (migração 025)
@@ -259,7 +260,7 @@ export function vitrine(secao_ = '', { abrirCodigo, inicio = '#/inicio' } = {}) 
   const nav = [['participe', 'Participe'], ['lendarias', 'Lendárias'], ['acesso', 'Passe'], ['gratis', 'Grátis']];
   const topo = h('div', { class: 'ljv-topo' },
     h('div', { class: 'ljv-topo-l' }, h('a', { class: 'ljv-link', href: inicio }, '‹ voltar ao início'), h('button', { type: 'button', class: 'ljv-link', onclick: () => (abrirCodigo ? abrirCodigo() : toast('digite o código no fim da página')) }, 'já tenho um código')),
-    h('nav', { class: 'ljv-nav', 'aria-label': 'seções da lojinha' }, ...nav.map(([id, t]) => h('button', { type: 'button', onclick: () => { if (id === 'premios') abrirAba('premios'); if (id === 'lendarias') abrirAba('robo'); if (id === 'acesso' && prem) { abrirAba('passe'); return; } rolar(document.getElementById(`lj-${id}`)); } }, t))));
+    h('nav', { class: 'ljv-nav', 'aria-label': 'seções da lojinha' }, ...nav.map(([id, t]) => h('button', { type: 'button', onclick: () => { if (id === 'premios') abrirAba('premios'); if (id === 'lendarias') abrirAba('robo'); if (id === 'acesso' && prem) { abrirAba('passe'); return; } { const alvo = document.getElementById(`lj-${id}`); if (id === 'participe' && alvo) alvo.open = true; rolar(alvo); }; } }, t))));
   const faixaParticipe = participe();
   // 2 abas (pedido da Bea): "Comece por aqui" (do zero, adolescentes e adultos) e "Robôterista Ensina" (combos, banca e apostilas pra crianças)
   const painelComece = h('div', { class: 'ljv-painel-aba', id: 'lj-aba-comece', role: 'tabpanel', hidden: true }, comece);
