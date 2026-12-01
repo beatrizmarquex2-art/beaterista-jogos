@@ -2,6 +2,7 @@
 // Seções: Paul + frase · atalhos (Lojinha clicável) · "por que Paul?" · experimentar grátis · já sou aluno · acesso completo (em breve)
 // · veja por dentro (celulares que arrastam) · Beatriz Marques · produtos do Paul · direitos autorais · botão fixo "testar grátis agora".
 import { h } from './util.js';
+import { toast } from './ui.js';
 import { icon } from './util.js';
 import { TERMO_DE_USO } from './termo-de-uso.js';
 import { MARCA, PASSE_NOME, TXT_PIX, TXT_CARTAO, TXT_SELO, URL_PIX, URL_CARTAO, pixAtivo, CHAMADAS, BENEFICIOS } from './oferta.js';
@@ -39,6 +40,30 @@ const UNIVERSO = [
   ['Em breve', false, 'Episódios no YouTube', 'A turma do Paul em episódios: música, ritmo e aventura pra assistir e aprender.', 'https://www.youtube.com/@beateristadrummer'],
   ['Em breve', false, 'Jornal semanal', 'Toda semana, as novidades do universo Beaterista: jogos novos, figurinhas e eventos.'],
 ];
+const D = 'assets/entrada/divulga/';
+const SITE_ENTRAR = 'https://jogos.beaterista.com.br/?entrar';
+const GAL_BRINDES = { titulo: 'Brindes do mês', intro: 'Papéis de parede de dezembro, de presente pra você. Baixe e coloque no seu celular!', grade: true, itens: [['brinde-tapete-vermelho', 'Paul no tapete vermelho'], ['brinde-natal', 'Paul no Natal']], fecho: 'Obrigada por fazer parte do Beaterista Team!' };
+const GAL_AGENDA = { titulo: 'Agenda do mês', intro: 'Tudo o que acontece em dezembro na Beaterista.', itens: [['agenda-dezembro-2026', 'Agenda de dezembro 2026']] };
+const GAL_DIVULGA = { titulo: 'Faça nosso site alcançar mais gente!', intro: 'Baixe os cartazes ou compartilhe com quem vai gostar: amigos, família e escolas.', itens: [['cartaz-jogos-musicais', 'Beaterista Play: jogos musicais'], ['cartaz-aprender-virou-jogo', 'Aprender música virou jogo!'], ['cartaz-musica-alem-da-tela', 'Música além da tela'], ['cartaz-tempo-de-tela', 'Tempo de tela que ensina'], ['cartaz-conheca-o-site', 'Conheça o site'], ['cartaz-jogos-apostilas-cards', 'Jogos, apostilas, cards e figurinhas'], ['cartaz-apostilas-em-casa', 'Apostilas, cards e atividades em casa']], fecho: 'Obrigada por fazer parte do Beaterista Team!', paul: 'assets/paul/animacoes/web/paul-presente.webp' };
+/** Baixar e compartilhar uma imagem (celular: abre a folha de compartilhar com o arquivo; sem suporte, cai pro link do site). */
+async function compartilha(url, nome, titulo) {
+  try { const r = await fetch(url); const b = await r.blob(); const f = new File([b], `${nome}.jpg`, { type: b.type || 'image/jpeg' }); if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: titulo, text: 'Beaterista Play · jogos.beaterista.com.br' }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+  try { if (navigator.share) { await navigator.share({ title: titulo, text: 'Conheça o Beaterista Play!', url: SITE_ENTRAR }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(SITE_ENTRAR); toast('Link copiado! Cole onde quiser.'); } catch { toast('Use o botão Baixar e envie a imagem.'); }
+}
+/** Tela cheia com as imagens, cada uma com Baixar e Compartilhar. */
+function galeria(cfg) {
+  const fecha = () => { ov.remove(); document.documentElement.classList.remove('en-gal-on'); };
+  const item = ([f, nome]) => h('figure', { class: 'en-gal-i' }, h('img', { src: `${D}${f}.jpg`, alt: nome, loading: 'lazy', decoding: 'async' }),
+    h('div', { class: 'en-gal-bt' }, h('a', { class: 'b', href: `${D}${f}.jpg`, download: `${f}.jpg` }, 'Baixar'), h('button', { type: 'button', class: 'c', onclick: () => compartilha(`${D}${f}.jpg`, f, nome) }, 'Compartilhar')));
+  const ov = h('div', { class: 'en-gal', role: 'dialog', 'aria-modal': 'true', 'aria-label': cfg.titulo },
+    h('div', { class: 'en-gal-top' }, h('b', {}, cfg.titulo), h('button', { type: 'button', class: 'x', 'aria-label': 'Fechar', onclick: fecha }, '✕')),
+    h('p', { class: 'en-gal-in' }, cfg.intro),
+    h('div', { class: `en-gal-l${cfg.grade ? ' g2' : ''}` }, ...cfg.itens.map(item)),
+    cfg.fecho ? h('div', { class: 'en-gal-fim' }, cfg.paul ? h('img', { src: cfg.paul, alt: '', width: 120, height: 120, loading: 'lazy' }) : null, h('b', {}, cfg.fecho)) : null,
+    h('button', { type: 'button', class: 'en-gal-ok', onclick: fecha }, 'Fechar'));
+  document.documentElement.classList.add('en-gal-on'); document.body.append(ov);
+}
 const APOSTILAS = [['assets/loja/ritmo.webp', 'Ritmo e Figuras', '100 páginas · PDF', 'R$ 29,90'], ['assets/loja/harmonia.webp', 'Harmonia e Melodia', '102 páginas · PDF', 'R$ 29,90'], ['assets/loja/pratica.webp', 'Na Prática', '48 atividades · PDF', 'R$ 19,90'], ['assets/loja/memoria.webp', 'Jogo da Memória Musical', '61 pares de cartas · PDF', 'R$ 19,90']];
 const PASSOS = [['Imprima', 'PDF em A4, pronto pra sua impressora. Em preto e branco gasta pouca tinta.'], ['Recorte', 'Nos cards, as linhas tracejadas mostram onde cortar. Cada carta tem 63 × 88 mm.'], ['Aprenda brincando', 'Embaralhe, vire as cartas e fale em voz alta: o Paul explica e a criança (ou o adulto) aprende.']];
 const REDES = [['Instagram', '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/>'], ['TikTok', '<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2 4.3 5 4.5"/>'], ['YouTube', '<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l5-2.8z" fill="currentColor" stroke="none"/>']];
@@ -81,9 +106,14 @@ export function entradaNova(p) {
       h('p', { class: 'en-mao' }, h('b', { class: 'en-start' }, 'Dê START nas suas aulas!'), h('br'), 'Te ensino música através de ', h('b', {}, 'jogos interativos'), ', ', h('b', {}, 'mini aulas didáticas'), ', te levo pro ', h('b', {}, 'palco'), ' comigo e ainda ', h('b', {}, 'colecionamos juntos'), '! ', h('span', { class: 'en-epico' }, 'Vai ser épico!')),
       h('img', { class: 'en-paul', src: pSrc, alt: pAlt, style: `height:${pH}px` }),
       // rabisco da Bea: uma setinha e o nome do personagem, escritos à mão, apontando pro Paul
-      (() => { const r = h('div', { class: 'en-rabisco', 'aria-hidden': 'true' }); r.innerHTML = '<svg viewBox="0 0 70 60" width="60" height="52" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M64 6C36 6 16 20 10 48"/><path d="M2 36l8 14 14-12"/></svg><b>Robôterista</b><b class="p">Paul</b>'; return r; })()),
+      (() => { const r = h('div', { class: 'en-rabisco', 'aria-hidden': 'true' }); r.innerHTML = '<svg viewBox="0 0 70 60" width="60" height="52" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M64 6C36 6 16 20 10 48"/><path d="M2 36l8 14 14-12"/></svg><span><b>Robôterista</b><b class="p">Paul</b></span>'; return r; })()),
     h('div', { class: 'en-tiles' }, tile('bulb', 'Jogos'), tile('study', 'Estudos'), tile('nota', 'Palco'), tile('bag', 'Lojinha', { href: '#/lojinha', amarelo: true, sub: 'Toque aqui' })),
-    h('button', { type: 'button', class: 'en-pqp', onclick: () => { modal.hidden = false; } }, h('img', { class: 'det', src: 'assets/paul/animacoes/web/paul-detetive.webp', alt: '' }), h('span', {}, h('b', {}, 'Por que Paul?'), h('small', {}, 'Ele é um detetive de nomes! Toque e leia a história.')), h('i', { 'aria-hidden': 'true' }, '›')),
+    rol('en-cds', ...[
+      ['assets/paul/animacoes/web/paul-detetive.webp', 'Por que Paul?', 'Será que você já adivinhou? Toque pra descobrir.', () => { modal.hidden = false; }],
+      ['assets/paul/animacoes/web/paul-celular.webp', 'Brindes do mês', 'Papéis de parede de dezembro, de presente.', () => galeria(GAL_BRINDES)],
+      ['assets/paul/animacoes/web/paul-pensativo.webp', 'Agenda do mês', 'O que vem por aí em dezembro.', () => galeria(GAL_AGENDA)],
+      ['assets/paul/animacoes/web/paul-presente.webp', 'Divulgue o site', 'Faça nosso site alcançar mais gente!', () => galeria(GAL_DIVULGA)],
+    ].map(([img, t, d, fn]) => h('button', { type: 'button', class: 'en-pqp en-cd', onclick: fn }, h('img', { class: 'det', src: img, alt: '', loading: 'lazy' }), h('span', {}, h('b', {}, t), h('small', {}, d)), h('i', { 'aria-hidden': 'true' }, '›')))),
     boxExp, boxAluno,
     h('section', { class: 'en-box passe', id: 'en-passe' }, h('img', { class: 'en-passe-paul', src: `${A}paul-passes.webp`, alt: 'Paul segurando três passes Beaterista Play', width: 132, height: 132, draggable: 'false', decoding: 'async' }), h('img', { class: 'en-passe-logo', src: 'assets/logo-beaterista-play.webp', alt: MARCA, width: 133, height: 44, decoding: 'async', draggable: 'false' }), h('small', { class: 'en-passe-tag' }, PASSE_NOME), h('h2', {}, 'aprenda música ', h('span', {}, 'jogando.')),
       h('p', { class: 'p1' }, CHAMADAS.verbos, ' Jogos educativos, desafios musicais, figurinhas e aulas com o Robôterista Paul, no seu ritmo.'),
