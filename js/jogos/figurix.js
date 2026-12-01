@@ -125,7 +125,7 @@ export function mount(host) {
       sobre(K.derrota(root, { titulo: 'quase lá!', sub: `você acertou ${acertos} de ${acertos + erros} tentativas. cada tentativa ensina: bora de novo!`, mascote: 'paul-incentivo', acoes: [['tentar de novo', () => comeca(fase), true], ['ver o mapa', mapa]] }), ['primary', '']); return;
     }
     if (est > antes) { guarda(fase, est); import('../figurinhas/mesa.js').then((M) => M.vitoria('figurix', est - antes)).catch(() => {}); }
-    { const Mw = mundoDe(fase); if (PHASES.slice(Mw.de - 1, Mw.ate).every((p) => estOf(p.n) >= 3)) import('../figurinhas/mundos-premio.js').then((X) => X.premiarMundo(`figurix:${Mw.id}`)).catch(() => {});  if (!(fase === FASES && Mw.id === MUNDOS[MUNDOS.length - 1].id)) setTimeout(() => import('../conquista.js').then((C) => C.festaCaminho({ jogo: 'Figurix', caminho: Mw.nome, chave: `figurix:${Mw.id}`, pose: 'estante', premioChave: `figurix:${Mw.id}` })).catch(() => {}), 700); } // festa ao acabar QUALQUER mundo (o último já tem a festa do caminho todo logo abaixo) // mundo concluído (todas as fases dele com estrela) = pacote de bandas e artistas
+    { const Mw = mundoDe(fase); if (PHASES.slice(Mw.de - 1, Mw.ate).every((p) => estOf(p.n) >= 3)) import('../figurinhas/mundos-premio.js').then((X) => X.premiarMundo(`figurix:${Mw.id}`)).catch(() => {});  if (!(fase === FASES && Mw.id === MUNDOS[MUNDOS.length - 1].id) && PHASES.slice(Mw.de - 1, Mw.ate).every((p) => estOf(p.n) >= 1)) setTimeout(() => import('../conquista.js').then((C) => C.festaCaminho({ jogo: 'Figurix', caminho: Mw.nome, chave: `figurix:${Mw.id}`, pose: 'estante', premioChave: `figurix:${Mw.id}` })).catch(() => {}), 700); } // festa ao acabar QUALQUER mundo (o último já tem a festa do caminho todo logo abaixo) // mundo concluído (todas as fases dele com estrela) = pacote de bandas e artistas
     if (fase === FASES) setTimeout(() => import('../conquista.js').then((C) => C.festaCaminho({ jogo: 'Figurix', caminho: 'todas as fases', chave: 'figurix', pose: 'estante', premioChave: `figurix:${MUNDOS[MUNDOS.length - 1].id}` })).catch(() => {}), 700); // terminou o caminho: festa + postar
     const texto = erros ? `${acertos} acertos e ${erros} erro${erros > 1 ? 's' : ''}.` : 'sem nenhum erro. perfeito!'; const segue = fase < FASES && aberto(mundoDe(fase + 1).id); const novoMundo = fase < FASES && mundoDe(fase + 1).id !== mundoDe(fase).id;
     root.replaceChildren(topo(0, 0), h('h2', { class: 'jg-h hand' }, `fase ${fase} concluída!`), h('p', { class: 'dn-estrelas', 'aria-label': `${est} de 3 estrelas` }, '★'.repeat(est), '☆'.repeat(3 - est)), h('p', { class: 'jg-p' }, texto),
@@ -198,7 +198,7 @@ export function mount(host) {
       };
       const confere = () => {
         const c = confereMonte(montes[r], m); const tudo = c.cabeca && c.haste && c.colchetes;
-        if (tudo) { tocar(FIG_BY[montes[r]].beats); acerto(root.querySelector('.fx-big')); S.later(() => { r++; m = { cabeca: null, haste: null, colchetes: null }; marcas = null; aviso = ''; if (r >= total) fim(); else desenha(); }, 1100); }
+        if (tudo) { acerto(root.querySelector('.fx-big')); S.later(() => tocar(FIG_BY[montes[r]].beats), 420); /* o "certo!" toca primeiro; a nota (duração da figura) vem depois, sem brigar com ele */ S.later(() => { r++; m = { cabeca: null, haste: null, colchetes: null }; marcas = null; aviso = ''; if (r >= total) fim(); else desenha(); }, 1100); }
         else { marcas = c; aviso = 'quase! troque as partes marcadas com ✗.'; erro(root.querySelector('.fx-big')); desenha(); }
       };
       desenha();
