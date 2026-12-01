@@ -250,7 +250,7 @@ export function mount(host) {
         const linha = lineCells(a.x, a.y, x, y); limpaSel();
         if (!linha) { if (a.x !== x || a.y !== y) erro(cel(x, y)); return; }
         const txt = linha.map((c) => g.grid[c.y][c.x]).join(''); const ach = g.placed.find((p) => !achadas.has(p.w) && (p.w === txt || p.w === [...txt].reverse().join('')));
-        if (ach) { achadas.add(ach.w); const cor = achadas.size % 4 || 4; linha.forEach((c) => { const e = cel(c.x, c.y); e.classList.add('ok', `k${cor}`); }); const pal = root.querySelector(`.fx-pal[data-w="${ach.w}"]`); pal.classList.add('feita', `k${cor}`); acerto(cel(x, y)); if (achadas.size === g.placed.length) S.later(fim, 900); }
+        if (ach) { achadas.add(ach.w); const cor = ((achadas.size - 1) % 6) + 1; linha.forEach((c) => { const e = cel(c.x, c.y); e.classList.add('ok', `k${cor}`); }); const pal = root.querySelector(`.fx-pal[data-w="${ach.w}"]`); pal.classList.add('feita', `k${cor}`); acerto(cel(x, y)); if (achadas.size === g.placed.length) S.later(fim, 900); }
         else erro(cel(x, y));
       };
       const clica = (x, y) => { // jeito antigo (ainda vale): toca na primeira e na última letra

@@ -24,3 +24,4 @@ html.kb-open .sf-bt, body.rz-lock .sf-bt { display: none !important; }
 @keyframes sf-fade { from { opacity: 0; } } @keyframes sf-sobe { from { transform: translateY(24px) scale(.97); opacity: 0; } }
 @keyframes sf-paul { 0%, 100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-6px) rotate(1.5deg); } }
 @media (prefers-reduced-motion: reduce) { .sf-bt, .sf-paul, .sf-card, .sf-fundo { animation: none; } }
+.sf-ingresso{display:block;width:min(86%,300px);height:auto;margin:0 auto;filter:drop-shadow(0 4px 6px rgb(0 0 0/.5))}.sf-tit:has(.sf-ingresso){background:none;padding:0}

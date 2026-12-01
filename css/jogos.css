@@ -2686,3 +2686,42 @@ body:has(.jg-pausa) .fl-btn,body:has(.jg-pausa) .fl-painel,body:has(.jg-pausa) .
 .rk-lugar small,.rk-tit small,.rk-fora,.rk-vazio,.rk-eu{opacity:1!important;color:#fff0cf}
 .rk-lugar.eu .rk-nome{background:rgb(247 183 51/.35);color:#fff7e6}
 .rk-lista li small,.rk-lista li span{color:inherit}
+
+/* ===== STOP · visual novo na rodada de resposta (pedido da Bea, 1/dez/2026): cartões coloridos por categoria, letra em destaque, tempo e progresso mais vivos, botão STOP em pílula ===== */
+.st-top{margin-top:16px;padding:10px 12px;border-radius:20px;background:linear-gradient(135deg,#14253F,#2b3f78);color:#fff;box-shadow:0 4px 0 rgb(20 32 54/.45)}
+.st-top .jg-who{color:#fff}.st-top .jg-who span,.st-top .jg-who b{color:#fff}.st-top .jg-who span{opacity:.85}
+.st-letter{display:grid;place-items:center;width:76px;height:76px;margin:0 auto;border-radius:50%!important;background:#fff7e6;border:5px solid #FFC23C;overflow:hidden;font:900 50px/1 Georgia,serif;color:#C8102E;text-shadow:2px 2px 0 rgb(20 32 54/.25);box-shadow:0 5px 0 rgb(0 0 0/.3);animation:st-letra .6s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes st-letra{from{transform:scale(.4) rotate(-20deg)}to{transform:none}}
+.st-timebox .st-time{display:inline-block;padding:2px 10px;border-radius:999px;background:rgb(255 255 255/.16);color:#fff}
+.st-timebox.warn .st-time{background:#FFC23C;color:#142036}.st-timebox.hot .st-time{background:#E52743;color:#fff}
+.st-progress{margin:10px 2px 2px;font-size:14px}.st-bar{height:12px;border:2px solid #14253F;background:#fff7e6;border-radius:999px!important}.st-bar-in{background:repeating-linear-gradient(135deg,#1fb5a8 0 10px,#2fd0c2 10px 20px)!important;border-radius:999px}
+.st-fields{counter-reset:stc;gap:12px;margin-top:10px}
+.st-field{counter-increment:stc;position:relative;display:grid;gap:6px;padding:12px 12px 12px 54px;border:3px solid #142036;border-radius:18px;background:#fffdf7;box-shadow:0 4px 0 rgb(20 32 54/.35);transition:transform .15s,background .2s}
+.st-field::before{content:counter(stc);position:absolute;left:10px;top:12px;display:grid;place-items:center;width:32px;height:32px;border-radius:50%!important;background:var(--sc,#3d6df2);color:#fff;font:900 16px/1 var(--body,system-ui);border:2px solid #142036}
+.st-field:nth-child(5n+1){--sc:#3d6df2}.st-field:nth-child(5n+2){--sc:#1fb5a8}.st-field:nth-child(5n+3){--sc:#f2a91b}.st-field:nth-child(5n+4){--sc:#E52743}.st-field:nth-child(5n+5){--sc:#8a4fd0}
+.st-field>span{font:800 15px/1.2 var(--body,system-ui);color:#142036;text-transform:none}
+.st-field input{border:2px solid #14253F!important;border-radius:12px!important;background:#fff!important;min-height:48px;font-size:18px!important;font-weight:700}
+.st-field:focus-within{transform:translateY(-2px);background:#fff4d1}
+.st-field.done{background:#e8f8ee;border-color:#2A7F4F}.st-field.done::before{content:"✓";background:#2A7F4F}
+.st-field.done span em{visibility:visible;color:#2A7F4F}
+.st-stop{border-radius:999px!important;min-height:72px;background:linear-gradient(180deg,#f0344d,#C8102E)!important;border-color:#142036!important;box-shadow:0 6px 0 #142036,inset 0 3px 0 rgb(255 255 255/.35)!important;text-shadow:0 3px 0 rgb(0 0 0/.3)}
+.st-stop:active{transform:translateY(4px)!important;box-shadow:0 2px 0 #142036!important}
+@media (prefers-reduced-motion:reduce){.st-letter{animation:none}}
+
+/* Figurix · caça-palavras: cada palavra achada ganha uma cor própria (antes tudo ficava verde) */
+.jg-figurix .fx-c.ok{color:#fff;text-shadow:0 1px 0 rgb(0 0 0/.25)}
+.jg-figurix .fx-c.k1,.jg-figurix .fx-pal.k1{background:#1fb5a8!important;border-color:#0f7f76!important}
+.jg-figurix .fx-c.k2,.jg-figurix .fx-pal.k2{background:#E52743!important;border-color:#a3162d!important}
+.jg-figurix .fx-c.k3,.jg-figurix .fx-pal.k3{background:#3d6df2!important;border-color:#2547b0!important}
+.jg-figurix .fx-c.k4,.jg-figurix .fx-pal.k4{background:#f2a91b!important;border-color:#a8710a!important;color:#1c1330}
+.jg-figurix .fx-c.k5,.jg-figurix .fx-pal.k5{background:#8a4fd0!important;border-color:#5b2f96!important}
+.jg-figurix .fx-c.k6,.jg-figurix .fx-pal.k6{background:#e8559a!important;border-color:#a3306b!important}
+.jg-figurix .fx-pal.feita{color:#fff;text-decoration:line-through}.jg-figurix .fx-pal.feita.k4{color:#1c1330}
+
+/* Palco/Cordas: textos dos botões e das linhas de controle sempre escuros e inteiros (relato da Bea: "clarinho demais"; melhorava só ao tocar) */
+.pc-modo-b,.pc-modo-b *,.pc-tool,.pc-tool *,.pc-resumo,.pc-resumo *,.px-item-t b,.px-item-t small,.px-p,.px-ib,.px-mini,.banner-sub,.pc-cab .banner-sub{opacity:1!important;-webkit-text-fill-color:currentColor!important}
+.pc-modo-b{color:#1b1818!important}.pc-modo-b.on{color:#1b1818!important}
+.pc-resumo,.pc-resumo b,.pc-resumo span,.pc-resumo small,.pc-resumo em{color:#1b1818!important}
+.pc-resumo button,.pc-resumo .btn{color:#fff!important}
+.pc-inst .ti-tab,.ti-tabs .ti-tab{color:#1b1818!important;opacity:1!important}.ti-tabs .ti-tab.on{color:#1b1818!important}
+.px-p{color:#1b1818!important}.px-p.on{color:#fff!important}

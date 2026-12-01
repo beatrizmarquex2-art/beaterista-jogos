@@ -9,7 +9,7 @@
     { dia: new Date(2026, 11, 7), nome: 'segunda-feira', num: '07', turnos: [['Bateria Kids', '19:30']] },
     { dia: new Date(2026, 11, 8), nome: 'terça-feira', num: '08', turnos: [['Cordas e teclas', '19h às 20h'], ['Adolescentes · jovens · adultos', '20h às 21h30']] },
   ];
-  // ordem = hora % 6. `fala` é o Paul convidando, no jeito do personagem.
+  // ordem = hora absoluta % quantidade de Pauls (16 hoje: 6 do 1º conjunto + 10 da arte nova). `fala` é o Paul convidando, no jeito do personagem.
   var PAULS = [
     { id: 'jedi', nome: 'Paul Jedi', fala: 'que a força do ritmo esteja com você! vai ter show de filmes e você tem que estar lá' },
     { id: 'bruxo', nome: 'Paul Bruxo', fala: 'abracadabra! mágica boa: show de filmes dia 7 e 8, a escola toda no palco' },
@@ -17,9 +17,19 @@
     { id: 'chapeleiro', nome: 'Paul Chapeleiro', fala: 'é hora do chá… e do show! vem ver a festa maluca de filmes da Beaterista' },
     { id: 'morcego', nome: 'Paul Morcego', fala: 'a noite chama: show Beaterista dia 7 e 8. eu já estou lá, e você?' },
     { id: 'aventureiro', nome: 'Paul Aventureiro', fala: 'a maior aventura da semana: show de filmes da Beaterista. bora chegar cedo!' },
+    { id: 'jedi-bateria', nome: 'Paul Jedi na bateria', fala: 'sabres no ar e baquetas no tempo! show Beaterista de filmes, dia 7 e 8' },
+    { id: 'diretor-amp', nome: 'Paul Diretor', fala: 'silêncio no set… e som no amplificador! o show de filmes vem aí' },
+    { id: 'bruxo-teclado', nome: 'Paul Bruxo no teclado', fala: 'cada tecla é um feitiço! vem ver a mágica do show de filmes' },
+    { id: 'diretor-cadeira', nome: 'Paul Diretor de cinema', fala: 'luz, câmera, música! reservei a melhor poltrona pra você no show' },
+    { id: 'xerife-violao', nome: 'Paul Xerife no violão', fala: 'hoje o violão canta e o xerife convida: show Beaterista de filmes, dia 7 e 8' },
+    { id: 'astro-rock', nome: 'Paul Astro do rock', fala: 'tapete vermelho e guitarra no talo (de leve, tá?): vem pro show de filmes' },
+    { id: 'chapeleiro-baixo', nome: 'Paul Chapeleiro no baixo', fala: 'o baixo marca o tempo do chá! vem pra festa maluca de filmes' },
+    { id: 'baterista-cinema', nome: 'Paul Baterista de cinema', fala: 'a trilha sonora do show tem bateria! dia 7 e 8, não perde' },
+    { id: 'morcego-guitarra', nome: 'Paul Morcego na guitarra', fala: 'a noite pede guitarra: show Beaterista dia 7 e 8. te espero lá!' },
+    { id: 'cinefilo-teclado', nome: 'Paul Cinéfilo', fala: 'óculos 3D no rosto e teclado nas mãos: vem viver o show de filmes' },
   ];
-  /** Qual Paul fala numa data: um por hora, volta ao 1º depois do 6º (24 é múltiplo de 6, então a roda não quebra à meia-noite). */
-  function paulDe(d) { return PAULS[d.getHours() % PAULS.length]; }
+  /** Qual Paul fala numa data: um por hora, em roda (contando as horas desde 1970 no relógio do aparelho, pra a roda não reiniciar à meia-noite). */
+  function paulDe(d) { return PAULS[Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 3600000) % PAULS.length]; }
   /** Ainda vale mostrar? (até o fim do dia 8/dez) */
   function ativo(d) { return d.getTime() < ATE.getTime(); }
   function meiaNoite(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
@@ -59,7 +69,7 @@
     var x = el('button', 'sf-x', '✕'); x.type = 'button'; x.setAttribute('aria-label', 'fechar'); x.onclick = fechar;
     var img = el('img', 'sf-paul'); img.src = 'assets/show-filmes/' + p.id + '.webp'; img.alt = p.nome; img.width = 220; img.height = 240;
     var fala = el('p', 'sf-fala'); fala.append(el('small', '', p.nome + ' diz:'), el('b', '', p.fala));
-    var tit = el('h2', 'sf-tit'); tit.append(el('span', '', 'Show Beaterista'), el('em', '', 'tema: filmes'));
+    var tit = el('h2', 'sf-tit'); var ing = el('img', 'sf-ingresso'); ing.src = 'assets/show-filmes/ingresso.webp'; ing.alt = 'Show Beaterista, tema: filmes'; ing.width = 300; ing.height = 149; tit.append(ing);
     var cont = el('p', 'sf-faltam', '🎬 ' + faltam(d));
     var dias = el('div', 'sf-dias');
     DIAS.forEach(function (dd) {

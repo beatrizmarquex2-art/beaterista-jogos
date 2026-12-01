@@ -23,14 +23,14 @@
     { id: 'pais', rotulo: 'Dia dos Pais', oi: 'feliz Dia dos Pais! 🎁', carrega: false, de: function (a) { return domingoN(a, 8, 2) - 6 * DIA; }, ate: function (a) { return domingoN(a, 8, 2); } },
     { id: 'criancas', rotulo: 'Dia das Crianças', oi: 'feliz Dia das Crianças! 🎈', carrega: false, de: function (a) { return utc(a, 10, 5); }, ate: function (a) { return utc(a, 10, 12); } },
     { id: 'halloween', rotulo: 'Halloween', oi: 'feliz Halloween! 🎃', carrega: true, de: function (a) { return utc(a, 10, 24); }, ate: function (a) { return utc(a, 10, 31); } },
-    { id: 'natal', rotulo: 'Natal', oi: 'feliz Natal! 🎄', carrega: true, de: function (a) { return utc(a, 12, 1); }, ate: function (a) { return utc(a, 12, 26); } },
+    { id: 'natal', rotulo: 'Natal', oi: 'feliz Natal! 🎄', oiAntes: 'o Natal está chegando! 🎄', antesAte: 24, carrega: true, de: function (a) { return utc(a, 12, 1); }, ate: function (a) { return utc(a, 12, 26); } },
     { id: 'anonovo', rotulo: 'Ano Novo', oi: 'feliz Ano Novo! 🎆', carrega: true, de: function (a) { return utc(a, 12, 27); }, ate: function (a) { return utc(a + 1, 1, 2); } },
     { id: 'anonovo', rotulo: 'Ano Novo', oi: 'feliz Ano Novo! 🎆', carrega: true, de: function (a) { return utc(a - 1, 12, 27); }, ate: function (a) { return utc(a, 1, 2); } },
   ];
   /** A época de uma data (Date local: usa o dia do calendário do aparelho). Devolve { id, rotulo } ou null (tela original). */
   function estacaoDe(data) {
     var t = utc(data.getFullYear(), data.getMonth() + 1, data.getDate());
-    for (var i = 0; i < ESTACOES.length; i++) { var e = ESTACOES[i]; if (t >= e.de(data.getFullYear()) && t <= e.ate(data.getFullYear())) return { id: e.id, rotulo: e.rotulo, oi: e.oi, carrega: e.carrega }; }
+    for (var i = 0; i < ESTACOES.length; i++) { var e = ESTACOES[i]; if (t >= e.de(data.getFullYear()) && t <= e.ate(data.getFullYear())) { var oi = (e.oiAntes && data.getMonth() === 11 && data.getDate() <= e.antesAte) ? e.oiAntes : e.oi; return { id: e.id, rotulo: e.rotulo, oi: oi, carrega: e.carrega }; } }
     return null;
   }
   var api = { pascoa: pascoa, estacaoDe: estacaoDe, ESTACOES: ESTACOES };
