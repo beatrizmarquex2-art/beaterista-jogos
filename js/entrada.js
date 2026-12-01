@@ -46,8 +46,8 @@ export function entradaNova(p) {
   const exp = h('button', { type: 'button', class: 'en-btn y', onclick: () => p.onExperimentar(nome1.value, err1) }, 'experimentar');
   const ent = h('button', { type: 'button', class: 'en-btn r', onclick: () => p.onEntrar(nome2.value, cod.value, err2) }, 'entrar');
   for (const [c, f] of [[nome1, () => exp.click()], [nome2, () => cod.focus()], [cod, () => ent.click()]]) c.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); f(); } });
-  const boxExp = h('section', { class: 'en-box', id: 'en-experimentar' }, h('h2', {}, 'experimentar ', h('span', {}, 'grátis')), h('p', { class: 'en-sub' }, 'acesso limitado'), nome1, h('p', { class: 'en-dica' }, '✏️ use sempre o mesmo nome toda vez, pra o app guardar as suas figurinhas e o seu progresso.'), err1, exp);
-  const boxAluno = h('section', { class: 'en-box' }, h('h2', {}, 'já sou ', h('span', {}, 'aluno')), h('p', { class: 'en-sub' }, 'acesso completo'), nome2, cod, h('p', { class: 'en-dica' }, '✏️ use sempre o seu nome de verdade, escrito do mesmo jeito toda vez. é assim que o app encontra as suas figurinhas e o seu progresso.'), p.pedido || null, err2, ent);
+  const boxExp = h('section', { class: 'en-box', id: 'en-experimentar' }, h('h2', {}, 'experimentar ', h('span', {}, 'grátis')), h('p', { class: 'en-sub' }, 'acesso limitado'), nome1, err1, exp);
+  const boxAluno = h('section', { class: 'en-box' }, h('h2', {}, 'já sou ', h('span', {}, 'aluno')), h('p', { class: 'en-sub' }, 'acesso completo'), nome2, cod, p.pedido || null, err2, ent);
   const modal = h('div', { class: 'en-modal', hidden: true, onclick: () => { modal.hidden = true; } }, h('img', { src: `${A}por-que-paul.jpg`, alt: 'Por que Paul? Meu nome é uma homenagem ao Paul McCartney, um dos músicos favoritos da Bea.' }), h('i', { 'aria-hidden': 'true' }, '×'));
   const irLoja = (e) => { e.preventDefault(); p.onLojinha(); };
   const rol = (cls, ...kids) => h('div', { class: `en-rol ${cls || ''}`.trim() }, ...kids);
