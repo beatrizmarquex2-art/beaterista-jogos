@@ -146,6 +146,13 @@ export function giroDoDia(estado, dia, progresso) {
   const k = jaTem + 1;
   return { ganha: true, motivo: 'ok', estado: { giroDia: dia, giros: k }, id: `epico:rush${String(dia).replace(/-/g, '')}n${k}`, restam: GIROS_DIA - k };
 }
+/** Giro especial RARO (pedido da Bea, dez/2026): só ao CONCLUIR um mundo (a última fase dele, terminada de verdade), 1 vez por mundo e por aluno. O de 7 dias seguidos é o check-in da semana. */
+export function giroDoMundo(n, completo) {
+  const f = clampFase(n); const m = mundoDe(f);
+  if (!completo) return { ganha: false, motivo: 'progresso', id: null };
+  if (f % 3 !== 0) return { ganha: false, motivo: 'progresso', id: null };
+  return { ganha: true, motivo: 'ok', id: `epico:rushm${m.id}` };
+}
 export { FIGS };
 
 /* ---------- MARATONA (modo infinito): as 12 fases emendadas sem parar e, depois do 12, os mundos de novo com a velocidade subindo ---------- */

@@ -186,12 +186,12 @@ export function mount(host, opcoes = {}) {
     try { const M = await import('../figurinhas/mesa.js'); const g = await M.vitoria(ID, total); return { ganhou: g, motivo: g >= total ? 'ok' : g > 0 ? 'parcial' : 'limite' }; } catch { return { ganhou: 0, motivo: 'erro' }; }
   }
   async function entregaGiro(p) {
-    const dia = hoje(); const r = L.giroDoDia(getGame(ID), dia, p);
+    const r = S && !S.inf ? L.giroDoMundo(S.f.n, S.fimMotivo === 'completo') : { ganha: false, motivo: 'progresso' }; // só ao concluir um mundo
     if (!r.ganha) return { ganha: false, motivo: r.motivo };
     if (semCodigo()) return { ganha: false, motivo: 'codigo' };
-    try { const R = await import('../figurinhas/rewards.js'); const n = await R.grantPacks([r.id]); if (!n) return { ganha: false, motivo: 'ja' }; setGame(ID, r.estado); return { ganha: true, restam: r.restam }; } catch { return { ganha: false, motivo: 'erro' }; }
+    try { const R = await import('../figurinhas/rewards.js'); const n = await R.grantPacks([r.id]); if (!n) return { ganha: false, motivo: 'ja' }; return { ganha: true }; } catch { return { ganha: false, motivo: 'erro' }; }
   }
-  const linhaGiro = (g) => (!g ? 'conferindo o giro…' : g.ganha ? `1 giro especial ${opcoes.giroTxt || 'no Caça 777'} · hoje ainda cabem ${g.restam}` : { limite: `limite de ${L.GIROS_DIA} giros por dia (volta amanhã)`, progresso: 'chegue até a metade da fase pra ganhar o giro', codigo: 'o giro vale com código de aluno', ja: 'giro já entregue', erro: 'não deu pra entregar o giro agora' }[g.motivo] || '');
+  const linhaGiro = (g) => (!g ? 'conferindo o giro…' : g.ganha ? `mundo concluído: 1 giro especial ${opcoes.giroTxt || 'no Caça 777'}!` : { limite: '', progresso: '', codigo: 'o giro vale com código de aluno', ja: 'giro já entregue', erro: 'não deu pra entregar o giro agora' }[g.motivo] || '');
   const linhaEstrelas = (e, pago) => { const base = S && S.inf ? `pela pontuação · máx. ${L.MARATONA.estrelasMax} ★ por maratona` : `${e.coletadas} na pista + ${e.progresso} de progresso`; if (!pago) return `${e.total} ★ (${base}) · conferindo…`; if (pago.motivo === 'codigo') return `${e.total} ★ (${base}) · valem com código de aluno`; if (pago.motivo === 'limite') return `${e.total} ★ (${base}) · o limite de ${L.LIMITE_ESTRELAS_DIA} ★ de hoje já foi: segue jogando, sem ★ novas até amanhã`; if (pago.motivo === 'parcial') return `${pago.ganhou} de ${e.total} ★ valeram (limite diário perto)`; return `${e.total} ★ (${base})`; };
   /** Próxima fase: transição curta (450 ms) com a figura; a pontuação não muda. */
   const transicao = (n2) => { if (!S) { comecar(n2); return; } FX.tocar('abrir'); FX.figura(palco, 'proxima-fase', { ms: 450, cls: 'bfx-grande' }); if (S.trans) clearTimeout(S.trans); S.trans = setTimeout(() => { if (!gone) comecar(n2); }, 450); };
