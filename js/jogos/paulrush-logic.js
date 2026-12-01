@@ -128,9 +128,11 @@ export const multCombo = (combo) => Math.min(5, 1 + Math.floor((combo || 0) / 3)
 /** Soma pontos com combo e o poder "dobro". */
 export const ganha = (base, combo, dobro) => Math.round(base * multCombo(combo) * (dobro ? 2 : 1));
 /** Estrelas da partida: coletadas na pista (≤ 8) + progresso (≤ 12). Nunca passa de 20. */
-export function estrelasDaPartida(coletadas, progresso) {
+export const ESTRELAS_BONUS_FASE = 3; // fase PASSADA: +3 ★ além das da corrida (pedido da Bea, dez/2026)
+export function estrelasDaPartida(coletadas, progresso, completo = false) {
   const c = Math.max(0, Math.min(ESTRELAS_PERCURSO, Math.round(coletadas) || 0)); const p = Math.round(ESTRELAS_PROGRESSO * Math.max(0, Math.min(1, progresso || 0)));
-  return { coletadas: c, progresso: p, total: Math.min(ESTRELAS_MAX_PARTIDA, c + p) };
+  const bonus = completo ? ESTRELAS_BONUS_FASE : 0;
+  return { coletadas: c, progresso: p, bonus, total: Math.min(ESTRELAS_MAX_PARTIDA, c + p) + bonus };
 }
 /** Desbloqueio: a fase n+1 abre quando a n foi concluída. */
 export const abertas = (concluidas) => { const c = Array.isArray(concluidas) ? concluidas : []; let max = 1; for (let n = 1; n <= NFASES; n++) if (c.includes(n)) max = Math.min(NFASES, n + 1); return max; };
@@ -146,13 +148,8 @@ export function giroDoDia(estado, dia, progresso) {
   const k = jaTem + 1;
   return { ganha: true, motivo: 'ok', estado: { giroDia: dia, giros: k }, id: `epico:rush${String(dia).replace(/-/g, '')}n${k}`, restam: GIROS_DIA - k };
 }
-/** Giro especial RARO (pedido da Bea, dez/2026): só ao CONCLUIR um mundo (a última fase dele, terminada de verdade), 1 vez por mundo e por aluno. O de 7 dias seguidos é o check-in da semana. */
-export function giroDoMundo(n, completo) {
-  const f = clampFase(n); const m = mundoDe(f);
-  if (!completo) return { ganha: false, motivo: 'progresso', id: null };
-  if (f % 3 !== 0) return { ganha: false, motivo: 'progresso', id: null };
-  return { ganha: true, motivo: 'ok', id: `epico:rushm${m.id}` };
-}
+/** Pedido da Bea (dez/2026): o giro épico (com figurinha exclusiva) sai UMA vez, ao terminar TODOS os mundos (as 12 fases). O giro de 7 dias seguidos é o check-in da semana. */
+export const giroFinal = (concluidas) => { const c = Array.isArray(concluidas) ? concluidas : []; const todas = Array.from({ length: NFASES }, (_, i) => i + 1).every((n) => c.includes(n)); return todas ? { ganha: true, motivo: 'ok', id: 'epico:rushfim' } : { ganha: false, motivo: 'semana', id: null }; };
 export { FIGS };
 
 /* ---------- MARATONA (modo infinito): as 12 fases emendadas sem parar e, depois do 12, os mundos de novo com a velocidade subindo ---------- */

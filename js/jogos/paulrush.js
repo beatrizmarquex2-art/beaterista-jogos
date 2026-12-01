@@ -44,7 +44,7 @@ export function mount(host, opcoes = {}) {
   const canvas = h('canvas', { class: 'rs-canvas', 'aria-label': 'corrida do Paul: arraste para os lados, para cima e para baixo', role: 'img' });
   const ctx = canvas.getContext('2d');
   const st = {}; const pill = (k, rot) => { const b = h('b', {}, '0'); st[k] = b; return h('div', { class: 'rs-pill', 'aria-label': rot }, h('small', {}, rot), b); };
-  let turbo = false; const MULT_TURBO = 1.5; const ALCANCE_IMA = 7;
+  let turbo = 1; const VELOS = [1, 1.5, 2]; const ALCANCE_IMA = 7;
   const bTurbo = h('button', { type: 'button', class: 'rs-turbo', 'aria-pressed': 'false', 'aria-label': 'acelerar: velocidade rápida', onclick: () => alternaTurbo() }, h('span', { 'aria-hidden': 'true' }, '⏩'), h('small', {}, 'x1'));
   const barra = h('i', { class: 'rs-barra-i' }); const bPausa = h('button', { type: 'button', class: 'rs-pausa', 'aria-label': 'pausar', onclick: () => alternaPausa() }, '❚❚');
   const hud = h('div', { class: 'rs-hud' }, bPausa, bTurbo, h('div', { class: 'rs-hud-mid' }, h('div', { class: 'rs-barra', role: 'progressbar', 'aria-label': 'progresso da fase' }, barra), h('div', { class: 'rs-pills' }, pill('pts', 'pontos'), pill('est', 'estrelas'), pill('combo', 'combo'), pill('vidas', 'vidas'))));
@@ -144,7 +144,7 @@ export function mount(host, opcoes = {}) {
     S.poeira += dt; if (S.poeira > 0.045 && S.jumpT <= 0 && S.entrada > 0.2) { S.poeira = 0; const g0 = geo(); S.parts.push({ x: px(S.laneX, 1, g0) + (Math.random() - 0.5) * 16, y: g0.base + 2, vx: (Math.random() - 0.5) * 40, vy: -30 - Math.random() * 40, life: 0.35, max: 0.35, cor: 'rgba(255,255,255,.5)', r: 2.5 + Math.random() * 2, forma: 'c' }); }
     S.rastro.unshift({ x: S.laneX, y: S.y }); if (S.rastro.length > 5) S.rastro.pop();
     if (bot) robo();
-    const vel = f.vel * (turbo ? MULT_TURBO : 1) * (S.lenta > 0 ? 0.6 : 1) * (S.stun > 0 ? 0.55 : 1) * (0.55 + 0.45 * S.entrada);
+    const vel = f.vel * turbo * (S.lenta > 0 ? 0.6 : 1) * (S.stun > 0 ? 0.55 : 1) * (0.55 + 0.45 * S.entrada);
     S.z += vel * dt; S.score += vel * dt * 0.4 * L.PONTOS.porMetro * 0.25;
     S.laneX += (S.lane - S.laneX) * Math.min(1, dt * 14);
     if (S.jumpT > 0) { S.jumpT = Math.max(0, S.jumpT - dt); S.y = Math.sin(Math.PI * (1 - S.jumpT / (S.jumpDur || 0.75))); } else { S.y = 0; S.jumpDur = 0.75; S.altoEsc = 1; }
@@ -172,7 +172,7 @@ export function mount(host, opcoes = {}) {
   async function acabar(motivo) {
     if (tela !== 'jogo') return; tela = 'fim'; S.fimMotivo = motivo; musicaPausa(); cancelAnimationFrame(raf); raf = 0; palco.classList.remove('jogando');
     const completo = motivo === 'completo'; const p = S.inf ? (S.z >= L.MARATONA.metrosGiro ? 1 : 0) : completo ? 1 : prog(); // maratona: o giro vale a partir de 600 m
-    const e = S.inf ? { coletadas: S.estCol, progresso: 0, total: L.estrelasMaratona(S.score) } : L.estrelasDaPartida(S.estCol, p); S.est = e;
+    const e = S.inf ? { coletadas: S.estCol, progresso: 0, total: L.estrelasMaratona(S.score) } : L.estrelasDaPartida(S.estCol, p, completo); S.est = e;
     if (completo && !concluidas.includes(S.f.n)) concluidas = [...concluidas, S.f.n];
     const rec = Math.round(S.score); const chaveRec = S.inf ? 'inf' : S.f.n; const anterior = recordes[chaveRec] || 0; if (rec > anterior) { recordes = { ...recordes, [chaveRec]: rec }; S.novoRecorde = anterior > 0; } // recorde só se já existia uma pontuação anterior (não inventa recorde na 1ª vez)
     limpaFx(); if (!FX.tocar(completo ? 'vitoria' : 'fim_tempo')) { if (completo) somCerta(); else somErro(); } // sem o `sfx` genérico: ele faz o Paul da tela reagir em cima dos botões
@@ -186,13 +186,15 @@ export function mount(host, opcoes = {}) {
     try { const M = await import('../figurinhas/mesa.js'); const g = await M.vitoria(ID, total); return { ganhou: g, motivo: g >= total ? 'ok' : g > 0 ? 'parcial' : 'limite' }; } catch { return { ganhou: 0, motivo: 'erro' }; }
   }
   async function entregaGiro(p) {
-    const r = S && !S.inf ? L.giroDoMundo(S.f.n, S.fimMotivo === 'completo') : { ganha: false, motivo: 'progresso' }; // só ao concluir um mundo
+    const r = S && !S.inf && S.fimMotivo === 'completo' ? L.giroFinal(concluidas) : { ganha: false, motivo: 'semana' }; // giro épico só ao terminar TODOS os mundos
     if (!r.ganha) return { ganha: false, motivo: r.motivo };
     if (semCodigo()) return { ganha: false, motivo: 'codigo' };
-    try { const R = await import('../figurinhas/rewards.js'); const n = await R.grantPacks([r.id]); if (!n) return { ganha: false, motivo: 'ja' }; return { ganha: true }; } catch { return { ganha: false, motivo: 'erro' }; }
+    try { const R = await import('../figurinhas/rewards.js'); const n = await R.grantPacks([r.id]); if (!n) return { ganha: false, motivo: 'ja' }; festaFinal(); return { ganha: true }; } catch { return { ganha: false, motivo: 'erro' }; }
   }
-  const linhaGiro = (g) => (!g ? 'conferindo o giro…' : g.ganha ? `mundo concluído: 1 giro especial ${opcoes.giroTxt || 'no Caça 777'}!` : { limite: '', progresso: '', codigo: 'o giro vale com código de aluno', ja: 'giro já entregue', erro: 'não deu pra entregar o giro agora' }[g.motivo] || '');
-  const linhaEstrelas = (e, pago) => { const base = S && S.inf ? `pela pontuação · máx. ${L.MARATONA.estrelasMax} ★ por maratona` : `${e.coletadas} na pista + ${e.progresso} de progresso`; if (!pago) return `${e.total} ★ (${base}) · conferindo…`; if (pago.motivo === 'codigo') return `${e.total} ★ (${base}) · valem com código de aluno`; if (pago.motivo === 'limite') return `${e.total} ★ (${base}) · o limite de ${L.LIMITE_ESTRELAS_DIA} ★ de hoje já foi: segue jogando, sem ★ novas até amanhã`; if (pago.motivo === 'parcial') return `${pago.ganhou} de ${e.total} ★ valeram (limite diário perto)`; return `${e.total} ★ (${base})`; };
+  /** A festona: só quando acaba o último mundo e o giro épico (exclusiva) chega no baú. */
+  function festaFinal() { setTimeout(() => import('../conquista.js').then((C) => C.festaCaminho({ jogo: 'Paul Rush', caminho: 'todos os mundos', chave: 'paulrush', pose: 'baquetas-pra-cima', premio: { titulo: '🎁 giro épico!', texto: 'um giro com figurinha exclusiva chegou no seu baú, em Stars.' } })).catch(() => {}), 900); }
+  const linhaGiro = (g) => (!g ? 'conferindo o giro…' : g.ganha ? 'você terminou todos os mundos: 1 giro épico com figurinha exclusiva no baú!' : { limite: '', progresso: '', semana: 'giro épico: termine todos os mundos · ou 7 dias seguidos de check-in', codigo: 'o giro vale com código de aluno', ja: 'giro já entregue', erro: 'não deu pra entregar o giro agora' }[g.motivo] || '');
+  const linhaEstrelas = (e, pago) => { const base = S && S.inf ? `pela pontuação · máx. ${L.MARATONA.estrelasMax} ★ por maratona` : `${e.coletadas} na pista + ${e.progresso} de progresso${e.bonus ? ` + ${e.bonus} por passar a fase` : ''}`; if (!pago) return `${e.total} ★ (${base}) · conferindo…`; if (pago.motivo === 'codigo') return `${e.total} ★ (${base}) · valem com código de aluno`; if (pago.motivo === 'limite') return `${e.total} ★ (${base}) · o limite de ${L.LIMITE_ESTRELAS_DIA} ★ de hoje já foi: segue jogando, sem ★ novas até amanhã`; if (pago.motivo === 'parcial') return `${pago.ganhou} de ${e.total} ★ valeram (limite diário perto)`; return `${e.total} ★ (${base})`; };
   /** Próxima fase: transição curta (450 ms) com a figura; a pontuação não muda. */
   const transicao = (n2) => { if (!S) { comecar(n2); return; } FX.tocar('abrir'); FX.figura(palco, 'proxima-fase', { ms: 450, cls: 'bfx-grande' }); if (S.trans) clearTimeout(S.trans); S.trans = setTimeout(() => { if (!gone) comecar(n2); }, 450); };
   function mostraFimInf(parcial) {
@@ -235,12 +237,12 @@ export function mount(host, opcoes = {}) {
       h('div', { class: 'jg-seg sm rs-modo', role: 'radiogroup', 'aria-label': 'modo' }, [['vidas', '3 vidas'], ['uma', '1 vida']].map(([k, t]) => h('button', { type: 'button', role: 'radio', class: k === modo ? 'on' : '', 'aria-checked': String(k === modo), onclick: () => { modo = k; setGame(ID, { modo }); menu(); } }, t))),
       h('div', { class: 'rs-mundos' }, mundos),
       h('p', { class: 'rs-dica' }, 'celular: arraste pro lado (pistas), pra cima (pular) e pra baixo (abaixar) · computador: setas'),
-      h('p', { class: 'rs-dica' }, `fases: até ${L.ESTRELAS_MAX_PARTIDA} ★ por partida · maratona: até ${L.MARATONA.estrelasMax} ★ (pela pontuação) · ${L.LIMITE_ESTRELAS_DIA} ★ por dia · ${L.GIROS_DIA} giros especiais por dia`)));
+      h('p', { class: 'rs-dica' }, `fases: até ${L.ESTRELAS_MAX_PARTIDA} ★ por partida + ${L.ESTRELAS_BONUS_FASE} ★ ao passar a fase · maratona: até ${L.MARATONA.estrelasMax} ★ (pela pontuação) · ${L.LIMITE_ESTRELAS_DIA} ★ por dia · giro épico ao terminar todos os mundos`)));
     overlay.classList.add('on'); ajusta();
   }
 
-  /** TURBO: aperta e o Paul corre 1,5x mais rápido; aperta de novo e volta à velocidade normal (também a tecla T). Vale só na corrida atual. */
-  function alternaTurbo(v) { turbo = typeof v === 'boolean' ? v : !turbo; bTurbo.classList.toggle('on', turbo); bTurbo.setAttribute('aria-pressed', String(turbo)); bTurbo.setAttribute('aria-label', turbo ? 'voltar à velocidade normal' : 'acelerar: velocidade rápida'); bTurbo.lastChild.textContent = turbo ? 'x1,5' : 'x1'; }
+  /** VELOCIDADE: o botão revezar 1x → 1,5x → 2x → 1x (também a tecla T). Vale só na corrida atual. */
+  function alternaTurbo(v) { turbo = v === true ? 1.5 : v === false ? 1 : VELOS[(VELOS.indexOf(turbo) + 1) % VELOS.length]; const lig = turbo > 1; const txt = `x${String(turbo).replace('.', ',')}`; bTurbo.classList.toggle('on', lig); bTurbo.setAttribute('aria-pressed', String(lig)); bTurbo.setAttribute('aria-label', `velocidade ${txt}: toque pra mudar (1x, 1,5x, 2x)`); bTurbo.lastChild.textContent = txt; }
   const sair = () => { try { location.hash = '#/jogos'; } catch { /* sem endereço */ } };
   /* ---------- pausa ---------- */
   function pausar() {

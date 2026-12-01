@@ -83,7 +83,9 @@ export function rapidaLentaN(tipo, i, nivel, rnd = Math.random) {
   return { figs, ok: tipo === 'rapida' ? ord[0] : ord[ord.length - 1] };
 }
 /** "monte a figura": quais figuras pedir em cada nível. */
-export const montesDe = (nivel) => (({ 1: ['colcheia', 'seminima', 'minima'], 2: ['seminima', 'colcheia', 'semicolcheia', 'minima'], 3: ['semicolcheia', 'semibreve', 'colcheia', 'fusa'], 4: ['fusa', 'semicolcheia', 'minima', 'semifusa'], 5: ['semifusa', 'fusa', 'semibreve', 'colcheia', 'semicolcheia'] }[Math.min(5, nivel)] || ['semifusa', 'fusa', 'semicolcheia', 'colcheia', 'seminima', 'minima', 'semibreve']).slice().sort((a, b) => FIG_BY[a].beats - FIG_BY[b].beats)); // sempre da mais curta pra mais longa: colcheia, semínima, mínima…
+const ORDEM_MONTES = ['seminima', 'colcheia', 'semicolcheia', 'fusa', 'semifusa', 'semibreve', 'minima']; // ordem da Bea: monte a semínima, a colcheia, a semicolcheia, fusa, semifusa, semibreve
+const revezaMontes = (l) => l.slice().sort((a, b) => ORDEM_MONTES.indexOf(a) - ORDEM_MONTES.indexOf(b));
+export const montesDe = (nivel) => revezaMontes(({ 1: ['colcheia', 'seminima', 'minima'], 2: ['seminima', 'colcheia', 'semicolcheia', 'minima'], 3: ['semicolcheia', 'semibreve', 'colcheia', 'fusa'], 4: ['fusa', 'semicolcheia', 'minima', 'semifusa'], 5: ['semifusa', 'fusa', 'semibreve', 'colcheia', 'semicolcheia'] }[Math.min(5, nivel)] || ['semifusa', 'fusa', 'semicolcheia', 'colcheia', 'seminima', 'minima', 'semibreve'])); // a Bea: começa na colcheia, semínima, mínima e REVEZA com as outras figuras (nunca todas em ordem)
 export const maxColchetes = (nivel) => (nivel >= 3 ? 4 : 2);
 /** "ligar" por nível: quantos pares e o que liga com o quê (nome, valor em tempos, pausa↔nome, figura↔pausa). */
 export function ligarCfg(p) {

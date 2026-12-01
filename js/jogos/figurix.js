@@ -218,16 +218,22 @@ export function mount(host) {
           else flash(e.currentTarget); }));
         root.replaceChildren(topo(0, 0), h('p', { class: 'fx-q' }, 'toque no desenho, depois no nome e por fim em quanto ele vale'), h('div', { class: 'fx-ligar tres' }, h('div', { class: 'col' }, ...E), h('div', { class: 'col' }, ...N), h('div', { class: 'col' }, ...V)));
         return;
-      } const { esq, dir } = paresLigarN(cfg.k, cfg.tipo); let sel = null; const feitos = new Set();
+      }
+      // 3 rodadas na mesma fase (pedido da Bea): figuras (3 opções) → pausas → mais figuras (5). Os erros somam; só passa no fim da 3ª.
+      const rodadas = [{ k: 3, tipo: 'nome' }, { k: 3, tipo: 'pausa' }, { ...cfg, k: Math.max(5, cfg.k) }];
+      const rodada = (r) => { const cfgR = rodadas[r]; const aoFim = () => { if (r + 1 < rodadas.length) rodada(r + 1); else fim(); };
+        const { esq, dir } = paresLigarN(cfgR.k, cfgR.tipo); let sel = null; const feitos = new Set();
       const faceEsq = (it) => (it.face === 'pausa' ? pausa(it.id, 'fx-fig sm') : fig(it.id, 'fx-fig sm'));
       const faceDir = (it) => (it.face === 'pausa' ? pausa(it.id, 'fx-fig sm') : it.face === 'valor' ? h('b', {}, beatsLabel(FIG_BY[it.id].beats)) : h('b', {}, nomeFig(it.id)));
       const E = esq.map((it) => h('button', { type: 'button', class: 'fx-lig', 'data-f': it.id, 'aria-label': `${it.face === 'pausa' ? 'pausa' : 'figura'} ${nomeFig(it.id)}`, onclick: (e) => { if (feitos.has(it.id)) return; sfx.play('click'); root.querySelectorAll('.fx-lig.sel').forEach((x) => x.classList.remove('sel')); sel = it.id; e.currentTarget.classList.add('sel'); } }, faceEsq(it)));
       const D = dir.map((it) => h('button', { type: 'button', class: 'fx-lig nome', 'data-n': it.id, onclick: (e) => {
         if (feitos.has(it.id) || !sel) return;
-        if (sel === it.id) { feitos.add(it.id); acerto(e.currentTarget); e.currentTarget.classList.add('ok'); const l = root.querySelector(`.fx-lig[data-f="${it.id}"]`); l.classList.add('ok'); l.classList.remove('sel'); sel = null; if (feitos.size === esq.length) S.later(fim, 900); }
+        if (sel === it.id) { feitos.add(it.id); acerto(e.currentTarget); e.currentTarget.classList.add('ok'); const l = root.querySelector(`.fx-lig[data-f="${it.id}"]`); l.classList.add('ok'); l.classList.remove('sel'); sel = null; if (feitos.size === esq.length) S.later(aoFim, 900); }
         else { erro(e.currentTarget); S.later(() => e.currentTarget.classList.remove('no'), 500); } } }, faceDir(it)));
-      const instr = { nome: 'toque numa figura e depois no nome dela', valor: 'toque numa figura e depois no quanto ela vale', pausa: 'toque numa pausa e depois no nome da figura dela', figpausa: 'toque numa figura e depois na pausa dela' }[cfg.tipo];
-      root.replaceChildren(topo(0, 0), h('p', { class: 'fx-q' }, instr), h('div', { class: 'fx-ligar' }, h('div', { class: 'col' }, ...E), h('div', { class: 'col' }, ...D)));
+      const instr = { nome: 'toque numa figura e depois no nome dela', valor: 'toque numa figura e depois no quanto ela vale', pausa: 'toque numa pausa e depois no nome da figura dela', figpausa: 'toque numa figura e depois na pausa dela' }[cfgR.tipo];
+      root.replaceChildren(topo(0, 0), h('p', { class: 'fx-q' }, `rodada ${r + 1} de ${rodadas.length} · ${instr}`), h('div', { class: 'fx-ligar' }, h('div', { class: 'col' }, ...E), h('div', { class: 'col' }, ...D)));
+      };
+      rodada(0);
     },
     /* memória: primeiro mostra os pares, depois vira e eles acham de novo */
     memoria: (p) => { // 3 formatos que giram (a Bea escolheu): toque nos pares, olhe e vire, quem sumiu
