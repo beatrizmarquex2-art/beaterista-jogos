@@ -25,3 +25,9 @@ html.kb-open .sf-bt, body.rz-lock .sf-bt { display: none !important; }
 @keyframes sf-paul { 0%, 100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-6px) rotate(1.5deg); } }
 @media (prefers-reduced-motion: reduce) { .sf-bt, .sf-paul, .sf-card, .sf-fundo { animation: none; } }
 .sf-ingresso{display:block;width:min(86%,300px);height:auto;margin:0 auto;filter:drop-shadow(0 4px 6px rgb(0 0 0/.5))}.sf-tit:has(.sf-ingresso){background:none;padding:0}
+
+/* escolhas do aluno no popup: já anotei · tô preparado · compartilhar */
+.sf-acoes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sf-acoes .sf-ok { grid-column: 1 / -1; }
+.sf-op { display: grid; gap: 2px; place-content: center; min-height: 54px; padding: 8px 6px; border: 2px solid #d9a93a; border-radius: 14px; background: transparent; color: #f6ecd8; font: 800 14px/1.1 system-ui, sans-serif; cursor: pointer; }
+.sf-op small { font: 600 10.5px/1.15 system-ui, sans-serif; opacity: .8; }

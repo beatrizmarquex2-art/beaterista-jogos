@@ -48,7 +48,8 @@
   if (!raiz || !raiz.document) return;
   raiz.BtShowFilmes = api;
 
-  var doc = raiz.document, KEY = 'bt-show-filmes-visto';
+  var doc = raiz.document, KEY = 'bt-show-filmes-visto', KEY_DIA = 'bt-show-filmes-dia', KEY_PRONTO = 'bt-show-filmes-pronto', URL_CONVITE = 'https://jogos.beaterista.com.br/ingresso/';
+  function hojeStr() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
   function el(tag, cls, txt) { var e = doc.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
   function ls(f) { try { return f(raiz.localStorage); } catch (e) { return null; } }
   var q = /[?&]show=(\w+)/.exec(raiz.location.search || ''); if (q && q[1] === 'off') return;
@@ -79,10 +80,24 @@
     });
     var lanc = el('p', 'sf-lanc', '★ lançamento oficial do Beaterista Play');
     var loc = el('p', 'sf-loc', '📍 ' + LOCAL);
-    var ok = el('button', 'sf-ok', 'bora! já anotei'); ok.type = 'button'; ok.onclick = fechar;
-    card.append(x, img, fala, tit, cont, dias, lanc, loc, ok); fundo.append(card);
+    // o aluno escolhe e o app respeita: "já anotei" = não abre mais hoje · "tô preparado" = não abre mais sozinho · "compartilhar" = manda o convite (e não abre mais hoje)
+    var acoes = el('div', 'sf-acoes');
+    var anotei = el('button', 'sf-op', 'já anotei'); anotei.type = 'button'; anotei.append(el('small', '', 'não ver novamente hoje'));
+    anotei.onclick = function () { ls(function (st) { st.setItem(KEY_DIA, hojeStr()); }); fechar(); };
+    var pronto = el('button', 'sf-op', 'tô preparado'); pronto.type = 'button'; pronto.append(el('small', '', 'não ver mais'));
+    pronto.onclick = function () { ls(function (st) { st.setItem(KEY_PRONTO, '1'); }); fechar(); };
+    var comp = el('button', 'sf-ok', 'compartilhar'); comp.type = 'button';
+    comp.onclick = function () {
+      ls(function (st) { st.setItem(KEY_DIA, hojeStr()); });
+      var txt = 'Eu já garanti meu ingresso do Show Beaterista 2026! Garanta o seu também:';
+      if (raiz.navigator && raiz.navigator.share) { raiz.navigator.share({ title: 'Show Beaterista 2026', text: txt, url: URL_CONVITE }).catch(function () {}); fechar(); return; }
+      if (raiz.navigator && raiz.navigator.clipboard) raiz.navigator.clipboard.writeText(txt + '\n' + URL_CONVITE).then(function () { comp.textContent = 'link copiado!'; raiz.setTimeout(fechar, 1400); }, function () { raiz.open(URL_CONVITE, '_blank', 'noopener'); fechar(); });
+      else { raiz.open(URL_CONVITE, '_blank', 'noopener'); fechar(); }
+    };
+    acoes.append(anotei, pronto, comp);
+    card.append(x, img, fala, tit, cont, dias, lanc, loc, acoes); fundo.append(card);
     fundo.addEventListener('click', function (e) { if (e.target === fundo) fechar(); });
-    doc.body.append(fundo); aberto = fundo; atualizaBotao(); ok.focus({ preventScroll: true });
+    doc.body.append(fundo); aberto = fundo; atualizaBotao(); comp.focus({ preventScroll: true });
   }
   function atualizaBotao() {
     var d = new Date(), p = paulDe(d), vis = rota.test(raiz.location.hash || '') && !aberto && ativo(d) && temPasse(); // sem passe: sem botão do show por cima da entrada
@@ -104,7 +119,8 @@
   function inicia() {
     atualizaBotao();
     var visto = ls(function (s) { return s.getItem(KEY); });
-    if (String(chaveHora(new Date())) !== visto) raiz.setTimeout(function () { if (!temPasse()) return; if (!aberto && rota.test(raiz.location.hash || '')) abrir(); else if (!aberto) atualizaBotao(); }, 1500);
+    var calado = ls(function (s) { return s.getItem(KEY_PRONTO) === '1' || s.getItem(KEY_DIA) === hojeStr(); });   // escolha do aluno: respeitada
+    if (!calado && String(chaveHora(new Date())) !== visto) raiz.setTimeout(function () { if (!temPasse()) return; if (!aberto && rota.test(raiz.location.hash || '')) abrir(); else if (!aberto) atualizaBotao(); }, 1500);
   }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', inicia); else inicia();
 })(typeof window !== 'undefined' ? window : null);

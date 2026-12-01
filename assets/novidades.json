@@ -4,8 +4,8 @@
     "tag": "evento",
     "titulo": "Show Beaterista: Filmes",
     "texto": "no Alice's Rock Pub, com o lançamento oficial do Beaterista Play",
-    "botao": "ver o cartaz",
-    "href": "assets/novidades/show-beaterista-filmes-v2.jpg",
+    "botao": "convidar alguém",
+    "href": "ingresso/",
     "externo": true,
     "cor": "vinho",
     "data": "7 e 8 de dezembro"
