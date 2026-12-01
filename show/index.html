@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#14090a">
+  <title>Garantir meu ingresso Beaterista Show 2026</title>
+  <meta name="description" content="Show Beaterista · tema: filmes. 7 e 8 de dezembro, no Alice's Rock Pub (Araçatuba/SP). Garanta o seu ingresso!">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Garantir meu ingresso Beaterista Show 2026">
+  <meta property="og:description" content="Show Beaterista · tema: filmes · 7 e 8 de dezembro · lançamento oficial do Beaterista Play">
+  <meta property="og:image" content="https://jogos.beaterista.com.br/assets/show-filmes/flyer.webp">
+  <meta property="og:url" content="https://jogos.beaterista.com.br/show/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="../assets/icons/icon-192.png">
+  <link rel="stylesheet" href="show.css">
+</head>
+<body>
+<main>
+  <header class="topo"><img class="logo" src="../assets/logo-beaterista-play.webp" alt="Beaterista Play" width="170" height="60"></header>
+  <div class="titulo"><h1>Garantir ingresso</h1><p>(Mande para seus amigos e familiares)</p></div>
+
+  <section class="flyer-box" aria-label="Flyer do Show Beaterista">
+    <img class="flyer" src="../assets/show-filmes/flyer.webp" alt="Flyer: Show Beaterista, tema filmes. Segunda 7 de dezembro, Bateria Kids, 19h30. Terça 8 de dezembro, cordas e teclas das 19h às 20h, adolescentes, jovens e adultos das 20h às 21h30. Alice's Rock Pub, Avenida Mário Covas 3.975, Araçatuba/SP." width="1000" height="1333">
+    <div class="acoes">
+      <button type="button" id="compartilhar" class="btn principal">compartilhar</button>
+      <a id="baixar-flyer" class="btn" href="../assets/show-filmes/flyer.webp" download="show-beaterista-flyer.webp">baixar o banner</a>
+    </div>
+    <p class="aviso" id="aviso-share" role="status"></p>
+  </section>
+
+  <section class="passo" id="passo-ingresso">
+    <span class="num">1</span>
+    <h2>Garanta seu ingresso</h2>
+    <p>Escreva o seu primeiro nome: o ingresso sai com ele!</p>
+    <label class="campo"><span>seu primeiro nome</span><input id="nome" type="text" maxlength="24" autocomplete="given-name" placeholder="ex.: Bia"></label>
+    <button type="button" id="gerar" class="btn principal grande">gerar meu ingresso</button>
+    <p class="aviso" id="aviso-ing" role="status"></p>
+    <div class="resultado" id="resultado" hidden>
+      <img class="cartao" id="cartao" alt="Seu ingresso do Show Beaterista com o seu nome" width="540" height="960">
+      <div class="trio">
+        <button type="button" id="postar" class="btn principal">postar</button>
+        <button type="button" id="amigo" class="btn">chamar mais um amigo</button>
+        <button type="button" id="baixar-ingresso" class="btn">baixar</button>
+      </div>
+      <p class="aviso" id="aviso-res" role="status"></p>
+    </div>
+  </section>
+
+  <section class="passo trava" id="passo-colorir" aria-live="polite">
+    <span class="num">2</span>
+    <h2>Para entrar no clima</h2>
+    <p class="sub">Baixar, imprimir e colorir!</p>
+    <div class="colorir-box">
+      <img id="colorir-img" src="../assets/show-filmes/colorir-show-mini.webp" alt="Os Pauls do show em preto e branco, prontos pra colorir" width="600" height="400">
+      <div class="cadeado" id="cadeado"><b>🔒</b><span>baixe o seu ingresso pra liberar</span></div>
+    </div>
+    <a id="baixar-colorir" class="btn principal grande" href="../assets/show-filmes/colorir-show.png" download="paul-show-pra-colorir.png" aria-disabled="true">baixar pra colorir</a>
+  </section>
+
+  <section class="passo mais" id="passo-mais">
+    <span class="num">3</span>
+    <h2>Quer mais presentes do Robôterista?</h2>
+    <p class="sub">Deixe o seu contato e escolha o seu presente: wallpapers, planners ou folhas pra colorir.</p>
+    <form id="form-presente" novalidate>
+      <label class="campo"><span>seu nome</span><input id="p-nome" type="text" maxlength="60" autocomplete="name"></label>
+      <label class="campo"><span>e-mail</span><input id="p-email" type="email" maxlength="160" autocomplete="email" inputmode="email"></label>
+      <label class="campo"><span>WhatsApp com DDD</span><input id="p-zap" type="tel" maxlength="20" autocomplete="tel" inputmode="tel"></label>
+      <p class="rot">instrumento favorito</p><div class="chips" id="c-inst" role="radiogroup" aria-label="instrumento favorito"></div>
+      <p class="rot">faixa de idade</p><div class="chips" id="c-faixa" role="radiogroup" aria-label="faixa de idade"></div>
+      <label class="aceita"><input type="checkbox" id="p-aceita"><span>quero receber novidades da Beaterista por e-mail/WhatsApp (opcional)</span></label>
+      <p class="lgpd">Usamos só o necessário pra entregar o presente. Menores de 18: coloque o contato do responsável.</p>
+      <button type="submit" class="btn principal grande" id="p-enviar">quero meus presentes</button>
+      <p class="aviso erro" id="p-msg" role="status"></p>
+    </form>
+    <div class="feito" id="feito" hidden><p><b>Prontinho!</b> Seus presentes estão te esperando dentro do Beaterista Play.</p></div>
+    <p class="ou">ou, se preferir:</p>
+    <nav class="saidas" aria-label="próximos passos">
+      <a class="btn" href="../">jogar grátis</a>
+      <a class="btn" href="../pix/">garantir acesso antecipado</a>
+      <a class="btn" href="../#/lojinha">ir pra lojinha</a>
+    </nav>
+  </section>
+
+  <footer class="rodape"><p>Show Beaterista · Alice's Rock Pub · Av. Mário Covas, 3.975 · Araçatuba/SP</p><p>jogos.beaterista.com.br</p></footer>
+</main>
+<script type="module" src="show.js"></script>
+</body>
+</html>
