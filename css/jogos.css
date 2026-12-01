@@ -1692,7 +1692,7 @@ button.dc-chip{cursor:pointer;min-height:36px}
 .fg-molduraimg{display:block;margin:6px auto;background:radial-gradient(circle,#10162e 0 62%,transparent 63%);border-radius:0}
 
 /* ===== os 9 Pauls novos (festa, dúvida, detetive, baú, presente, celular, placa, espiando e o logo) ===== */
-.en-box.passe{position:relative}.en-passe-paul{float:right;width:104px;height:auto;margin:0 0 6px 8px;shape-outside:margin-box;filter:drop-shadow(0 3px 0 rgba(0,0,0,.18))}
+.en-box.passe{position:relative}.en-passe-paul{float:right;width:132px;height:auto;margin:0 0 6px 8px;shape-outside:margin-box;filter:drop-shadow(0 3px 0 rgba(0,0,0,.18))}
 .fig-bau-paul{display:block;width:150px;height:auto;margin:-6px auto 4px;filter:drop-shadow(0 4px 0 rgba(0,0,0,.15))}
 .est-logo-paul{display:block;width:min(170px,52%);height:auto;margin:6px auto 2px;filter:drop-shadow(0 3px 0 rgba(0,0,0,.18))}
 .cfg-celular-paul{float:right;width:70px;height:auto;margin:0 0 4px 10px}

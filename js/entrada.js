@@ -34,6 +34,11 @@ const JOGOS = [
   ['s-album', 'Seu álbum', 'cole as figurinhas página por página, num álbum com o seu nome na capa.'],
   ['s-figurinha', 'Minha figurinha', 'ponha a sua foto numa figurinha com moldura e mostre pra galera.'],
 ];
+const UNIVERSO = [
+  ['já tem', true, 'Beaterista Play', 'jogos, estudos, palco e álbum de figurinhas, tudo com o Robôterista Paul.'],
+  ['em breve', false, 'Episódios no YouTube', 'a turma do Paul em episódios: música, ritmo e aventura pra assistir e aprender.', 'https://www.youtube.com/@beateristadrummer'],
+  ['em breve', false, 'Jornal semanal', 'toda semana, as novidades do universo Beaterista: jogos novos, figurinhas e eventos.'],
+];
 const APOSTILAS = [['assets/loja/ritmo.webp', 'Ritmo e Figuras', '100 páginas · PDF', 'R$ 29,90'], ['assets/loja/harmonia.webp', 'Harmonia e Melodia', '102 páginas · PDF', 'R$ 29,90'], ['assets/loja/pratica.webp', 'Na Prática', '48 atividades · PDF', 'R$ 19,90'], ['assets/loja/memoria.webp', 'Jogo da Memória Musical', '61 pares de cartas · PDF', 'R$ 19,90']];
 const PASSOS = [['imprima', 'PDF em A4, pronto pra sua impressora. Em preto e branco gasta pouca tinta.'], ['recorte', 'Nos cards, as linhas tracejadas mostram onde cortar. Cada carta tem 63 × 88 mm.'], ['aprenda brincando', 'Embaralhe, vire as cartas e fale em voz alta: o Paul explica e a criança (ou o adulto) aprende.']];
 const REDES = [['Instagram', '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/>'], ['TikTok', '<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2 4.3 5 4.5"/>'], ['YouTube', '<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l5-2.8z" fill="currentColor" stroke="none"/>']];
@@ -78,7 +83,7 @@ export function entradaNova(p) {
     h('div', { class: 'en-tiles' }, tile('bulb', 'Jogos'), tile('study', 'Estudos'), tile('nota', 'Palco'), tile('bag', 'Lojinha', { href: '#/lojinha', amarelo: true, sub: 'toque aqui' })),
     h('button', { type: 'button', class: 'en-pqp', onclick: () => { modal.hidden = false; } }, h('img', { src: `${A}por-que-paul.jpg`, alt: '' }), h('span', {}, h('b', {}, 'por que Paul?'), h('small', {}, 'o nome tem uma homenagem. toque pra ler.')), h('i', { 'aria-hidden': 'true' }, '›')),
     boxExp, boxAluno,
-    h('section', { class: 'en-box passe', id: 'en-passe' }, h('img', { class: 'en-passe-paul', src: 'assets/paul/animacoes/web/paul-presente.webp', alt: '', width: 104, height: 104, draggable: 'false', decoding: 'async' }), h('img', { class: 'en-passe-logo', src: 'assets/logo-beaterista-play.webp', alt: MARCA, width: 133, height: 44, decoding: 'async', draggable: 'false' }), h('small', { class: 'en-passe-tag' }, PASSE_NOME), h('h2', {}, 'aprenda música ', h('span', {}, 'jogando.')),
+    h('section', { class: 'en-box passe', id: 'en-passe' }, h('img', { class: 'en-passe-paul', src: `${A}paul-passes.webp`, alt: 'Paul segurando três passes Beaterista Play', width: 132, height: 132, draggable: 'false', decoding: 'async' }), h('img', { class: 'en-passe-logo', src: 'assets/logo-beaterista-play.webp', alt: MARCA, width: 133, height: 44, decoding: 'async', draggable: 'false' }), h('small', { class: 'en-passe-tag' }, PASSE_NOME), h('h2', {}, 'aprenda música ', h('span', {}, 'jogando.')),
       h('p', { class: 'p1' }, CHAMADAS.verbos, ' Jogos educativos, desafios musicais, figurinhas e aulas com o Robôterista Paul, no seu ritmo.'),
       h('p', { class: 'p2' }, PIX ? CHAMADAS.ano : CHAMADAS.anoSemPix),
       h('div', { class: 'pr solo' }, h('div', {}, h('b', { class: 'pix' }, PIX ? TXT_PIX : TXT_CARTAO), h('small', {}, PIX ? `no Pix, pagamento único · ${TXT_SELO.toLowerCase()} · ou ${TXT_CARTAO} no cartão` : 'no cartão, pagamento único · Pix em breve'))),
@@ -91,6 +96,8 @@ export function entradaNova(p) {
       h('p', { class: 'p3' }, 'já é aluno da escola Beaterista? seu acesso anual está incluso! ', h('a', { href: '#en-experimentar', onclick: (e) => { e.preventDefault(); boxAluno.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => cod.focus({ preventScroll: true }), 450); } }, 'entre com seu código.'))),
     h('section', { class: 'en-sec' }, h('h3', {}, 'veja ', h('span', {}, 'por dentro')), h('p', { class: 'en-pq' }, 'telas reais do app. cada jogo diz o que desenvolve.'),
       rol('', ...JOGOS.map(([f, n, d]) => h('div', { class: 'en-jg' }, h('div', { class: 'ph' }, h('img', { src: `${A}${f}.jpg`, alt: `Tela: ${n}`, loading: 'lazy' })), h('b', {}, n), h('p', {}, d))))),
+    h('section', { class: 'en-sec en-uni' }, h('h3', {}, 'um ', h('span', {}, 'universo musical')), h('p', { class: 'en-pq' }, 'eu criei um universo musical pra você aprender, jogar e colecionar. e ele está só começando:'),
+      rol('', ...UNIVERSO.map(([tag, ja, t, d, link]) => h('div', { class: 'en-uni-c' }, h('span', { class: `em${ja ? ' ja' : ''}` }, tag), h('b', {}, t), h('p', {}, d), link ? h('a', { href: link, target: '_blank', rel: 'noopener noreferrer' }, 'espiar o canal ›') : null)))),
     bea, prod,
     h('p', { class: 'en-dir' }, '© Beaterista escola de música. Todos os direitos reservados.', h('br'), TERMO_DE_USO),
     h('div', { class: 'en-fixo' }, h('button', { type: 'button', onclick: () => { boxExp.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => nome1.focus({ preventScroll: true }), 450); } }, 'testar grátis agora')),

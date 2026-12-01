@@ -85,7 +85,7 @@
     doc.body.append(fundo); aberto = fundo; atualizaBotao(); ok.focus({ preventScroll: true });
   }
   function atualizaBotao() {
-    var d = new Date(), p = paulDe(d), vis = rota.test(raiz.location.hash || '') && !aberto && ativo(d);
+    var d = new Date(), p = paulDe(d), vis = rota.test(raiz.location.hash || '') && !aberto && ativo(d) && temPasse(); // sem passe: sem botão do show por cima da entrada
     if (!vis) { if (botao) botao.hidden = true; return; }
     if (!botao) {
       botao = el('button', 'sf-bt'); botao.type = 'button'; botao.onclick = abrir;
@@ -97,10 +97,14 @@
   }
   raiz.addEventListener('hashchange', atualizaBotao);
   raiz.setInterval(function () { if (!ativo(new Date())) { fechar(); if (botao) botao.remove(); botao = null; return; } atualizaBotao(); }, 60000); // troca o Paul na virada da hora
+  // Pedido da Bea (dez/2026): o aviso GRANDE do show só abre sozinho pra quem já tem o passe. Quem não tem vai direto pro Paul falando (entrada) / Início, sem popup por cima.
+  var passe = null; // null = ainda não sei · true/false = o app avisou (evento 'aluno-acesso')
+  function temPasse() { if (passe !== null) return passe; return !!ls(function (s) { return s.getItem('beaterista-aluno-codigo'); }); }
+  doc.addEventListener('aluno-acesso', function (e) { passe = !!(e && e.detail); atualizaBotao(); });
   function inicia() {
     atualizaBotao();
     var visto = ls(function (s) { return s.getItem(KEY); });
-    if (String(chaveHora(new Date())) !== visto) raiz.setTimeout(function () { if (!aberto && rota.test(raiz.location.hash || '')) abrir(); else if (!aberto) atualizaBotao(); }, 1500);
+    if (String(chaveHora(new Date())) !== visto) raiz.setTimeout(function () { if (!temPasse()) return; if (!aberto && rota.test(raiz.location.hash || '')) abrir(); else if (!aberto) atualizaBotao(); }, 1500);
   }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', inicia); else inicia();
 })(typeof window !== 'undefined' ? window : null);
