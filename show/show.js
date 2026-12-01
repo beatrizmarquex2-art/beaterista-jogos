@@ -3,8 +3,8 @@
 import { CONFIG } from '../js/config.js';
 import { bloqueada } from '../js/palavras-bloqueadas.js';
 
-const URL_SHOW = 'https://jogos.beaterista.com.br/show/';
-const TITULO = 'Garantir meu ingresso Beaterista Show 2026';
+const URL_SHOW = 'https://jogos.beaterista.com.br/ingresso/';
+const TITULO = 'Eu já garanti meu ingresso do Show Beaterista 2026! Garanta o seu também:';
 const $ = (id) => document.getElementById(id);
 const ls = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* sem armazenamento */ } } };
 
@@ -27,7 +27,7 @@ function primeiroNome(t) { return String(t || '').replace(/[\u0000-\u001f<>"`]/g
 // o primeiro nome vai na pontinha livre do ingresso (à direita), na vertical; nome grande -> letra menor até caber
 const ST = { cx: 1469, cy: 327, comp: 470, larg: 170 };   // área creme do canhoto, em pixels do ingresso original (1698x836)
 function desenhaNome(g, nome) {
-  const t = nome.toUpperCase(); g.save(); g.translate(ST.cx, ST.cy); g.rotate(-Math.PI / 2);
+  const t = nome.toUpperCase(); g.save(); g.translate(ST.cx, ST.cy); g.rotate(-Math.PI / 2 - 0.085);
   let fs = 150; const fonte = () => `${fs}px Anton, Impact, sans-serif`; g.font = fonte(); while ((g.measureText(t).width > ST.comp || fs * 0.74 > ST.larg) && fs > 24) { fs -= 3; g.font = fonte(); }
   g.textAlign = 'center'; g.textBaseline = 'alphabetic'; const cap = fs * 0.74;
   g.lineJoin = 'round'; g.lineWidth = Math.max(3, fs * 0.035); g.strokeStyle = '#fff3d7'; g.strokeText(t, 0, cap / 2); g.fillStyle = '#7a1a2e'; g.fillText(t, 0, cap / 2);
@@ -96,7 +96,7 @@ $('postar').addEventListener('click', async () => {   // posta a imagem do ingre
   salvaArquivo(); acao('postou'); acao('baixou'); liberaColorir(); av.textContent = 'imagem salva! é só postar nos stories ou no feed e marcar @beaterista 🎬';
 });
 $('amigo').addEventListener('click', async () => {
-  if (!atual) return; const av = $('aviso-res'); av.textContent = ''; const link = `${URL_SHOW}?de=${encodeURIComponent(atual.nome)}`; const texto = `${atual.nome} te chamou pro Show Beaterista 2026! ${TITULO}`;
+  if (!atual) return; const av = $('aviso-res'); av.textContent = ''; const link = `${URL_SHOW}?de=${encodeURIComponent(atual.nome)}`; const texto = `${TITULO}`;
   try { if (navigator.share) { await navigator.share({ title: TITULO, text: texto, url: link }); acao('chamou_amigo'); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
   try { await navigator.clipboard.writeText(`${texto}\n${link}`); acao('chamou_amigo'); av.textContent = 'link copiado! é só colar no WhatsApp e chamar a galera.'; } catch { av.textContent = `copie o link: ${link}`; }
 });
