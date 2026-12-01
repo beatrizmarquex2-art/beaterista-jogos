@@ -461,9 +461,3 @@ body:has(#view.lj-escura) { background: #070b19; }
 .ljv-participe[open] .ljv-part-seta { transform: translateY(-50%) rotate(-90deg); }
 .ljv-participe > summary:focus-visible { outline: 3px solid #f2c230; outline-offset: 3px; border-radius: 10px; }
 @media (prefers-reduced-motion: reduce) { .ljv-part-seta { transition: none; } }
-
-/* banner clicável do topo de "Comece por aqui" (vai pra página de vendas) */
-.ljv-vendas { display: block; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 0 rgb(0 0 0 / .08), 0 8px 22px rgb(0 0 0 / .14); transition: transform .15s ease, box-shadow .15s ease; -webkit-tap-highlight-color: transparent; }
-.ljv-vendas:hover { transform: translateY(-2px); } .ljv-vendas:active { transform: scale(.985); } .ljv-vendas:focus-visible { outline: 3px solid #d6102b; outline-offset: 3px; }
-.ljv-vendas img { display: block; width: 100%; height: auto; }
-@media (prefers-reduced-motion: reduce) { .ljv-vendas { transition: none; } }
