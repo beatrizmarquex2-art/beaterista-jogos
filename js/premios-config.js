@@ -2,7 +2,7 @@
 // Wallpapers: os 12 que a Bea mandou (941 × 1672). Banners e planners: os que a Bea mandou (PNG sem fundo e JPG A4). Colorir: scripts/premios-gerar.py. As 3 figurinhas exclusivas chegam no baú (pacote `dado:`, uma vez só por aluno).
 const P = 'assets/premios/';
 const wp = (n, slug, nome) => ({ nome, arquivo: `${P}wallpaper-${n}-${slug}.jpg`, mini: `${P}wallpaper-${n}-mini.jpg` });
-export const WALLPAPERS = [
+export const WALLPAPERS_BASE = [
   wp('01', 'billie-musica-com-atitude', 'Billie · música com atitude'), wp('02', 'paul-musica-com-atitude', 'Paul · música com atitude'),
   wp('07', 'billie-a-musica-transforma', 'Billie · a música transforma'), wp('10', 'paul-a-musica-transforma', 'Paul · a música transforma'),
   wp('08', 'billie-solte-o-som', 'Billie · solte o som'), wp('11', 'paul-solte-o-som', 'Paul · solte o som'),
@@ -10,6 +10,9 @@ export const WALLPAPERS = [
   wp('05', 'paul-e-billie-case-bege', 'Paul e Billie · clara'), wp('06', 'paul-e-billie-case-vermelho', 'Paul e Billie · vermelha'),
   wp('03', 'paul-trio-bege', 'Paul · trio claro'), wp('04', 'paul-trio-escuro', 'Paul · trio escuro'),
 ];
+// dez/2026: 2 wallpapers novos aparecem PRIMEIRO na lista (Paul no tapete vermelho e Paul no Natal). O prêmio fixo da semana continua usando só a base, pra quem já pegou não mudar.
+const wpNovo = (slug, nome) => ({ nome, arquivo: `${P}wallpaper-${slug}.jpg`, mini: `${P}wallpaper-${slug}-mini.jpg` });
+export const WALLPAPERS = [wpNovo('paul-tapete-vermelho', 'Paul · tapete vermelho'), wpNovo('paul-natal', 'Paul · Natal'), ...WALLPAPERS_BASE];
 const bn = (slug, nome, dica = 'PNG sem fundo') => ({ nome, dica, arquivo: `${P}banner-${slug}.png`, mini: `${P}banner-${slug}-mini.png` });
 export const BANNERS = [
   bn('seu-talento', 'Seu talento faz a diferença'), bn('acredite-em-voce', 'Acredite em você'), bn('um-acorde-de-cada-vez', 'Um acorde de cada vez'),
@@ -33,7 +36,7 @@ export const COLORIR_PAGINAS = ['acordeon', 'amplificador', 'baixo', 'baqueta', 
 /** Prêmio fixo da semana de número `n` (1 = a primeira semana fechada): 1 wallpaper e 2 folhas de colorir; passa de 12 / 34 e recomeça. */
 export function premioDaSemana(n) {
   const i = Math.max(1, n | 0) - 1;
-  return { wallpaper: WALLPAPERS[i % WALLPAPERS.length], colorir: [COLORIR_PAGINAS[(2 * i) % COLORIR_PAGINAS.length], COLORIR_PAGINAS[(2 * i + 1) % COLORIR_PAGINAS.length]] };
+  return { wallpaper: WALLPAPERS_BASE[i % WALLPAPERS_BASE.length], colorir: [COLORIR_PAGINAS[(2 * i) % COLORIR_PAGINAS.length], COLORIR_PAGINAS[(2 * i + 1) % COLORIR_PAGINAS.length]] };
 }
 
 // 14 folhas novas (nov/2026, com frases do Paul): entram no fim da lista, então as semanas já entregues não mudam.

@@ -11,7 +11,7 @@ const baixar = (item, cls = '') => h('a', { class: `pm-item ${cls}`.trim(), href
 export function premios() {
   if (!AC.liberado()) return null;
   const painel = h('section', { class: 'ljv-s ljv-s-premios', id: 'lj-premios', 'aria-labelledby': 'lj-premios-t' },
-    h('header', { class: 'ljv-s-top' }, h('div', {}, h('h2', { id: 'lj-premios-t' }, 'Seus bônus do passe'), h('p', {}, 'tudo liberado de uma vez: é só baixar')),
+    h('header', { class: 'ljv-s-top' }, h('div', {}, h('h2', { id: 'lj-premios-t' }, 'Seus brindes do passe'), h('p', {}, 'tudo liberado de uma vez: é só baixar')),
       h('img', { class: 'ljv-host', src: 'assets/paul/animacoes/web/paul-presente.webp', alt: 'Paul com um presente', width: 64, height: 64, loading: 'lazy' })),
     h('h3', { class: 'pm-t' }, ic('tipo-wallpaper'), ` wallpapers (${WALLPAPERS.length})`),
     h('div', { class: 'pm-wp', role: 'list' }, ...WALLPAPERS.map((w) => h('a', { class: 'pm-w', role: 'listitem', href: w.arquivo, download: '', target: '_blank', rel: 'noopener', 'aria-label': `baixar o wallpaper ${w.nome}` },

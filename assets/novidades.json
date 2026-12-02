@@ -12,20 +12,13 @@
     "ate": "2026-12-08"
   },
   {
-    "id": "jornal-semanal",
-    "tag": "em breve",
-    "titulo": "Jornal Semanal Robôterista",
-    "texto": "toda semana, as novidades da escola e do Paul em formato de jornal",
-    "botao": "em breve",
-    "cor": "azul"
-  },
-  {
-    "id": "episodios-animados",
-    "tag": "em breve",
-    "titulo": "Episódios Animados",
-    "texto": "o Paul em episódios animados, chegando no canal da Beaterista",
-    "botao": "em breve",
-    "cor": "roxo"
+    "id": "brindes",
+    "tag": "novidade",
+    "titulo": "tem a aba Brindes!",
+    "texto": "wallpapers, planners e folhas de colorir do Paul na Lojinha. agora com 2 wallpapers novos: tapete vermelho e Natal",
+    "botao": "ver os brindes",
+    "href": "#/lojinha/premios",
+    "cor": "verde"
   },
   {
     "id": "lojinha-nova",
