@@ -73,6 +73,27 @@ async function desenhaCartao(nome, slug) {
 const blobDe = (c) => new Promise((ok, no) => c.toBlob((x) => (x ? ok(x) : no(new Error('png'))), 'image/png'));
 // contador de visitas (só números por dia, nada pessoal): conta a abertura e, se for a primeira vez deste aparelho no dia, também uma "única"
 (() => { try { const hoje = new Date().toISOString().slice(0, 10); const nova = ls.get('beaterista-show-visto') !== hoje; ls.set('beaterista-show-visto', hoje); fetch(`${CONFIG.SUPABASE_URL}/rest/v1/rpc/show_visita`, { method: 'POST', headers: { apikey: CONFIG.SUPABASE_ANON_KEY, Authorization: `Bearer ${CONFIG.SUPABASE_ANON_KEY}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_nova: nova }), keepalive: true }).catch(() => {}); } catch { /* sem contador */ } })();
+
+/* ---- entregar imagem sem nunca sair da página (no app instalado/iphone, <a download> abre a imagem no lugar do app e não tem como voltar) ---- */
+const folha = $('folha'), folhaImg = $('folha-img'); let folhaUrl = null;
+const fechaFolha = () => { folha.hidden = true; folhaImg.removeAttribute('src'); if (folhaUrl) { URL.revokeObjectURL(folhaUrl); folhaUrl = null; } };
+$('folha-fechar').addEventListener('click', fechaFolha); folha.addEventListener('click', (e) => { if (e.target === folha) fechaFolha(); }); document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !folha.hidden) fechaFolha(); });
+const SEM_DOWNLOAD = (() => { try { return /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) || window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch { return true; } })();
+/** 'compartilhado' | 'baixado' | 'aberto' | 'cancelado' | 'erro' */
+async function entregaImagem(blob, nome, titulo) {
+  const f = new File([blob], nome, { type: blob.type || 'image/png' });
+  try { if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: titulo || nome }); return 'compartilhado'; } } catch (e) { if (e && e.name === 'AbortError') return 'cancelado'; }
+  if (!SEM_DOWNLOAD) { try { const u = URL.createObjectURL(f); const a = document.createElement('a'); a.href = u; a.download = nome; a.rel = 'noopener'; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); return 'baixado'; } catch { /* cai na folha */ } }
+  try { if (folhaUrl) URL.revokeObjectURL(folhaUrl); folhaUrl = URL.createObjectURL(f); folhaImg.src = folhaUrl; folha.hidden = false; $('folha-fechar').focus(); return 'aberto'; } catch { return 'erro'; }
+}
+async function baixaArquivoFixo(btn, avisoId) {
+  const av = $(avisoId); if (btn.getAttribute('aria-disabled') === 'true') return; av.textContent = 'preparando a imagem…';
+  try { const r = await fetch(btn.dataset.arq); if (!r.ok) throw new Error('http'); const b = await r.blob(); const res = await entregaImagem(b, btn.dataset.nome, btn.dataset.nome); av.textContent = res === 'aberto' ? 'toque e segure na imagem pra salvar. depois é só fechar.' : res === 'erro' ? 'não consegui abrir a imagem agora. tente de novo.' : res === 'cancelado' ? '' : 'pronto! 🎬'; }
+  catch { av.textContent = 'sem internet agora. tente de novo daqui a pouco.'; }
+}
+$('baixar-flyer').addEventListener('click', () => baixaArquivoFixo($('baixar-flyer'), 'aviso-share'));
+$('baixar-colorir').addEventListener('click', () => baixaArquivoFixo($('baixar-colorir'), 'aviso-colorir'));
+
 let atual = null;   // { nome, paul: PAUL, blob, id }
 const RPC = (fn, body) => fetch(`${CONFIG.SUPABASE_URL}/rest/v1/rpc/${fn}`, { method: 'POST', headers: { apikey: CONFIG.SUPABASE_ANON_KEY, Authorization: `Bearer ${CONFIG.SUPABASE_ANON_KEY}`, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
 async function registra(nome) {  // guarda no Supabase (tabela show_ingressos); se falhar, o ingresso continua funcionando
@@ -97,14 +118,15 @@ $('gerar').addEventListener('click', () => gerar(true)); nomeEl.addEventListener
 function liberaColorir() { $('passo-colorir').classList.add('liberado'); $('passo-colorir').classList.remove('trava'); $('baixar-colorir').removeAttribute('aria-disabled'); $('colorir-img').src = '../assets/show-filmes/colorir-show-view.webp'; ls.set('beaterista-show-liberado', '1'); }
 if (ls.get('beaterista-show-liberado') === '1') liberaColorir();
 const arquivo = () => new File([atual.blob], `ingresso-beaterista-show-${atual.nome.replace(/[^A-Za-z0-9]+/g, '-').slice(0, 20)}.png`, { type: 'image/png' });
-function salvaArquivo() { const f = arquivo(); const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
-$('baixar-ingresso').addEventListener('click', () => {
-  if (!atual) return; const av = $('aviso-res'); salvaArquivo(); acao('baixou'); av.textContent = 'ingresso salvo! agora é só mostrar no dia. 🎟️'; liberaColorir(); $('passo-colorir').scrollIntoView({ behavior: 'smooth', block: 'center' });
+const salvaArquivo = () => entregaImagem(atual.blob, arquivo().name, TITULO);
+$('baixar-ingresso').addEventListener('click', async () => {
+  if (!atual) return; const av = $('aviso-res'); const r = await salvaArquivo(); if (r === 'cancelado' || r === 'erro') { av.textContent = r === 'erro' ? 'não consegui salvar agora. tente de novo.' : ''; return; } acao('baixou');
+  av.textContent = r === 'aberto' ? 'toque e segure no ingresso pra salvar. depois é só fechar. 🎟️' : 'ingresso salvo! agora é só mostrar no dia. 🎟️'; liberaColorir(); if (r !== 'aberto') $('passo-colorir').scrollIntoView({ behavior: 'smooth', block: 'center' });
 });
 $('postar').addEventListener('click', async () => {   // posta a imagem do ingresso (stories/feed/WhatsApp); sem compartilhar arquivos no aparelho, baixa a imagem pra postar
   if (!atual) return; const av = $('aviso-res'); av.textContent = ''; const f = arquivo(); const texto = `${TITULO}\n${URL_SHOW}`;
   try { if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: TITULO, text: texto }); acao('postou'); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
-  salvaArquivo(); acao('postou'); acao('baixou'); liberaColorir(); av.textContent = 'imagem salva! é só postar nos stories ou no feed e marcar @beaterista 🎬';
+  const r = await salvaArquivo(); if (r === 'cancelado' || r === 'erro') return; acao('postou'); acao('baixou'); liberaColorir(); av.textContent = r === 'aberto' ? 'toque e segure na imagem pra salvar, feche e poste nos stories marcando @beaterista 🎬' : 'imagem salva! é só postar nos stories ou no feed e marcar @beaterista 🎬';
 });
 $('amigo').addEventListener('click', async () => {
   if (!atual) return; const av = $('aviso-res'); av.textContent = ''; const link = `${URL_SHOW}?de=${encodeURIComponent(atual.nome)}`; const texto = `${TITULO}`;

@@ -17,14 +17,14 @@
 </head>
 <body>
 <main>
-  <header class="topo"><img class="logo" src="../assets/logo-beaterista-play.webp" alt="Beaterista Play" width="170" height="60"></header>
+  <header class="topo"><a class="voltar" href="../" aria-label="voltar pra plataforma Beaterista Play">← voltar pra plataforma</a><a href="../" class="logo-link" aria-label="Beaterista Play"><img class="logo" src="../assets/logo-beaterista-play.webp" alt="Beaterista Play" width="170" height="60"></a></header>
   <div class="titulo"><h1>Garantir ingresso</h1><p>(Mande para seus amigos e familiares)</p></div>
 
   <section class="flyer-box" aria-label="Flyer do Show Beaterista">
     <img class="flyer" src="../assets/show-filmes/flyer.webp" alt="Flyer: Show Beaterista, tema filmes. Segunda 7 de dezembro, Bateria Kids, 19h30. Terça 8 de dezembro, cordas e teclas das 19h às 20h, adolescentes, jovens e adultos das 20h às 21h30. Alice's Rock Pub, Avenida Mário Covas 3.975, Araçatuba/SP." width="1000" height="1333">
     <div class="acoes">
       <button type="button" id="compartilhar" class="btn principal">compartilhar</button>
-      <a id="baixar-flyer" class="btn" href="../assets/show-filmes/flyer.webp" download="show-beaterista-flyer.webp">baixar o banner</a>
+      <button type="button" id="baixar-flyer" class="btn" data-arq="../assets/show-filmes/flyer.webp" data-nome="show-beaterista-flyer.webp">baixar o banner</button>
     </div>
     <p class="aviso" id="aviso-share" role="status"></p>
   </section>
@@ -55,7 +55,8 @@
       <img id="colorir-img" src="../assets/show-filmes/colorir-show-mini.webp" alt="Os Pauls do show em preto e branco, prontos pra colorir" width="600" height="400">
       <div class="cadeado" id="cadeado"><b>🔒</b><span>baixe o seu ingresso pra liberar</span></div>
     </div>
-    <a id="baixar-colorir" class="btn principal grande" href="../assets/show-filmes/colorir-show.png" download="paul-show-pra-colorir.png" aria-disabled="true">baixar pra colorir</a>
+    <button type="button" id="baixar-colorir" class="btn principal grande" data-arq="../assets/show-filmes/colorir-show.png" data-nome="paul-show-pra-colorir.png" aria-disabled="true">baixar pra colorir</button>
+    <p class="aviso" id="aviso-colorir" role="status"></p>
   </section>
 
   <section class="passo mais" id="passo-mais">
@@ -84,6 +85,7 @@
 
   <footer class="rodape"><p>Show Beaterista · Alice's Rock Pub · Av. Mário Covas, 3.975 · Araçatuba/SP</p><p>jogos.beaterista.com.br</p></footer>
 </main>
+<div class="folha" id="folha" hidden role="dialog" aria-modal="true" aria-label="salvar imagem"><div class="folha-in"><img id="folha-img" alt=""><p id="folha-dica">segure o dedo na imagem e escolha “Salvar”.</p><button type="button" class="btn principal grande" id="folha-fechar">fechar e voltar</button></div></div>
 <script type="module" src="../show/show.js"></script>
 </body>
 </html>
