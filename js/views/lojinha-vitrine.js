@@ -28,7 +28,7 @@ function abrirPagamento(item) {
 function comAdulto(item) {
   if (adultoOk || !item.link) { abrirPagamento(item); return; }
   const dlg = h('dialog', { class: 'lj-dlg ljv-adulto', 'aria-label': 'Compra com um responsável' },
-    h('div', { class: 'ljv-adulto-i' }, h('img', { src: 'assets/paul/animacoes/web/paul-presente.webp', alt: '', width: 96, height: 96 }),
+    h('div', { class: 'ljv-adulto-i' }, h('img', { src: paulLoja(), alt: '', width: 96, height: 96 }),
       h('h3', {}, 'a compra é com um adulto'),
       h('p', {}, 'o pagamento é feito por um responsável, na página de pagamento. ', AVISO_DIGITAL),
       h('button', { type: 'button', class: 'lj-btn amarelo', onclick: () => { adultoOk = true; dlg.close(); abrirPagamento(item); } }, 'sou responsável, continuar'),
@@ -135,7 +135,7 @@ function banners() {
 function passe() {
   const pr = precoPasse();
   const telas = TELAS_PASSE.map((t) => h('figure', { class: `ljv-tela k-${t.k}` }, h('img', { src: t.img, alt: `Tela real do app: ${t.legenda}`, width: t.w, height: t.h, loading: 'lazy', draggable: 'false' }), h('figcaption', {}, t.legenda)));
-  return secao('passe', 'Dentro do passe', 'jogos, instrumentos virtuais, desafios e figurinhas', { src: 'assets/paul/animacoes/web/paul-comemoracao.webp', alt: 'Paul comemorando' },
+  return secao('passe', 'Dentro do passe', 'jogos, instrumentos virtuais, desafios e figurinhas', { src: paulLoja(), alt: 'Paul' },
     carrossel(telas, { rotulo: 'telas reais do app', cls: 'ljv-telas', pontos: false }),
     h('div', { class: 'ljv-chips' }, ...PILARES_PASSE.map(([k, t]) => h('span', { class: `ljv-chip k-${k}` }, t))),
     h('div', { class: 'ljv-passe' },
@@ -185,12 +185,17 @@ const comprarPix = () => (pixAtivo() ? irPara(URL_PIX) : escolhaPasse()); // alu
 const comprarCartao = () => irPara(URL_CARTAO);
 const LENDARIAS_IMG = ['L01', 'L02', 'L03', 'L04', 'L05', 'L06'].map((c) => `assets/figurinhas/lendarias/${c}.webp`);
 
+// Pauls animados da Lojinha (pedido da Bea, dez/2026): os 3 novos se revezam nos destaques (o de comemoração com confete saiu daqui).
+const PAULS_LOJA = ['paul-oculos', 'paul-quadro', 'paul-colorindo'].map((n) => `assets/paul/animacoes/web/${n}.webp`);
+let giroPaul = Math.floor(Math.random() * PAULS_LOJA.length);
+const paulLoja = () => PAULS_LOJA[giroPaul++ % PAULS_LOJA.length];
+
 /** ÁREA "Robôterista" (pra crianças): cabeçalho, a arte larga dos 3 combos, as frases de valor, os combos e a banca do Paul. Fica no topo da Lojinha. */
 function areaRobo(combos, banca) {
   return h('section', { class: 'ljv-area ljv-area-robo', id: 'lj-robo', 'aria-label': 'Robôterista: materiais pra crianças' },
     h('div', { class: 'ljv-hero-top' },
       h('div', {}, h('small', { class: 'ljv-kick' }, 'área · pra crianças'), h('h1', {}, 'Robôterista'), h('p', { class: 'ljv-area-sub' }, 'o Paul ensina música brincando: apostilas, jogos e colorir pra imprimir')),
-      h('img', { class: 'ljv-hero-paul', src: 'assets/paul/animacoes/web/paul-comemoracao.webp', alt: 'Paul comemorando', width: 140, height: 140 })),
+      h('img', { class: 'ljv-hero-paul', src: paulLoja(), alt: 'Paul', width: 140, height: 140 })),
     h('img', { class: 'ljv-combos-arte', src: BANNER_COMBOS.img, alt: BANNER_COMBOS.alt, width: BANNER_COMBOS.w, height: BANNER_COMBOS.h, draggable: 'false' }),
     h('ul', { class: 'ljv-vale' }, ...['pagamento único, sem mensalidade', 'PDF na hora: imprima quantas vezes quiser', 'feito pra imprimir com pouca tinta', 'brincar e aprender, sem tela'].map((t) => h('li', {}, t))),
     combos, banca);
@@ -202,7 +207,7 @@ function hero() {
   return h('section', { class: 'ljv-hero ljv-hero-passe', id: 'lj-acesso', 'aria-label': 'passe anual' },
     h('div', { class: 'ljv-hero-top' },
       h('div', {}, h('small', { class: 'ljv-kick' }, 'robôterista paul ensina'), h('h1', {}, 'Aprenda música ', h('br'), 'brincando com o Paul.')),
-      h('img', { class: 'ljv-hero-paul', src: 'assets/paul/animacoes/web/paul-presente.webp', alt: 'Paul segurando um presente', width: 140, height: 140 })),
+      h('img', { class: 'ljv-hero-paul', src: paulLoja(), alt: 'Paul', width: 140, height: 140 })),
     h('div', { class: 'ljv-hero-preco' },
       h('div', { class: 'ljv-hero-p' }, h('b', {}, pr.atual), h('small', {}, pr.oferta ? `no Pix · até ${pr.ate}` : 'no Pix')),
       h('div', { class: 'ljv-hero-chips' }, h('span', {}, '12 meses'), h('span', {}, 'até 2 aparelhos'), h('span', {}, 'código no e-mail'))),
