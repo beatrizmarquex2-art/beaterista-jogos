@@ -1,5 +1,5 @@
 // Eco do Paul (Genius infinito): o Paul toca uma sequência, você repete; a cada rodada ela ganha 1 nota e fica mais rápida. Errou, acabou: "você decorou N notas".
-// 4 instrumentos (xilofone, piano, bateria com as peças do kit acústico do app, violão); recorde de cada um. Sem estrela e sem figurinha: é treino pra decorar.
+// 4 instrumentos (xilofone, piano, bateria com as peças do kit acústico do app, violão); recorde de cada um. Estrelas pelas notas decoradas (3=1★, 7=2★, 10=3★, 15=6★, 20=9★), só com código de aluno.
 // Tela "fluida" (se redistribui sozinha pra caber em qualquer aparelho, como o quebra-cabeça e o cara a cara). Lógica em genius-logic.js.
 import { h } from '../util.js';
 import { audio } from '../audio.js';
@@ -99,7 +99,11 @@ export function mount(host) {
   function acabou(esperado) {
     vez = false; over = true; travaPads(true); erroSom(); limpa(); acende(esperado, 900); // mostra a que era
     const n = L.decoradas(rodada, true); const r = L.atualizaRecorde(recs, inst, n); recs = r.recs; if (r.novo && n > 0) { setGame(ID, { inst, recs }); try { window.dispatchEvent(new Event('bt-rank-sujo')); } catch { /* sem janela */ } }
-    msg.textContent = `você decorou ${n} nota${n === 1 ? '' : 's'}! ${(r.novo || batido) && n > 0 ? '🏆 novo recorde! ' : ''}${L.elogio(n)}`; pinta();
+    msg.textContent = `você decorou ${n} nota${n === 1 ? '' : 's'}! ${(r.novo || batido) && n > 0 ? '🏆 novo recorde! ' : ''}${L.elogio(n)}`;
+    const est = L.estrelasDaPartida(n); const prox = L.proximaFaixa(n);
+    if (prox) msg.textContent += ` · com ${prox.notas} notas você ganha ${prox.estrelas} ★`;
+    if (est > 0) import('../figurinhas/mesa.js').then((M) => M.vitoria(ID, est)).catch(() => {}); // só com código de aluno; limite diário de ★ do jogo em mesa-logic
+    pinta();
   }
   function toque(i) {
     audio(); if (!vez || over || !jogando) return; acende(i, 200); soa(i);

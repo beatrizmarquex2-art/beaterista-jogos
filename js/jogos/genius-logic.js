@@ -35,3 +35,8 @@ export function atualizaRecorde(recs, inst, n) {
 }
 /** Mensagem de fim conforme o tamanho. */
 export const elogio = (n) => (n >= 20 ? 'memória de elefante! 🐘' : n >= 14 ? 'que ouvido e que memória!' : n >= 8 ? 'muito bem! já dá pra tocar uma música' : n >= 4 ? 'bom começo! de novo?' : 'tente de novo, você chega lá');
+/** Estrelas da partida pelas notas decoradas (pedido da Bea): 3 notas = 1 ★ · 7 = 2 ★ · 10 = 3 ★ · 15 = 6 ★ (mais 3) · 20 = 9 ★ (mais 3). Valem uma vez por partida, as maiores faixas incluem as de baixo. */
+export const FAIXAS_ESTRELAS = [[20, 9], [15, 6], [10, 3], [7, 2], [3, 1]];
+export const estrelasDaPartida = (n) => { const f = FAIXAS_ESTRELAS.find(([min]) => (Number(n) || 0) >= min); return f ? f[1] : 0; };
+/** Quantas notas faltam pra próxima faixa de estrela (0 se já está na última). */
+export const proximaFaixa = (n) => { const f = [...FAIXAS_ESTRELAS].reverse().find(([min]) => (Number(n) || 0) < min); return f ? { notas: f[0], estrelas: f[1] } : null; };

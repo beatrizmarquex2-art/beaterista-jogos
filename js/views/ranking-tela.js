@@ -41,18 +41,23 @@ export function mount(view, { semBanner = false } = {}) {
   }
   function pinta(rows, c, eu) {
     const p = podio(rows); const euNomes = new Set((rows || []).filter((r) => r.eu).map((r) => String(r.name).toLowerCase())); const souEu = (nm) => euNomes.has(String(nm).toLowerCase());
-    if (!p.top3.length) { corpo.replaceChildren(h('div', { class: 'rk-vazio' }, IMG('taca', 'rk-taca', 84, 84), h('p', {}, per() === 'mes' ? 'ninguém pontuou neste mês ainda. seja o primeiro! o ranking do mês atualiza todo dia às 19h.' : 'ninguém ainda. seja o primeiro!'))); return; }
+    if (!p.top3.length) { corpo.replaceChildren(h('div', { class: 'rk-vazio' }, IMG('taca', 'rk-taca', 84, 84), h('p', {}, per() === 'mes' ? 'ninguém pontuou neste mês ainda. seja o primeiro! o ranking do mês atualiza na hora que alguém pontua.' : 'ninguém ainda. seja o primeiro!'))); return; }
     const ordem = [p.top3[1], p.top3[0], p.top3[2]]; // 2º à esquerda, 1º no meio, 3º à direita
     const pod = h('div', { class: 'rk-podio' }, ...ordem.map((x) => (x ? h('div', { class: `rk-lugar l${x.pos}${souEu(x.nome) ? ' eu' : ''}` }, x.pos === 1 ? IMG('coroa', 'rk-coroa', 64, 42) : null, h('span', { class: 'rk-med', 'aria-hidden': 'true' }, h('img', { class: 'rk-i rk-i-med', src: MEDALHA_IMG[x.pos], alt: '', width: 84, height: 84, decoding: 'async' })), h('b', { class: 'rk-nome' }, x.nome), h('small', {}, textoUnidade(c, x.pontos)), h('i', { class: 'rk-base' }, String(x.pos))) : h('div', { class: 'rk-lugar vazio' }))));
     const lista = p.resto.length ? h('div', { class: 'rk-top10' }, IMG('selo-top10', 'rk-selo', 30, 30), h('b', {}, 'top 10')) : null;
     const lista2 = p.resto.length ? h('ol', { class: 'rk-lista', start: 4 }, ...p.resto.map((x) => h('li', { class: souEu(x.nome) ? 'eu' : '' }, h('span', { class: 'rk-pos' }, `${x.pos}º`), h('span', { class: 'rk-nm' }, x.nome), h('b', {}, textoUnidade(c, x.pontos))))) : null;
     const dentro = [...p.top3, ...p.resto].some((x) => souEu(x.nome));
-    corpo.replaceChildren(pod, lista, lista2, per() === 'mes' && (c.id === 'figurinhas' || c.id === 'estudos') ? h('p', { class: 'rk-fora' }, 'o ranking do mês conta o mês inteiro e atualiza todo dia às 19h.') : null, !dentro && eu > 0 && EV.aparecer() ? h('p', { class: 'rk-fora' }, 'você ainda não está entre os 10. continua que chega lá!') : null);
+    corpo.replaceChildren(pod, lista, lista2, null, !dentro && eu > 0 && EV.aparecer() ? h('p', { class: 'rk-fora' }, 'você ainda não está entre os 10. continua que chega lá!') : null);
   }
+  // ao vivo: enquanto a tela está aberta e visível, busca o quadro de novo a cada 20 s e repinta sem piscar (sem 'carregando…')
+  const ao_vivo = setInterval(() => {
+    if (gone || document.hidden) return; const c = cat(); const eu = Number(EV.meu(nums || EV.coletar(), c.id, per())) || 0; const minha = ++req;
+    RK.topCodigo(quadro(c.id, per()), { fresh: true }).then((rows) => { if (gone || minha !== req || !Array.isArray(rows)) return; pinta(rows, c, eu); }).catch(() => {});
+  }, 20000);
   // deslizar o dedo pro lado também troca o quadro
   let x0 = null; raiz.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
   raiz.addEventListener('touchend', (e) => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 60) vai(dx < 0 ? 1 : -1); }, { passive: true });
   const tecla = (e) => { if (e.key === 'ArrowLeft') vai(-1); else if (e.key === 'ArrowRight') vai(1); }; document.addEventListener('keydown', tecla);
   view.append(semBanner ? null : banner('Ranking', 'os melhores da escola'), h('div', { class: semBanner ? '' : 'pad-x' }, raiz)); desenha(); EV.agendar(500);
-  return () => { gone = true; document.removeEventListener('keydown', tecla); };
+  return () => { gone = true; clearInterval(ao_vivo); document.removeEventListener('keydown', tecla); };
 }

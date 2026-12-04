@@ -7,8 +7,8 @@ export const CATEGORIAS = [
   { id: 'mundos', titulo: 'Mundos terminados', sub: 'quem já fechou mundos inteiros', emoji: '🌎', unidade: ['mundo', 'mundos'], mensal: false },
   { id: 'longe', titulo: 'Chegou mais longe', sub: 'fases vencidas nos jogos de mapa', emoji: '🚀', unidade: ['fase', 'fases'], mensal: false },
   { id: 'estrelas', titulo: 'Mais estrelas', sub: 'estrelas ganhas nos jogos e nas fases', emoji: '', unidade: ['estrela', 'estrelas'], mensal: true },
-  { id: 'figurinhas', titulo: 'Mais figurinhas', sub: 'quem tem mais figurinhas no álbum', emoji: '🃏', unidade: ['figurinha', 'figurinhas'], mensal: true },
-  { id: 'estudos', titulo: 'Quem mais estudou', sub: 'aulas, dicas e caminhos de estudo feitos', emoji: '📚', unidade: ['estudo', 'estudos'], mensal: true },
+  { id: 'figurinhas', titulo: 'Mais figurinhas', sub: 'quem tem mais figurinhas no álbum', emoji: '🃏', unidade: ['figurinha', 'figurinhas'], mensal: false },
+  { id: 'estudos', titulo: 'Quem mais estudou', sub: 'aulas, dicas e caminhos de estudo feitos', emoji: '📚', unidade: ['estudo', 'estudos'], mensal: false },
   { id: 'eco', titulo: 'Eco do Paul', sub: 'mais notas decoradas de uma vez', emoji: '🥁', unidade: ['nota', 'notas'], mensal: false },
   { id: 'paulrush', titulo: 'Paul Rush', sub: 'maior pontuação numa corrida', emoji: '🏃', unidade: ['ponto', 'pontos'], mensal: false },
   { id: 'dias', titulo: 'Dias em sequência', sub: 'quem entrou mais dias seguidos', emoji: '', unidade: ['dia', 'dias'], mensal: false },
@@ -36,9 +36,14 @@ export function progressoDeJogos(games, fasesPorMundo = 12) {
   for (const jogo of ['fuga', 'figurix', 'toca', 'detetive']) {
     const est = games && games[jogo] && games[jogo].est; if (!est || typeof est !== 'object') continue;
     const por = {};
+    for (const [k, v] of Object.entries(est)) { // Figurix guarda só o número da fase ("1".."62"): de 12 em 12 fases é um mundo (1-12, 13-24, …), pedido da Bea
+      if (jogo !== 'figurix' || !/^\d+$/.test(k) || !(Number(v) >= 1)) continue; const f = Number(k); if (f < 1) continue; (por[`fx${Math.ceil(f / fasesPorMundo)}`] ||= new Set()).add(((f - 1) % fasesPorMundo) + 1);
+    }
     for (const [k, v] of Object.entries(est)) { const m = /^(.+):(\d+)$/.exec(k); if (!m || !(Number(v) >= 1)) continue; const n = Number(m[2]); if (n < 1 || n > fasesPorMundo) continue; (por[m[1]] ||= new Set()).add(n); }
     for (const s of Object.values(por)) { fases += s.size; if (s.size >= fasesPorMundo) mundos++; }
   }
+  const pr = games && games.paulrush && Array.isArray(games.paulrush.concluidas) ? new Set(games.paulrush.concluidas.map(Number).filter((n) => n >= 1 && n <= 12)) : null; // Paul Rush: 12 fases em 4 mundos de 3 fases
+  if (pr) for (let m = 0; m < 4; m++) { const c = [1, 2, 3].filter((k) => pr.has(m * 3 + k)).length; fases += c; if (c === 3) mundos++; }
   return { fases, mundos };
 }
 /** Conta estudos feitos: valores guardados (lista = tamanho; objeto = nº de chaves; número = ele mesmo). */
