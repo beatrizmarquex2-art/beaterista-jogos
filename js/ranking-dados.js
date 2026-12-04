@@ -42,8 +42,8 @@ export function progressoDeJogos(games, fasesPorMundo = 12) {
     for (const [k, v] of Object.entries(est)) { const m = /^(.+):(\d+)$/.exec(k); if (!m || !(Number(v) >= 1)) continue; const n = Number(m[2]); if (n < 1 || n > fasesPorMundo) continue; (por[m[1]] ||= new Set()).add(n); }
     for (const s of Object.values(por)) { fases += s.size; if (s.size >= fasesPorMundo) mundos++; }
   }
-  const pr = games && games.paulrush && Array.isArray(games.paulrush.concluidas) ? new Set(games.paulrush.concluidas.map(Number).filter((n) => n >= 1 && n <= 12)) : null; // Paul Rush: 12 fases em 4 mundos de 3 fases
-  if (pr) for (let m = 0; m < 4; m++) { const c = [1, 2, 3].filter((k) => pr.has(m * 3 + k)).length; fases += c; if (c === 3) mundos++; }
+  const pr = games && games.paulrush && Array.isArray(games.paulrush.concluidas) ? new Set(games.paulrush.concluidas.map(Number).filter((n) => n >= 1 && n <= 12)) : null; // Paul Rush: só vale 1 mundo quando as 12 fases estão feitas (pedido da Bea; ele já dá muita estrela)
+  if (pr) { fases += pr.size; if (pr.size >= 12) mundos++; }
   return { fases, mundos };
 }
 /** Conta estudos feitos: valores guardados (lista = tamanho; objeto = nº de chaves; número = ele mesmo). */
