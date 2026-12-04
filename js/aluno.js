@@ -165,6 +165,7 @@ function sendScores() {
     if (me) RK.add('kids|estrelas', name, ESTRELAS.estrelasTotais(me.id)); // Kids + ritmo + aventura (tudo que vale roleta)
     const xp = store.get('setting-xp'); if (xp && xp.data.total) RK.add('xp', name, xp.data.total);
     RKV.agendar(0); // quadros novos do ranking (mundos, fases, figurinhas, estudos, Eco do Paul)
+    RKV.buscarPremios(); // giro especial de sexta 18h pro 1º de cada quadro
   }, 3000);
 }
 

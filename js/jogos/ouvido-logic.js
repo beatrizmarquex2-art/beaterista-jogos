@@ -30,8 +30,8 @@ export function rodadaGrau({ n = 8, modos = ['maior'], tonicas = [0], graus = [3
   const out = [];
   while (out.length < n) {
     const grau = pick(graus, rnd); const k = out.length;
-    if (graus.length >= 2 && k >= 2 && out[k - 1].grau === grau && out[k - 2].grau === grau) continue;
     const modo = pick(modos, rnd); const pc = pick(tonicas, rnd); const raiz = 60 + pc - (pc > 6 ? 12 : 0);
+    const ant = out[k - 1]; if (k >= 1 && graus.length * modos.length * tonicas.length > 1 && ant.grau === grau && ant.modo === modo && ant.pc === pc) continue; // nunca a mesma pergunta duas vezes seguidas
     out.push({ raiz, grau, alvo: raiz + semitons(modo, grau), modo, pc });
   }
   return out;
@@ -73,6 +73,7 @@ export function rodadaMaiorMenor({ n = 8, pcs = TODAS, forma = 'bloco', rnd = Ma
     const tipo = rnd() < 0.5 ? 'maior' : 'menor'; const k = out.length;
     if (k >= 3 && out[k - 1].tipo === tipo && out[k - 2].tipo === tipo && out[k - 3].tipo === tipo) continue;
     const pc = pick(pcs, rnd); const r = 48 + pc; let midis;
+    if (k >= 1 && pcs.length > 1 && out[k - 1].pc === pc && out[k - 1].tipo === tipo) continue; // nunca o mesmo acorde duas vezes seguidas
     if (forma.startsWith('escala5')) { const t = INTS[tipo].filter((_, i) => [0, 1, 2, 3, 4].includes(i)).map((i) => r + 12 + i); midis = forma === 'escala5-desce' ? t.slice().reverse() : t; }
     else midis = invertido(acordeMidis(pc, tipo), forma === 'inversao' ? Math.floor(rnd() * 3) : 0);
     out.push({ pc, tipo, nome: RAIZES[pc], midis, forma });

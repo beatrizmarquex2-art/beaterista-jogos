@@ -16,10 +16,10 @@ export const INSTRUMENTOS = {
 export const ORDEM = ['xilofone', 'piano', 'bateria', 'violao'];
 export const instrumentoValido = (k) => (INSTRUMENTOS[k] ? k : 'xilofone');
 
-/** Acrescenta 1 nota à sequência (nunca 3 iguais seguidas). `n` = quantos pads o instrumento tem. */
+/** Acrescenta 1 nota à sequência (nunca 2 iguais seguidas). `n` = quantos pads o instrumento tem. */
 export function proximaNota(seq, n, rnd = Math.random) {
   let v = Math.floor(rnd() * n); const t = seq.length;
-  while (t >= 2 && seq[t - 1] === v && seq[t - 2] === v) v = (v + 1 + Math.floor(rnd() * (n - 1))) % n;
+  if (n > 1 && t >= 1 && seq[t - 1] === v) v = (v + 1 + Math.floor(rnd() * (n - 1))) % n; // nunca a mesma peça duas vezes seguidas (pedido da Bea)
   return [...seq, v];
 }
 /** Tempo entre as notas na rodada `r` (1, 2, 3…): começa tranquilo (620 ms) e acelera até um piso de 250 ms. */

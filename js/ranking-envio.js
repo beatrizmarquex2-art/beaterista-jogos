@@ -44,3 +44,16 @@ export function agendar(ms = 4000) {
     }
   }, ms);
 }
+
+/** Giro especial de sexta 18h (o servidor premia o 1º de cada quadro; no máx. 3 por aluno): busca o que este aluno ganhou e entrega o giro épico (id fixo `epico:rk<sexta><quadro>`, nunca em dobro). Chamada a cada 10 min no máximo. */
+let premioT = 0;
+export async function buscarPremios(forcar = false) {
+  if (!temCodigo() || (!forcar && Date.now() - premioT < 600000)) return 0; premioT = Date.now();
+  const ganhos = (await RK.premiosMeus()).filter((r) => /^\d{8}$/.test(String(r.semana)) && CATEGORIAS.some((c) => c.id === r.board)); if (!ganhos.length) return 0;
+  try {
+    const FR = await import('./figurinhas/rewards.js'); const st = FR.stateOf(); const novos = ganhos.filter((r) => { const id = `epico:rk${r.semana}${r.board}`; return !(st.granted || []).includes(id) && !(st.opened || {})[id]; });
+    const n = await FR.grantPacks(ganhos.map((r) => `epico:rk${r.semana}${r.board}`));
+    if (n) { const nomes = novos.map((r) => (CATEGORIAS.find((c) => c.id === r.board) || {}).titulo).filter(Boolean); const { toast } = await import('./ui.js'); toast(`🏆 você foi 1º no ranking${nomes.length ? ` (${nomes.join(', ')})` : ''}! ganhou ${n === 1 ? '1 giro especial' : `${n} giros especiais`} 🎡`, { ms: 6000, id: 'rk-premio' }); }
+    return n;
+  } catch { return 0; }
+}

@@ -1,6 +1,7 @@
 // Perguntas dos jogos com fases (peças, pauta, figuras, bumbos). Puro, testado em tests/kids-quiz.test.mjs.
 // `d` = dificuldade 0 a 10 (já ajustada pela idade). Cada pergunta: { ans, options:[{id,label}], ...dados do desenho/som }.
 import { PIECES, nameOf, shuffle } from '../kids-logic.js';
+import { semRepetir } from '../sem-repetir.js';
 import { FIGS, FIG_NAME, GROUPS, VARIACOES, beatsLabel, specId, wrongSpecs } from './figs.js';
 
 const POOL = [['bd', 'sn'], ['bd', 'sn', 'hh'], ['bd', 'sn', 'hh'], ['bd', 'sn', 'hh', 'cr'], ['bd', 'sn', 'hh', 'cr', 'rd'], ['bd', 'sn', 'hh', 'cr', 'rd', 'tt'],
@@ -9,7 +10,7 @@ const NOPTS = [2, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5];
 export const poolOf = (d) => POOL[Math.max(0, Math.min(10, d))];
 
 /** "Que peça é essa?" / "quem mora nessa casinha?": a certa + erradas (as parecidas entram nas fases altas). */
-export function pieceQ(rnd, d) {
+function pieceQ0(rnd, d) {
   const pool = poolOf(d); const ans = pool[Math.floor(rnd() * pool.length)];
   const similar = { tt: 'mt', mt: 'tt', cr: 'rd', rd: 'cr', ft: 'tt', hh: 'cr' }[ans];
   const n = Math.min(NOPTS[d], pool.length);
@@ -28,7 +29,7 @@ export const figKinds = (d) => (d <= 1 ? ['dura', 'tempos', 'nome'] : d === 2 ? 
 const pick = (list, rnd) => list[Math.floor(rnd() * list.length)];
 const nOpts = (d) => (d <= 1 ? 3 : 4);
 /** Figuras rítmicas: comparar, quanto vale, nome, desenho, montar o desenho, pausas, tercina e sextina. */
-export function figureQ(rnd, d) {
+function figureQ0(rnd, d) {
   const pool = FIGS.slice(0, figCount(d)); const kind = pick(figKinds(d), rnd);
   if (kind === 'dura') {
     const gap = d <= 2 ? 2 : 1; let a; let b; let guard = 0;
@@ -59,8 +60,9 @@ export function figureQ(rnd, d) {
 }
 
 /** "Quantos bumbos?": quantos bumbos tem no compasso. Mais bumbos e andamento mais rápido nas fases altas. */
+export const pieceQ = semRepetir(pieceQ0); export const figureQ = semRepetir(figureQ0); export const bumboQ = semRepetir(bumboQ0); // nunca a mesma peça/figura/pausa duas vezes seguidas
 export const maxBumbos = (d) => (d <= 3 ? 3 : d <= 6 ? 4 : 5);
-export function bumboQ(rnd, d) {
+function bumboQ0(rnd, d) {
   const max = maxBumbos(d); const n = 1 + Math.floor(rnd() * max);
   return { key: 'bumbos', n, bpm: d >= 7 ? 90 : 70, ans: String(n), options: Array.from({ length: max }, (_, i) => ({ id: String(i + 1), label: String(i + 1) })) };
 }

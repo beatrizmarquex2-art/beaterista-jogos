@@ -62,3 +62,8 @@ export async function visit(id, name, novo, origem = '') {
     if (!r.ok) r = await fetch(url('aluno_visit'), { method: 'POST', headers: head, body: JSON.stringify(body) });
   } catch { /* sem internet: tenta na próxima */ }
 }
+/** Giros especiais de sexta (1º lugar em algum quadro) que o servidor registrou pra este código nas últimas 5 sextas: [{ semana:'AAAAMMDD', board:'mundos' }]. [] sem internet ou sem código. */
+export async function premiosMeus() {
+  const code = CODE.saved(); if (!code) return [];
+  try { const r = await rpc('ranking_premios_meus', { p_code: code }); return Array.isArray(r) ? r : []; } catch { return []; }
+}

@@ -2,6 +2,7 @@
 // as pistas e as grades. Puro (sem tela). Os textos das dicas moram no Supabase privado da Bea (registros "tip"),
 // então nada daqui guarda texto de dica: tudo é calculado em cima do que chega.
 
+import { semRepetir } from './sem-repetir.js';
 export const norm = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase();
 const STOP = new Set(('A O AS OS UM UMA UNS UMAS DE DO DA DOS DAS EM NO NA NOS NAS POR PARA COM SEM SOBRE ENTRE ATE APOS ANTE QUE QUANDO COMO MAIS MENOS MUITO MUITA MUITOS MUITAS POUCO POUCA JA SO TAMBEM AINDA CADA TODO TODA TODOS TODAS ISSO ISTO ESSE ESSA ESSES ESSAS ESTE ESTA ESTES ESTAS AQUELE AQUELA SEU SUA SEUS SUAS MEU MINHA NOSSO NOSSA VOCE VOCES ELE ELA ELES ELAS NAO SIM SER ESTAR TER HA FOI SAO ERA VAI VAO PODE PODEM DEVE DEVEM FAZER FAZ FAZENDO FICAR FICA FICAM SEMPRE NUNCA DEPOIS ANTES DURANTE ENQUANTO ONDE PORQUE POIS MAS OU E SE NEM QUER QUERO TUDO NADA ALGO ALGUEM OUTRO OUTRA OUTROS OUTRAS MESMO MESMA TAL TANTO TANTA ASSIM ENTAO AQUI ALI LA BEM MAL MELHOR PIOR PRIMEIRO PRIMEIRA SEGUNDO SEGUNDA PRECISA PRECISO PRECISAM VEZ VEZES COISA COISAS JEITO PARTE PARTES FORMA QUALQUER ALGUMA ALGUM ALGUMAS ALGUNS SENDO SERA SERIA TEM TENHA TEMOS TIVER VAMOS VEM VER VEJA TOQUE TOCAR TOCA USE USAR USA FACA FACO DEIXE DEIXA PENSE PENSA TENTE TENTA COMECE COMECA CONTINUE QUASE BASTA DEPENDE ONDE DENTRO FORA PERTO LONGE ACIMA ABAIXO LOGO PRIMEIRAMENTE APENAS SOMENTE PORQUE PORQUE NESSE NESSA NESTE NESTA DESSE DESSA DESTE DESTA NUM NUMA PELO PELA PELOS PELAS AOS AAS ALEM CONTRA SEGUNDO MEIO MEUS MINHAS ISSO AQUILO').split(' '));
 // palavras do mundo da bateria: valem mais na hora de escolher a palavra-chave da dica
@@ -140,7 +141,7 @@ const clip = (t, n = 84) => (t.length > n ? `${t.slice(0, n - 1).trim()}…` : t
 /** Uma pergunta: kind 'blank' (qual palavra completa?), 'match' (qual dica fala disso?) ou 'embaralhada' (desembaralhe). */
 /** A pergunta tem texto de verdade? (tirando as lacunas e a pontuação sobram letras suficientes pra dar pista) */
 export const temTexto = (t) => String(t || '').replace(/_{3,}/g, '').replace(/[^\p{L}]/gu, '').length >= 12;
-export function question(items, kind, rnd = Math.random) {
+function question0(items, kind, rnd = Math.random) {
   // itens do banco verificado (banco: true) já trazem as 3 respostas erradas escolhidas com cuidado; "continua" e "match" (que sorteiam erradas de outras dicas) só usam as dicas do método
   if (kind === 'continua' || kind === 'match') { const nb = items.filter((x) => !x.banco); if (nb.length >= 6) items = nb; else kind = 'blank'; }
   const it = items[Math.floor(rnd() * items.length)]; const others = shuffle(items.filter((x) => x.n !== it.n), rnd);
@@ -166,6 +167,8 @@ export function question(items, kind, rnd = Math.random) {
   const wrong = others.slice(0, 3); const cl = clueOf(it);
   return { kind: 'blank', item: it, prompt: temTexto(cl) ? cl : clueOf(it, { whole: true }), options: shuffle([it, ...wrong], rnd).map((x) => ({ id: x.w, label: x.shown })), ans: it.w };
 }
+
+export const question = semRepetir(question0); // nunca a mesma pergunta duas vezes seguidas
 
 /* ---------- dica certa pra cada tela ---------- */
 export const CONTEXT_WORDS = {

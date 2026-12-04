@@ -19,10 +19,10 @@ export const PADS_GENIUS = {
 };
 /** Os botões usados: `n` primeiros da área (4 ou 6). */
 export const padsDe = (area, n) => (PADS_GENIUS[area] || PADS_GENIUS.notas).slice(0, n);
-/** A sequência inteira (a rodada r toca os r primeiros): `len` botões sorteados, sem repetir o mesmo 3 vezes seguidas. */
+/** A sequência inteira (a rodada r toca os r primeiros): `len` botões sorteados, sem repetir o mesmo botão duas vezes seguidas. */
 export function sequenciaGenius(len, pads, rnd = Math.random) {
   const seq = [];
-  for (let i = 0; i < len; i++) { let v = Math.floor(rnd() * pads); while (i >= 2 && seq[i - 1] === v && seq[i - 2] === v) v = Math.floor(rnd() * pads); seq.push(v); }
+  for (let i = 0; i < len; i++) { let v = Math.floor(rnd() * pads); while (pads > 1 && i >= 1 && seq[i - 1] === v) v = Math.floor(rnd() * pads); seq.push(v); } // nunca o mesmo botão duas vezes seguidas
   return seq;
 }
 /** O toque `v` na posição `i` da rodada está certo? (devolve 'ok' | 'fim' (completou a rodada) | 'erro') */
