@@ -7,6 +7,9 @@ import * as P from '../pitch.js';
 import { audio, out as mainOut } from '../audio.js';
 import { banner, toast } from '../ui.js';
 import { guideTab } from './tuneguide.js';
+import { cordasTab } from './cordas.js';
+import { linhaRolar } from '../jogos/ouvido-ui.js';
+import { corNota } from '../cores-notas.js';
 import { getMic, micMessage } from '../mic-access.js';
 
 const TUNE = 'tuning';
@@ -70,15 +73,15 @@ function tunerTab(mic) {
   const g = gauge();
   const noteEl = h('strong', { class: 'ov-note' }, '—'); const subEl = h('small', { class: 'ov-sub' }, 'bata uma vez no tambor e deixe soar');
   const tell = h('p', { class: 'ov-tell', 'aria-live': 'polite' });
-  const chips = h('div', { class: 'chips lib-tabs ov-pieces' });
+  const chips = h('div', { class: 'ov-inst' });
   const kit = h('div', { class: 'ov-kit' });
   const target = () => { const r = store.list(TUNE).filter((x) => x.data.piece === piece).sort((a, b) => b.data.at - a.data.at)[0]; return r ? r.data : null; };
-  const drawChips = () => chips.replaceChildren(...P.PIECES.map((p) => h('button', { type: 'button', class: `lib-tab${p.id === piece ? ' on' : ''}`, 'aria-pressed': String(p.id === piece), onclick: () => { piece = p.id; store.upsert('setting', SET, { piece }); readings.length = 0; last = null; paint(); drawChips(); drawKit(); } }, p.label)));
+  const drawChips = () => chips.replaceChildren(linhaRolar('peça', P.PIECES.map((p) => [p.id, p.label]), piece, (id) => { piece = id; store.upsert('setting', SET, { piece }); readings.length = 0; last = null; paint(); drawChips(); drawKit(); }));
   function paint() {
     const p = P.PIECES.find((x) => x.id === piece); const tg = target();
     if (!last) { noteEl.textContent = '—'; subEl.textContent = `bata uma vez e deixe soar · ${p.label}: ${p.min}–${p.max} Hz`; g.set(null); tell.textContent = tg ? `alvo salvo: ${P.noteOf(tg.freq).label} (${Math.round(tg.freq)} Hz)` : ''; tell.className = 'ov-tell'; return; }
     const n = P.noteOf(last);
-    noteEl.replaceChildren(n.label, h('em', {}, ` ${n.solfa}`));
+    noteEl.style.setProperty('--nc', corNota(n.midi)); noteEl.replaceChildren(n.label, h('em', {}, ` ${n.solfa}`));
     subEl.textContent = `${last.toFixed(1)} Hz`;
     const cents = tg ? P.centsBetween(last, tg.freq) : n.cents;
     g.set(cents);
@@ -95,7 +98,7 @@ function tunerTab(mic) {
   }
   const save = h('button', { class: 'btn primary', type: 'button', onclick: async () => { if (!last) { toast('bata no tambor primeiro.'); return; } await store.upsert(TUNE, null, { piece, freq: +last.toFixed(2), note: P.noteOf(last).label, at: Date.now() }); toast('alvo salvo ✓'); paint(); drawKit(); } }, 'salvar como alvo desta peça');
   drawChips(); paint(); drawKit();
-  const el = h('section', { class: 'ov-pane' }, chips, h('div', { class: 'card pad ov-tuner' }, g, noteEl, subEl, tell, save),
+  const el = h('section', { class: 'ov-pane' }, h('div', { class: 'card pad ov-instcard' }, chips), h('div', { class: 'card pad ov-tuner' }, g, noteEl, subEl, tell, save),
     h('p', { class: 'pad-x lib-note' }, 'funciona melhor em lugar quieto: abafe os outros tambores, bata uma vez a uns 3 dedos da borda e espere o som. o tom de tambor tem harmônicos confusos, então a leitura é uma referência, não verdade absoluta.'),
     h('section', { class: 'card pad' }, kit));
   el.frame = (buf, t) => {
@@ -119,7 +122,7 @@ function bpmTab() {
   const paint = () => {
     const v = locked || (est && est.bpm);
     big.textContent = v ? String(v) : '—';
-    conf.textContent = est ? `${est.confidence}% dos intervalos concordam · ${hits.length} ataques ouvidos` : `${hits.length} ataques ouvidos (precisa de 4)`;
+    conf.textContent = est ? `${est.confidence}% dos intervalos concordam · ${hits.length} ataques ouvidos` : `${hits.length} ${hits.length === 1 ? "ataque ouvido" : "ataques ouvidos"} (precisa de 4)`;
     badge.textContent = locked ? '🔒 travado' : !est ? '' : est.stable ? '● estável' : '◐ instável';
     badge.className = `ov-badge${locked ? ' lock' : est && est.stable ? ' ok' : ' warn'}`;
     lockBtn.textContent = locked ? 'destravar' : 'travar BPM'; lockBtn.disabled = !locked && !est;
@@ -211,20 +214,23 @@ function humTab(mic) {
 export function mount(host) {
   let mic = null, raf = 0, pane = null, gone = false, opening = false;
   const body = h('div');
-  const tabs = h('nav', { class: 'chips lib-tabs bl-tabs', 'aria-label': 'Estúdio de ouvido' });
-  const TABS = [['afinador', 'afinador'], ['guia', 'guia de afinação'], ['bpm', 'contador de BPM'], ['cantarolar', 'cantarolou → nota']];
+  const tabs = h('nav', { class: 'ov-tabs', 'aria-label': 'Estúdio de ouvido' });
+  const studio = h('div', { class: 'ov-studio' }, tabs, body);
+  const TABS = [['afinador', 'afinador'], ['cordas', 'cordas (violão…)'], ['guia', 'guia de afinação'], ['bpm', 'contador de BPM'], ['cantarolar', 'cantarolou → nota']];
   const show = (id) => {
     store.upsert('setting', SET, { tab: id });
-    tabs.replaceChildren(...TABS.map(([k, t]) => h('button', { type: 'button', class: `lib-tab${k === id ? ' on' : ''}`, 'aria-pressed': String(k === id), onclick: () => show(k) }, t)));
+    studio.dataset.tab = id;
+    tabs.replaceChildren(linhaRolar('ferramenta', TABS, id, show));
     if (!mic) return;
-    pane = id === 'afinador' ? tunerTab(mic) : id === 'guia' ? guideTab(mic) : id === 'bpm' ? bpmTab(mic) : humTab(mic);
+    if (pane && pane.stop) pane.stop(); // desliga o diapasão ao trocar de aba
+    pane = id === 'afinador' ? tunerTab(mic) : id === 'cordas' ? cordasTab(mic, { gauge }) : id === 'guia' ? guideTab(mic) : id === 'bpm' ? bpmTab(mic) : humTab(mic);
     body.replaceChildren(pane);
   };
   const loop = () => { if (gone || !mic) return; const buf = mic.read(); pane && pane.frame && pane.frame(buf, mic.ctx.currentTime, mic.sr); raf = requestAnimationFrame(loop); };
   const ask = () => body.replaceChildren(h('section', { class: 'card pad ov-ask' },
     h('img', { class: 'ov-ask-art', src: 'assets/mural/drum.svg', alt: '' }),
     h('h2', { class: 'tag' }, 'por que o microfone?'),
-    h('p', {}, 'para ouvir o tambor (afinador), os seus ataques (BPM) e a sua voz (notas). o som é analisado aqui no celular, ao vivo: nada é gravado em arquivo nem enviado pra internet.'),
+    h('p', {}, 'para ouvir o tambor ou a corda (afinador), os seus ataques (BPM) e a sua voz (notas). o som é analisado aqui no celular, ao vivo: nada é gravado em arquivo nem enviado pra internet.'),
     h('p', { class: 'muted' }, 'o microfone desliga sozinho quando você sai desta tela.'),
     h('button', { class: 'btn primary wide', type: 'button', onclick: start }, 'ligar o microfone e o som')));
   async function start() {
@@ -241,7 +247,7 @@ export function mount(host) {
         h('button', { class: 'btn', type: 'button', onclick: start }, 'tentar de novo')));
     } finally { opening = false; }
   }
-  host.append(banner('Estúdio de Ouvido', 'um microfone, quatro ferramentas'), tabs, body);
+  host.append(banner('Estúdio de Ouvido', 'um microfone, cinco ferramentas'), studio);
   show(cfg().tab); ask();
-  return () => { gone = true; cancelAnimationFrame(raf); if (mic) mic.stop(); mic = null; };
+  return () => { gone = true; cancelAnimationFrame(raf); if (pane && pane.stop) pane.stop(); if (mic) mic.stop(); mic = null; };
 }
