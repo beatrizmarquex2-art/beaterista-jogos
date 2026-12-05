@@ -261,11 +261,18 @@ function estudosView(view) {
 
 /** Aulas do Paul: lista das 4 aulas (as 3 novas e a das figuras rítmicas). */
 /** Botão fixo "‹ jogos" (embaixo, à esquerda) dentro de qualquer jogo: volta sempre pra lista. Some nas telas de jogo cheias (rz-lock) pelo CSS. */
-function voltarJogos(on) {
+function voltarJogos(on, area = 'jogos') { // area: 'jogos' ou 'estudos' (dentro de uma aula, dica ou quiz da aba Estudos o botão leva de volta pra lista de Estudos)
   let b = document.getElementById('voltar-jogos');
   if (!on) { if (b) b.hidden = true; return; }
-  if (!b) { b = h('a', { id: 'voltar-jogos', class: 'voltar-jogos', href: '#/jogos', 'aria-label': 'voltar pra lista de jogos' }, '‹ jogos'); document.body.append(b); }
-  b.hidden = false;
+  if (!b) { b = h('a', { id: 'voltar-jogos', class: 'voltar-jogos' }, ''); document.body.append(b); }
+  b.href = `#/${area}`; b.textContent = `‹ ${area}`; b.setAttribute('aria-label', `voltar pra lista de ${area}`); b.hidden = false;
+}
+/** Segundo botão fixo (amarelo, acima do "‹ jogos"/"‹ estudos"): "‹ Palco" etc. Aparece dentro de um jogo ou aula quando a pessoa chegou ali vindo de OUTRA aba, e volta pra onde ela estava. */
+function voltarOrigem(vA, aoUsar) {
+  let b = document.getElementById('voltar-origem');
+  if (!vA) { if (b) b.hidden = true; return; }
+  if (!b) { b = h('a', { id: 'voltar-origem', class: 'voltar-origem' }, ''); document.body.append(b); }
+  b.href = vA.hash; b.textContent = `‹ ${vA.nome}`; b.setAttribute('aria-label', `voltar para ${vA.nome}`); b.onclick = aoUsar; b.hidden = false;
 }
 function aulasView(view) {
   const lk = (href, t, sub, tempo, cor, pose, adv) => h('a', { class: `al-aula al-aula-${cor}`, href }, h('img', { class: 'al-aula-paul', src: corSrc(pose), alt: '', draggable: 'false' }), adv ? h('img', { class: 'al-aula-adv', src: stkSrc(adv), alt: '', draggable: 'false' }) : null,
@@ -490,7 +497,8 @@ function shell(name) {
       if (voltarA && voltarA.tab === tab) voltarA = null; atual = { hash: location.hash, tab, nome }; inicio.lembrarLugar(location.hash, jg ? jg[1] : ''); }
     { let t = ''; try { t = localStorage.getItem('beaterista-album-tema') || 'holo'; } catch { t = 'holo'; } if (r.name === 'album') document.documentElement.dataset.alb = ['neon', 'prata', 'holo', 'ouro', 'gelo'].includes(t) ? t : 'holo'; else delete document.documentElement.dataset.alb; document.documentElement.classList.toggle('perfil-pass', r.name === 'perfil'); } // aba Álbum com visual próprio (css/album-tema.css); o PERFIL tem o visual "carteirinha de backstage" (css/perfil-passe.css), escolhido pela Bea em 15/nov/2026
     // Dentro de um jogo a barra de baixo some (um toque perto da borda caía na Lojinha ou em outra aba sem querer). A lista de jogos e as outras telas continuam com a barra.
-    { const emJogo = /^#\/(jogos\/[^/?]+|ritmo|paulta|kids\/[^/?]+|dicas\/[^/?]+)/.test(location.hash) && !/^#\/jogos\/?(\?|$)/.test(location.hash); document.documentElement.classList.toggle('em-jogo', emJogo); voltarJogos(emJogo); }
+    { const emEstudo = tabOf(r) === 'estudos' && (r.name !== 'estudos' || r.parts.length > 0); // dentro de uma aula/dica/quiz da aba Estudos: mesmo botão fixo, mas volta pra Estudos
+      const emJogo = !emEstudo && /^#\/(jogos\/[^/?]+|ritmo|paulta|kids\/[^/?]+|dicas\/[^/?]+)/.test(location.hash) && !/^#\/jogos\/?(\?|$)/.test(location.hash); document.documentElement.classList.toggle('em-jogo', emJogo || emEstudo); voltarJogos(emJogo || emEstudo, emEstudo ? 'estudos' : 'jogos'); voltarOrigem((emJogo || emEstudo) && voltarA ? voltarA : null, () => { voltouNaFaixa = true; }); }
     nav.replaceChildren(...NAV.map(([href, ic, label]) => { const lk = AC.trancado(href); return h('a', { href, class: `nav-item${('#/' + tabOf(r)) === href ? ' on' : ''}${lk ? ' locked' : ''}`, 'aria-current': ('#/' + tabOf(r)) === href ? 'page' : null, 'aria-label': lk ? `${label} (com código)` : null }, icon(ic, 24), h('span', {}, label), lk ? h('i', { class: 'nav-lock', 'aria-hidden': 'true' }, '🔒') : null); }));
     let c;
     if (AC.trancado(location.hash)) c = lockView(view, NOMES_TELA[r.name] || (/^#\/estudos\/dicas/.test(location.hash) ? 'as dicas do método' : /^#\/jogos\/toca/.test(location.hash) ? 'o Toca Aqui' : /^#\/jogos\/detetive/.test(location.hash) ? 'o Detetive Note' : /^#\/jogos\/figurix/.test(location.hash) ? 'o Figurix' : /^#\/jogos\/rudimentos/.test(location.hash) ? 'o Rudimentix' : /^#\/jogos\/treino/.test(location.hash) ? 'o Treino livre' : 'esta parte'), previaDaRota(r));

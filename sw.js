@@ -1,5 +1,5 @@
 // Service worker: cacheia só o "casco" do app (código + marca). Nenhum dado do usuário passa por aqui.
-const VERSION = 'beaterista-v1859';
+const VERSION = 'beaterista-v1860';
 const SHELL = [
   'css/show-filmes.css', 'js/show-filmes.js', 'assets/show-filmes/jedi.webp', 'assets/show-filmes/jedi-bateria.webp', 'assets/show-filmes/diretor-amp.webp', 'assets/show-filmes/bruxo-teclado.webp', 'assets/show-filmes/diretor-cadeira.webp', 'assets/show-filmes/xerife-violao.webp', 'assets/show-filmes/astro-rock.webp', 'assets/show-filmes/chapeleiro-baixo.webp', 'assets/show-filmes/baterista-cinema.webp', 'assets/show-filmes/morcego-guitarra.webp', 'assets/show-filmes/cinefilo-teclado.webp', 'assets/show-filmes/ingresso.webp', 'assets/show-filmes/bruxo.webp', 'assets/show-filmes/xerife.webp', 'assets/show-filmes/chapeleiro.webp', 'assets/show-filmes/morcego.webp', 'assets/show-filmes/aventureiro.webp',
   'js/paulta/livre.js', 'js/dicas-aluno.js', 'js/boas-vindas.js', 'js/inicio-perfil.js', 'js/figurinhas/passe-card.js', 'assets/velha/baquetas.webp', 'assets/velha/palheta.webp', 'js/icone-paul.js', 'js/palavras-bloqueadas.js',
@@ -735,7 +735,8 @@ self.addEventListener('install', (e) => {
   // o essencial entra todo ou nada; as artes dos jogos entram uma a uma (se uma falhar, as outras ficam e o app instala do mesmo jeito)
   e.waitUntil(caches.open(VERSION).then(async (c) => {
     await c.addAll([...new Set(SHELL)]); self.skipWaiting(); // sem repetidos: um item repetido faz o addAll falhar (InvalidStateError) e o app nunca fica guardado pro uso offline
-    await Promise.allSettled(EXTRA.map((u) => c.add(u)));
+    // as artes entram aos poucos (6 por vez): baixar mais de mil de uma vez travava o iPad e a rede da escola a cada atualização
+    const fila = EXTRA.slice(); await Promise.all(Array.from({ length: 6 }, async () => { while (fila.length) { try { await c.add(fila.shift()); } catch { /* uma falha não derruba as outras */ } } }));
   }));
 });
 

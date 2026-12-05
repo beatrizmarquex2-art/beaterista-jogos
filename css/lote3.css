@@ -909,6 +909,9 @@ section.card.jg-sala-atalho { background: #f2c14e !important; border: 2px solid 
 /* botão fixo de voltar à lista, dentro dos jogos (a barra de baixo continua escondida lá, pra o toque perto da borda não cair na Lojinha) */
 .voltar-jogos { position: fixed; left: max(12px, env(safe-area-inset-left, 0px)); bottom: calc(14px + var(--safe-b)); z-index: 60; display: inline-flex; align-items: center; min-height: 44px; padding: 6px 18px; border: 2.5px solid #1b1818; border-radius: 999px !important; background: #fffdf8; color: #1b1818; font: 800 15px var(--body); text-decoration: none; box-shadow: 3px 3px 0 #1b1818; }
 .voltar-jogos[hidden] { display: none !important; } body.rz-lock .voltar-jogos, html:not(.em-jogo) .voltar-jogos, html.kb-open .voltar-jogos { display: none !important; }
+/* segundo botão: volta pra aba de onde a pessoa veio (ex.: "‹ Palco"), acima do "‹ jogos"/"‹ estudos" */
+.voltar-origem { position: fixed; left: max(12px, env(safe-area-inset-left, 0px)); bottom: calc(70px + var(--safe-b)); z-index: 60; display: inline-flex; align-items: center; min-height: 44px; padding: 6px 18px; border: 2.5px solid #1b1818; border-radius: 999px !important; background: #f6c93b; color: #1b1818; font: 800 15px var(--body); text-decoration: none; box-shadow: 3px 3px 0 #1b1818; }
+.voltar-origem[hidden] { display: none !important; } body.rz-lock .voltar-origem, html:not(.em-jogo) .voltar-origem, html.kb-open .voltar-origem { display: none !important; } html.jg-fit .voltar-origem { bottom: calc(14px + var(--safe-b)); }
 
 /* topo da área dos alunos: "opções ▾" e, no lugar do nome, nome + código ESCONDIDO (15/nov/2026, pedido da Bea: o código nunca aparece inteiro) */
 .al-opt{white-space:nowrap}
