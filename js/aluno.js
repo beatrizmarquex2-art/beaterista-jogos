@@ -5,6 +5,7 @@ import { h, icon, uid } from './util.js';
 import { misturaOption, MISTURA_AJUDA, soundButton, musicButton } from './sound-btn.js';
 import { iconeTopo } from './top-icons.js';
 import { atualizarButton } from './atualizar-btn.js';
+import { versaoCard } from './versao-card.js';
 import * as store from './store.js';
 import * as P from './kids/progress.js';
 import * as RK from './ranking.js';
@@ -25,18 +26,8 @@ import { cartoesDosTemas, sessaoPorId, estrelasTema } from './kids/teoria.js';
 import { acordesView, ritmosView } from './views/estudos-som.js';
 import { ganhou as ganhouEstrela } from './jogos/estrelas-jogo.js';
 /** Meta do dia dos Estudos: cada meta nova vale 1 ★ e fechar as 3 do dia vale +3 ★ (limite de 30 ★ por dia no jogo "estudos"; só com código). */
-/** Rodapé do Início (antes ficava no Perfil): mostra a versão do app e tem o botão "atualizar agora" (apaga a cópia guardada e baixa de novo; o código do aluno e o progresso ficam). */
-function versaoApp() {
-  const v = h('b', {}, '…'); const msg = h('p', { class: 'muted', role: 'status' });
-  try { caches.keys().then((ks) => { const k = ks.filter((x) => /^beaterista-v\d+/.test(x)).sort().pop(); v.textContent = k ? k.replace('beaterista-', '') : 'sem cópia'; }); } catch { v.textContent = '?'; }
-  const atualizar = async () => {
-    msg.textContent = 'atualizando…';
-    try { const regs = (await navigator.serviceWorker.getRegistrations()) || []; await Promise.all(regs.map((r) => r.unregister())); } catch { /* sem service worker */ }
-    try { const ks = await caches.keys(); await Promise.all(ks.map((k) => caches.delete(k))); } catch { /* sem cache */ }
-    location.reload();
-  };
-  return h('section', { class: 'card pad al-versao' }, h('p', {}, 'versão do app: ', v), h('button', { class: 'btn small', type: 'button', onclick: atualizar }, '🔄 atualizar agora'), msg);
-}
+/** Rodapé do Início: cartão de atualizações (versão que você está · versão atual · botão atualizar). O código do aluno e o progresso ficam; só a cópia do app é baixada de novo. */
+function versaoApp() { return versaoCard(); }
 function marcarEstudo(id) {
   const antes = META.ler().feitas.length; const s = META.marcar(id);
   if (s.feitas.length > antes) ganhouEstrela('estudos', 1 + (META.cumprida(s) ? 3 : 0));

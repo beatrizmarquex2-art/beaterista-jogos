@@ -5,6 +5,7 @@ import * as auth from '../auth.js';
 import * as sync from '../sync.js';
 import * as photos from '../photos-sync.js';
 import { banner, toast, confirmSheet } from '../ui.js';
+import { versaoCard } from '../versao-card.js';
 
 export const APP_VERSION = '1.0.0-fase1';
 
@@ -81,6 +82,7 @@ export function mount(host, { onSignedOut }) {
         if (!ok) return;
         await auth.signOut(); await store.wipe(); onSignedOut();
       } }, 'sair e apagar dados deste aparelho')),
+    versaoCard(),
     h('p', { class: 'muted center' }, `Beaterista · ${APP_VERSION}`));
   const off = sync.onSync(drawSync);
   const off2 = store.subscribe(() => drawSync());
