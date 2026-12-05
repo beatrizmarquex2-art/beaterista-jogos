@@ -5,6 +5,8 @@ import * as store from '../store.js';
 import * as P from '../pitch.js';
 import * as G from '../tuning-guide.js';
 import { toast, stars } from '../ui.js';
+import { linhaRolar } from '../jogos/ouvido-ui.js';
+import { corNota } from '../cores-notas.js';
 
 const SET = 'setting-tuneguide';
 const cfg = () => ({ drum: 'caixa', lugs: {}, ...(store.get(SET) ? store.get(SET).data : {}) });
@@ -43,7 +45,7 @@ export function guideTab(mic) {
   function paintLive() {
     if (!last) { live.replaceChildren(h('small', { class: 'muted' }, 'bate uma vez e deixa soar…')); return; }
     const tg = target(); const cents = P.centsBetween(last, tg); const t = G.turnHint(cents);
-    live.replaceChildren(h('strong', { class: `tg-read ${t.dir === 0 ? 'ok' : t.dir > 0 ? 'low' : 'high'}` }, `${P.noteOf(last).label} · ${Math.round(last)} Hz`),
+    live.style.setProperty('--nc', corNota(P.noteOf(last).midi)); live.replaceChildren(h('strong', { class: `tg-read ${t.dir === 0 ? 'ok' : t.dir > 0 ? 'low' : 'high'}` }, `${P.noteOf(last).label} · ${Math.round(last)} Hz`),
       h('span', {}, `${cents > 0 ? '+' : ''}${cents} cents do alvo`), h('b', { class: 'tg-turn' }, t.text));
   }
   function draw() {
@@ -52,7 +54,7 @@ export function guideTab(mic) {
     const marks = stepId === 'igualar' ? G.evenness(perLug) : {};
     const d = done[drum] || [];
     el.replaceChildren(
-      h('div', { class: 'chips lib-tabs ov-pieces' }, ...P.PIECES.map((p) => h('button', { type: 'button', class: `lib-tab${p.id === drum ? ' on' : ''}${(done[p.id] || []).length === G.STEPS.length ? ' ok' : ''}`, 'aria-pressed': String(p.id === drum), onclick: () => { drum = p.id; save({ drum }); step = 0; lugStep = 0; perLug = {}; last = null; readings.length = 0; draw(); } }, `${(done[p.id] || []).length === G.STEPS.length ? '✓ ' : ''}${p.label}`))),
+      h('div', { class: 'card pad ov-instcard' }, linhaRolar('peça', P.PIECES.map((p) => [p.id, `${(done[p.id] || []).length === G.STEPS.length ? '✓ ' : ''}${p.label}`]), drum, (id) => { drum = id; save({ drum }); step = 0; lugStep = 0; perLug = {}; last = null; readings.length = 0; draw(); })),
       h('div', { class: 'card pad tg-card' },
         h('div', { class: 'tg-top' },
           h('div', {}, h('small', { class: 'lib-kicker' }, mine ? 'alvo do seu kit' : 'alvo sugerido'), h('strong', { class: 'tg-target' }, `${P.noteOf(tg).label} · ${Math.round(tg)} Hz`)),
