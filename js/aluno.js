@@ -274,6 +274,24 @@ function voltarOrigem(vA, aoUsar) {
   if (!b) { b = h('a', { id: 'voltar-origem', class: 'voltar-origem' }, ''); document.body.append(b); }
   b.href = vA.hash; b.textContent = `‹ ${vA.nome}`; b.setAttribute('aria-label', `voltar para ${vA.nome}`); b.onclick = aoUsar; b.hidden = false;
 }
+/** Dicas curtas do dia (PC): uma por dia, rodando. */
+const DICAS_PC = ['que tal praticar com o metrônomo hoje?', 'comece devagar: velocidade vem depois da clareza.', 'toque 5 minutos de rudimentos antes de tocar música.', 'ouça o pulso antes de tocar: conte 1, 2, 3, 4 em voz alta.', 'grave um trecho seu e ouça: você vai notar coisas novas.', 'relaxe os ombros e as mãos: tensão atrapalha o groove.', 'descanse a cada 20 minutos: o cérebro guarda melhor com pausas.', 'escolha um ponto difícil e repita 4 vezes bem devagar.', 'cante o ritmo antes de tocar: se sai na voz, sai na mão.', 'termine a prática tocando algo que você ama.'];
+/** PC (tela larga com mouse): painéis com as artes da Bea nas laterais da coluna do meio. Esquerda: Paul + dica do dia; direita: curiosidade do dia, afinador e metrônomo. Textos mudam todo dia (molduras sem texto). Só aparecem por CSS (≥1280px e mouse); no celular e no iPad ficam escondidos. */
+function ladosPc() {
+  if (document.getElementById('pc-esq')) return;
+  const art = (n, alt) => h('img', { src: `assets/pc/${n}.webp`, alt, draggable: 'false', loading: 'lazy' });
+  const link = (href, n, alt, cls = '', ...dentro) => { const lk = AC.trancado(href); return h('a', { href, class: `pc-art ${cls}${lk ? ' locked' : ''}`, 'aria-label': lk ? `${alt} (com código)` : alt }, art(n, ''), ...dentro); };
+  const dia = Math.floor(Date.now() / 86400000);
+  const cu = CURIOSIDADES[curiosidadeDeHoje()]; const curto = cu[2].length > 120 ? cu[2].slice(0, 117).replace(/\s\S*$/, '') + '…' : cu[2];
+  const dica = DICAS_PC[dia % DICAS_PC.length];
+  const esq = h('aside', { id: 'pc-esq', class: 'pc-lado pc-esq', 'aria-label': 'Paul e dica do dia' }, art('paul-oi', 'Paul: oi, eu sou o Robôterista Paul'),
+    link('#/estudos/dicas', 'dica-dia', 'dica do dia', 'pc-cq', h('div', { class: 'pc-tx pc-tx-dica' }, h('b', {}, 'Dica do dia'), h('span', {}, dica))));
+  const dir = h('aside', { id: 'pc-dir', class: 'pc-lado pc-dir', 'aria-label': 'curiosidade e atalhos' },
+    link('#/estudos/curiosidades', 'curiosidade', 'curiosidade musical: ver mais', 'pc-cq', h('div', { class: 'pc-tx pc-tx-titulo' }, 'Curiosidade Musical'), h('div', { class: 'pc-tx pc-tx-voce' }, 'Você sabia?'), h('div', { class: 'pc-tx pc-tx-curio' }, h('span', {}, curto))),
+    link('#/ouvido', 'afinador', 'afinador', 'pc-afin'),
+    h('a', { href: '#/metronomo', class: 'pc-btn' }, icon('nota', 24), h('span', {}, 'Metrônomo ›')));
+  document.body.append(esq, dir);
+}
 function aulasView(view) {
   const lk = (href, t, sub, tempo, cor, pose, adv) => h('a', { class: `al-aula al-aula-${cor}`, href }, h('img', { class: 'al-aula-paul', src: corSrc(pose), alt: '', draggable: 'false' }), adv ? h('img', { class: 'al-aula-adv', src: stkSrc(adv), alt: '', draggable: 'false' }) : null,
     h('span', { class: 'al-aula-txt' }, h('b', {}, t), h('small', {}, `${sub} · ${tempo}`), !AC.liberado() ? h('em', {}, 'grátis: a 1ª fase') : null), h('i', { class: 'al-aula-go', 'aria-hidden': 'true' }, '▶'));
@@ -485,6 +503,7 @@ function shell(name) {
     h('button', { type: 'button', class: 'btn small ghost al-opt', 'aria-label': 'opções: trocar aluno, compartilhar jogo, sair', title: 'opções', onclick: () => opcoes(name) }, iconeTopo('engrenagem')));
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch { /* sem pedido de armazenamento fixo */ } // pede pro navegador não apagar o nome e o código salvos
   app.replaceChildren(h('div', { class: 'topwrap' }, head), view, nav);
+  ladosPc();
 
   // "voltar para ___": quem sai de uma área sem querer (toca na barra de baixo, num atalho...) vê no topo o caminho de volta pro lugar onde estava
   let atual = null; let voltarA = null; let voltouNaFaixa = false;
@@ -498,7 +517,7 @@ function shell(name) {
     { let t = ''; try { t = localStorage.getItem('beaterista-album-tema') || 'holo'; } catch { t = 'holo'; } if (r.name === 'album') document.documentElement.dataset.alb = ['neon', 'prata', 'holo', 'ouro', 'gelo'].includes(t) ? t : 'holo'; else delete document.documentElement.dataset.alb; document.documentElement.classList.toggle('perfil-pass', r.name === 'perfil'); } // aba Álbum com visual próprio (css/album-tema.css); o PERFIL tem o visual "carteirinha de backstage" (css/perfil-passe.css), escolhido pela Bea em 15/nov/2026
     // Dentro de um jogo a barra de baixo some (um toque perto da borda caía na Lojinha ou em outra aba sem querer). A lista de jogos e as outras telas continuam com a barra.
     { const emEstudo = tabOf(r) === 'estudos' && (r.name !== 'estudos' || r.parts.length > 0); // dentro de uma aula/dica/quiz da aba Estudos: mesmo botão fixo, mas volta pra Estudos
-      const emJogo = !emEstudo && /^#\/(jogos\/[^/?]+|ritmo|paulta|kids\/[^/?]+|dicas\/[^/?]+)/.test(location.hash) && !/^#\/jogos\/?(\?|$)/.test(location.hash); document.documentElement.classList.toggle('em-jogo', emJogo || emEstudo); voltarJogos(emJogo || emEstudo, emEstudo ? 'estudos' : 'jogos'); voltarOrigem((emJogo || emEstudo) && voltarA ? voltarA : null, () => { voltouNaFaixa = true; }); }
+      const emJogo = !emEstudo && /^#\/(jogos\/[^/?]+|ritmo|paulta|kids\/[^/?]+|dicas\/[^/?]+)/.test(location.hash) && !/^#\/jogos\/?(\?|$)/.test(location.hash); document.documentElement.classList.toggle('em-jogo', emJogo || emEstudo); document.documentElement.dataset.aba = tabOf(r); voltarJogos(emJogo || emEstudo, emEstudo ? 'estudos' : 'jogos'); voltarOrigem((emJogo || emEstudo) && voltarA ? voltarA : null, () => { voltouNaFaixa = true; }); }
     nav.replaceChildren(...NAV.map(([href, ic, label]) => { const lk = AC.trancado(href); return h('a', { href, class: `nav-item${('#/' + tabOf(r)) === href ? ' on' : ''}${lk ? ' locked' : ''}`, 'aria-current': ('#/' + tabOf(r)) === href ? 'page' : null, 'aria-label': lk ? `${label} (com código)` : null }, icon(ic, 24), h('span', {}, label), lk ? h('i', { class: 'nav-lock', 'aria-hidden': 'true' }, '🔒') : null); }));
     let c;
     if (AC.trancado(location.hash)) c = lockView(view, NOMES_TELA[r.name] || (/^#\/estudos\/dicas/.test(location.hash) ? 'as dicas do método' : /^#\/jogos\/toca/.test(location.hash) ? 'o Toca Aqui' : /^#\/jogos\/detetive/.test(location.hash) ? 'o Detetive Note' : /^#\/jogos\/figurix/.test(location.hash) ? 'o Figurix' : /^#\/jogos\/rudimentos/.test(location.hash) ? 'o Rudimentix' : /^#\/jogos\/treino/.test(location.hash) ? 'o Treino livre' : 'esta parte'), previaDaRota(r));
