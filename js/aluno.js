@@ -4,7 +4,9 @@ import './polyfills.js'; // iPhones antigos (sem crypto.randomUUID, .at etc.): t
 import { h, icon, uid } from './util.js';
 import { misturaOption, MISTURA_AJUDA, soundButton, musicButton } from './sound-btn.js';
 import { iconeTopo } from './top-icons.js';
-import { atualizarButton } from './atualizar-btn.js';
+import { atualizarButton, atualizarAgora } from './atualizar-btn.js';
+import { statusVersao } from './versao.js';
+import * as TUT from './tutorial.js';
 import * as store from './store.js';
 import * as P from './kids/progress.js';
 import * as RK from './ranking.js';
@@ -27,15 +29,23 @@ import { ganhou as ganhouEstrela } from './jogos/estrelas-jogo.js';
 /** Meta do dia dos Estudos: cada meta nova vale 1 ★ e fechar as 3 do dia vale +3 ★ (limite de 30 ★ por dia no jogo "estudos"; só com código). */
 /** Rodapé do Início (antes ficava no Perfil): mostra a versão do app e tem o botão "atualizar agora" (apaga a cópia guardada e baixa de novo; o código do aluno e o progresso ficam). */
 function versaoApp() {
-  const v = h('b', {}, '…'); const msg = h('p', { class: 'muted', role: 'status' });
-  try { caches.keys().then((ks) => { const k = ks.filter((x) => /^beaterista-v\d+/.test(x)).sort().pop(); v.textContent = k ? k.replace('beaterista-', '') : 'sem cópia'; }); } catch { v.textContent = '?'; }
+  const v = h('b', {}, '…'); const msg = h('p', { class: 'muted', role: 'status' }); const aviso = h('p', { class: 'al-versao-nova', hidden: true });
+  statusVersao().then((st) => { v.textContent = st.guardada ? `v${st.guardada}` : 'sem cópia'; if (st.velha) { aviso.hidden = false; aviso.textContent = `tem versão nova (v${st.site}): toque em atualizar agora`; } else if (st.guardada && st.site) { aviso.hidden = false; aviso.textContent = '✔ você está na versão mais nova'; aviso.classList.add('ok'); } else if (st.guardada) { aviso.hidden = false; aviso.textContent = 'sem internet: não deu pra conferir se tem versão nova'; } }).catch(() => { v.textContent = '?'; });
   const atualizar = async () => {
     msg.textContent = 'atualizando…';
     try { const regs = (await navigator.serviceWorker.getRegistrations()) || []; await Promise.all(regs.map((r) => r.unregister())); } catch { /* sem service worker */ }
     try { const ks = await caches.keys(); await Promise.all(ks.map((k) => caches.delete(k))); } catch { /* sem cache */ }
     location.reload();
   };
-  return h('section', { class: 'card pad al-versao' }, h('p', {}, 'versão do app: ', v), h('button', { class: 'btn small', type: 'button', onclick: atualizar }, '🔄 atualizar agora'), msg);
+  return h('section', { class: 'card pad al-versao' }, h('p', {}, 'versão do app: ', v), aviso, h('button', { class: 'btn small', type: 'button', onclick: atualizar }, '🔄 atualizar agora'), msg);
+}
+/** PC: etiqueta da versão no canto da barra de cima; vira botão amarelo "nova versão" quando o site tem número maior. */
+function versaoPc() {
+  if (document.getElementById('pc-versao')) return;
+  const b = h('button', { type: 'button', id: 'pc-versao', class: 'pc-versao', title: 'versão do app neste aparelho', 'aria-label': 'versão do app' }, '');
+  document.body.append(b);
+  const conferir = () => statusVersao().then((st) => { if (!st.guardada) { b.hidden = true; return; } b.hidden = false; b.classList.toggle('velha', st.velha); b.textContent = st.velha ? `↻ nova versão v${st.site}` : `v${st.guardada}`; b.title = st.velha ? `você está na v${st.guardada}; a mais nova é a v${st.site}. toque pra atualizar` : (st.site ? 'você está na versão mais nova' : 'versão do app neste aparelho'); b.onclick = st.velha ? () => { b.disabled = true; atualizarAgora(); } : null; }).catch(() => {});
+  conferir(); setInterval(conferir, 5 * 60 * 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) conferir(); });
 }
 function marcarEstudo(id) {
   const antes = META.ler().feitas.length; const s = META.marcar(id);
@@ -102,6 +112,15 @@ const NAV = [...(INICIO_ON ? [['#/inicio', 'home', 'Início']] : []), ['#/jogos'
 const TAB_OF = { premium: 'jogos', nagano: 'tocar', perfil: 'album', toque: 'tocar', piano: 'tocar', violao: 'tocar', xilofone: 'tocar', roleta: 'tocar', metronomo: 'tocar', ouvido: 'tocar', foco: 'tocar', kids: 'jogos', ritmo: 'jogos', dicionario: 'estudos', paulta: 'jogos', dicas: 'estudos', erros: 'estudos' };
 /** Aba que acende pra tela atual: a aulinha do Paul e o relatório "Jogos Ensinam" moram em Estudos. */
 const tabOf = (r) => ((r.name === 'kids' && r.parts[0] === 'figuras' && r.parts[1] === 'aula') || (r.name === 'jogos' && r.parts[0] === 'relatorio') ? 'estudos' : (TAB_OF[r.name] || r.name)); // telas que acendem outra aba (todos os jogos moram na aba Jogos)
+const NAV_IC = { '#/inicio': 'inicio', '#/jogos': 'jogos', '#/estudos': 'estudos', '#/tocar': 'palco', '#/album': 'album', '#/lojinha': 'lojinha' }; // artes da Bea nas abas (assets/tabs)
+const TUT_ABAS = TUT.abasComAjuda(INICIO_ON);
+/** "?" com o rostinho do Paul (fixo, perto do canto): abre só o tutorial da aba onde a pessoa está. aba = null esconde. */
+function botaoAjuda(aba) {
+  let b = document.getElementById('tut-q');
+  if (!aba) { if (b) b.hidden = true; return; }
+  if (!b) { b = h('button', { type: 'button', id: 'tut-q', class: 'tut-q', 'aria-label': 'tutorial desta área, com o Paul', title: 'tutorial desta área' }, h('img', { src: 'assets/tutorial/paul-rosto.webp', alt: '', draggable: 'false' }), h('b', {}, '?')); document.body.append(b); }
+  b.hidden = false; b.onclick = () => TUT.abrir({ aba, temInicio: INICIO_ON });
+}
 let cleanup = null;
 document.documentElement.classList.add('aluno-on');
 try { iconesDosEmojis(); } catch { /* sem ícones: ficam os emojis */ }
@@ -443,7 +462,7 @@ function opcoes(name) {
     const bt = (rot, fn, cls = 'btn wide') => h('button', { type: 'button', class: cls, onclick: () => { close(); fn(); } }, rot);
     return h('div', { class: 'sheet-body al-opcoes' },
       h('p', { class: 'al-quem' }, h('b', {}, name), code ? h('span', {}, `código ${CODE.mascarar(code)}`) : h('span', {}, 'ainda sem código')),
-      bt('👤 trocar aluno', trocarAluno), bt('↗ compartilhar jogo', compartilharJogo, 'btn wide primary'), bt('📲 instalar o app', instalarApp),
+      bt('❓ Tutorial do Play', () => TUT.abrir({ temInicio: INICIO_ON }), 'btn wide'), bt('👤 trocar aluno', trocarAluno), bt('↗ compartilhar jogo', compartilharJogo, 'btn wide primary'), bt('📲 instalar o app', instalarApp),
       code ? null : bt('🔑 tenho código', abrirCodigo),
       misturaOption('btn wide'), h('small', { class: 'muted' }, MISTURA_AJUDA),
       bt('🚪 sair', sairDoApp, 'btn wide ghost'),
@@ -503,7 +522,7 @@ function shell(name) {
     h('button', { type: 'button', class: 'btn small ghost al-opt', 'aria-label': 'opções: trocar aluno, compartilhar jogo, sair', title: 'opções', onclick: () => opcoes(name) }, iconeTopo('engrenagem')));
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch { /* sem pedido de armazenamento fixo */ } // pede pro navegador não apagar o nome e o código salvos
   app.replaceChildren(h('div', { class: 'topwrap' }, head), view, nav);
-  ladosPc();
+  ladosPc(); versaoPc(); TUT.primeiraVez({ temInicio: INICIO_ON });
 
   // "voltar para ___": quem sai de uma área sem querer (toca na barra de baixo, num atalho...) vê no topo o caminho de volta pro lugar onde estava
   let atual = null; let voltarA = null; let voltouNaFaixa = false;
@@ -518,7 +537,7 @@ function shell(name) {
     // Dentro de um jogo a barra de baixo some (um toque perto da borda caía na Lojinha ou em outra aba sem querer). A lista de jogos e as outras telas continuam com a barra.
     { const emEstudo = tabOf(r) === 'estudos' && (r.name !== 'estudos' || r.parts.length > 0); // dentro de uma aula/dica/quiz da aba Estudos: mesmo botão fixo, mas volta pra Estudos
       const emJogo = !emEstudo && /^#\/(jogos\/[^/?]+|ritmo|paulta|kids\/[^/?]+|dicas\/[^/?]+)/.test(location.hash) && !/^#\/jogos\/?(\?|$)/.test(location.hash); document.documentElement.classList.toggle('em-jogo', emJogo || emEstudo); document.documentElement.dataset.aba = tabOf(r); voltarJogos(emJogo || emEstudo, emEstudo ? 'estudos' : 'jogos'); voltarOrigem((emJogo || emEstudo) && voltarA ? voltarA : null, () => { voltouNaFaixa = true; }); }
-    nav.replaceChildren(...NAV.map(([href, ic, label]) => { const lk = AC.trancado(href); return h('a', { href, class: `nav-item${('#/' + tabOf(r)) === href ? ' on' : ''}${lk ? ' locked' : ''}`, 'aria-current': ('#/' + tabOf(r)) === href ? 'page' : null, 'aria-label': lk ? `${label} (com código)` : null }, icon(ic, 24), h('span', {}, label), lk ? h('i', { class: 'nav-lock', 'aria-hidden': 'true' }, '🔒') : null); }));
+    nav.replaceChildren(...NAV.map(([href, ic, label]) => { const lk = AC.trancado(href); return h('a', { href, class: `nav-item${('#/' + tabOf(r)) === href ? ' on' : ''}${lk ? ' locked' : ''}`, 'aria-current': ('#/' + tabOf(r)) === href ? 'page' : null, 'aria-label': lk ? `${label} (com código)` : null }, (NAV_IC[href] ? h('img', { class: 'nav-ic', src: `assets/tabs/${NAV_IC[href]}.webp`, alt: '', draggable: 'false' }) : icon(ic, 24)), h('span', { class: NAV_IC[href] ? 'nav-tx' : '' }, label), lk ? h('i', { class: 'nav-lock', 'aria-hidden': 'true' }, '🔒') : null); }));
     let c;
     if (AC.trancado(location.hash)) c = lockView(view, NOMES_TELA[r.name] || (/^#\/estudos\/dicas/.test(location.hash) ? 'as dicas do método' : /^#\/jogos\/toca/.test(location.hash) ? 'o Toca Aqui' : /^#\/jogos\/detetive/.test(location.hash) ? 'o Detetive Note' : /^#\/jogos\/figurix/.test(location.hash) ? 'o Figurix' : /^#\/jogos\/rudimentos/.test(location.hash) ? 'o Rudimentix' : /^#\/jogos\/treino/.test(location.hash) ? 'o Treino livre' : 'esta parte'), previaDaRota(r));
     else if (r.name === 'dicionario') c = dicionario.mount(view, r.parts);
@@ -553,7 +572,7 @@ function shell(name) {
     else if (r.name === 'estudos' && r.parts[0] === 'curiosidades') curiosidadesView(view);
     else if (r.name === 'estudos') { estudosView.reabrir = () => { view.replaceChildren(); estudosView(view); }; estudosView(view); }
     else if (r.name === 'erros') c = errosView(view);
-    else if (r.name === 'inicio' && INICIO_ON) { c = inicio.mount(view, { nome: getName() }); view.append(versaoApp()); } // a versão do app e o botão "atualizar agora" moraram no Perfil; agora ficam no fim do Início
+    else if (r.name === 'inicio' && INICIO_ON) { c = inicio.mount(view, { nome: getName() }); view.append(h('button', { type: 'button', class: 'tut-rever', 'aria-label': 'Tutorial do Play: rever o tutorial', onclick: () => TUT.abrir({ temInicio: INICIO_ON }) }, h('img', { src: 'assets/tabs/tutorial.webp', alt: '', draggable: 'false' })), versaoApp()); } // a versão do app e o botão "atualizar agora" moraram no Perfil; agora ficam no fim do Início
     else if (r.name === 'lojinha') c = lojinhaView(view, r.parts);
     else if (r.name === 'participa') { const el = h('div', {}); view.append(el); let limpa = null; let gone2 = false; import('./participacao/central.js').then((m) => { if (!gone2) limpa = m.mount(el, r.parts); }); c = () => { gone2 = true; try { limpa && limpa(); } catch { /* ok */ } }; }
     else if (r.name === 'ritmo') c = ritmo.mount(view, { student: true, name: getName, parts: r.parts });
@@ -566,6 +585,8 @@ function shell(name) {
       view.prepend(h('div', { class: 'al-subnav', role: 'tablist', 'aria-label': 'Álbum, stars e perfil' }, aba('#/album', 'álbum', r.name === 'album' && !roleta, iconePaul('album-figurinhas', 26)), aba('#/album/Pacotes', 'stars', roleta, iconePaul('estrela-recompensa', 26), pend), aba('#/perfil', 'perfil', r.name === 'perfil', iconePaul('perfil-camera', 26))));
     }
     if (voltarA && !/^#\/(jogos\/[^/?]+|ritmo|paulta|kids\/[^/?]+|dicas\/[^/?]+)/.test(location.hash)) { const vA = voltarA; view.prepend(h('a', { class: 'al-voltar', href: vA.hash, onclick: () => { voltouNaFaixa = true; } }, `‹ voltar para ${vA.nome}`)); } // dentro de um jogo já existe o botão flutuante "‹ jogos"
+    { const ab = tabOf(r); const raiz = !/^#\/(jogos\/[^/?]+|ritmo|paulta|kids\/[^/?]+|dicas\/[^/?]+)/.test(location.hash) && !(r.name === 'estudos' && r.parts.length > 0);
+      botaoAjuda(raiz && TUT_ABAS.has(ab) ? ab : null); } // "?" do Paul: só o tutorial desta aba
     cleanup = typeof c === 'function' ? c : null;
     window.scrollTo(0, 0);
   }

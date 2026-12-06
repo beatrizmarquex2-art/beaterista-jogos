@@ -1268,7 +1268,7 @@ html.en-gal-on { overflow: hidden; }
 @media (prefers-reduced-motion: no-preference) { .en-gal { animation: en-gal-in .18s ease-out; } @keyframes en-gal-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } } }
 
 /* ===== PC (tela larga com mouse, 15/dez/2026): barra de cima com o logo do Beaterista Play + abas reais, e painéis nas laterais da coluna do meio ===== */
-.pc-lado { display: none; }
+.pc-lado, .pc-versao { display: none; }
 @media (min-width: 1280px) and (pointer: fine) {
   :root { --pc-topo: 68px; }
   .bottom-nav { top: 0; bottom: auto; left: 0; right: 0; transform: none; width: 100%; max-width: none; height: var(--pc-topo); border-radius: 0; padding: 0 28px 0 230px; display: flex !important; justify-content: center; align-items: center; gap: 6px; background: #1d2b5c !important; color: #fff8e8; box-shadow: 0 4px 0 #c8102e, 0 10px 24px -10px rgb(0 0 0 / .5); -webkit-backdrop-filter: none; backdrop-filter: none; }
@@ -1291,6 +1291,8 @@ html.en-gal-on { overflow: hidden; }
   .pc-tx-titulo { left: 27%; top: 11%; width: 60%; height: 15%; justify-content: center; align-items: center; text-align: center; color: #fff; font-size: clamp(11px, 5.6cqw, 21px); font-weight: 800; transform: rotate(-1.8deg); }
   .pc-tx-voce { left: 49%; top: 30%; width: 43%; height: 9%; font-size: clamp(10px, 4.4cqw, 17px); font-weight: 800; transform: rotate(-.5deg); }
   .pc-tx-curio { left: 49%; top: 43%; width: 43%; height: 36%; font-size: clamp(8.5px, 3.3cqw, 13px); font-weight: 600; justify-content: flex-start; } .pc-tx-curio span { -webkit-line-clamp: 6; }
+  .pc-versao { display: block; position: fixed; top: 14px; right: 22px; z-index: 40; border: 0; border-radius: 999px; padding: 8px 14px; font: 800 14px var(--body); background: rgb(255 255 255 / .14); color: #fff8e8; cursor: default; } .pc-versao[hidden] { display: none; }
+  .pc-versao.velha { background: #f6c93b; color: #1d2b5c; cursor: pointer; box-shadow: 0 3px 0 #c8102e; }
   .pc-afin { width: 72%; }
   .pc-btn { box-sizing: border-box; border: 0; display: flex; align-items: center; justify-content: center; gap: 10px; width: 80%; padding: 14px 10px; border-radius: 18px !important; background: #fff7e6; color: #1d2b5c; font: 800 18px var(--body); text-decoration: none; box-shadow: 0 0 0 3px #1d2b5c, 0 6px 0 3px #f6c93b; overflow: hidden; } .pc-btn:hover { transform: translateY(-2px); }
   /* fundos de PC (artes da Bea): papel com fita no geral, confete em Estudos/Álbum/Lojinha, noite dentro de jogo e aula */
@@ -1299,3 +1301,5 @@ html.en-gal-on { overflow: hidden; }
   html.em-jogo[data-aba] body.aluno { background: #121a4a url(../assets/pc/fundo-noite.webp) center / cover no-repeat fixed; }
   html[data-aba] #decor { display: none; }
 }
+
+.al-versao-nova { margin: 4px 0 8px; font-weight: 700; color: #c8102e; } .al-versao-nova.ok { color: #1a8a46; }
