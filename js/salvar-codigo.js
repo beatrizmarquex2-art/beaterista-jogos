@@ -18,7 +18,7 @@ export async function guardarNoGerenciador(nome, code) {
   try { if (window.PasswordCredential && navigator.credentials && navigator.credentials.store) { await navigator.credentials.store(new window.PasswordCredential({ id: String(nome || 'aluno'), name: String(nome || 'aluno'), password: code })); feito = true; } } catch { /* navegador sem suporte */ }
   return feito;
 }
-const texto = (code) => `meu código de aluno da Beaterista: ${code}\nsite: https://play.beaterista.com.br`;
+const texto = (code) => `meu código de aluno da Beaterista: ${code}\nsite: https://jogos.beaterista.com.br`;
 async function copiar(code) { try { await navigator.clipboard.writeText(code); toast('código copiado!', { ms: 2200 }); return true; } catch { toast('não consegui copiar. anote o código na tela.', { ms: 3200 }); return false; } }
 async function compartilhar(code) {
   if (navigator.share) { try { await navigator.share({ title: 'meu código Beaterista', text: texto(code) }); return true; } catch { return false; } }
@@ -28,18 +28,43 @@ function baixar(code, nome) {
   try { const url = URL.createObjectURL(new Blob([`${texto(code)}\naluno: ${nome || ''}\n`], { type: 'text/plain' })); const a = h('a', { href: url, download: 'codigo-beaterista.txt' }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 2000); toast('arquivo baixado!', { ms: 2200 }); } catch { /* sem download */ }
 }
 
-/** A folha "guardar o seu código": salva, envia, copia ou baixa SEM mostrar o código na tela (só escondido). */
+/** iPhone/iPad (inclui iPadOS, que se apresenta como Mac com toque) ou Android: muda só o texto de "como instalar". */
+export const plataforma = () => { try { const u = navigator.userAgent || ''; if (/iPhone|iPad|iPod/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1)) return 'ios'; if (/Android/.test(u)) return 'android'; } catch { /* sem navigator */ } return 'outro'; };
+const PASSO_INSTALAR = {
+  ios: 'toque no botão de compartilhar (o quadradinho com a setinha pra cima, no Safari) e escolha “Adicionar à Tela de Início”. depois toque em “Adicionar”.',
+  android: 'toque nos 3 pontinhos do navegador (canto de cima) e escolha “Instalar app” ou “Adicionar à tela inicial”. depois toque em “Instalar”.',
+  outro: 'no menu do navegador, escolha “Instalar app” ou “Adicionar à tela inicial”.',
+};
+const passo = (n, titulo, ...resto) => h('li', { class: 'al-passo' }, h('span', { class: 'al-passo-n', 'aria-hidden': 'true' }, String(n)), h('div', { class: 'al-passo-c' }, h('b', {}, titulo), ...resto));
+
+/** A folha "guardar o seu código" (sem mostrar o código inteiro na tela). Dois caminhos:
+ *  - pelo site (ainda não instalado): guia em 3 passos: copiar o código → salvar o site como app → abrir o app e colar o código;
+ *  - dentro do app: salvar a senha (no Android, tocar em “permitir” lá em cima) e depois baixar, colar nas Notas ou enviar pra mim. */
 function folhaGuardar(tipo, nome, code) {
-  sheet(tipo === 'instalado' ? 'app na tela de início! 🎉' : 'guardar o seu código?', (close) => {
+  const dentro = instalado(); const sis = plataforma();
+  sheet(dentro ? 'app na tela de início! 🎉' : 'guarde seu código em 3 passos', (close) => {
     const ok = (msg) => { toast(msg, { ms: 2600 }); };
+    const mascara = h('div', { class: 'al-lock-code', role: 'status', 'aria-label': 'seu código, escondido por segurança' }, CODE.mascarar(code));
+    const nota = h('small', { class: 'muted' }, 'por segurança o código não aparece inteiro. os botões guardam ele certinho.');
+    const agora = h('button', { class: 'btn ghost wide', type: 'button', onclick: close }, 'agora não');
+    if (!dentro) {
+      return h('div', { class: 'sheet-body al-guardar' }, mascara,
+        h('ol', { class: 'al-passos' },
+          passo(1, 'copie o seu código', h('button', { class: 'btn small', type: 'button', onclick: () => copiar(code) }, 'copiar código')),
+          passo(2, 'salve o site como app', h('p', {}, PASSO_INSTALAR[sis])),
+          passo(3, 'abra o app e cole o código', h('p', {}, 'abra o app pelo ícone novo na tela e cole o código quando ele pedir. aí ele fica salvo no app! 🎉'))),
+        nota, agora);
+    }
     return h('div', { class: 'sheet-body al-guardar' },
-      h('p', {}, tipo === 'instalado' ? 'agora o app está na sua tela de início. quer guardar o seu código em algum lugar, pra não perder?' : 'quer guardar o seu código em algum lugar, pra não perder?'),
-      h('div', { class: 'al-lock-code', role: 'status', 'aria-label': 'seu código, escondido por segurança' }, CODE.mascarar(code)),
-      h('small', { class: 'muted' }, 'por segurança o código não aparece inteiro. os botões abaixo guardam ele certinho.'),
-      h('button', { class: 'btn primary wide', type: 'button', onclick: async () => { await guardarNoGerenciador(nome, code); ok('pronto! se o aparelho perguntar, toque em “salvar senha”.'); close(); } }, 'salvar senha (neste aparelho)'),
-      h('button', { class: 'btn wide', type: 'button', onclick: async () => { if (await compartilhar(code)) close(); } }, 'enviar pra mim (Notas, WhatsApp…)'),
-      h('div', { class: 'row', style: 'gap:8px' }, h('button', { class: 'btn small', type: 'button', style: 'flex:1', onclick: () => copiar(code) }, 'copiar'), h('button', { class: 'btn small', type: 'button', style: 'flex:1', onclick: () => baixar(code, nome) }, 'baixar')),
-      h('button', { class: 'btn ghost wide', type: 'button', onclick: close }, 'agora não'));
+      h('p', {}, 'agora o app está na sua tela de início. guarde o seu código pra não perder:'), mascara,
+      h('ol', { class: 'al-passos' },
+        passo(1, 'salvar senha', h('button', { class: 'btn primary small', type: 'button', onclick: async () => { await guardarNoGerenciador(nome, code); ok('pronto! se o aparelho perguntar, toque em “salvar senha”.'); } }, 'salvar senha'),
+          sis === 'android' ? h('p', {}, 'no Android, toque em “permitir” (ou “salvar”) no aviso que aparece lá em cima.') : h('p', {}, 'se o aparelho perguntar, toque em “salvar senha”.')),
+        passo(2, 'ou guarde de outro jeito', h('div', { class: 'row', style: 'gap:8px;flex-wrap:wrap' },
+          h('button', { class: 'btn small', type: 'button', onclick: () => baixar(code, nome) }, 'baixar arquivo'),
+          h('button', { class: 'btn small', type: 'button', onclick: () => copiar(code) }, 'copiar pras Notas'),
+          h('button', { class: 'btn small', type: 'button', onclick: async () => { if (await compartilhar(code)) close(); } }, 'enviar pra mim')))),
+      nota, agora);
   });
 }
 /** Abre a pergunta "quer guardar o seu código?". `tipo` = 'entrada' (acabou de entrar) ou 'instalado' (adicionou à tela de início). Pergunta 1 vez por tipo e por código. */
