@@ -102,7 +102,7 @@ export function tab(lista) {
   lista.forEach(([c, f], i) => { const x = 40 + i * 26; const y = 12 + (c - 1) * 11; s += `<rect x="${x - 8}" y="${y - 7}" width="16" height="14" rx="3" fill="var(--tf-papel,#fffdf7)"/><text x="${x}" y="${y + 4.5}" font-size="13" font-weight="800" text-anchor="middle" fill="currentColor">${f}</text>`; });
   return svg(34 + lista.length * 26, 78, s);
 }
-const violaoDesenho = () => svg(120, 64, `<path d="M18 36c0-8 8-10 12-14c4-6 10-8 16-3c4 4 10 3 14 7c6 6 4 16-2 20c-6 4-14 3-20 4c-8 1-20-2-20-14z" fill="currentColor" opacity=".85"/><circle cx="40" cy="38" r="6" fill="var(--tf-papel,#fffdf7)"/><line x1="60" y1="24" x2="106" y2="8" ${L()} stroke-width="7" /><rect x="102" y="2" width="14" height="12" rx="3" fill="currentColor" transform="rotate(-18 109 8)"/>`);
+const violaoDesenho = () => h('img', { class: 'tf-sym tf-art', src: 'assets/jogos/instrumentos/violao.webp', alt: '', draggable: 'false', style: 'height:92px;width:auto;max-width:100%;object-fit:contain;color:initial;filter:drop-shadow(0 2px 0 #0003)' }); // arte da Bea (o desenho em traços ficou feio)
 const setas = (padrao) => () => txt(padrao, true);
 /** Batida: lista de [tempo em batidas, direção]. 1 batida = 0.5 s. */
 const batida = (frets, passos, bpm = 100) => () => { const t = agora(); const q = 60 / bpm; passos.forEach(([o, d], i) => acordeV(frets, t + o * q, d)); for (let i = 0; i < 4; i++) click(t + i * q, i === 0 ? 2 : 1, 0.2); };

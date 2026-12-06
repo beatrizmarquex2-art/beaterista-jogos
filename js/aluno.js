@@ -275,21 +275,7 @@ function estudosView(view) {
     h('div', { class: 'es2-secs' }, sec('#/estudos/dicas', 'dicas', 'dicas do Paul'), sec('#/estudos/curiosidades', 'curiosidades', 'curiosidades musicais')));
   const sorte = h('a', { class: 'hj-roleta es2-roleta', href: '#/album/Pacotes', 'aria-label': 'roleta musical' }, h('img', { class: 'es2-img', src: IMG('barra-roleta'), alt: '', draggable: 'false', decoding: 'async' }), h('b', { class: 'hj-rt' }, 'a cada 15 ★ você ganha um giro'));
   view.append(h('div', { class: 'pad-x hj', style: 'display:grid;gap:11px' }, h('div', { class: 'hj-top es2-top' }, h('h1', {}, 'ESTUDOS'), h('span', {}, `${DIAS[new Date().getDay()]}, bora?`)), hero, chips, sorte));
-  campeaoEstudos(hero); // quem mais estudou (ranking "estudos"), com a coroa: só aparece aqui na aba Estudos
   import('./figurinhas/estrelas.js').then(async (E) => { try { const P = await import('./kids/progress.js'); const me = P.active(); if (!me) return; const f = E.faltamParaRoleta(E.estrelasTotais(me.id)); const el = sorte.querySelector('.hj-rt'); if (el && f) el.textContent = `faltam ${f} ★ pra roleta`; } catch { /* sem o álbum */ } }).catch(() => {});
-}
-
-/** Card "campeão de estudos" na aba Estudos: o 1º do quadro "quem mais estudou" (nome do ranking, sem foto: o servidor só guarda nome e pontos). Some sozinho sem internet ou sem ninguém no quadro. */
-async function campeaoEstudos(depois) {
-  try {
-    const D = await import('./ranking-dados.js'); const rows = await RK.topCodigo(D.quadro('estudos', 'geral')); const p = D.podio(rows).top3[0]; if (!p || !depois.isConnected) return;
-    const eu = !!(rows[0] && rows[0].eu); const cat = D.categoriaPorId('estudos');
-    const card = h('a', { class: `es-camp${eu ? ' eu' : ''}`, href: '#/ranking', 'aria-label': `campeão de estudos: ${p.nome}, ${D.textoUnidade(cat, p.pontos)}. ver o ranking` },
-      h('img', { class: 'es-camp-paul', src: 'assets/tutorial/paul-sorrindo.webp', alt: '', width: 64, height: 64, decoding: 'async', draggable: 'false' }),
-      h('span', { class: 'es-camp-tx' }, h('small', {}, eu ? 'você é o campeão de estudos!' : 'campeão de estudos'), h('b', {}, p.nome), h('em', {}, D.textoUnidade(cat, p.pontos))),
-      h('img', { class: 'es-camp-coroa', src: 'assets/ranking/coroa.webp', alt: '', width: 48, height: 32, decoding: 'async', draggable: 'false' }));
-    depois.after(card);
-  } catch { /* sem internet: sem card */ }
 }
 
 /** Aulas do Paul: lista das 4 aulas (as 3 novas e a das figuras rítmicas). */

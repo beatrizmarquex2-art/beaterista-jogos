@@ -65,8 +65,8 @@ export function acordesView(host, parts = []) {
   const aba = parts[0] === 'teclado' && !sem ? 'teclado' : 'violao';
   host.append(banner('Dicionário de acordes', 'veja, ouça e toque'), h('div', { class: 'pad-x', style: 'display:grid;gap:12px' }, voltar('#/estudos/melodia', '‹ estudos'),
     h('div', { class: 'es-areas', style: 'grid-template-columns:1fr 1fr' },
-      h('a', { class: `es-area${aba === 'violao' ? ' on' : ''}`, href: '#/estudos/acordes/violao', style: '--c:#17365B;--f:#fff' }, h('span', { class: 'es-ai' }, '🎸'), h('b', {}, 'violão e guitarra')),
-      h('a', { class: `es-area${aba === 'teclado' ? ' on' : ''}${sem ? ' trav' : ''}`, href: sem ? '#/estudos/acordes/violao' : '#/estudos/acordes/teclado', style: '--c:#17365B;--f:#fff', onclick: sem ? () => toast('🔒 os acordes de teclado abrem com o código de aluno') : null }, h('span', { class: 'es-ai' }, '🎹'), h('b', {}, sem ? 'teclado 🔒' : 'teclado'))),
+      h('a', { class: `es-area${aba === 'violao' ? ' on' : ''}`, href: '#/estudos/acordes/violao', style: '--c:#17365B;--f:#fff' }, h('img', { class: 'es-ai', src: 'assets/jogos/instrumentos/violao.webp', alt: '', width: 34, height: 34, decoding: 'async', draggable: 'false' }), h('b', {}, 'violão e guitarra')),
+      h('a', { class: `es-area${aba === 'teclado' ? ' on' : ''}${sem ? ' trav' : ''}`, href: sem ? '#/estudos/acordes/violao' : '#/estudos/acordes/teclado', style: '--c:#17365B;--f:#fff', onclick: sem ? () => toast('🔒 os acordes de teclado abrem com o código de aluno') : null }, h('img', { class: 'es-ai', src: 'assets/jogos/instrumentos/teclado.webp', alt: '', width: 34, height: 34, decoding: 'async', draggable: 'false' }), h('b', {}, sem ? 'teclado 🔒' : 'teclado'))),
     sem ? avisoCodigo('plano grátis: a 1ª aba, violão e guitarra. com o código de aluno abre também o teclado.') : null,
     aba === 'violao' ? violaoLista() : tecladoLista()));
 }
@@ -83,7 +83,7 @@ function violaoLista() {
   const lista = h('div', { class: 'ac-grid' });
   lista.replaceChildren(...VIOLAO.map(([cifra, nome, frets]) => h('div', { class: 'ac-card' },
     h('b', { class: 'ac-cifra' }, cifra), diagrama(frets), h('small', {}, nome),
-    h('div', { class: 'ac-sons' }, ouvirBtn('🪕 violão', () => tocaViolao(frets, 'acoustic'), `ouvir ${nome} no violão`), ouvirBtn('⚡ guitarra', () => tocaViolao(frets, 'clean'), `ouvir ${nome} na guitarra`), ouvirBtn('🎵 baixo', () => tocaViolao(frets, 'baixo'), `ouvir ${nome} no baixo`)), botaoProva(() => provaViolao([cifra, nome, frets])))));
+    h('div', { class: 'ac-sons' }, ouvirBtn('🎸 violão', () => tocaViolao(frets, 'acoustic'), `ouvir ${nome} no violão`), ouvirBtn('⚡ guitarra', () => tocaViolao(frets, 'clean'), `ouvir ${nome} na guitarra`), ouvirBtn('🎵 baixo', () => tocaViolao(frets, 'baixo'), `ouvir ${nome} no baixo`)), botaoProva(() => provaViolao([cifra, nome, frets])))));
   return h('div', { style: 'display:grid;gap:10px' }, h('p', { class: 'muted' }, '× = não toca a corda · ○ = corda solta · bolinha azul = onde pôr o dedo. escolha em qual instrumento ouvir.'), lista);
 }
 function provaTeclado(r, tipo) {

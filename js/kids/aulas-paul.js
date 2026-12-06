@@ -94,7 +94,7 @@ const violao = [
 export const AULAS = {
   bateria: { titulo: 'Bateria', sub: 'as peças, a levada de rock e a postura', passos: bateria, tempo: '10 min', pose: 'bateria', cor: 'bateria', adesivos: ['baquetas', 'caixa', 'nota', 'raio'] },
   teclado: { titulo: 'Teclado', sub: 'teclas, notas, escala e acordes', passos: teclas, tempo: '10 min', pose: 'teclado', cor: 'teclado', adesivos: ['piano', 'nota2', 'estrela-ouro', 'fone'] },
-  violao: { titulo: 'Violão', sub: 'cordas, acorde e batida', passos: violao, tempo: '8 min', pose: 'guitarra', cor: 'violao', adesivos: ['palheta', 'nota', 'amp', 'raio'] },
+  violao: { titulo: 'Violão', sub: 'cordas, acorde e batida', passos: violao, tempo: '8 min', pose: 'guitarra', cor: 'violao', adesivos: ['violao', 'nota', 'amp', 'raio'] },
 };
 export const EMOJI_PASSO = { wave: '👋', point: '👉', music: '🎵', cool: '😎', idea: '💡', cheer: '🎉' };
 
