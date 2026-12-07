@@ -653,6 +653,7 @@ async function start() {
   shell(name);
   import('./checkin-entrada.js').then((M) => M.checkinAoEntrar()).catch(() => { /* o Álbum faz depois */ }); // o dia conta só de entrar no app
   if (window.__primeiraVez) { window.__primeiraVez = false; import('./boas-vindas.js').then((M) => M.mostrar({ nome: name, aoCodigo: abrirCodigo })).catch(() => { /* sem boas-vindas */ }); }
+  import('./figurinhas/show-aviso.js').then((M) => M.iniciar()).catch(() => { /* sem o aviso */ }); // 4 lendárias do Show Beaterista (19h30 de 7/dez/2026)
   sendScores();
   store.subscribe((i) => { if (!i.kind || i.kind === 'setting') sendScores(); });
   window.addEventListener('bt-rank-sujo', () => RKV.agendar(1500)); // bateu recorde no Eco do Paul

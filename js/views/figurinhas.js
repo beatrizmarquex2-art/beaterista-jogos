@@ -14,6 +14,7 @@ import { createBook } from '../figurinhas/livro.js';
 import { shareUI } from '../figurinhas/share-ui.js';
 import * as Minhas from '../figurinhas/minhas.js';
 import * as LEND from '../figurinhas/lendarias.js';
+import * as SHW from '../figurinhas/show-lendarias.js';
 import * as RS from '../resgate.js';
 import * as RM from '../figurinhas/roleta-maluca.js';
 import { WALLPAPERS, PLANNERS, COLORIR_PAGINAS } from '../premios-config.js';
@@ -258,7 +259,26 @@ export function mount(host, parts = [], opts = {}) {
       h('p', { class: 'fig-note' }, `pra liberar as lendárias é preciso comprar pelo menos 1 combo da Lojinha: o combo libera todas as ${LEND.LENDARIAS.length}.`),
       rsLista.some((x) => x.tipo === 'lendaria' && x.status === 'pendente') ? h('p', { class: 'fig-note' }, 'seu resgate: esperando a Bea') : n >= LEND.LENDARIAS.length ? h('p', { class: 'fig-note' }, 'você já tem todas as lendárias! 🎉')
         : h('button', { type: 'button', class: 'btn primary wide', onclick: () => enviarPrint('lendaria') }, n ? 'comprei outro combo (mandar o print)' : 'comprei um combo: mandar o print'),
+      showSecao(),
       h('a', { class: 'btn wide', href: '#/lojinha' }, 'ver a Lojinha'));
+  }
+  /** Exclusivas do Show Beaterista (filmes 2026): entram sozinhas às 19h30 de 7/dez pra todo aluno com código (src/figurinhas/show-lendarias.js). Antes disso a seção nem aparece. */
+  function showSecao() {
+    if (!SHW.liberado()) return null;
+    const cod = !!CODE.saved(); const ok = SHW.temShow(cod) && SHW.aberto();
+    const slot = (c) => h('button', { type: 'button', class: `ld-slot ld-card${ok ? ' on' : ''}`, 'aria-label': `${c.nome}, exclusiva do Show Beaterista${ok ? '' : ', trancada'}`, onclick: () => (cod && !ok ? abrirBau() : verShow(c, ok)) },
+      h('img', { src: c.img, alt: '', loading: 'lazy', draggable: 'false' }), ok ? null : h('span', { class: 'ld-cad', 'aria-hidden': 'true' }, '🔒'), h('i', { class: 'ld-brilho', 'aria-hidden': 'true' }));
+    return h('section', { class: 'fig-col ld ld-show' },
+      h('h2', { class: 'tag' }, '🎬 exclusivas do Show Beaterista'),
+      h('p', { class: 'muted' }, ok ? `presente do Show Beaterista · filmes 2026: você tem ${SHW.SHOW_LENDARIAS.length} de ${SHW.SHOW_LENDARIAS.length}!` : cod ? 'um baú do Show Beaterista está esperando você: abra pra liberar as 4 figurinhas.' : 'entre com o seu código de aluno pra liberar as 4 figurinhas do Show Beaterista.'),
+      h('div', { class: 'ld-grid' }, ...SHW.SHOW_LENDARIAS.map(slot)),
+      cod && !ok ? h('button', { type: 'button', class: 'btn primary wide', onclick: abrirBau }, '🎁 abrir o baú do Show') : null);
+  }
+  const abrirBau = () => import('../figurinhas/show-aviso.js').then((M) => M.mostrar()).catch(() => toast('não consegui abrir agora. tente de novo.'));
+  window.addEventListener('bt-show-lend', () => { if (alive) draw(); });
+  function verShow(c, ok) {
+    sheet(c.nome, (close) => h('div', { class: 'ld-ver' }, h('img', { class: ok ? '' : 'ld-bloq', src: c.img, alt: c.nome }),
+      h('p', { class: 'muted' }, ok ? 'lendária exclusiva do Show Beaterista · sua!' : 'trancada: entre com o seu código de aluno.'), h('button', { type: 'button', class: 'btn wide', onclick: close }, 'fechar')));
   }
   function verLendaria(c) {
     sheet(c.nome, (close) => h('div', { class: 'ld-ver' }, h('img', { class: LEND.temLendaria(state, c.codigo) ? '' : 'ld-bloq', src: c.img, alt: c.nome }),

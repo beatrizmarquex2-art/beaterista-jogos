@@ -717,3 +717,10 @@
 .dc-tipbox .dc-text{margin:0 0 14px;font:21px/1.18 "Gochi Hand",var(--hand);color:#14111a}
 .dc-tipbox .dc-perg{display:inline-flex;min-height:44px;padding:0 14px;background:#fffdf7;color:#14111a;border:2.5px solid #14111a;border-radius:999px!important;box-shadow:0 3px 0 #14111a;font-weight:800;font-size:14px;white-space:nowrap;margin-bottom:6px}
 @media (max-width:360px){.dc-tipbox .dc-paul{max-width:96px;max-height:92px}}
+
+/* aviso e seção das lendárias do Show Beaterista (filmes 2026) */
+.sh-av{display:grid;gap:10px;justify-items:center;text-align:center}.sh-av h2{margin:0}.sh-av-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%}.sh-av-grid img{width:100%;height:auto;border-radius:8px;border:2px solid #d9a83b;box-shadow:0 0 10px rgba(217,168,59,.55)}
+.ld-show{margin-top:14px}
+.sh-bau{font-size:84px;line-height:1;filter:drop-shadow(0 6px 0 #0006);animation:sh-pula 1.6s ease-in-out infinite}@keyframes sh-pula{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-10px) rotate(4deg)}}
+.sh-av-grid img{animation:sh-pop .5s cubic-bezier(.2,.9,.3,1.3) both}@keyframes sh-pop{from{opacity:0;transform:scale(.4) rotate(-8deg)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){.sh-bau,.sh-av-grid img{animation:none}}
+.ld-show .ld-grid{grid-template-columns:repeat(2,1fr)}
