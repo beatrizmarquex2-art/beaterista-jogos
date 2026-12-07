@@ -12,7 +12,7 @@ import { audio, click, perfToCtx } from '../audio.js';
 import { banner, toast, stars, sheet } from '../ui.js';
 import { kitSom, warmKit, MODELOS_BATERIA, velAt, backing } from '../instruments.js';
 import { arte, NOME_PECA } from '../kids/kit-modelos.js';
-import { pago, GRATIS, pedir, faixaPlano, aoLiberar, cadeado } from '../tocar-plano.js';
+import { pago, GRATIS, pedir, faixaPlano, aoLiberar, cadeado, toqueLivre } from '../tocar-plano.js';
 import { demoBateria } from '../palco-demo.js';
 import { palcoCab, palcoModo } from './tocar-nav.js';
 import { playDoc, stopAll } from './partitura.js';
@@ -55,6 +55,7 @@ export function mount(host) {
 
   /** `dr` = onde o dedo caiu na peça (0 = no meio, 1 = na borda): no meio bate mais forte; na borda da caixa vira aro; no meio da condução, sino. */
   const hit = (id, perfMs, dr = 0.3, pt) => {
+    if (!toqueLivre('bateria')) return;
     const c = audio(); const v = velAt(dr); const som = kitSom(modeloAtual); if (som[id]) som[id](c.currentTime, v, dr); // o som primeiro: nada pode atrasar a batida
     try { if (navigator.vibrate) navigator.vibrate(5); } catch { /* sem vibração (iPhone) */ } // um tiquinho de vibração no Android: dá a sensação de bater
     SEG.bateria(modeloAtual, id); // segredos do Palco

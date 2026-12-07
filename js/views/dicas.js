@@ -78,7 +78,7 @@ function quiz(box, kinds, key, D) { // D (duelo em 2 celulares): { qs: perguntas
 const COLORS = 6; // classes dc-k0..dc-k5 (css/jogos.css)
 function caca(box, D) { // D (duelo): { pick, mk(): sorteio com semente igual nos dois celulares, fim() }
   const free = !D && alunoSemCodigo();
-  if (free && cacaUsadas() >= GRATIS.caca) { box.replaceChildren(avisoCodigo(`você já jogou as ${GRATIS.caca} partidas grátis de caça-palavras. com o código de aluno tem caça-palavras sem limite, quiz e cruzadinha com as dicas do método.`)); return; }
+  if (free && cacaUsadas() >= GRATIS.caca) { box.replaceChildren(avisoCodigo(`você já jogou ${GRATIS.caca === 1 ? 'a partida grátis' : `as ${GRATIS.caca} partidas grátis`} de caça-palavras. com o código de aluno tem caça-palavras sem limite, quiz e cruzadinha com as dicas do método.`)); return; }
   let counted = false; // a partida grátis conta quando a aluna faz a primeira jogada
   const pick = D ? D.pick : T.easyPick(free ? termItems() : items(), 6); const byWord = Object.fromEntries(pick.map((x) => [x.w, x]));
   const ws = T.wordsearch(pick.map((x) => x.w), (D && D.size) || 9, D ? D.mk() : Math.random, D && D.dirs === 1 ? [[1, 0], [0, 1], [1, 1]] : D && D.dirs === 2 ? T.DIRS : T.EASY_DIRS); // D.size / D.dirs: nível da Fuga (0 = → ↓, 1 = + ↘, 2 = todas)
@@ -149,7 +149,7 @@ function caca(box, D) { // D (duelo): { pick, mk(): sorteio com semente igual no
 /* ---------- cruzadinha (fácil: 5 palavras curtas, banco de palavras à vista, 1ª letra de cada uma já na grade, cores) ---------- */
 function cruzadinha(box, D) {
   const free = !D && alunoSemCodigo(); // sem código: a criança vê como é, com palavras do dicionário (2 cruzadinhas grátis)
-  if (free && cruzUsadas() >= GRATIS.cruzadinha) { box.replaceChildren(avisoCodigo(`você já jogou as ${GRATIS.cruzadinha} cruzadinhas grátis. com o código de aluno tem cruzadinha sem limite, quiz e ${nomeLetras('caca')} com as dicas do método.`)); return; }
+  if (free && cruzUsadas() >= GRATIS.cruzadinha) { box.replaceChildren(avisoCodigo(`você já jogou ${GRATIS.cruzadinha === 1 ? 'a cruzadinha grátis' : `as ${GRATIS.cruzadinha} cruzadinhas grátis`}. com o código de aluno tem cruzadinha sem limite, quiz e ${nomeLetras('caca')} com as dicas do método.`)); return; }
   let counted = false; // a cruzadinha grátis conta quando a aluna tenta a primeira resposta
   const pick = D ? D.pick : T.easyPick(free ? termItems() : items(), 5, { min: 4, max: 8 });
   const cw = T.crossword(pick.map((x) => x.w), D ? D.mk() : Math.random, 12); const solved = new Set(); let last = null; let erros = 0; let pagou = false;

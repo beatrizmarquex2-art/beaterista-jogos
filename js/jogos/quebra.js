@@ -47,7 +47,7 @@ export function mount(host, opts) {
   const prefs = M ? { diff: Q.DIFFS[M.params.diff] ? M.params.diff : 6, free: false } : { diff: [6, 12, 24, 48, 70].includes(saved.diff) ? saved.diff : 6, free: saved.free !== false };
   const pick = (id) => IMAGES.find((x) => x.id === id) || IMAGES[0];
   // sem código de aluno só as 2 primeiras imagens abrem (pedido da Bea); as outras pedem o código
-  const GRATIS_IMAGENS = 2; const travada = (id) => !M && alunoSemCodigo() && IMAGES.findIndex((x) => x.id === id) >= GRATIS_IMAGENS;
+  const GRATIS_IMAGENS = 1; const travada = (id) => !M && alunoSemCodigo() && IMAGES.findIndex((x) => x.id === id) >= GRATIS_IMAGENS;
   let imgId = pick(M ? M.params.img : saved.img).id; if (travada(imgId)) imgId = IMAGES[0].id; const SRC = () => pick(imgId).src; const NOME = () => pick(imgId).nome;
   let best = saved.best && typeof saved.best === 'object' ? saved.best : {};
   let g = null; let selected = null; let hintCell = null; let msg = ''; let img = null; let paused = false; let viewing = false; let zoom = false; let last = 0; let record = false;

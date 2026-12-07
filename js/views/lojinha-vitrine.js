@@ -173,8 +173,9 @@ function banca() {
 }
 
 function gratis() {
-  const g = `${GRATIS.termos} termos do dicionário, ${GRATIS.aulinha} passos da aulinha, ${GRATIS.caca} partidas de caça-palavras e ${GRATIS.cruzadinha} cruzadinhas`;
-  return secao('gratis', 'Experimente gratuitamente', `sem código você já vê: ${g}`, { src: 'assets/paul/animacoes/web/paul-aceno.webp', alt: 'Paul acenando' },
+  const pl = (n, um, varios) => (n === 1 ? `1 ${um}` : `${n} ${varios}`);
+  const g = `${pl(GRATIS.termos, 'termo do dicionário', 'termos do dicionário')}, ${pl(GRATIS.aulinha, 'passo da aulinha', 'passos da aulinha')}, ${pl(GRATIS.caca, 'partida de caça-palavras', 'partidas de caça-palavras')}, ${pl(GRATIS.cruzadinha, 'cruzadinha', 'cruzadinhas')} e o xilofone`;
+  return secao('gratis', 'Experimente uma prova de cada', `sem código você já prova: ${g}`, { src: 'assets/paul/animacoes/web/paul-aceno.webp', alt: 'Paul acenando' },
     h('div', { class: 'ljv-gratis-grade' }, ...GRATIS_ITENS.map((it) => h('a', { class: 'ljv-gratis', href: it.href, onclick: it.href.startsWith('#lj-') ? (e) => { e.preventDefault(); rolar(document.getElementById(it.href.slice(1))); } : null }, h('img', { src: it.img, alt: '', loading: 'lazy', draggable: 'false' }), h('span', {}, h('b', {}, it.titulo), h('small', {}, it.frase))))));
 }
 

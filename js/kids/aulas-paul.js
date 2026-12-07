@@ -118,7 +118,7 @@ export function montarAula(host, id, { onPasso } = {}) {
     conta.textContent = `passo ${step + 1} de ${A.passos.length}`;
     if (!trancada && onPasso) onPasso(step);
     dots.replaceChildren(...A.passos.map((_, k) => h('i', { class: k < step ? 'done' : k === step ? 'now' : '' }, k < step ? '✓' : String(k + 1))));
-    body.replaceChildren(trancada ? avisoCodigo(`a aula de ${A.titulo.toLowerCase()} tem ${A.passos.length} passos e os ${GRATIS.aulinha} primeiros são de graça. pra continuar, acesse a lojinha!`, 'acessar a lojinha') : s.make(), h('div', { class: 'row kx-act au-nav' },
+    body.replaceChildren(trancada ? avisoCodigo(`a aula de ${A.titulo.toLowerCase()} tem ${A.passos.length} passos e ${GRATIS.aulinha === 1 ? 'só o 1º passo é de graça' : `os ${GRATIS.aulinha} primeiros são de graça`}. pra continuar, acesse a lojinha!`, 'acessar a lojinha') : s.make(), h('div', { class: 'row kx-act au-nav' },
       step > 0 ? btn('‹ voltar', () => { step--; draw(); }, 'kd-chip') : null,
       step < A.passos.length - 1 && !trancada ? btn('próximo ›', () => { step++; draw(); }, 'kd-btn') : null));
     if (!trancada && step === A.passos.length - 1) festa();

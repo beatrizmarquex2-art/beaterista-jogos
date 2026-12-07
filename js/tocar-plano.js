@@ -11,11 +11,21 @@ const doAluno = () => document.documentElement.classList.contains('aluno-on');
 export const pago = () => !doAluno() || AC.liberado();
 /** O que vale de graça em cada instrumento (um lugar só, pra mudar fácil). */
 export const GRATIS = {
-  violao: { acordes: 4, texto: 'violão com 4 acordes (dó, sol, lá menor, fá) e a corda mi nas notas' },
-  teclas: { sons: ['piano'], texto: 'teclado com 1 som (piano)' },
+  violao: { acordes: 2, texto: 'violão com 2 acordes (dó e sol) e a corda mi nas notas' },
+  teclas: { sons: ['piano'], toques: 40, texto: 'teclado com 1 som (piano) e 40 toques por dia' },
   xilofone: { sons: ['xilofone'], escalas: ['maior'], texto: 'xilofone normal (dó maior). toque nos cadeados pra ouvir os outros sons' },
-  bateria: { modelos: ['acustica'], texto: 'bateria acústica, sem gravar. toque na eletrônica e no cajón pra ouvir como soam' },
+  bateria: { modelos: ['acustica'], toques: 60, texto: 'bateria acústica, 60 batidas por dia e sem gravar. toque na eletrônica e no cajón pra ouvir como soam' },
 };
+/** Toques grátis por dia (piano e bateria): conta neste aparelho e zera no dia seguinte. Devolve false quando acabou (e avisa). Com código: sempre true. */
+export function toqueLivre(id) {
+  if (pago()) return true;
+  const max = GRATIS[id] && GRATIS[id].toques; if (!max) return true;
+  const k = `beaterista-toques-${id}-${new Date().toISOString().slice(0, 10)}`;
+  let n = 0; try { n = Math.max(0, Number(localStorage.getItem(k)) || 0); } catch { /* sem armazenamento: não conta */ }
+  if (n >= max) { pedir(`os ${max} toques grátis de hoje acabaram. o ${id === 'bateria' ? 'resto da bateria' : 'teclado sem limite'}`); return false; }
+  try { localStorage.setItem(k, String(n + 1)); } catch { /* sem armazenamento: não conta */ }
+  return true;
+}
 const abrirCodigo = () => { const b = document.querySelector('.al-tenho'); if (b && !b.hidden) b.click(); else location.hash = '#/lojinha'; };
 /** Aviso curto quando toca numa coisa trancada. */
 export function pedir(oQue) { toast(`🔒 ${oQue} abre com o código de aluno`, { action: 'ver como', onAction: () => { if (pixAtivo()) abrirEscolha('bloqueado'); else location.hash = '#/lojinha'; }, ms: 4200, id: 'tocar-plano' }); }

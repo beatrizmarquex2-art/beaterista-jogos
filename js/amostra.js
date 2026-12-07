@@ -8,7 +8,7 @@ import { ligarCompra } from './escolha-pagamento.js';
 /** Estamos na área dos alunos e ainda sem código? (no app da Bea nada é limitado) */
 export const alunoSemCodigo = () => document.documentElement.classList.contains('aluno-on') && !AC.liberado();
 
-export const GRATIS = { termos: 3, aulinha: 2, caca: 2, cruzadinha: 2 };
+export const GRATIS = { termos: 2, aulinha: 1, caca: 1, cruzadinha: 1 };
 
 /** Onde se pega o código de acesso: a lojinha (ainda em construção). */
 export const LOJINHA = '#/lojinha';
@@ -30,7 +30,7 @@ export const cruzUsar = () => { try { localStorage.setItem(KEYC, String(cruzUsad
 /* ---------- Plano grátis dos jogos de mesa (pedido da Bea, 28/nov/2026) ----------
    Sem código de aluno: Velha, Stop e Uno Musical só contra o robô e só 2 partidas cada; nada de sala (2 celulares, dupla, sala de aula).
    Cara a cara só com o tema "instrumentos". Eco do Paul só o xilofone. Memória só 2 temas (kids/memoria.js). Com código tudo abre. É trava de tela, como o resto. */
-export const PARTIDAS_GRATIS = { velha: 2, stop: 2, cartas: 2 };
+export const PARTIDAS_GRATIS = { velha: 1, stop: 1, cartas: 1 };
 const kPartidas = (id) => `beaterista-gratis-partidas-${id}`;
 /** Partidas grátis já usadas neste aparelho. */
 export const partidasUsadas = (id) => { try { return Math.max(0, Number(localStorage.getItem(kPartidas(id))) || 0); } catch { return 0; } };
@@ -45,4 +45,4 @@ export function partidaUsar(id) {
 /** Sem código só joga contra o robô: sala, 2 celulares, dupla e sala de aula ficam trancados. */
 export const soRobo = () => alunoSemCodigo();
 /** Cartãozinho "acabaram as partidas grátis". */
-export const avisoFimPartidas = (nome, id) => avisoCodigo(`as ${PARTIDAS_GRATIS[id] || 2} partidas grátis de ${nome} acabaram. com o código de aluno você joga sem limite e também com amigos, em sala.`);
+export const avisoFimPartidas = (nome, id) => avisoCodigo(`${(PARTIDAS_GRATIS[id] || 1) === 1 ? 'a partida grátis' : `as ${PARTIDAS_GRATIS[id]} partidas grátis`} de ${nome} ${(PARTIDAS_GRATIS[id] || 1) === 1 ? 'acabou' : 'acabaram'}. com o código de aluno você joga sem limite e também com amigos, em sala.`);

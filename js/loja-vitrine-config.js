@@ -46,8 +46,9 @@ export const COMBOS = COMBOS_LOJA.slice().sort((a, b) => Number(!!(b.link || (b.
 
 // Experimente grátis: só o que o app já deixa ver sem código (limites em js/amostra.js).
 export const GRATIS_ITENS = [
-  { id: 'jogos', titulo: 'Jogos', frase: 'prévia das telas e como se joga', href: '#/jogos', img: 'assets/entrada/s-beathero.jpg' },
-  { id: 'aulinha', titulo: 'Aulinha do Paul', frase: 'os primeiros passos da aula', href: '#/estudos', img: 'assets/entrada/s-aulas.jpg' },
-  { id: 'dicionario', titulo: 'Dicionário musical', frase: 'alguns termos pra conhecer', href: '#/dicionario', img: 'assets/entrada/s-estudos.jpg' },
+  { id: 'jogos', titulo: 'Jogos', frase: '1 partida contra o Paul', href: '#/jogos', img: 'assets/entrada/s-beathero.jpg' },
+  { id: 'xilofone', titulo: 'Xilofone', frase: 'toque de verdade, dó maior', href: '#/xilofone', img: 'assets/entrada/s-acordes.jpg' },
+  { id: 'aulinha', titulo: 'Aulinha do Paul', frase: 'o 1º passo da aula', href: '#/estudos', img: 'assets/entrada/s-aulas.jpg' },
+  { id: 'dicionario', titulo: 'Dicionário musical', frase: '2 termos pra conhecer', href: '#/dicionario', img: 'assets/entrada/s-estudos.jpg' },
   { id: 'paginas', titulo: 'Folhear as apostilas', frase: 'páginas de dentro, sem comprar', href: '#lj-universo', img: 'assets/loja/ritmo.webp' },
 ];

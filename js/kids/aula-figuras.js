@@ -88,7 +88,7 @@ export function aulaFiguras(host, { onPlay } = {}) {
     const trancada = alunoSemCodigo() && step >= GRATIS.aulinha;
     S.reset(); const s = SLIDES[step]; bot.set(trancada ? 'wave' : s.mood, ''); say.textContent = trancada ? 'você quer exercícios e imprimir atividades? acesse a lojinha!' : s.say;
     dots.replaceChildren(...SLIDES.map((_, k) => h('i', { class: k < step ? 'done' : k === step ? 'now' : '' })));
-    body.replaceChildren(trancada ? avisoCodigo(`a aulinha tem ${SLIDES.length} passos e os ${GRATIS.aulinha} primeiros são de graça. pra continuar, ter exercícios e imprimir atividades, acesse a lojinha!`, 'acessar a lojinha') : s.make(), h('div', { class: 'row kx-act au-nav' },
+    body.replaceChildren(trancada ? avisoCodigo(`a aulinha tem ${SLIDES.length} passos e ${GRATIS.aulinha === 1 ? 'só o 1º passo é de graça' : `os ${GRATIS.aulinha} primeiros são de graça`}. pra continuar, ter exercícios e imprimir atividades, acesse a lojinha!`, 'acessar a lojinha') : s.make(), h('div', { class: 'row kx-act au-nav' },
       step > 0 ? btn('‹ voltar', () => { step--; draw(); }, 'kd-chip') : null,
       step < SLIDES.length - 1 && !trancada ? btn('próximo ›', () => { step++; draw(); }, 'kd-btn') : null));
   };

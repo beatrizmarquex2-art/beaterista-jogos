@@ -8,7 +8,7 @@ import { banner, toast } from '../ui.js';
 import { backing } from '../instruments.js';
 import { palcoCab } from './tocar-nav.js';
 import { rolar } from './rolar-opcoes.js';
-import { pago, GRATIS, pedir, faixaPlano, aoLiberar, cadeado } from '../tocar-plano.js';
+import { pago, GRATIS, pedir, faixaPlano, aoLiberar, cadeado, toqueLivre } from '../tocar-plano.js';
 import { layout, isBlack, nameOf, hzOf, keyToMidi, clampOct } from '../piano-logic.js';
 import { melodiaPainel } from './aulas-melodia.js';
 
@@ -61,7 +61,7 @@ export function mount(host) {
   const keyEl = (m) => kb.querySelector(`[data-m="${m}"]`);
 
   const down = (id, midi) => {
-    if (live.has(id)) return; const c = conf();
+    if (live.has(id)) return; if (!toqueLivre('teclas')) return; const c = conf();
     SEG.nota(midi); const v = voice(midi, c.sound); live.set(id, { midi, v, t0: performance.now() });
     const el = keyEl(midi); if (el) el.classList.add('on');
     shown.textContent = `${nameOf(midi, 'pt')} · ${nameOf(midi, 'cifra')} · ${Math.round(hzOf(midi))} Hz`;

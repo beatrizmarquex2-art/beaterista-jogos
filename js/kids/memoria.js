@@ -60,7 +60,7 @@ export function mountMemoria(host, opts) {
   let photo = null; let lockNote = false; let live = false; let autoSala = !MS && !!salaAutoPara(JOGO_SALA); let sala = null; let lob = null; // sala: a mesa de 2 celulares em andamento; lob: a tela de criar/entrar
   const themes = () => {
     // abertos pra todo mundo (pedido da Bea): só Percussão e Profissões da música. The Beatles, Rock e o resto só com código.
-    const drawn = [...THEMES.map((t) => (t.id === 'bandas' ? { ...t, id: 'rock', title: 'Rock', open: false } : { ...t, open: t.id === 'profissoes' })), { ...TEMA_PERCUSSAO, open: true }];
+    const drawn = [...THEMES.map((t) => (t.id === 'bandas' ? { ...t, id: 'rock', title: 'Rock', open: false } : { ...t, open: false })), { ...TEMA_PERCUSSAO, open: true }];
     const by = (id) => drawn.find((t) => t.id === id); const abertos = [by('percussao'), by('profissoes')];
     const ph = photo ? photo.map((t) => ({ ...t, open: false })) : null;
     const resto = ph ? [ph[0], by('rock'), ...ph.slice(1), ...drawn.filter((t) => !['rock', 'profissoes', 'percussao'].includes(t.id))] : drawn.filter((t) => !['profissoes', 'percussao'].includes(t.id));
