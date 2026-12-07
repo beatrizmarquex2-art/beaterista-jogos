@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /aluno.html
+Disallow: /pix/
+Disallow: /vendas/
+Disallow: /supabase/
+
+Sitemap: https://jogos.beaterista.com.br/sitemap.xml
