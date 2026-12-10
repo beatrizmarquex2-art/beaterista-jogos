@@ -70,3 +70,4 @@
 .en .en-mao .en-start{display:inline-block;margin-bottom:4px;font-size:1.18em;color:#f3ab1c}
 .en .en-mao .en-epico{display:inline-block;margin-top:2px;color:#f3ab1c;font-weight:800}
 .en .en-dica{margin:6px 0 4px;font:700 12.5px/1.35 "Hanken Grotesk",sans-serif;color:#f3ab1c}
+.en .en-box.passe .en-reajuste{margin:2px 0 12px;padding:8px 12px;border:1px dashed rgba(255,207,51,.55);border-radius:8px;background:rgba(255,207,51,.08);color:#ffd24a;font:700 13px/1.35 "Hanken Grotesk",sans-serif;text-align:center}

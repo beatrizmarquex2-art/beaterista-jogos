@@ -5,6 +5,7 @@ import { h } from './util.js';
 import { toast } from './ui.js';
 import { icon } from './util.js';
 import { TERMO_DE_USO } from './termo-de-uso.js';
+import { AVISO_REAJUSTE, emOferta } from './oferta-precos.js';
 import { MARCA, PASSE_NOME, TXT_PIX, TXT_CARTAO, TXT_SELO, URL_PIX, URL_CARTAO, pixAtivo, CHAMADAS, BENEFICIOS } from './oferta.js';
 import { ligarCompra } from './escolha-pagamento.js';
 
@@ -115,6 +116,8 @@ export function entradaNova(p) {
       ['assets/paul/animacoes/web/paul-presente.webp', 'Divulgue o site', 'Faça nosso site alcançar mais gente!', () => galeria(GAL_DIVULGA)],
     ].map(([img, t, d, fn]) => h('button', { type: 'button', class: 'en-pqp en-cd', onclick: fn }, h('img', { class: 'det', src: img, alt: '', loading: 'lazy' }), h('span', {}, h('b', {}, t), h('small', {}, d)), h('i', { 'aria-hidden': 'true' }, '›')))),
     boxExp, boxAluno,
+    h('section', { class: 'en-sec' }, h('h3', {}, 'veja ', h('span', {}, 'por dentro')), h('p', { class: 'en-pq' }, 'Telas reais do app. Cada jogo diz o que desenvolve.'),
+      rol('', ...JOGOS.map(([f, n, d]) => h('div', { class: 'en-jg' }, h('div', { class: 'ph' }, h('img', { src: `${A}${f}.jpg`, alt: `Tela: ${n}`, loading: 'lazy' })), h('b', {}, n), h('p', {}, d))))),
     h('section', { class: 'en-box passe', id: 'en-passe' }, h('img', { class: 'en-passe-paul', src: `${A}paul-passes.webp`, alt: 'Paul segurando três passes Beaterista Play', width: 132, height: 132, draggable: 'false', decoding: 'async' }), h('img', { class: 'en-passe-logo', src: 'assets/logo-beaterista-play.webp', alt: MARCA, width: 133, height: 44, decoding: 'async', draggable: 'false' }), h('small', { class: 'en-passe-tag' }, PASSE_NOME), h('h2', {}, 'aprenda música ', h('span', {}, 'jogando.')),
       h('p', { class: 'p1' }, CHAMADAS.verbos, ' Jogos educativos, desafios musicais, figurinhas e aulas com o Robôterista Paul, no seu ritmo.'),
       h('p', { class: 'p2' }, PIX ? CHAMADAS.ano : CHAMADAS.anoSemPix),
@@ -125,9 +128,8 @@ export function entradaNova(p) {
         h('a', { class: 'en-btn y en-passe-btn', href: URL_PIX, 'data-compra': 'pix' }, h('b', {}, '⚡ comprar com Pix'), h('small', {}, `${TXT_PIX} · ${TXT_SELO.toLowerCase()}`)),
         h('a', { class: 'en-btn r en-passe-btn', href: URL_CARTAO, target: '_blank', rel: 'noopener noreferrer', 'data-compra': 'cartao' }, h('b', {}, '💳 comprar com cartão'), h('small', {}, `${TXT_CARTAO} · pela Hotmart`)))
         : h('a', { class: 'en-btn y en-passe-btn', href: URL_CARTAO, target: '_blank', rel: 'noopener noreferrer', 'data-compra': 'cartao' }, '🎮 quero meu passe anual'),
+      emOferta() ? h('p', { class: 'en-reajuste' }, '⏳ ', AVISO_REAJUSTE()) : null,
       h('p', { class: 'p3' }, 'Já é aluno da escola Beaterista? Seu acesso anual está incluso! ', h('a', { href: '#en-experimentar', onclick: (e) => { e.preventDefault(); boxAluno.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => cod.focus({ preventScroll: true }), 450); } }, 'entre com seu código.'))),
-    h('section', { class: 'en-sec' }, h('h3', {}, 'veja ', h('span', {}, 'por dentro')), h('p', { class: 'en-pq' }, 'Telas reais do app. Cada jogo diz o que desenvolve.'),
-      rol('', ...JOGOS.map(([f, n, d]) => h('div', { class: 'en-jg' }, h('div', { class: 'ph' }, h('img', { src: `${A}${f}.jpg`, alt: `Tela: ${n}`, loading: 'lazy' })), h('b', {}, n), h('p', {}, d))))),
     h('section', { class: 'en-sec en-uni' }, h('h3', {}, 'um ', h('span', {}, 'universo musical')), h('p', { class: 'en-pq' }, 'Eu criei um universo musical pra você aprender, jogar e colecionar. E ele está só começando:'),
       rol('', ...UNIVERSO.map(([tag, ja, t, d, link]) => h('div', { class: 'en-uni-c' }, h('span', { class: `em${ja ? ' ja' : ''}` }, tag), h('b', {}, t), h('p', {}, d), link ? h('a', { href: link, target: '_blank', rel: 'noopener noreferrer' }, 'Espiar o canal ›') : null)))),
     bea, prod,

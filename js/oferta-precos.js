@@ -19,5 +19,9 @@ export const emOferta = (agora = Date.now()) => agora < Date.parse(FIM_NATAL);
 export const FIM_BLACK_FRIDAY = '2026-12-16T00:00:00-03:00';
 export const nomeOferta = (agora = Date.now()) => (!emOferta(agora) ? '' : agora < Date.parse(FIM_BLACK_FRIDAY) ? 'Black Friday' : 'de Natal');
 export const ateOferta = (agora = Date.now()) => (agora < Date.parse(FIM_BLACK_FRIDAY) ? '15/12' : '31/12');
-export const seloPix = (agora = Date.now()) => (emOferta(agora) ? `Oferta ${nomeOferta(agora)} · até ${ateOferta(agora)}` : 'Pagamento único');
+// pedido da Bea (10/12): o selo diz "até 31/12" desde já (a oferta sempre valeu até 31/12; ateOferta/nomeOferta seguem mexendo só na arte do banner)
+export const seloPix = (agora = Date.now()) => (emOferta(agora) ? 'Oferta de Natal · até 31/12' : 'Pagamento único');
+export const PRECO_NOVO_PIX = PRECOS_PIX[PRECOS_PIX.length - 1].valor;
+export const PRECO_NOVO_CARTAO = PRECOS_CARTAO[PRECOS_CARTAO.length - 1].valor;
+export const AVISO_REAJUSTE = () => `A partir de 01/01/2027: ${brl(PRECO_NOVO_PIX)} no Pix ou ${brl(PRECO_NOVO_CARTAO)} no cartão.`;
 export const PRECO_NORMAL_PIX = PRECOS_PIX[PRECOS_PIX.length - 1].valor;
