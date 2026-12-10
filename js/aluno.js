@@ -90,7 +90,7 @@ import { silence, setMistura } from './audio.js';
 window.addEventListener('bt-dica-silencio', () => { try { if (localStorage.getItem('bt-dica-silencio')) return; localStorage.setItem('bt-dica-silencio', '1'); } catch { /* sem armazenamento: avisa */ } toast('sem som no jogo? o botão lateral do iPhone (silencioso) cala o modo "junto com o Spotify".', { action: 'tocar mesmo no silencioso', onAction: () => { setMistura(false); toast('pronto: agora o jogo toca mesmo no silencioso (o Spotify pausa enquanto joga)', { ms: 5000 }); }, ms: 14000, id: 'dica-silencio' }); });
 import { startScroller } from './scroller.js';
 import { startPaul } from './paul-talk.js';
-import { TERMO_DE_USO } from './termo-de-uso.js';
+import { TERMO_DE_USO, DIREITOS } from './termo-de-uso.js';
 import { entradaNova } from './entrada.js';
 import * as PROG from './progresso-nuvem.js';
 import { corSrc, stkSrc, LOGO_PAUL } from './paul-cor.js';
@@ -466,7 +466,7 @@ function opcoes(name) {
       code ? null : bt('🔑 tenho código', abrirCodigo),
       misturaOption('btn wide'), h('small', { class: 'muted' }, MISTURA_AJUDA),
       bt('🚪 sair', sairDoApp, 'btn wide ghost'),
-      h('small', { class: 'muted al-termo' }, TERMO_DE_USO),
+      h('small', { class: 'muted al-termo' }, DIREITOS, h('br'), TERMO_DE_USO),
       code ? h('small', { class: 'muted' }, 'o seu nome e o código ficam salvos neste aparelho: da próxima vez você entra direto. por segurança o código nunca aparece inteiro na tela.') : null);
   });
 }

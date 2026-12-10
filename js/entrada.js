@@ -4,7 +4,7 @@
 import { h } from './util.js';
 import { toast } from './ui.js';
 import { icon } from './util.js';
-import { TERMO_DE_USO } from './termo-de-uso.js';
+import { TERMO_DE_USO, DIREITOS } from './termo-de-uso.js';
 import { AVISO_REAJUSTE, emOferta } from './oferta-precos.js';
 import { MARCA, PASSE_NOME, TXT_PIX, TXT_CARTAO, TXT_SELO, URL_PIX, URL_CARTAO, pixAtivo, CHAMADAS, BENEFICIOS } from './oferta.js';
 import { ligarCompra } from './escolha-pagamento.js';
@@ -133,7 +133,7 @@ export function entradaNova(p) {
     h('section', { class: 'en-sec en-uni' }, h('h3', {}, 'um ', h('span', {}, 'universo musical')), h('p', { class: 'en-pq' }, 'Eu criei um universo musical pra você aprender, jogar e colecionar. E ele está só começando:'),
       rol('', ...UNIVERSO.map(([tag, ja, t, d, link]) => h('div', { class: 'en-uni-c' }, h('span', { class: `em${ja ? ' ja' : ''}` }, tag), h('b', {}, t), h('p', {}, d), link ? h('a', { href: link, target: '_blank', rel: 'noopener noreferrer' }, 'Espiar o canal ›') : null)))),
     bea, prod,
-    h('p', { class: 'en-dir' }, '© Beaterista escola de música. Todos os direitos reservados.', h('br'), TERMO_DE_USO),
+    h('p', { class: 'en-dir' }, DIREITOS, h('br'), TERMO_DE_USO),
     h('div', { class: 'en-fixo' }, h('button', { type: 'button', onclick: () => { boxExp.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => nome1.focus({ preventScroll: true }), 450); } }, 'Testar grátis agora')),
     modal);
   return { el, foco: () => {} };

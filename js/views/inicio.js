@@ -1,5 +1,6 @@
 // Aba INÍCIO (prévia, aparece só com ?inicio=1): o "passe do aluno" com 3 bandas/cantores favoritos (das figurinhas que o aluno já ganhou),
 // dias seguidos, estrelas, faltam pra roleta, a faixa amarela "continuar de onde parou" a roleta grátis diária e "ganhar mais estrelas" (abre uma folha).
+import { DIREITOS } from '../termo-de-uso.js';
 import { h, todayKey } from '../util.js';
 import * as CODE from '../codigo.js';
 import * as P from '../kids/progress.js';
@@ -280,6 +281,6 @@ const desenhaPills = () => { const p = PERF.perfil(); const v = (c) => (c.k === 
       h('button', { type: 'button', class: 'in-festa-x', 'aria-label': 'fechar', onclick: () => { try { localStorage.setItem(KF, marca); } catch { /* ok */ } card.remove(); } }, '×'));
     return card;
   })();
-  host.append(h('div', { class: 'inicio' }, avisoAtu, exAluno, festa, passe, dividir, presenteCard(), tres, rankingCard, continuar, cartaoPasse({ onde: 'inicio' }), roleta, novidades, atalhos));
+  host.append(h('div', { class: 'inicio' }, avisoAtu, exAluno, festa, passe, dividir, presenteCard(), tres, rankingCard, continuar, cartaoPasse({ onde: 'inicio' }), roleta, novidades, atalhos, h('p', { class: 'in-dir' }, DIREITOS)));
   return () => { window.removeEventListener('bt-foto-perfil', carregaFoto); if (urlFoto) URL.revokeObjectURL(urlFoto); };
 }

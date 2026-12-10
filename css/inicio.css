@@ -245,3 +245,4 @@ body:has(.inicio) .atualiza-bar { display: none !important; }
 
 /* novidade "em breve": cartão sem link */
 .in-nv.in-nv-breve{cursor:default}.in-nv.in-nv-breve .in-nv-bt{color:#fff!important;background:rgb(255 255 255/.18)!important;box-shadow:none!important;border:1.5px dashed rgb(255 255 255/.6)}
+.inicio .in-dir{margin:18px 0 8px;text-align:center;font:600 12px/1.4 "Hanken Grotesk",sans-serif;opacity:.7}
