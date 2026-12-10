@@ -41,7 +41,7 @@ const logoFora = (art, modelo) => {
 const KEY = 'setting-toque';
 const conf0 = () => ({ bpm: 80, left: false, count: true, click: false, grid: true, modelo: 'acustica', ...(store.get(KEY) ? store.get(KEY).data : {}) });
 // sem código só a bateria acústica (a escolha antiga guardada no aparelho não vale)
-const conf = () => { const c = conf0(); return pago() || GRATIS.bateria.modelos.includes(c.modelo) ? c : { ...c, modelo: 'acustica' }; };
+const conf = () => { const c = conf0(); return pago() || GRATIS.bateria.modelos.includes(c.modelo) ? c : { ...c, modelo: GRATIS.bateria.modelos[0] }; };
 const setConf = (p) => store.upsert('setting', KEY, p);
 // teclas do computador (no iPhone é só tocar na bateria): cada letra uma peça
 const KEYS = { u: 'cr', i: 'rd', j: 'hh', h: 'ho', k: 'tt', o: 'mt', f: 'sn', l: 'ft', ' ': 'bd' };
@@ -72,7 +72,7 @@ export function mount(host) {
   const abreAulas = () => {
     if (aulasCtl) return;
     if (!pago()) { pedir('as aulas da bateria'); cab.setModo('livre'); return; }
-    if (SEM_AULA.includes(modeloAtual)) { toast('as aulas usam a bateria acústica ou a eletrônica'); setConf({ modelo: 'acustica' }).then(() => { drawKit(); abreAulas(); }); return; } // o cajón só tem agudo e grave
+    if (SEM_AULA.includes(modeloAtual)) { toast('as aulas usam a bateria acústica ou a eletrônica'); setConf({ modelo: pago() ? 'acustica' : GRATIS.bateria.modelos[0] }).then(() => { drawKit(); abreAulas(); }); return; } // o cajón só tem agudo e grave
     cancel(); stopAll(); aulasCtl = aulasPainel({ modelo: () => modeloAtual, luz, aoBater: (fn) => { aulaTap = fn; }, ver: () => {}, jogando: (v) => kit.classList.toggle('au-jogando', !!v), kitEl: kit }, { voltar: fechaAulas });
     kit.classList.add('aulas'); raiz.classList.add('pc-aulas'); cab.setModo('aulas'); drawKit(); drawPanel();
   };

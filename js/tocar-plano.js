@@ -14,7 +14,7 @@ export const GRATIS = {
   violao: { acordes: 2, texto: 'violão com 2 acordes (dó e sol) e a corda mi nas notas' },
   teclas: { sons: ['piano'], toques: 40, texto: 'teclado com 1 som (piano) e 40 toques por dia' },
   xilofone: { sons: ['xilofone'], escalas: ['maior'], texto: 'xilofone normal (dó maior). toque nos cadeados pra ouvir os outros sons' },
-  bateria: { modelos: ['acustica'], toques: 60, texto: 'bateria acústica, 60 batidas por dia e sem gravar. toque na eletrônica e no cajón pra ouvir como soam' },
+  bateria: { modelos: ['eletronica'], toques: 60, texto: 'bateria eletrônica, 60 batidas por dia e sem gravar. toque na acústica e no cajón pra ouvir como soam' },
 };
 /** Toques grátis por dia (piano e bateria): conta neste aparelho e zera no dia seguinte. Devolve false quando acabou (e avisa). Com código: sempre true. */
 export function toqueLivre(id) {
