@@ -8,6 +8,19 @@ const ic = (n) => h('img', { class: 'ic-loja', src: `assets/icones-loja/${n}.png
 const baixar = (item, cls = '') => h('a', { class: `pm-item ${cls}`.trim(), href: item.arquivo, download: '', target: '_blank', rel: 'noopener', 'aria-label': `baixar ${item.nome}` },
   h('img', { src: item.mini, alt: '', loading: 'lazy', draggable: 'false' }), h('span', {}, item.nome, h('small', {}, item.dica || 'baixar')));
 
+/** iPhone/iPad: o link "download" só abre o arquivo numa pré-visualização. Se o aparelho aceita compartilhar arquivo, abre a folha de compartilhar ("Salvar imagem" vai pra Fotos). Sem suporte, segue o link normal. */
+async function salvarImagem(ev) {
+  const a = ev.target.closest && ev.target.closest('a[download]'); if (!a || !/\.(jpe?g|png|webp)$/i.test(a.getAttribute('href') || '')) return;
+  if (!navigator.canShare || !navigator.share) return;
+  ev.preventDefault();
+  try {
+    const r = await fetch(a.href); const b = await r.blob(); const nome = (a.getAttribute('href') || 'imagem').split('/').pop();
+    const f = new File([b], nome, { type: b.type || 'image/jpeg' });
+    if (!navigator.canShare({ files: [f] })) { window.open(a.href, '_blank', 'noopener'); return; } // sem compartilhar arquivo: abre a imagem (segurar o dedo e "Adicionar às Fotos")
+    await navigator.share({ files: [f] });
+  } catch (e) { if (!e || e.name !== 'AbortError') window.open(a.href, '_blank', 'noopener'); }
+}
+
 export function premios() {
   if (!AC.liberado()) return null;
   const painel = h('section', { class: 'ljv-s ljv-s-premios', id: 'lj-premios', 'aria-labelledby': 'lj-premios-t' },
@@ -20,5 +33,6 @@ export function premios() {
     h('div', { class: 'pm-faixa', role: 'list' }, ...PLANNERS.map((x) => h('a', { class: 'pm-w pm-p', role: 'listitem', href: x.arquivo, download: '', target: '_blank', rel: 'noopener', 'aria-label': `baixar o planner ${x.nome}` }, h('img', { src: x.mini, alt: x.nome, loading: 'lazy', draggable: 'false' })))),
     h('h3', { class: 'pm-t' }, ic('tipo-colorir'), ` imagens pra colorir (${COLORIR_NOVAS.length})`),
     h('div', { class: 'pm-faixa', role: 'list' }, ...COLORIR_NOVAS.map((x) => h('a', { class: 'pm-w pm-c', role: 'listitem', href: x.arquivo, download: '', target: '_blank', rel: 'noopener', 'aria-label': `baixar para colorir: ${x.nome}` }, h('img', { src: x.mini, alt: x.nome, loading: 'lazy', draggable: 'false' })))));
+  painel.addEventListener('click', salvarImagem);
   return painel;
 }

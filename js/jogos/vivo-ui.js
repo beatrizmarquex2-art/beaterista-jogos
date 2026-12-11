@@ -7,7 +7,7 @@ import { getGame, setGame } from './base.js';
 import { getMic } from '../mic-access.js';
 import { detectPitch, noteOf, rms } from '../pitch.js';
 import { openMic } from '../kids/mic.js';
-import * as store from '../store.js';
+import { atrasoCalibrado } from '../kids/atraso.js';
 import { rastreador, nomeNota, ehPreta, faixa } from './vivo-logic.js';
 
 const freq = (midi) => 440 * 2 ** ((midi - 69) / 12);
@@ -67,7 +67,7 @@ export function teclado({ notas, nomes = true, onNota, pretas = false }) {
 }
 
 /** Atraso do microfone medido no Juiz de Tempo (se houver). */
-const atrasoMic = () => { const d = store.get('setting-tempo') ? store.get('setting-tempo').data : {}; return Number((d.lat || {}).alto || 0) || 0; };
+const atrasoMic = () => atrasoCalibrado();
 
 /** Faixas de detecção por instrumento no microfone (Hz): o violão/guitarra tem notas graves; os sinos soam agudos (e com parciais "desafinados"). */
 export const INSTRUMENTOS_MIC = [['violao', 'violão / guitarra', { min: 75, max: 760, clareza: 0.8 }], ['teclado', 'teclado / voz', { min: 110, max: 1100, clareza: 0.8 }], ['sinos', 'sinos', { min: 250, max: 2400, clareza: 0.72 }]];

@@ -1,7 +1,8 @@
 // Aulas de melodia (aba Palco > teclas e percussão/xilofone): o Paul toca uma frase de uma música fácil acendendo as teclas, o aluno repete.
 // Regra pura (sem tela): as músicas, a ordem das notas, a nota de 0 a 100 e as estrelas. Tudo em dó maior, só teclas brancas.
 // `frases`: cada frase é uma lista de [nota MIDI, duração em tempos]. `confere: true` = melodia que o Claude não tinha certeza (a Bea ainda vai conferir de ouvido).
-import { estrelas } from './aulas-bateria.js';
+/** Melodia continua 60 / 80 / 100% (só a bateria ficou com 90%). */
+const estrelas = (pct) => (pct >= 100 ? 3 : pct >= 80 ? 2 : pct >= 60 ? 1 : 0);
 import { nomeNota, mesmaNota, diatonica } from './vivo-logic.js';
 export { estrelas, nomeNota, mesmaNota, diatonica };
 

@@ -4,6 +4,23 @@ import { h } from './util.js';
 import { PASSOS } from './tutorial-textos.js';
 
 const KEY = 'beaterista-tutorial-visto';
+/** Se o css do tutorial não pegou (cópia velha guardada no aparelho): o tutorial NUNCA pode entrar no fluxo da página (tela branca com o Paul e a seta soltos).
+ *  Aplica o layout mínimo direto nos elementos e baixa o css de novo; quando o css chega, tira o estilo direto. */
+function garanteCss(el, p) {
+  try {
+    if (getComputedStyle(el).position === 'fixed') return;
+    const base = new Map([[el, 'position:fixed;left:0;top:0;right:0;bottom:0;z-index:9000'], [p.luz, 'position:fixed'], [p.seta, 'position:fixed;width:76px;height:auto;pointer-events:none;z-index:2'],
+      [p.caixa, 'position:fixed;left:50%;bottom:14px;transform:translateX(-50%);width:min(560px,calc(100vw - 14px));display:flex;align-items:flex-end;gap:6px;z-index:3'],
+      [p.pose, 'flex:0 0 auto;width:clamp(64px,18vw,130px);height:auto'], [p.bPula, 'position:fixed;right:14px;top:12px;z-index:4']]);
+    base.forEach((css, n) => { n.style.cssText += `;${css}`; });
+    if (document.getElementById('tut-css')) return;
+    fetch(`css/tutorial.css?fresh=${Date.now()}`, { cache: 'reload' }).then((r) => (r.ok ? r.text() : '')).then((t) => {
+      if (!t || document.getElementById('tut-css')) return;
+      const st = document.createElement('style'); st.id = 'tut-css'; st.textContent = t.replace(/url\(\.\.\//g, 'url('); document.head.append(st);
+      if (getComputedStyle(el).position === 'fixed') base.forEach((_, n) => { if (n !== p.luz && n !== p.seta) n.style.cssText = n.style.cssText.replace(/(position|left|top|right|bottom|z-index|transform|width|display|align-items|gap|flex|height|pointer-events):[^;]*;?/g, ''); });
+    }).catch(() => {});
+  } catch { /* sem css extra: segue */ }
+}
 export const jaViu = () => { try { return localStorage.getItem(KEY) === '1'; } catch { return true; } };
 const marcaVisto = () => { try { localStorage.setItem(KEY, '1'); } catch { /* sem armazenamento */ } };
 const reduz = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch { return false; } };
@@ -35,7 +52,8 @@ export function abrir({ aba = null, temInicio = true, aoFechar = () => {} } = {}
   const luz = h('div', { class: 'tut-luz', 'aria-hidden': 'true' }); const seta = h('img', { class: 'tut-seta', alt: '', draggable: 'false', src: 'assets/tutorial/seta-vermelha.webp', 'aria-hidden': 'true' });
   const caixa = h('div', { class: 'tut-caixa' }, pose, balao);
   const el = h('div', { id: 'tut', class: 'tut', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Tutorial do Play' }, luz, seta, caixa, bPula);
-  document.body.append(el); document.body.classList.add('tut-aberto'); aberto = el; requestAnimationFrame(() => el.classList.add('on'));
+  document.body.append(el); document.body.classList.add('tut-aberto'); aberto = el;
+  garanteCss(el, { luz, seta, caixa, pose, bPula }); /* estilo velho/faltando no aparelho: busca o css de novo (o tutorial nunca fica solto no meio da página) */ requestAnimationFrame(() => el.classList.add('on'));
   const pinta = (alvo) => {
     if (!alvo) { el.classList.add('sem-alvo'); luz.style.cssText = ''; seta.hidden = true; caixa.classList.remove('em-cima'); return; }
     el.classList.remove('sem-alvo'); const r = alvo.getBoundingClientRect(); const p = 8;

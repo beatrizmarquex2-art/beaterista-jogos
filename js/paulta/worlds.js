@@ -1,7 +1,7 @@
 // pauLta: mundos, fases e perguntas (puro, sem tela, testado em tests/paulta.test.mjs).
 // Cada pergunta: { kind, key, ans, options:[{id,label,img}], promptSvg, say, sound, tags, explain(idEscolhido) }.
 import { DRUM, KB, drumStaff, clefStaff, keyboard, kitImage, dotsImage } from './draw.js';
-import { mk, noteName, CLEFS, OTHER, posOf, placeText, sameSpotOther, range, inStaff, letterOf, octOf, shuffle, pick, sylOf } from './music.js';
+import { mk, noteName, noteNameOct, CLEFS, OTHER, posOf, placeText, sameSpotOther, range, inStaff, letterOf, octOf, shuffle, pick, sylOf } from './music.js';
 
 export const MODES = [['nomes', '🔤 nomes'], ['imagens', '🖼 desenhos']];
 export const MAIN = ['drum', 'sol', 'fa'];
@@ -242,14 +242,14 @@ export function phaseSpec(world, n) {
   return { world, n, title: base.title, rounds: base.rounds, secs: base.secs || null, optSecs: base.optSecs || null, sudden: !!base.sudden, need: base.need, streak: !!base.streak };
 }
 
-const seqName = (arr) => arr.map(noteName).join(' · ');
+const seqName = (arr, oct = false) => arr.map(oct ? noteNameOct : noteName).join(' · ');
 function explainNote(q, c) {
   const { clef, notes } = q; const out = [];
   const cn = String(c).split(',').map(Number); const an = notes;
   if (an.length === 1) {
     const a = an[0]; const ch = cn[0];
     if (ch === sameSpotOther(clef, a)) out.push(`Você encontrou a nota certa, mas observou a clave errada. Aqui é a ${CLEFS[clef].name}${clef === 'fa' ? ': as posições representam outras alturas, bem mais graves que na clave de sol' : ': as posições são mais agudas que na clave de fá'}. Esta nota é ${noteName(a)}.`);
-    else if (letterOf(ch) === letterOf(a)) out.push(`A letra está certa (${sylOf(a)}), mas a oitava não: esta nota é ${noteName(a)}. ${octOf(ch) < octOf(a) ? 'Você escolheu uma oitava mais grave; esta é mais aguda.' : 'Você escolheu uma oitava mais aguda; esta é mais grave.'}${a === mk('C', 4) ? ' Dó4 é o dó central, na 1ª linha suplementar abaixo da clave de sol (ou acima da de fá).' : ''}`);
+    else if (letterOf(ch) === letterOf(a)) out.push(`A letra está certa (${sylOf(a)}), mas a oitava não: esta nota é ${noteNameOct(a)}. ${octOf(ch) < octOf(a) ? 'Você escolheu uma oitava mais grave; esta é mais aguda.' : 'Você escolheu uma oitava mais aguda; esta é mais grave.'}${a === mk('C', 4) ? ' Dó4 é o dó central, na 1ª linha suplementar abaixo da clave de sol (ou acima da de fá).' : ''}`);
     else out.push(`Você escolheu ${noteName(ch)}, mas a nota está ${placeText(clef, a)}: é ${noteName(a)}. Conte as linhas e os espaços de baixo pra cima.`);
   } else {
     const bad = an.findIndex((x, i) => x !== cn[i]);
@@ -283,10 +283,11 @@ function noteQuestion(world, n, mode, rnd, i, forced) {
   while (notes.length < len && guard++ < 50) { const x = pick(pool, rnd); if (!notes.length || x !== notes[notes.length - 1]) notes.push(x); }
   const nOpts = forced.opts || (n <= 3 ? 3 : 4);
   const ids = noteOptions(clef, notes, pool, rnd, nOpts, forced.oct || sp.oct);
+  const nomes = (oct) => ids.map((id) => seqName(String(id).split(',').map(Number), oct)); const comOct = !!(forced.oct || sp.oct) || new Set(nomes(false)).size < ids.length; // só mostra a oitava quando ela é a pergunta ou quando sem ela duas opções ficariam com o mesmo nome
   const options = ids.map((id) => { const arr = String(id).split(',').map(Number); const [kl, kh] = KB[clef]; let lo = Math.max(kl, Math.min(...arr) - 4); let hi = Math.min(kh, Math.max(...arr) + 4); while (hi - lo < 9) { if (lo > kl) lo--; if (hi - lo < 9 && hi < kh) hi++; } // zoom: só as teclas em volta da(s) nota(s)
-    return { id: String(id), label: seqName(arr), img: keyboard(clef, arr, [lo, hi]) }; });
+    return { id: String(id), label: seqName(arr, comOct), img: keyboard(clef, arr, [lo, hi]) }; });
   const q = { clef, notes };
-  return { kind: 'note', clef, notes, key: `nota:${notes.join(',')}@${clef}`, ans: notes.join(','), options, promptSvg: clefStaff(clef, notes), say: len > 1 ? 'que notas são essas, na ordem?' : `que nota é essa? (${CLEFS[clef].name})`, sound: { type: 'note', ns: notes }, tags: len === 1 ? [`nota:${noteName(notes[0])}`, ...(forced.oct || sp.oct ? ['oitava'] : [])] : ['sequencia'], explain: (c) => explainNote(q, c), clefName: CLEFS[clef].name };
+  return { kind: 'note', clef, notes, key: `nota:${notes.join(',')}@${clef}`, ans: notes.join(','), options, promptSvg: clefStaff(clef, notes), say: len > 1 ? 'que notas são essas, na ordem?' : `que nota é essa? (${CLEFS[clef].name})`, sound: { type: 'note', ns: notes }, tags: len === 1 ? [`nota:${noteNameOct(notes[0])}`, ...(forced.oct || sp.oct ? ['oitava'] : [])] : ['sequencia'], explain: (c) => explainNote(q, c), clefName: CLEFS[clef].name };
 }
 function duelQuestion(n, mode, rnd, i) {
   const sp = DUEL_PHASES[n - 1]; const clef = i % 2 === 0 ? 'sol' : 'fa';

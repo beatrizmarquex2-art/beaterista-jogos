@@ -9,14 +9,15 @@ import { backing } from '../instruments.js';
 import { palcoCab } from './tocar-nav.js';
 import { rolar } from './rolar-opcoes.js';
 import { pago, GRATIS, pedir, faixaPlano, aoLiberar, cadeado, toqueLivre } from '../tocar-plano.js';
-import { layout, isBlack, nameOf, hzOf, keyToMidi, clampOct } from '../piano-logic.js';
+import { layout, layoutJanela, isBlack, nameOf, hzOf, keyToMidi, clampOct } from '../piano-logic.js';
+import { faixaDe } from '../jogos/aulas-melodia.js';
 import { melodiaPainel } from './aulas-melodia.js';
 
 const KEY = 'setting-piano';
 const SOUNDS = [['piano', 'piano'], ['epiano', 'elétrico'], ['organ', 'órgão'], ['pad', 'cordas']];
 const conf0 = () => ({ sound: 'piano', labels: 'pt', octaves: innerWidth < 520 ? 1 : 2, oct: innerWidth < 520 ? 4 : 3, pedal: false, ...(store.get(KEY) ? store.get(KEY).data : {}) });
 // sem código só o som de piano (a escolha antiga guardada no aparelho não vale)
-let FORCA = null; // aula aberta: 2 oitavas a partir do dó 4 (as músicas usam do dó ao ré agudo); fecha = volta o que a pessoa tinha
+let FORCA = null; // aula aberta: 1 oitava (8 brancas) a partir da 1ª nota da música; fecha = volta o que a pessoa tinha
 const conf = () => { const c = conf0(); const ok = pago() || GRATIS.teclas.sons.includes(c.sound) ? c : { ...c, sound: 'piano' }; return FORCA ? { ...ok, ...FORCA } : ok; };
 const setConf = (p) => store.upsert('setting', KEY, p);
 
@@ -75,7 +76,7 @@ export function mount(host) {
   };
 
   const drawKb = () => {
-    const c = conf(); const L = layout(c.oct, c.octaves); const w = 100 / L.whites.length;
+    const c = conf(); const L = c.janela ? layoutJanela(c.janela[0], c.janela[1]) : layout(c.oct, c.octaves); const w = 100 / L.whites.length;
     kb.style.setProperty('--n', L.whites.length);
     kb.replaceChildren(
       ...L.whites.map((m) => h('button', { type: 'button', class: `pn-w${m % 12 === 0 ? ' c' : ''}`, 'data-m': m, 'aria-label': nameOf(m, 'pt') }, c.labels === 'off' ? null : h('span', {}, m % 12 === 0 ? nameOf(m, c.labels) : nameOf(m, c.labels).replace(/\d+$/, '')))),
@@ -147,7 +148,7 @@ export function mount(host) {
   const luz = (m, on, cls = 'au-luz') => { const e = keyEl(m); if (e) e.classList.toggle(cls, !!on); };
   const inst = {
     mic: 'teclado',
-    preparar: () => { FORCA = { octaves: 2, oct: 4 }; drawKb(); drawPanel(); },
+    preparar: (m) => { const lo = m ? faixaDe(m)[0] : 60; FORCA = { octaves: 1, oct: Math.max(1, Math.min(6, Math.floor(lo / 12) - 1)), janela: [lo, 8] }; drawKb(); drawPanel(); },
     sair: () => { if (FORCA) { FORCA = null; drawKb(); drawPanel(); } },
     luz, aoTocar: (fn) => { aulaTap = fn; },
     toca: (m, t, d) => { const v = voice(m, conf().sound, t, 0.8); setTimeout(() => v.off(false), Math.max(0, (t - audio().currentTime + d) * 1000)); },

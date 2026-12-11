@@ -19,6 +19,14 @@ export function layout(oct, octaves) {
   return { whites, blacks };
 }
 
+/** Teclado de UMA oitava (8 teclas brancas) começando na branca `lo` — usado nas aulas, pra não mostrar 2 oitavas (pedido da Bea, dez/2026). */
+export function layoutJanela(lo, nBrancas = 8) {
+  const whites = []; const blacks = []; let m = lo;
+  while (isBlack(m)) m++;
+  for (; whites.length < nBrancas; m++) { if (isBlack(m)) blacks.push({ midi: m, at: whites.length }); else whites.push(m); }
+  return { whites, blacks };
+}
+
 /** Teclas do computador: fileira do meio = brancas, de cima = pretas (a partir do dó da oitava base). Devolve semitons acima do dó. */
 export const KEYMAP = { a: 0, w: 1, s: 2, e: 3, d: 4, f: 5, t: 6, g: 7, y: 8, h: 9, u: 10, j: 11, k: 12, o: 13, l: 14, p: 15, ç: 16, ';': 16 };
 export const keyToMidi = (key, baseOct) => { const s = KEYMAP[String(key).toLowerCase()]; return s === undefined ? null : (baseOct + 1) * 12 + s; };

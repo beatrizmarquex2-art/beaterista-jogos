@@ -55,7 +55,20 @@ export function julga(aula, taps, bpm = aula.bpm) {
 }
 /** Junta os compassos numa nota de 0 a 100 (acertos sobre o que era esperado mais os toques sobrando). */
 export function nota(res) { const h = res.reduce((s, r) => s + r.hits, 0); const t = res.reduce((s, r) => s + r.esperado + r.extras, 0); return t ? Math.round((h / t) * 100) : 0; }
-export const estrelas = (pct) => (pct >= 100 ? 3 : pct >= 80 ? 2 : pct >= 60 ? 1 : 0);
+export const estrelas = (pct) => (pct >= 90 ? 3 : pct >= 80 ? 2 : pct >= 60 ? 1 : 0);
+/**
+ * Microfone: o app só ouve QUANDO bateu, não em qual peça. Cada toque vira a peça esperada mais perta no tempo (até a folga);
+ * o que não cai perto de nenhuma batida esperada vira '?' (toque sobrando). Assim a nota do microfone confere só o ritmo.
+ */
+export function atribuiPecas(aula, taps, bpm = aula.bpm) {
+  const win = folga(aula, bpm); const esp = batidas(aula, bpm); const usado = new Set();
+  return taps.map((tp) => {
+    let best = null; let bd = Infinity;
+    for (const b of esp) { const k = `${b.i}:${b.p}`; if (usado.has(k)) continue; const d = Math.abs(tp.t - b.t); if (d <= win && d < bd) { bd = d; best = b; } }
+    if (best) { usado.add(`${best.i}:${best.p}`); return { t: tp.t, p: best.p }; }
+    return { t: tp.t, p: '?' };
+  });
+}
 /** A aula como ritmo do Beat Lab (grade de passos × peças), pra desenhar na partitura do app (js/notation.js), normal e colorida. */
 const ROW_DO_KIT = { cr: 'cr', rd: 'rd', ch: 'hh', t1: 'tt', t2: 'mt', cx: 'sn', su: 'ft', bu: 'bd' };
 export function paraBeat(aula) {

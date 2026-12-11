@@ -859,7 +859,7 @@ function rzBuild(){rzSyncKeys();if(RZ.tr&&HD&&RZ.song&&RZ.song.rud){rzBuildRud()
   if(RZ.game==='beat'||RZ.game==='tiles') rzStars(notes,A,S);
   if(RZ.tr&&RZ.tr.metro&&HD){const cl0=A.lead*16*st;bg=bg.concat(HD.clicks(60/(4*st),A.dur).filter(e=>e.t>=cl0-1e-6))}/* treino: clique em todo tempo, depois da contagem */
   notes.sort((a,b)=>a.t-b.t);notes.forEach(n=>{n.res=null;n.hit=false});RZ.chart=notes;bg.sort((a,b)=>a.t-b.t);RZ.bg=bg}
-function rzTime(){return AE.ctx.currentTime-RZ.t0-AE.lat()-((ensureHero().offset||0)/1000)}
+function rzTime(){var l=AE.lat();if(!isFinite(l)) l=0;var o=Number(ensureHero().offset);if(!isFinite(o)) o=0;return AE.ctx.currentTime-RZ.t0-l-o/1000}
 function rzSched(){if(RZ.phase!=='play') return;const c=AE.ctx;const ahead=c.currentTime-RZ.t0+.3;const mute={guitar:RZ.game==='hero'&&RZ.inst==='guitarra'};
   while(RZ.ptr<RZ.bg.length&&RZ.bg[RZ.ptr].t<ahead){const e=RZ.bg[RZ.ptr++];const at=RZ.t0+e.t;if(at>=c.currentTime-.02) try{rzPlayEv(e,Math.max(at,c.currentTime),mute)}catch(x){}}}
 /* patch Beaterista (andamento): o jogador escolhe 50%–150% do andamento antes de começar; vale pra todas as músicas (prontas e MIDI). O id muda
@@ -878,6 +878,13 @@ function rzStart0(song){song=song&&song.rud?song:rzTempo(song||RZ.song);rzPrevie
 RZ.hLast=null;
 RZ.stats={pp:0,perfect:0,good:0,great:0,miss:0,stray:0,combo:0,maxCombo:0,score:0,hold:0,holdT:0,dev:[],specials:0};RZ.fx=[];RZ.pops=[];RZ.sp=null;RZ.fade=0;RZ.cin=null;RZ.ptr=0;RZ.held.clear();RZ.flash={};RZ.badf={};RZ.lives=3;MDONE=false;
   RZ.t0=c.currentTime+.3;RZ.phase='play';rzPaulReset();rzWake(true);document.body.classList.add('rz-lock');rzRe();rzBind();RZ.iv=setInterval(rzSched,30);rzSched();RZ.raf=requestAnimationFrame(rzFrame)}
+/* iPhone/iPad/Samsung: o navegador pode deixar o áudio parado ('suspended'/'interrupted'); o relógio do jogo é o do áudio, então a contagem ficava travada no 4.
+   Qualquer toque na tela retoma o áudio e, durante a fase, o jogo tenta retomar sozinho e avisa se não conseguir. */
+function rzRetoma(){try{var c=AE.ctx;if(c&&c.state!=='running') c.resume().catch(function(){})}catch(e){}}
+['pointerdown','touchend','keydown'].forEach(function(ev){document.addEventListener(ev,rzRetoma,true)});
+function rzVigia(){var c=AE.ctx;if(!c) return;if(c.state==='running'){RZ._parado=0;if(RZ._avisou){RZ._avisou=0;var t=ROOT&&ROOT.querySelector('.bmr-toast');if(t) t.classList.remove('on')}return}
+  var n=performance.now();if(!RZ._parado) RZ._parado=n;if(!RZ._tent||n-RZ._tent>500){RZ._tent=n;rzRetoma()}
+  if(n-RZ._parado>1200&&!RZ._avisou){RZ._avisou=1;toast('o som está pausado pelo aparelho: toque na tela pra liberar')}}
 let RZ_WL=null;
 async function rzWake(on){try{if(on){if(navigator.wakeLock&&!RZ_WL){RZ_WL=await navigator.wakeLock.request('screen');RZ_WL.addEventListener('release',()=>{RZ_WL=null})}}else if(RZ_WL){await RZ_WL.release();RZ_WL=null}}catch(e){RZ_WL=null}}
 window.addEventListener('resize',()=>{if(route()==='ritmo'&&(RZ.phase==='play'||RZ.phase==='pause'||RZ.phase==='pre')) setTimeout(rzBind,80)});
@@ -1042,7 +1049,7 @@ function rzDrawPart(){const cv=RZ.pcv;if(!cv||!HD||!RZ.A||!document.contains(cv)
   g.fillStyle='#7a1226';g.font='700 '+(sp*1.05)+'px system-ui,sans-serif';g.textAlign='left';g.fillText(s<cl?'contagem…':'compasso '+(bar-A.lead+1)+(RZ.tr&&RZ.tr.nbars?' de '+RZ.tr.nbars:''),8*d,Hh-6*d);
   if(s>=cl-1e-4){const k=rzClamp((s-bar*bl)/bl,0,1),xp=x0+pad+k*wd;g.fillStyle='rgba(242,169,27,.92)';g.fillRect(xp-1.5*d,Y(11.5),3*d,Y(-1)-Y(11.5))}}
 
-function rzFrame(){if(RZ.phase!=='play'&&RZ.phase!=='pause') return;if(RZ.phase==='play'){try{rzPaulTick(rzTime())}catch(e){}
+function rzFrame(){if(RZ.phase!=='play'&&RZ.phase!=='pause') return;if(RZ.phase==='play'){try{rzVigia()}catch(e){}try{rzPaulTick(rzTime())}catch(e){}
     {const s=rzTime(),W=RZ.game==='beat'?.13*(RZ_WIN[RZ.diff].k||1):RZ_WIN[RZ.diff].gd;let ch=false;
       for(const n of RZ.chart){if(n.res){if(n.holding){const e=n.t+n.sus;if(HD){const sg=HD.holdSeg(n.t,n.sus,RZ.hLast==null?s:RZ.hLast,s);RZ.stats.score+=HD.holdPoints(sg,rzMult());RZ.stats.holdT=(RZ.stats.holdT||0)+sg;RZ.stats.hold=Math.round(RZ.stats.holdT*60);if(s>=e) n.holding=false}else if(s<e){RZ.stats.score+=2*rzMult();RZ.stats.hold++}else{n.holding=false}}continue}if(n.cpu){if(n.t<=s){n.res='cpu';RZ.flash['c'+n.lane]=performance.now();try{rzRivalReact(n.lane)}catch(e){}}continue}if(RZ.auto&&n.t<=s){rzJudge(n,'perfect');RZ.flash[n.lane]=performance.now();ch=true}else if(n.t<s-W){rzJudge(n,'miss');ch=true}else if(n.t>s+1) break}
       RZ.hLast=s;if(RZ.tr&&RZ.tr.win&&s>=RZ.tr.win.hi){rzLoopBack();ch=true}

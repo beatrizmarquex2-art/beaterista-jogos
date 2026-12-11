@@ -10,6 +10,7 @@ import { VOICE } from '../views/beatlab.js';
 import { levelSpec, starsFor } from './levels.js';
 import { toquePattern, ecoTimes, judgeHits, roundOk, windowFor } from './groove.js';
 import { capture } from './capture.js';
+import { viesDe, atrasoAprendido, guardaAprendido } from './atraso.js';
 import { frame, showResult, introBox, beep } from './engine.js';
 import * as FB from '../feedback.js';
 import { svgEl } from './art.js';
@@ -67,9 +68,13 @@ export function runToque(game, ctx) {
         status.className = 'kd-fb kx-fb no'; status.textContent = e && e.name === 'NotAllowedError' ? 'sem permissão pro microfone. vou usar a tela!' : 'não consegui abrir o microfone. vou usar a tela!'; return;
       }
       cap = null; if (gone) return; padBox.replaceChildren();
-      const j = judgeHits(res.onsets, ecoTimes(p, 0), windowFor(spec.d, mode === 'mic'));
+      // atraso fixo do aparelho (alto-falante + microfone/tela): se TODAS as batidas saem com o mesmo desvio, o jogo desconta e lembra pras próximas rodadas
+      const esperado = ecoTimes(p, 0); let onsets = res.onsets; let ajustou = 0;
+      const vies = viesDe(onsets, esperado);
+      if (vies && Math.abs(vies.med) >= 0.025) { ajustou = Math.round(vies.med * 1000); onsets = onsets.map((t) => t - vies.med); guardaAprendido(mode, atrasoAprendido(mode) + vies.med * 0.8); }
+      const j = judgeHits(onsets, esperado, windowFor(spec.d, mode === 'mic'));
       const avg = j.devs.length ? Math.round(j.devs.reduce((a, b) => a + b, 0) / j.devs.length) : 0;
-      outcome(roundOk(j), `${j.hits} de ${j.total} batidas${j.extras ? ` · ${j.extras} a mais` : ''}${j.devs.length ? ` · média ${avg > 0 ? '+' : ''}${avg} ms` : ''}`);
+      outcome(roundOk(j), `${j.hits} de ${j.total} batidas${j.extras ? ` · ${j.extras} a mais` : ''}${j.devs.length ? ` · média ${avg > 0 ? '+' : ''}${avg} ms` : ''}${ajustou ? ` · ajustei ${Math.abs(ajustou)} ms de atraso do aparelho` : ''}`);
     };
     const outcome = (ok, text) => {
       beep(ok); status.className = `kd-fb kx-fb ${ok ? 'ok' : 'no'}`; status.textContent = `${ok ? 'isso! ' : ''}${text}`;

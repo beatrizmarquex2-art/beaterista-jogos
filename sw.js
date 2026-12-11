@@ -1,5 +1,5 @@
 // Service worker: cacheia só o "casco" do app (código + marca). Nenhum dado do usuário passa por aqui.
-const VERSION = 'beaterista-v1886';
+const VERSION = 'beaterista-v1887';
 const SHELL = [
   'js/figurinhas/show-lendarias.js', 'js/figurinhas/show-aviso.js', 'assets/figurinhas/lendarias/S01.webp', 'assets/figurinhas/lendarias/S02.webp', 'assets/figurinhas/lendarias/S03.webp', 'assets/figurinhas/lendarias/S04.webp',
   'css/tutorial.css', 'js/tutorial.js', 'js/tutorial-textos.js', 'assets/tabs/inicio.webp', 'assets/tabs/jogos.webp', 'assets/tabs/estudos.webp', 'assets/tabs/palco.webp', 'assets/tabs/album.webp', 'assets/tabs/lojinha.webp', 'assets/tabs/tutorial.webp', 'assets/tutorial/paul-boas-vindas.webp', 'assets/tutorial/paul-apontando.webp', 'assets/tutorial/paul-apresentando.webp', 'assets/tutorial/paul-sorrindo.webp', 'assets/tutorial/paul-piscando.webp', 'assets/tutorial/paul-acenando.webp', 'assets/tutorial/paul-rosto.webp', 'assets/tutorial/balao.webp', 'assets/tutorial/seta-vermelha.webp', 'assets/tutorial/paul-guia.webp', 'assets/tutorial/ic-perfil.webp', 'assets/tutorial/ic-metas.webp', 'assets/tutorial/ic-ranking.webp', 'assets/tutorial/ic-giro.webp', 'assets/tutorial/ic-novidades.webp', 'css/show-filmes.css', 'js/show-filmes.js', 'assets/show-filmes/jedi.webp', 'assets/show-filmes/jedi-bateria.webp', 'assets/show-filmes/diretor-amp.webp', 'assets/show-filmes/bruxo-teclado.webp', 'assets/show-filmes/diretor-cadeira.webp', 'assets/show-filmes/xerife-violao.webp', 'assets/show-filmes/astro-rock.webp', 'assets/show-filmes/chapeleiro-baixo.webp', 'assets/show-filmes/baterista-cinema.webp', 'assets/show-filmes/morcego-guitarra.webp', 'assets/show-filmes/cinefilo-teclado.webp', 'assets/show-filmes/ingresso.webp', 'assets/show-filmes/bruxo.webp', 'assets/show-filmes/xerife.webp', 'assets/show-filmes/chapeleiro.webp', 'assets/show-filmes/morcego.webp', 'assets/show-filmes/aventureiro.webp',
@@ -755,6 +755,23 @@ self.addEventListener('fetch', (e) => {
   if (req.headers.has('range')) return; // áudio/vídeo em pedaços: deixa o navegador cuidar
   // Cópia salva primeiro (abre na hora, mesmo com sinal fraco) e atualiza por trás. A cada versão nova o app baixa tudo de novo (VERSION),
   // então a cópia nunca fica velha por mais de uma abertura.
+  // Página, estilo e código (html/css/js/json): REDE PRIMEIRO. Antes a cópia salva ganhava e era trocada por trás, então um aparelho podia ficar com o js de uma versão e o css de outra
+  // (tutorial solto na tela, ícones gigantes, mesa do jogo quebrada no iPhone e no tablet). Sem sinal (ou lento, 4 s) usa a cópia salva.
+  if (req.mode === 'navigate' || /\.(css|js|json|html|webmanifest)$/.test(url.pathname) || url.pathname.endsWith('/')) {
+    e.respondWith((async () => {
+      const cache = await caches.open(VERSION);
+      const ok = (res) => res && res.ok && res.status === 200;
+      try {
+        const res = await Promise.race([fetch(req), new Promise((_, no) => setTimeout(() => no(new Error('lento')), 4000))]);
+        if (ok(res)) { cache.put(req, res.clone()).catch(() => {}); return res; }
+        if (res && !res.ok && res.status !== 404) { const c = await cache.match(req, { ignoreSearch: req.mode === 'navigate' }); if (c) return c; }
+        return res;
+      } catch {
+        return (await cache.match(req, { ignoreSearch: req.mode === 'navigate' })) || (req.mode === 'navigate' && (await caches.match('index.html'))) || Response.error();
+      }
+    })());
+    return;
+  }
   e.respondWith((async () => {
     const cache = await caches.open(VERSION);
     const hit = await cache.match(req, { ignoreSearch: req.mode === 'navigate' });

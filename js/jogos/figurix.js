@@ -14,7 +14,7 @@ import * as K from './kit-fx.js';
 import * as KF from './kit-figurix.js';
 import { corSrc } from '../paul-cor.js';
 import { wordsearch, lineCells, EASY_DIRS, DIRS } from '../tips.js';
-import { ids, PHASES, FASES, MUNDOS, mundoDe, rapidaLentaN, montesDe, maxColchetes, peçasDe, confereMonte, ligarCfg, paresLigarN, memCfg, paresMem, mesmoParN, quizN, totalRL, totalQuiz, palavrasDe, grandeCaca, arvore, opcoesCabem, itensTetrisN, estrelasFigurix, memoriaDe, quizInstr, INSTR, faltam3Mundo, mundoLiberado, COLINHA, FALA_AULINHA, temAulinha, tempoPergunta, novoLugar } from './figurix-logic.js';
+import { ids, PHASES, FASES, MUNDOS, mundoDe, rapidaLentaN, montesDe, proximaRodadaMonte, maxColchetes, peçasDe, confereMonte, ligarCfg, paresLigarN, memCfg, paresMem, mesmoParN, quizN, totalRL, totalQuiz, palavrasDe, grandeCaca, arvore, opcoesCabem, itensTetrisN, estrelasFigurix, memoriaDe, quizInstr, INSTR, faltam3Mundo, mundoLiberado, COLINHA, FALA_AULINHA, temAulinha, tempoPergunta, novoLugar } from './figurix-logic.js';
 import { toast } from '../ui.js';
 import * as NOVOS from './figurix-novos.js';
 
@@ -182,7 +182,7 @@ export function mount(host) {
     })),
     /* monte a figura: cabeça, haste e colchetes (a figura montada é desenhada em SVG e muda a cada escolha) */
     monte: (p) => {
-      const montes = montesDe(p.nivel); const maxC = maxColchetes(p.nivel); let r = 0; const total = montes.length; let m = { cabeca: null, haste: null, colchetes: null }; let marcas = null; let aviso = '';
+      const montes = proximaRodadaMonte(p.nivel); const maxC = maxColchetes(p.nivel); let r = 0; const total = montes.length; let m = { cabeca: null, haste: null, colchetes: null }; let marcas = null; let aviso = '';
       // cada linha (cabeça, haste, colchetes) tem sempre uma opção; sem colchete e sem haste são botões de verdade
       const peca = (grupo, valor, texto, cor, aria) => { const on = m[grupo] === valor; const mal = marcas && marcas[grupo] === false && on; const bem = marcas && marcas[grupo] === true && on; return h('button', { type: 'button', 'data-g': grupo, 'data-v': String(valor), class: `fx-peca fxk-op c${cor}${on ? ' on' : ''}${mal ? ' no' : ''}${bem ? ' parte-certa' : ''}`, 'aria-label': aria || texto, 'aria-pressed': String(on), onclick: () => { m = { ...m, [grupo]: valor }; marcas = null; aviso = ''; sfx.play('click'); desenha(); } }, KF.iconePeca(grupo, valor), h('span', { class: 'fxk-txt' }, texto), mal ? h('span', { class: 'fxk-marca', 'aria-hidden': 'true' }, '✗') : bem ? h('span', { class: 'fxk-marca', 'aria-hidden': 'true' }, '✓') : null); };
       const desenha = () => {

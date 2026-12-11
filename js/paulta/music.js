@@ -5,8 +5,10 @@ const SEMI = [0, 2, 4, 5, 7, 9, 11];
 export const mk = (letter, oct) => oct * 7 + LETTERS.indexOf(letter);
 export const letterOf = (n) => LETTERS[((n % 7) + 7) % 7];
 export const octOf = (n) => Math.floor(n / 7);
-/** "mi4": nome com a oitava (dó4 = dó central). */
-export const noteName = (n) => `${SYL[letterOf(n)]}${octOf(n)}`;
+/** "mi": só o nome da nota (pedido da Bea, dez/2026: nas claves de sol e fá não precisa do número da oitava). */
+export const noteName = (n) => SYL[letterOf(n)];
+/** "mi4": nome com a oitava (dó4 = dó central). Só nas perguntas de OITAVA (onde o número é a resposta) e nas tags do histórico. */
+export const noteNameOct = (n) => `${SYL[letterOf(n)]}${octOf(n)}`;
 export const sylOf = (n) => SYL[letterOf(n)];
 export const freqOf = (n) => 440 * 2 ** ((12 * (octOf(n) + 1) + SEMI[((n % 7) + 7) % 7] - 69) / 12);
 

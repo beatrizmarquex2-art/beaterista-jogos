@@ -1,6 +1,6 @@
 // Jogos de toque da Fuga do Estúdio (lote 1): Genius, caminho 3×3 e memória de notas. Lógica pura (sem tela), testada em tests/fuga-mini.test.mjs.
 import { paresDoBanco, qaDoBanco } from '../banco.js';
-import { montesDe, maxColchetes } from './figurix-logic.js';
+import { montesDe, proximaRodadaMonte, maxColchetes } from './figurix-logic.js';
 import { FIGS, FIG_BY, beatsLabel } from '../kids/figs.js';
 // O conteúdo mistura 3 áreas: ritmo (figuras, bateria, rudimentos), teoria (notas, cifras, claves, intervalos) e cordas (instrumentos).
 // Estrelas pelos ERROS (3 / 2 / 1, nunca menos de 1): o jogo sempre termina, mas quem erra menos ganha mais.
@@ -119,7 +119,7 @@ export function acertaMira(o, ponto, alvos, folga = 8) {
 /** Posição horizontal dos alvos: parados (move = 0) ou balançando de leve (move = 1) com fases diferentes. */
 export const alvoX = (base, i, seg, move) => base + (move ? Math.sin(seg * 1.1 + i * 1.9) * 9 : 0);
 /** Montar nota: o que cada nível pede (a figura vem do Figurix: figuras do nível `nivelFig`) e quantos colchetes cabem. */
-export const montarCfg = (nivel) => { const nf = { facil: 1, medio: 3, dificil: 4 }[nivel] || 1; return { figuras: montesDe(nf), maxC: maxColchetes(nf) }; };
+export const montarCfg = (nivel) => { const nf = { facil: 1, medio: 3, dificil: 4 }[nivel] || 1; return { figuras: proximaRodadaMonte(nf), maxC: maxColchetes(nf) }; };
 
 /* ================= lote 3: feche o compasso e o intruso (jogos novos, rápidos: 3 rodadas no fácil e no médio, 4 no difícil) ================= */
 /** Tudo em 1/4 de tempo (inteiros, sem erro de número quebrado): semínima = 4, mínima = 8, colcheia = 2, semicolcheia = 1. O compasso é 4/4 = 16. */

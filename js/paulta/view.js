@@ -69,7 +69,7 @@ function homeScreen(host, rerender) {
 function levelScreen(host) {
   const me = P.active(); if (!me) { location.hash = BASE; return () => {}; }
   const p = V.getP(me.id);
-  const r = robo({ mood: 'happy', size: 90, say: 'escolhe o seu modo! todos têm 12 fases e pacotinhos de figurinhas.' });
+  const r = robo({ mood: 'happy', size: 90, say: 'escolhe o seu modo! todos têm 12 fases; as figurinhas vão pro baú quando você termina o mundo.' });
   const info = { drumF: ['🟢', 'fácil', 'peças e combinações, só com semínimas e colcheias. sem acento, nota fantasma, chimbal aberto nem semicolcheia.'], drumI: ['🟡', 'intermediário', 'todos os símbolos, só com colcheias. tem tempo e fases “sem errar”.'], drumD: ['🔴', 'difícil', 'tudo misturado, inclusive semicolcheias.'] };
   const card = (w) => {
     const [dot, nome, txt] = info[w]; const done = S.worldProgress(p, w); const full = S.worldDone(p, w); const t = RW.totalDoModo(w);
@@ -184,14 +184,14 @@ function reinforceScreen(host, modeArg) {
   const order = RW.ordemRevisao(tags, 10); const hist = []; const seen = []; let off = null;
   const done = async (res) => {
     const free = livre(); if (!free) await V.commit(me.id, (c) => S.relief(c, seen));
-    const all = res.right === res.total; let ganhou = 0;
-    if (!free) { await P.record(me.id, { game: 'pl-revisao', level: 1, right: res.right, total: res.total, stars: S.starsFor(res.right, res.total), misses: [], mode }); await Album.sincronizar(me.id); if (all) ganhou = await FR.grantPacks([RW.revisaoId(me.id, hoje())]).catch(() => 0); }
+    const all = res.right === res.total;
+    if (!free) { await P.record(me.id, { game: 'pl-revisao', level: 1, right: res.right, total: res.total, stars: S.starsFor(res.right, res.total), misses: [], mode }); await Album.sincronizar(me.id); } // só estrelas (figurinha só ao terminar o mundo)
     const { bot, stage } = res; sfx.fanfare(); bot.set(all ? 'crown' : 'cheer', all ? 'gabaritou!' : 'treino feito!');
     stage.replaceChildren(h('div', { class: 'kx-result' }, h('h2', {}, all ? 'Revisão perfeita!' : 'Revisão feita!'),
       h('div', { class: 'pl-rev-stars', 'aria-label': `${res.right} de 10 estrelas` }, ...Array.from({ length: 10 }, (_, k) => h('span', { class: `kx-star${k < res.right ? ' on' : ''}`, style: `--d:${k * 0.12}s` }, '★'))),
       h('p', { class: 'muted' }, `${res.right} de ${res.total} certas · cada acerto vale 1 ★ e alivia uma dificuldade da sua lista.`),
       free ? h('p', { class: 'pl-livre', role: 'status' }, '🔓 modo livre: as figurinhas só contam com o seu código de acesso.') : null,
-      !free && all ? (ganhou ? h('div', { class: 'kx-reward pl-packs' }, h('p', { class: 'kx-reward-t' }, '🎁 3 figurinhas pra você!'), h('a', { class: 'kd-btn', href: Album.albumHref('Pacotes') }, 'abrir agora')) : h('p', { class: 'muted' }, 'as 3 figurinhas da revisão já foram entregues hoje. volta amanhã!')) : !free ? h('p', { class: 'muted' }, 'acerte as 10 pra ganhar 3 figurinhas (1 prêmio por dia).') : null,
+      !free ? h('p', { class: 'muted' }, 'a revisão vale estrelas. as figurinhas chegam no baú quando você terminar um mundo inteiro.') : null,
       h('div', { class: 'row kx-act' }, h('button', { class: 'kd-btn', type: 'button', onclick: () => { location.hash = `${BASE}/perfil`; } }, 'ver meu perfil'), h('button', { class: 'kd-chip', type: 'button', onclick: () => { off(); host.replaceChildren(); off = reinforceScreen(host, mode); } }, 'outra revisão'))));
   };
   off = runSession({ host, profile: me, mode, world: 'reforco', title: 'Revisão do Paul', sub: 'Revisão do Paul · 10 estrelas', spec: { rounds: 10, secs: null, sudden: false, need: 0 }, say: 'o que você mais erra, em um treino só', noScore: true,
@@ -233,7 +233,7 @@ function profileScreen(host, rerender) {
   const p = V.getP(me.id); const pts = S.points(p); const d = S.difficulties(p); const earned = S.earnedTitles(p); const cur = S.currentTitle(p);
   const r = robo({ mood: cur ? 'crown' : 'happy', tier: tierOf(P.totalStars(me.id)), size: 90, say: cur ? `${me.name}, você é ${cur.name}!` : 'comece uma fase pra ganhar seu primeiro título!' });
   const dif = (title, rows, fmt) => (rows.length ? h('li', {}, h('b', {}, title), ': ', rows.slice(0, 4).map((x) => `${fmt(x.tag)} (${x.c}×)`).join(', ')) : null);
-  const fmt = (t) => String(t).split(/:(.+)/)[1] || t;
+  const fmt = (t) => { const v = String(t).split(/:(.+)/)[1] || t; return /^nota:/.test(t) ? v.replace(/\d$/, '') : v; }; // nota:mi4 aparece só como "mi"
   const nick = h('input', { type: 'text', maxlength: 16, placeholder: 'apelido para o ranking', value: p.rank.nick || '', 'aria-label': 'Apelido no ranking' });
   const sw = h('button', { type: 'button', class: 'switch', role: 'switch', 'aria-checked': String(!!p.rank.on), 'aria-label': 'Aparecer no ranking público', onclick: async () => {
     if (livre()) { toast('o ranking do pauLta é só com código de acesso'); return; }
@@ -257,8 +257,11 @@ function rankingScreen(host) {
   const me = P.active(); const local = P.profiles().map((pr) => { const p = V.getP(pr.id); return { pr, p, pts: S.points(p) }; }).filter((x) => x.p.started).sort((a, b) => b.pts - a.pts);
   const loc = h('ol', { class: 'pl-rank' }, ...(local.length ? local.map((x, i) => h('li', { class: me && x.pr.id === me.id ? 'me' : '' }, h('span', { class: 'al-pos' }, `${i + 1}º`), h('b', {}, x.pr.name), h('small', {}, `${S.titleName(x.p) || '—'} · ${S.mainDone(x.p)} mundo${S.mainDone(x.p) === 1 ? '' : 's'}`), h('span', { class: 'pl-pt' }, `${x.pts}`))) : [h('li', { class: 'muted' }, 'ninguém jogou ainda.')]));
   const pub = h('ol', { class: 'pl-rank' }, h('li', { class: 'muted' }, 'carregando…'));
+  const meuP = me ? V.getP(me.id) : null; const noRank = !!(meuP && meuP.rank.on && meuP.rank.nick);
+  if (noRank && !livre()) V.publish(me).catch(() => {}); // reenvia os pontos ao abrir o ranking (quem jogou sem internet não ficava de fora pra sempre)
+  const status = me ? h('p', { class: `lib-note pl-rank-st${noRank ? '' : ' off'}` }, noRank ? `você aparece no ranking público como “${meuP.rank.nick}”. só os 10 primeiros ficam na lista.` : 'você NÃO está no ranking público: por padrão ninguém aparece. entre em perfil, escolha um apelido e ligue “aparecer no ranking”.') : null;
   RK.top(V.BOARD, { fresh: true }).then((rows) => { if (!pub.isConnected) return; pub.replaceChildren(...(rows.length ? rows.map((x, i) => { const g = S.decodeRank(x.grade); return h('li', {}, h('span', { class: 'al-pos' }, `${i + 1}º`), h('b', {}, x.name), h('small', {}, `${g.title || '—'} · ${g.worlds} mundo${g.worlds === 1 ? '' : 's'}`), h('span', { class: 'pl-pt' }, `${x.score}`)); }) : [h('li', { class: 'muted' }, 'ninguém no ranking público ainda (ou sem internet).')])); });
-  host.append(topBar(BASE), pageH1('Ranking'), h('h2', { class: 'kx-h' }, 'neste aparelho'), loc, h('h2', { class: 'kx-h' }, 'público'), pub,
+  host.append(topBar(BASE), pageH1('Ranking'), h('h2', { class: 'kx-h' }, 'neste aparelho'), loc, h('h2', { class: 'kx-h' }, 'público'), status, pub,
     h('p', { class: 'lib-note' }, 'o ranking público só mostra apelidos de quem escolheu aparecer (no perfil). você pode sair quando quiser.'));
   return () => {};
 }

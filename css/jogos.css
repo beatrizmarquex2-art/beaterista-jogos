@@ -2732,3 +2732,59 @@ body:has(.jg-pausa) .fl-btn,body:has(.jg-pausa) .fl-painel,body:has(.jg-pausa) .
 /* vitrine Jogos que ensinam: capas com a arte nova dos cartões */
 .pm-card:has(.pm-arte){grid-template-rows:auto auto}.pm-card img.pm-arte{height:auto;aspect-ratio:1;object-fit:contain;padding:8px 8px 0;background:linear-gradient(160deg,#24406b,#142036)}
 .pm-atalho .pm-ic img{display:block;width:40px;height:auto;filter:drop-shadow(0 2px 0 rgb(0 0 0/.35))}
+
+/* Paul Rush: regras novas (1 erro de pergunta acaba · 3 batidas acaba), velocidade automática e tela "como jogar" */
+.jg-rush .rs-turbo.rs-vel{cursor:default;pointer-events:none}.jg-rush .rs-turbo.rs-vel.on{background:#ff9a3b;color:#1b1818}
+.jg-rush .rs-ajuda{justify-content:center;margin:-2px 0 8px}
+.jg-rush .rs-motivo{display:flex;flex-direction:column;gap:2px;margin:6px 0 8px;padding:8px 12px;border-radius:14px;border:2.5px solid #1b1818;text-align:left;font-size:13px;line-height:1.25}
+.jg-rush .rs-motivo b{font:400 17px Anton,Impact,sans-serif;letter-spacing:.02em}
+.jg-rush .rs-m-errou{background:#ffe3e3;box-shadow:3px 3px 0 #d62839}.jg-rush .rs-m-errou b{color:#b4121f}
+.jg-rush .rs-m-bateu{background:#fff0d6;box-shadow:3px 3px 0 #ff9a3b}.jg-rush .rs-m-bateu b{color:#9a4a00}
+/* como jogar */
+.jg-rush .rs-guia{text-align:left;padding-bottom:0}
+.jg-rush .rs-guia h2{text-align:center}.jg-rush .rs-guia>.rs-sub{text-align:center}
+.jg-rush .rs-g-regras{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:2px 0 12px}
+.jg-rush .rs-g-regra{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center;padding:10px 12px;border-radius:16px;border:3px solid #1b1818;color:#1b1818}
+.jg-rush .rs-g-regra i{grid-row:span 2;font-style:normal;font-size:30px;line-height:1}
+.jg-rush .rs-g-regra b{font:400 19px/1.05 Anton,Impact,sans-serif;letter-spacing:.015em}.jg-rush .rs-g-regra span{font-size:12.5px;line-height:1.25;opacity:.85}
+.jg-rush .rs-g-r1{background:#ffe3e3;box-shadow:4px 4px 0 #d62839}.jg-rush .rs-g-r2{background:#fff0d6;box-shadow:4px 4px 0 #ff9a3b}
+.jg-rush .rs-g-t{margin:12px 0 6px;font:400 16px Anton,Impact,sans-serif;letter-spacing:.03em;display:flex;align-items:center;gap:8px}
+.jg-rush .rs-g-t::after{content:"";flex:1;height:2px;background:currentColor;opacity:.2}
+.jg-rush .rs-g-t-dano{color:#b4121f}.jg-rush .rs-g-t-dano::before{content:"⚠";font-size:15px}
+.jg-rush .rs-g-t-bom{color:#18794e}.jg-rush .rs-g-t-bom::before{content:"✓";font-size:15px}
+.jg-rush .rs-g-grupo{margin:0 0 8px;padding:8px 10px 6px;border-radius:14px;border:2.5px solid #1b1818;background:#fff}
+.jg-rush .rs-g-grupo header{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.jg-rush .rs-g-grupo header b{font:400 20px Anton,Impact,sans-serif;letter-spacing:.03em;text-transform:uppercase}
+.jg-rush .rs-g-grupo header small{font-size:12px;font-weight:700;color:#1b1818;opacity:.75}
+.jg-rush .rs-g-azul{border-color:#1f5fbf;background:#eaf3ff}.jg-rush .rs-g-azul header b{color:#1f5fbf}
+.jg-rush .rs-g-rosa{border-color:#c4286a;background:#ffeaf3}.jg-rush .rs-g-rosa header b{color:#c4286a}
+.jg-rush .rs-g-ambar{border-color:#b8760b;background:#fff4dc}.jg-rush .rs-g-ambar header b{color:#9a5f00}
+.jg-rush .rs-g-itens{display:flex;flex-wrap:wrap;gap:6px 10px}
+.jg-rush .rs-g-item{margin:0;display:flex;flex-direction:column;align-items:center;gap:2px;width:68px}
+.jg-rush .rs-g-img{display:grid;place-items:end center;width:68px;height:54px}
+.jg-rush .rs-g-img img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 2px 0 rgba(0,0,0,.25))}
+.jg-rush .rs-g-item figcaption{font-size:11px;font-weight:700;text-align:center;line-height:1.1}
+.jg-rush .rs-g-aviso{margin:2px 0 0;font-size:12px;font-weight:700;color:#c4286a}
+.jg-rush .rs-g-lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:6px 10px}
+.jg-rush .rs-g-linha{display:flex;align-items:center;gap:10px;padding:4px 2px}
+.jg-rush .rs-g-linha p{margin:0;display:flex;flex-direction:column;font-size:12.5px;line-height:1.2}.jg-rush .rs-g-linha p b{font-size:14px}.jg-rush .rs-g-linha p span{opacity:.8}
+.jg-rush .rs-g-mini{width:54px;flex:none}.jg-rush .rs-g-mini .rs-g-img{width:54px;height:44px}
+.jg-rush .rs-g-estrela{flex:none;width:54px;text-align:center;font-size:34px;line-height:1;color:#ffd23f;text-shadow:0 2px 0 #b8860b,0 0 10px rgba(255,210,63,.7)}
+.jg-rush .rs-g-poder{flex:none;display:grid;place-items:center;width:44px;height:44px;margin:0 5px;border-radius:50%!important;font:400 12px Anton,Impact,sans-serif;color:#111;box-shadow:0 0 0 3px rgba(255,255,255,.9),0 3px 8px rgba(0,0,0,.35)}
+.jg-rush .rs-gp-ima{background:#ff4d6d;color:#fff}.jg-rush .rs-gp-escudo{background:#6ee7ff}.jg-rush .rs-gp-lenta{background:#b28dff}.jg-rush .rs-gp-dobro{background:#ffd23f}
+.jg-rush .rs-g-vel{margin:0 0 8px;padding:8px 12px;border-radius:12px;background:#f3efe2;border:2px solid #1b1818;font-size:13px;line-height:1.3}
+.jg-rush .rs-g-fim{position:sticky;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:nowrap;margin:6px -14px 0;padding:10px 14px 12px;background:linear-gradient(180deg,rgba(255,253,246,0),#fffdf6 28%);border-radius:0 0 15px 15px}
+.jg-rush .rs-g-bora{flex:1;min-width:0;min-height:54px;font-size:18px}
+.jg-rush .rs-g-chip{flex:none;max-width:38%;min-height:40px;padding:4px 10px;line-height:1.1;border-radius:999px;border:2px solid #1b1818;background:#fffdf6;color:#1b1818;font:700 12px "Hanken Grotesk",sans-serif;box-shadow:2px 2px 0 #1b1818;cursor:pointer}
+.jg-rush .rs-g-chip[aria-checked="true"]{background:#d8ffe5}.jg-rush .rs-g-chip[aria-checked="true"]::before{content:"✓ "}
+
+/* Fuga: caça-palavras com visual limpo e premium (a Bea achou "muito pixel", dez/2026): letras suaves, casas redondas com relevo, brilho nas palavras achadas */
+.fg-wrap:has(.fg-cena) .dc-grid.dc-easy{max-width:none;width:100%;gap:3px;padding:8px;border-radius:18px;background:linear-gradient(160deg,#111c38,#0a1226);border:1.5px solid #2c3a5a;box-shadow:inset 0 2px 12px rgba(0,0,0,.5),0 6px 18px rgba(0,0,0,.35)}
+.fg-wrap:has(.fg-cena) .dc-grid.dc-easy .dc-c{font-family:"Hanken Grotesk",system-ui,sans-serif!important;font-weight:800;font-size:clamp(14px,4.7vw,20px);letter-spacing:0;border-radius:9px!important;background:linear-gradient(180deg,#25365e,#18233f)!important;border:1px solid #3a4f7e!important;color:#ffe9b0!important;text-shadow:0 1px 0 rgba(0,0,0,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 2px 0 rgba(0,0,0,.4)!important;transition:transform .12s ease,background .12s ease,box-shadow .12s ease}
+.fg-wrap:has(.fg-cena) .dc-grid.dc-easy .dc-c.sel{background:linear-gradient(180deg,#ffd466,#f2a91b)!important;color:#1b1226!important;border-color:#ffe49a!important;text-shadow:none;transform:scale(1.08);box-shadow:0 0 12px rgba(255,200,70,.6),0 2px 0 rgba(0,0,0,.4)!important}
+.fg-wrap:has(.fg-cena) .dc-grid.dc-easy .dc-c.found{background:linear-gradient(180deg,#58f0a0,#27c97a)!important;color:#082418!important;border-color:#a8ffd0!important;text-shadow:none;box-shadow:0 0 12px rgba(60,255,138,.55),0 2px 0 rgba(0,0,0,.35)!important}
+.fg-wrap:has(.fg-cena) .dc-grid.dc-easy .dc-c.dica{background:linear-gradient(180deg,#fff2a8,#ffd23f)!important;color:#1b1226!important;outline:2px solid #ffb21f;outline-offset:1px}
+.fg-wrap:has(.fg-cena) .dc-chip{font:800 12px/1 "Hanken Grotesk",system-ui,sans-serif!important;text-transform:none;letter-spacing:.02em;border-radius:999px!important;padding:8px 14px;min-height:34px;background:linear-gradient(180deg,#1b2a4d,#121a30)!important;border:1.5px solid #3a4f7e!important}
+.fg-wrap:has(.fg-cena) .dc-chip.ok{background:linear-gradient(180deg,#58f0a0,#27c97a)!important;border-color:#a8ffd0!important;color:#082418!important}
+@media (prefers-reduced-motion:reduce){.fg-wrap:has(.fg-cena) .dc-grid.dc-easy .dc-c{transition:none}.fg-wrap:has(.fg-cena) .dc-grid.dc-easy .dc-c.sel{transform:none}}
+.fg-wrap:has(.fg-cena) .dc-cacabox .tr-count{font:800 13px/1 "Hanken Grotesk",system-ui,sans-serif;letter-spacing:.04em;text-transform:none;padding:9px 14px;border-radius:999px;background:linear-gradient(180deg,#1b2a4d,#101a33);border:1.5px solid #3a4f7e;color:#ffe9b0;text-align:center}

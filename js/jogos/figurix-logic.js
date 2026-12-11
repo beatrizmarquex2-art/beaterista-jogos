@@ -87,6 +87,32 @@ const ORDEM_MONTES = ['seminima', 'colcheia', 'semicolcheia', 'fusa', 'semifusa'
 const revezaMontes = (l) => l.slice().sort((a, b) => ORDEM_MONTES.indexOf(a) - ORDEM_MONTES.indexOf(b));
 export const montesDe = (nivel) => revezaMontes(({ 1: ['colcheia', 'seminima', 'minima'], 2: ['seminima', 'colcheia', 'semicolcheia', 'minima'], 3: ['semicolcheia', 'semibreve', 'colcheia', 'fusa'], 4: ['fusa', 'semicolcheia', 'minima', 'semifusa'], 5: ['semifusa', 'fusa', 'semibreve', 'colcheia', 'semicolcheia'] }[Math.min(5, nivel)] || ['semifusa', 'fusa', 'semicolcheia', 'colcheia', 'seminima', 'minima', 'semibreve'])); // a Bea: começa na colcheia, semínima, mínima e REVEZA com as outras figuras (nunca todas em ordem)
 export const maxColchetes = (nivel) => (nivel >= 3 ? 4 : 2);
+/* "monte a figura" — a cada rodada NOVA as figuras mudam (pedido da Bea, dez/2026): não repete as da rodada anterior na mesma posição e a ordem é sorteada, pra ninguém decorar.
+   O nível continua o mesmo: a figura mais difícil do nível sempre entra (a "assinatura") e as outras vêm de um grupo de mesma dificuldade. */
+const DIFIC_MONTE = ['semibreve', 'minima', 'seminima', 'colcheia', 'semicolcheia', 'fusa', 'semifusa'];
+const EXTRAS_MONTE = { 1: ['semibreve'], 2: ['semibreve'], 3: ['minima', 'seminima'], 4: ['colcheia', 'seminima'], 5: ['minima', 'seminima'] };
+const embaralhaM = (a, rnd) => { const l = a.slice(); for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; };
+/** Figuras de UMA rodada de "monte a figura". `anterior` = lista da rodada passada (evita igualar posição a posição). Mesmo tamanho e mesma dificuldade de `montesDe(nivel)`. */
+export function montesRodada(nivel, anterior = null, rnd = Math.random) {
+  const base = montesDe(nivel); const n = base.length; const chave = Math.min(5, nivel);
+  const pool = nivel >= 6 ? base : [...base, ...(EXTRAS_MONTE[chave] || [])];
+  const sig = base.slice().sort((a, b) => DIFIC_MONTE.indexOf(b) - DIFIC_MONTE.indexOf(a))[0];
+  let melhor = null; let melhorDif = -1;
+  for (let t = 0; t < 60; t++) {
+    const outros = embaralhaM(pool.filter((x) => x !== sig), rnd).slice(0, n - 1); const cand = embaralhaM([sig, ...outros], rnd);
+    const dif = anterior ? cand.filter((f, i) => f !== anterior[i]).length : n; // quantas posições mudaram
+    if (dif > melhorDif) { melhor = cand; melhorDif = dif; } if (dif === n) break;
+  }
+  return melhor;
+}
+const KU = 'bt-ult-montes';
+const lerUlt = () => { try { return JSON.parse(localStorage.getItem(KU) || '{}'); } catch { return {}; } };
+/** Rodada nova pro app: lembra a última de cada nível (no aparelho) pra nunca repetir seguida. */
+export function proximaRodadaMonte(nivel, rnd = Math.random) {
+  const u = lerUlt(); const r = montesRodada(nivel, u[nivel] || null, rnd);
+  try { localStorage.setItem(KU, JSON.stringify({ ...u, [nivel]: r })); } catch { /* sem armazenamento */ }
+  return r;
+}
 /** "ligar" por nível: quantos pares e o que liga com o quê (nome, valor em tempos, pausa↔nome, figura↔pausa). */
 export function ligarCfg(p) {
   if (p.nivel <= 1) return { k: p.k || 3, tipo: 'nome' };

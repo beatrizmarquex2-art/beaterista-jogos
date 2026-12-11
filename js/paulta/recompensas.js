@@ -5,15 +5,13 @@ import * as S from './score.js';
 
 const FIM = [{ k: 'a', n: 2, bea: 0 }, { k: 'b', n: 2, bea: 0 }, { k: 'c', n: 2, bea: 0 }];
 export const TABELA = {
-  // Ao concluir os 12 níveis de um modo: festa e 3 pacotinhos de 2 cartas = 2 Beatles + 3 comuns + 1 especial (fácil: rara · médio: do robô Paul · difícil: exclusiva da Bea). Ver `plfPack` em album-logic.js.
-  // fácil: 1 carta a cada 3 fases concluídas COM 3 ★ (regra da Bea, nov/2026: tudo só com 3 ★; 3 ★ = 90%)
-  drumF: { meio: { cada: 3, n: 1, bea: 0 }, fim: FIM },
-  // intermediário: 2 cartas a cada 5 fases (exclusivas também no meio); no fim 3 pacotinhos somando 7 cartas
-  drumI: { meio: { cada: 5, n: 2, bea: 10 }, fim: FIM },
-  // difícil: 3 cartas a cada 5 fases concluídas com 3 estrelas; no fim 1 pacote de 4 (fecha as 10 figurinhas do modo se todas forem 3★)
-  drumD: { meio3: { cada: 5, n: 3, bea: 15 }, fim: FIM },
+  // Regra da Bea (dez/2026): figurinha SÓ ao terminar o mundo (vai pro baú). Durante o mundo, os jogos dão só ESTRELAS.
+  // Ao concluir os 12 níveis de um modo (com 3 ★): festa e 3 pacotinhos de 2 cartas = 2 Beatles + 3 comuns + 1 especial (fácil: rara · médio: do robô Paul · difícil: exclusiva da Bea). Ver `plfPack` em album-logic.js.
+  drumF: { fim: FIM },
+  drumI: { fim: FIM },
+  drumD: { fim: FIM },
 };
-export const REVISAO = { n: 3, bea: 15 }; // 3 figurinhas por dia ao acertar as 10 da revisão
+export const REVISAO = { n: 0, bea: 0 }; // a revisão dá só ESTRELAS (1 por acerto); figurinha só ao terminar o mundo
 
 const id = (n, bea, pid, ...rest) => `pl:${n}:${bea}:${pid}:${rest.join(':')}`;
 /** Todos os pacotes que o progresso `p` já mereceu (inclui os antigos: a entrega ignora os que já foram dados). */

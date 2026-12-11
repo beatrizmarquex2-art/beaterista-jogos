@@ -6,6 +6,8 @@ import * as D from './figurinhas/dono.js';
 import { jogosParaNuvem } from './jogos/base.js';
 import * as P from './kids/progress.js';
 import * as ESTRELAS from './figurinhas/estrelas.js';
+import * as PL from './paulta/save.js';
+import * as PLS from './paulta/score.js';
 import { nomePublico, mesDe, quadro, progressoDeJogos, contaEstudos, baseDoMes, sequenciaDeDias, CATEGORIAS } from './ranking-dados.js';
 
 const K_NOME = 'beaterista-aluno-nome'; const K_ON = 'bt-rank-aparecer'; const K_BASE = 'bt-rank-base';
@@ -28,7 +30,10 @@ export function coletar(agora = new Date()) {
   const prRec = (jogos.paulrush && jogos.paulrush.recordes) || {}; const paulrush = Math.max(0, ...Object.values(prRec).map(Number).filter(Number.isFinite)); // melhor pontuação numa corrida (fases ou maratona)
   const dias = sequenciaDeDias(json('bt-inicio-dias'), agora);
   const m = baseDoMes(json(K_BASE), mesDe(agora), { figurinhas, estudos, estrelas }); lsSet(K_BASE, JSON.stringify(m.base));
-  return { mundos: pj.mundos, longe: pj.fases, figurinhas, estudos, estrelas, dias, eco, paulrush, mes: m.mes };
+  // pauLta: cada mundo de 12/15 fases todo concluído vale 1 mundo (antes só Fuga, Figurix, Toca e Detetive entravam: o Fernando fechou 3 mundos do pauLta e aparecia com 1)
+  let plMundos = 0; let plFases = 0;
+  try { const me = P.active(); if (me) { const pp = PL.getP(me.id); plMundos = ['drumF', 'drumI', 'drumD', 'sol', 'fa', 'duel'].filter((w) => PLS.worldDone(pp, w)).length; plFases = PLS.doneCount(pp); } } catch { /* sem pauLta */ }
+  return { mundos: pj.mundos + plMundos, longe: pj.fases + plFases, figurinhas, estudos, estrelas, dias, eco, paulrush, mes: m.mes };
 }
 /** Valor do aluno em cada quadro (pra mostrar "você: 7"). */
 export const meu = (n, catId, periodo) => (periodo === 'mes' ? (n.mes[catId] ?? 0) : (n[catId] ?? 0));
