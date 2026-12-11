@@ -25,6 +25,25 @@ export const mundoDe = (n) => MUNDOS[Math.floor((clampFase(n) - 1) / 3)];
 export const subDe = (n) => (clampFase(n) - 1) % 3; // 0, 1, 2 dentro do mundo
 export const clampFase = (n) => Math.max(1, Math.min(NFASES, Math.round(Number(n)) || 1));
 
+/* ---------- VELOCIDADE: sobe de meio em meio (x1 → x1,5 → x2 …). Fases: até x3 (só nas últimas). Maratona: até x4. ---------- */
+export const VEL_BASE = 9; // m/s = x1
+export const PASSO_X = 0.5;
+export const X_MAX_FASES = 3;
+export const X_MAX_MARATONA = 4;
+const frac01 = (v) => Math.max(0, Math.min(1, Number(v) || 0));
+/** Degrau de velocidade pelo quanto do caminho (0..1) já foi andado: 5 degraus de 0,5 → x1 … x3 (o x3 chega a ~80% do caminho, nas últimas fases). */
+export const escadaX = (p) => Math.min(X_MAX_FASES, 1 + PASSO_X * Math.min(4, Math.floor(frac01(p) * 5)));
+/** Velocidade (x) da fase n quando a pessoa andou `frac` (0..1) dela. Dentro da mesma fase ela também sobe. */
+export const xDaFase = (n, frac) => escadaX(((clampFase(n) - 1) + frac01(frac)) / NFASES);
+/** Maratona: u = trechos já feitos + fração do atual. Igual às fases até o trecho 12 (x3); depois x3,5 (trecho 13) e x4 (trecho 15). */
+export const xDaMaratona = (u) => { u = Math.max(0, Number(u) || 0); if (u < NFASES + 1) return escadaX(u / NFASES); return u < NFASES + 3 ? X_MAX_FASES + PASSO_X : X_MAX_MARATONA; };
+export const velocidade = (x) => VEL_BASE * x;
+export const rotuloX = (x) => `x${String(Math.round(x * 10) / 10).replace('.', ',')}`;
+/** Maior velocidade (x) que a fase/trecho pode ter, pra espaçar os obstáculos. */
+export const xMaxDaFase = (n) => xDaFase(n, 1);
+/** Regras de fim (pedido da Bea, dez/2026): errou UMA pergunta = acabou · 3 batidas em obstáculos = acabou (modo "1 vida": 1 batida). */
+export const REGRAS = { erroPergunta: 1, batidas: 3 };
+
 /** Parâmetros de uma fase: velocidade e tamanho crescem; cada fase dura ~1 minuto. */
 export function fase(n) {
   n = clampFase(n);
@@ -96,13 +115,13 @@ export const opcoesDistintas = (q) => new Set(q.opts.map((o) => JSON.stringify([
 
 /* ---------- percurso ---------- */
 /** Gera o percurso da fase: lista de eventos ordenada por distância (m). Sempre dá pra passar (nunca fecha as 3 pistas com bloco). */
-export function percurso(n, rnd = Math.random) {
-  const f = fase(n); const ev = []; const D = f.dist; let ultimo;
+export function percurso(n, rnd = Math.random, espMin = velocidade(xMaxDaFase(n)) * 0.95) {
+  const f = fase(n); const ev = []; const D = f.dist; let ultimo; const espaco = Math.max(f.espacoObst, Math.round(espMin)); // espMin: em velocidade alta as fileiras de obstáculos ficam mais longe (sempre ~1 s entre elas)
   const gates = [];
   for (let i = 0; i < f.desafios; i++) { const d = Math.round(D * (0.16 + 0.78 * (i / Math.max(1, f.desafios - 1)))); gates.push(d); const q = desafio(n, rnd, ultimo); ultimo = q.tipo; ev.push({ d, k: 'gate', q }); }
   const livre = (d, margemAntes = 60, margemDepois = 24) => gates.every((g) => d < g - margemAntes || d > g + margemDepois);
   const linhas = [];
-  for (let d = 26; d < D - 20; d += f.espacoObst + Math.floor(rnd() * 8)) {
+  for (let d = 26; d < D - 20; d += espaco + Math.floor(rnd() * 8)) {
     if (!livre(d)) continue;
     const tipos = ['baixo', 'alto', 'bloco']; const lanes = [null, null, null]; const k = rnd() < 0.12 + f.n * 0.015 ? 2 : 1;
     for (const p of sorteia([0, 1, 2], k, rnd)) lanes[p] = pick(tipos, rnd);
@@ -156,13 +175,13 @@ export { FIGS };
 export const MARATONA = { estrelasMax: 60, metrosGiro: 600, trechoBase: 4 };
 /** Estrelas pela pontuação: cresce devagar (raiz quadrada) e para em 60 por partida. 1000 pts = 4 ★ · 5000 = 10 ★ · 20000 = 20 ★ · 45000 = 30 ★ · 180000 = 60 ★. O limite de ★ por dia continua valendo. */
 export const estrelasMaratona = (pontos) => Math.min(MARATONA.estrelasMax, Math.floor(Math.sqrt(Math.max(0, Number(pontos) || 0) / 50)));
-/** Trecho s (0, 1, 2…): nos 12 primeiros é a fase s+1; depois sorteia entre as fases 4 a 12 e a velocidade continua subindo (até 26 m/s). */
+/** Trecho s (0, 1, 2…): nos 12 primeiros é a fase s+1; depois sorteia entre as fases 4 a 12 e a velocidade continua subindo até x4 (`xDaMaratona`). `f.vel` = velocidade média do trecho. */
 export function trecho(s) {
   s = Math.max(0, Math.floor(s) || 0); const n = s < NFASES ? s + 1 : MARATONA.trechoBase + (s % (NFASES - MARATONA.trechoBase + 1)); const f = fase(n);
-  const extra = Math.max(0, s - (NFASES - 1)); return { s, n, f: { ...f, vel: Math.min(26, f.vel + extra * 0.6) } };
+  return { s, n, f: { ...f, vel: velocidade(xDaMaratona(s + 0.5)) } };
 }
 /** Eventos do trecho (distâncias já somadas a `ini`) e onde ele termina. */
 export function percursoTrecho(s, ini, rnd = Math.random) {
-  const t = trecho(s); const { fase: f, eventos } = percurso(t.n, rnd);
+  const t = trecho(s); const { fase: f, eventos } = percurso(t.n, rnd, velocidade(xDaMaratona(s + 1)) * 0.95);
   return { ...t, ini, fim: ini + f.dist, eventos: eventos.map((e) => ({ ...e, d: e.d + ini })) };
 }

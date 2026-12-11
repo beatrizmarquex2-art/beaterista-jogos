@@ -17,7 +17,7 @@ const sorteia = () => { let ult = -1; try { ult = Number(sessionStorage.getItem(
 
 const JOGOS = [
   ['s-herodrum', 'Hero Drum', 'Toque nas notas que descem, no tempo certo: bumbo, caixa, chimbal e tom. Quanto mais acerta, mais estrelas.'],
-  ['s-paulrush', 'Paul Rush', 'Corra com o Paul, desvie dos obstáculos e escolha a pista da resposta certa. Dá pra acelerar até 2x.'],
+  ['s-paulrush', 'Paul Rush', 'Corra com o Paul, desvie dos obstáculos e escolha a pista da resposta certa. Vai acelerando sozinho até 3x. Errou 1 pergunta ou bateu 3 vezes, acabou.'],
   ['s-beathero', 'Beat Hero', 'Toque no tempo certo e ganhe XP, com músicas de vários estilos.'],
   ['s-detetive', 'Detetive Note', 'Ouça a pista e monte o ritmo na ordem certa, com cartas. Cada caso treina a sua escuta.'],
   ['s-figurix', 'Figurix', '62 fases pra dominar semínima, colcheia, pausas e muito mais: caça-palavras, memória, tetris e quiz.'],

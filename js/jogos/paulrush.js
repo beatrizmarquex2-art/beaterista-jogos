@@ -44,8 +44,8 @@ export function mount(host, opcoes = {}) {
   const canvas = h('canvas', { class: 'rs-canvas', 'aria-label': 'corrida do Paul: arraste para os lados, para cima e para baixo', role: 'img' });
   const ctx = canvas.getContext('2d');
   const st = {}; const pill = (k, rot) => { const b = h('b', {}, '0'); st[k] = b; return h('div', { class: 'rs-pill', 'aria-label': rot }, h('small', {}, rot), b); };
-  let turbo = 1; const VELOS = [1, 1.5, 2]; const ALCANCE_IMA = 7;
-  const bTurbo = h('button', { type: 'button', class: 'rs-turbo', 'aria-pressed': 'false', 'aria-label': 'acelerar: velocidade rápida', onclick: () => alternaTurbo() }, h('span', { 'aria-hidden': 'true' }, '⏩'), h('small', {}, 'x1'));
+  const ALCANCE_IMA = 7;
+  const bTurbo = h('div', { class: 'rs-turbo rs-vel', role: 'status', 'aria-label': 'velocidade x1' }, h('span', { 'aria-hidden': 'true' }, '⏩'), h('small', {}, 'x1')); // só mostra a velocidade (sobe sozinha, de meio em meio)
   const barra = h('i', { class: 'rs-barra-i' }); const bPausa = h('button', { type: 'button', class: 'rs-pausa', 'aria-label': 'pausar', onclick: () => alternaPausa() }, '❚❚');
   const hud = h('div', { class: 'rs-hud' }, bPausa, bTurbo, h('div', { class: 'rs-hud-mid' }, h('div', { class: 'rs-barra', role: 'progressbar', 'aria-label': 'progresso da fase' }, barra), h('div', { class: 'rs-pills' }, pill('pts', 'pontos'), pill('est', 'estrelas'), pill('combo', 'combo'), pill('vidas', 'vidas'))));
   const banner = h('div', { class: 'rs-banner', role: 'status', 'aria-live': 'polite' }); const poderes = h('div', { class: 'rs-poderes' }); const aviso = h('div', { class: 'rs-aviso', role: 'status', 'aria-live': 'polite' });
@@ -73,9 +73,9 @@ export function mount(host, opcoes = {}) {
   const limpaFx = () => { if (S && S.cont) { try { S.cont.cancelar(); } catch { /* ok */ } S.cont = null; } if (S && S.trans) { clearTimeout(S.trans); S.trans = 0; } palco.querySelectorAll('.bfx-fig').forEach((e) => e.remove()); };
   const liberar = () => { if (!S || gone || tela !== 'jogo') return; S.pronto = true; S.cont = null; trocarFaixa(`rush-${S.f.mundo.id}`); musicaVolta(); ultimoTs = 0; };
   function comecar(n, rapido, infinito) {
-    alternaTurbo(false); limpaFx(); audio(); FX.carregar(); FX.preImagens(); const inf = !!infinito; let f; let eventos; let segs = null;
+    mostraX(1); limpaFx(); audio(); FX.carregar(); FX.preImagens(); const inf = !!infinito; let f; let eventos; let segs = null;
     if (inf) { const t0 = L.percursoTrecho(0, 0); const t1 = L.percursoTrecho(1, t0.fim); f = t0.f; eventos = [...t0.eventos, ...t1.eventos]; segs = [t0, t1]; } else { ({ fase: f, eventos } = L.percurso(n)); }
-    S = { inf, segs, seg: 0, f, ev: eventos, idx: 0, z: 0, lane: 1, laneX: 1, jumpT: 0, slideT: 0, y: 0, vidas: L.VIDAS[modo], score: 0, estCol: 0, estSeguidas: 0, combo: 0, comboMax: 0, certas: 0, erradas: 0, desvios: 0, escudo: 0, ima: 0, lenta: 0, dobro: 0, stun: 0, tempo: 0, flash: 0, flashCor: '#fff', tremer: 0, dica: null, fimMotivo: null, popups: [], entrada: 0, parts: [], poeira: 0, rastro: [], pronto: false, cont: null, trans: 0 };
+    S = { inf, segs, seg: 0, x: inf ? L.xDaMaratona(0) : L.xDaFase(f.n, 0), batidas: 0, f, ev: eventos, idx: 0, z: 0, lane: 1, laneX: 1, jumpT: 0, slideT: 0, y: 0, vidas: L.VIDAS[modo], score: 0, estCol: 0, estSeguidas: 0, combo: 0, comboMax: 0, certas: 0, erradas: 0, desvios: 0, escudo: 0, ima: 0, lenta: 0, dobro: 0, stun: 0, tempo: 0, flash: 0, flashCor: '#fff', tremer: 0, dica: null, fimMotivo: null, popups: [], entrada: 0, parts: [], poeira: 0, rastro: [], pronto: false, cont: null, trans: 0 };
     tela = 'jogo'; pausado = false; overlay.replaceChildren(); overlay.classList.remove('on'); hud.classList.add('on'); palco.classList.add('jogando'); atualizaHud(); atualizaBanner(); ajusta(); ultimoTs = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(quadro);
     S.cont = FX.contagem(palco, { aoLiberar: liberar, fator: rapido || (typeof window !== 'undefined' && window.__rushRapido) ? 0 : 1 }); // fator 0 só nos testes
   }
@@ -104,7 +104,7 @@ export function mount(host, opcoes = {}) {
   function pontua(base) { const g = L.ganha(base, S.combo, S.dobro > 0); S.score += g; return g; }
   function bateu() {
     if (S.escudo > 0) { S.escudo = 0; S.flash = 0.5; S.flashCor = '#6ee7ff'; popup('escudo!', '#6ee7ff'); burst(18, '#6ee7ff'); somPoder(); return; }
-    S.vidas--; S.combo = 0; S.estSeguidas = 0; S.stun = 0.9; S.tremer = 0.4; S.flash = 0.4; S.flashCor = '#ff3b3b'; somBateu(); popup('ai!', '#ff6b6b'); burst(16, '#ff6b6b', { vel: 220 });
+    S.vidas--; S.batidas++; S.combo = 0; S.estSeguidas = 0; S.stun = 0.9; S.tremer = 0.4; S.flash = 0.4; S.flashCor = '#ff3b3b'; somBateu(); popup('ai!', '#ff6b6b'); burst(16, '#ff6b6b', { vel: 220 });
     if (S.vidas <= 0) acabar('bateu');
   }
   function pegaEstrela(e) { e.pega = true; S.estCol = Math.min(L.ESTRELAS_PERCURSO, S.estCol + 1); S.estSeguidas++; pontua(L.PONTOS.estrela); somEstrela(); popup('+★', '#ffd23f'); burst(10, '#ffd23f', { vel: 130, r: 2.6 }); }
@@ -131,7 +131,7 @@ export function mount(host, opcoes = {}) {
       else { pontua(info.pontos); const pw = L.PODERES[Math.floor(Math.random() * 4)]; S[pw] = L.DURACAO_PODER[pw]; popup(`case bônus +${info.pontos}`, '#ffd23f'); popup(L.NOME_PODER[pw], '#c8a2ff'); somPoder(); burst(22, '#ffd23f', { vel: 220, misto: true }); }
     } else if (e.k === 'gate') {
       if (l === e.q.certa) { const comboAntes = S.combo; S.certas++; S.combo++; S.comboMax = Math.max(S.comboMax, S.combo); const g = pontua(L.PONTOS.certa); S.flash = 0.45; S.flashCor = '#5dff9a'; somCerta(); FX.reacao(palco, true); avisaCombo(comboAntes); burst(34, '#fff', { misto: true, vel: 260, r: 3.4, sobe: 140 }); popup(`+${g}`, '#5dff9a'); }
-      else { S.erradas++; S.combo = 0; S.score = Math.max(0, S.score + L.PONTOS.erro); S.stun = 0.9; S.flash = 0.35; S.flashCor = '#ff9a3b'; somErro(); FX.reacao(palco, false); S.dica = { t: 2.6, txt: `era: ${textoOpcao(e.q.opts[e.q.certa])}` }; popup('quase! a certa tinha outra pista', '#ff9a3b'); }
+      else { S.erradas++; S.combo = 0; S.score = Math.max(0, S.score + L.PONTOS.erro); S.flash = 0.35; S.flashCor = '#ff3b3b'; somErro(); S.perguntaErrada = e.q.texto; S.certaTxt = textoOpcao(e.q.opts[e.q.certa]); S.gateFeito = e; atualizaBanner(); acabar('errou'); return; } // 1 erro de pergunta e a corrida termina (pedido da Bea, dez/2026)
       S.gateFeito = e; atualizaBanner();
     }
   }
@@ -144,7 +144,9 @@ export function mount(host, opcoes = {}) {
     S.poeira += dt; if (S.poeira > 0.045 && S.jumpT <= 0 && S.entrada > 0.2) { S.poeira = 0; const g0 = geo(); S.parts.push({ x: px(S.laneX, 1, g0) + (Math.random() - 0.5) * 16, y: g0.base + 2, vx: (Math.random() - 0.5) * 40, vy: -30 - Math.random() * 40, life: 0.35, max: 0.35, cor: 'rgba(255,255,255,.5)', r: 2.5 + Math.random() * 2, forma: 'c' }); }
     S.rastro.unshift({ x: S.laneX, y: S.y }); if (S.rastro.length > 5) S.rastro.pop();
     if (bot) robo();
-    const vel = f.vel * turbo * (S.lenta > 0 ? 0.6 : 1) * (S.stun > 0 ? 0.55 : 1) * (0.55 + 0.45 * S.entrada);
+    const xNovo = S.inf ? L.xDaMaratona(S.seg + prog()) : L.xDaFase(f.n, prog());
+    if (xNovo !== S.x) { const subiu = xNovo > S.x; S.x = xNovo; mostraX(xNovo); if (subiu) { popup(`${L.rotuloX(xNovo)}: mais rápido!`, '#ff9a3b'); FX.tocar('abrir'); S.flash = 0.25; S.flashCor = '#ff9a3b'; } }
+    const vel = L.velocidade(S.x) * (S.lenta > 0 ? 0.6 : 1) * (S.stun > 0 ? 0.55 : 1) * (0.55 + 0.45 * S.entrada);
     S.z += vel * dt; S.score += vel * dt * 0.4 * L.PONTOS.porMetro * 0.25;
     S.laneX += (S.lane - S.laneX) * Math.min(1, dt * 14);
     if (S.jumpT > 0) { S.jumpT = Math.max(0, S.jumpT - dt); S.y = Math.sin(Math.PI * (1 - S.jumpT / (S.jumpDur || 0.75))); } else { S.y = 0; S.jumpDur = 0.75; S.altoEsc = 1; }
@@ -202,7 +204,7 @@ export function mount(host, opcoes = {}) {
     const longe = S.score >= 5000; const dist = Math.round(S.z); const mundo = S.f.mundo.nome;
     const cabeca = h('div', { class: 'rs-duo' }, longe ? fig('vitoria', 'rs-vitoria', 'que corrida!') : fig('paul-incentivo', '', 'Paul incentivando'), S.novoRecorde ? fig('recorde', 'rs-recorde', 'novo recorde') : (longe ? null : fig('billie-joinha', '', 'Billie com joinha')));
     overlay.replaceChildren(h('div', { class: `rs-card ${longe ? 'rs-venceu' : 'rs-perdeu'}` }, cabeca,
-      h('h2', {}, longe ? 'Que maratona!' : 'Fim da maratona!'), h('p', { class: 'rs-sub' }, `∞ você foi até ${dist} m · ${mundo}${S.novoRecorde ? ' · novo recorde!' : ''}`),
+      h('h2', {}, longe ? 'Que maratona!' : 'Fim da maratona!'), h('p', { class: 'rs-sub' }, `∞ você foi até ${dist} m · ${mundo}${S.novoRecorde ? ' · novo recorde!' : ''}`), motivoFim(),
       h('div', { class: 'rs-res' }, res('pontuação', Math.round(S.score)), res('distância (m)', dist), res('combo máximo', S.comboMax), res('fases percorridas', S.seg + 1)),
       h('p', { class: 'rs-lin', 'data-k': 'estrelas' }, linhaEstrelas(S.est, parcial ? null : S.pago)), h('p', { class: 'rs-lin rs-giro', 'data-k': 'giro' }, linhaGiro(parcial ? null : S.giro)),
       h('div', { class: 'rs-acoes' }, h('button', { type: 'button', class: 'rs-b rs-main', onclick: () => comecar(1, false, true) }, 'Tentar novamente'), h('button', { type: 'button', class: 'rs-b', onclick: () => menu() }, 'fases'), h('button', { type: 'button', class: 'rs-b rs-sair', onclick: () => sair() }, 'Voltar aos jogos'))));
@@ -215,7 +217,7 @@ export function mount(host, opcoes = {}) {
     const cabeca = completo ? h('div', { class: 'rs-duo' }, fig('vitoria', 'rs-vitoria', 'vitória'), S.novoRecorde ? fig('recorde', 'rs-recorde', 'novo recorde') : null) : h('div', { class: 'rs-duo' }, fig('paul-incentivo', '', 'Paul incentivando'), fig('billie-joinha', '', 'Billie com joinha'));
     overlay.replaceChildren(h('div', { class: `rs-card ${completo ? 'rs-venceu' : 'rs-perdeu'}` }, cabeca,
       h('h2', {}, completo ? 'fase completa!' : 'Opa! Não foi dessa vez...'),
-      h('p', { class: 'rs-sub' }, completo ? `${L.mundoDe(n).nome} · fase ${n}${S.novoRecorde ? ' · novo recorde!' : ''}` : 'Sem problema! Faz parte do aprendizado. Vamos tentar de novo?'),
+      h('p', { class: 'rs-sub' }, completo ? `${L.mundoDe(n).nome} · fase ${n}${S.novoRecorde ? ' · novo recorde!' : ''}` : 'Sem problema! Faz parte do aprendizado. Vamos tentar de novo?'), motivoFim(),
       h('div', { class: 'rs-res' }, res('pontuação', Math.round(S.score)), res('estrelas coletadas', S.estCol), res('combo máximo', S.comboMax), res('progresso', `${Math.round(p * 100)}%`)),
       h('p', { class: 'rs-lin', 'data-k': 'estrelas' }, linhaEstrelas(S.est, parcial ? null : S.pago)), h('p', { class: 'rs-lin rs-giro', 'data-k': 'giro' }, linhaGiro(parcial ? null : S.giro)),
       h('div', { class: 'rs-acoes' }, h('button', { type: 'button', class: 'rs-b rs-main', onclick: () => comecar(n) }, completo ? 'recomeçar' : 'Tentar novamente'), proxima ? h('button', { type: 'button', class: 'rs-b', onclick: () => transicao(n + 1) }, 'próxima fase') : null, h('button', { type: 'button', class: 'rs-b', onclick: () => menu() }, 'fases'), h('button', { type: 'button', class: 'rs-b rs-sair', onclick: () => sair() }, completo ? 'sair' : 'Voltar aos jogos'))));
@@ -223,26 +225,67 @@ export function mount(host, opcoes = {}) {
     if (completo && parcial) { const cf = h('div', { class: 'rs-confete', 'aria-hidden': 'true' }); for (let i = 0; i < 28; i++) cf.append(h('i', { style: `left:${Math.round(Math.random() * 100)}%;background:${CONFETE[i % CONFETE.length]};animation-delay:${(Math.random() * 0.8).toFixed(2)}s;animation-duration:${(1.6 + Math.random() * 1.4).toFixed(2)}s` })); overlay.append(cf); }
   }
   const res = (rot, v) => h('div', { class: 'rs-r' }, h('b', {}, String(v)), h('small', {}, rot));
+  /** Por que acabou (didático: a criança vê o que aconteceu e o que fazer na próxima). */
+  const motivoFim = () => {
+    if (!S || S.fimMotivo === 'completo') return null;
+    if (S.fimMotivo === 'errou') return h('div', { class: 'rs-motivo rs-m-errou', 'data-k': 'motivo' }, h('b', {}, '✖ errou a pergunta'), h('span', {}, S.perguntaErrada || ''), h('span', {}, `a pista certa tinha: ${S.certaTxt || ''}`));
+    const n = S.batidas || 0; return h('div', { class: 'rs-motivo rs-m-bateu', 'data-k': 'motivo' }, h('b', {}, '💥 acabaram as vidas'), h('span', {}, modo === 'uma' ? 'bateu num obstáculo (no modo 1 vida, 1 batida acaba)' : `bateu ${n} ${n === 1 ? 'vez' : 'vezes'} nos obstáculos: pule, agache ou troque de pista antes de chegar`));
+  };
+
+  /* ---------- COMO JOGAR (explica antes de correr: o que pula, o que dá dano, o que é ímã…) ---------- */
+  const OBST_GUIA = {
+    pular: { rot: 'pule', dica: 'deslize pra cima · ↑', itens: [['barreira', 'barreira'], ['caixas', 'caixas'], ['grade', 'grade'], ['buraco', 'buraco'], ['pneus', 'pneus']] },
+    desviar: { rot: 'desvie', dica: 'troque de pista · ← →', itens: [['caixasom', 'caixa de som'], ['cones', 'cones'], ['muro', 'muro']] },
+    agachar: { rot: 'agache', dica: 'deslize pra baixo · ↓', itens: [['portico', 'pórtico']] },
+  };
+  const BONUS_GUIA = [['rampa', 'rampa', `salto longo · +${L.ESPECIAIS.rampa.pontos}`], ['arco', 'arco musical', `+${L.ESPECIAIS.arco.pontos} e uma surpresa`], ['case', 'case bônus', `+${L.ESPECIAIS.bonus.pontos} e um poder`]];
+  const PODERES_GUIA = [['ima', 'ÍMÃ', `ímã · ${L.DURACAO_PODER.ima} s`, 'puxa as estrelas e os poderes de qualquer pista'], ['escudo', 'ESC', `escudo · ${L.DURACAO_PODER.escudo} s`, 'aguenta 1 batida sem perder vida'], ['lenta', 'LENTA', `câmera lenta · ${L.DURACAO_PODER.lenta} s`, 'o jogo desacelera pra você respirar'], ['dobro', 'x2', `pontos em dobro · ${L.DURACAO_PODER.dobro} s`, 'tudo que você ganha vale o dobro']];
+  const arteGuia = (nome, rot, cls = '') => h('figure', { class: `rs-g-item ${cls}` }, h('span', { class: 'rs-g-img' }, h('img', { src: `assets/jogos/rush/obst-${nome}.webp`, alt: '', draggable: 'false', loading: 'eager' })), h('figcaption', {}, rot));
+  function guia(aoComecar) {
+    const vidas = L.VIDAS[modo]; const oculto = !!getGame(ID).guiaOculto;
+    const grupo = (k, cls) => { const g = OBST_GUIA[k]; return h('section', { class: `rs-g-grupo ${cls}` }, h('header', {}, h('b', {}, g.rot), h('small', {}, g.dica)), h('div', { class: 'rs-g-itens' }, g.itens.map(([a, r]) => arteGuia(a, r))), k === 'desviar' ? h('p', { class: 'rs-g-aviso' }, 'não dá pra pular esses!') : null); };
+    const fechar = h('button', { type: 'button', class: 'rs-b rs-main rs-g-bora', onclick: () => { overlay.replaceChildren(); overlay.classList.remove('on'); if (aoComecar) aoComecar(); else menu(); } }, aoComecar ? 'bora correr!' : 'entendi!');
+    const naoMostrar = aoComecar ? h('button', { type: 'button', class: 'rs-g-chip', role: 'switch', 'aria-checked': String(oculto), onclick: (e) => { const on = e.currentTarget.getAttribute('aria-checked') !== 'true'; e.currentTarget.setAttribute('aria-checked', String(on)); setGame(ID, { guiaOculto: on }); } }, 'não mostrar mais') : null;
+    overlay.replaceChildren(h('div', { class: 'rs-card rs-guia', role: 'dialog', 'aria-label': 'como jogar o Paul Rush' },
+      h('h2', {}, 'como jogar'), h('p', { class: 'rs-sub' }, 'leia rapidinho: dá pra ganhar muito mais ponto sabendo isso'),
+      h('div', { class: 'rs-g-regras' },
+        h('div', { class: 'rs-g-regra rs-g-r1' }, h('i', { 'aria-hidden': 'true' }, '🎯'), h('b', {}, 'errou a pergunta = acabou'), h('span', {}, 'escolha a pista da resposta certa. só 1 erro e a corrida termina')),
+        h('div', { class: 'rs-g-regra rs-g-r2' }, h('i', { 'aria-hidden': 'true' }, '💥'), h('b', {}, vidas === 1 ? 'bateu 1 vez = acabou' : `bateu ${vidas} vezes = acabou`), h('span', {}, vidas === 1 ? 'modo 1 vida: qualquer batida em obstáculo termina' : 'cada batida em obstáculo é dano e tira 1 vida'))),
+      h('h3', { class: 'rs-g-t rs-g-t-dano' }, 'obstáculos = dano (perde 1 vida)'),
+      grupo('pular', 'rs-g-azul'), grupo('desviar', 'rs-g-rosa'), grupo('agachar', 'rs-g-ambar'),
+      h('h3', { class: 'rs-g-t rs-g-t-bom' }, 'bônus: pode pegar, não machuca'),
+      h('div', { class: 'rs-g-lista' }, BONUS_GUIA.map(([a, r, t]) => h('div', { class: 'rs-g-linha' }, arteGuia(a, '', 'rs-g-mini'), h('p', {}, h('b', {}, r), h('span', {}, t))))),
+      h('div', { class: 'rs-g-linha' }, h('span', { class: 'rs-g-estrela', 'aria-hidden': 'true' }, '★'), h('p', {}, h('b', {}, 'estrelas'), h('span', {}, 'valem ponto e viram ★ de prêmio no fim'))),
+      h('h3', { class: 'rs-g-t rs-g-t-bom' }, 'poderes (bolinhas coloridas)'),
+      h('div', { class: 'rs-g-lista' }, PODERES_GUIA.map(([k, sig, nome, txt]) => h('div', { class: 'rs-g-linha' }, h('span', { class: `rs-g-poder rs-gp-${k}`, 'aria-hidden': 'true' }, sig), h('p', {}, h('b', {}, nome), h('span', {}, txt))))),
+      h('h3', { class: 'rs-g-t' }, 'velocidade'),
+      h('p', { class: 'rs-g-vel' }, `vai acelerando sozinho, de meio em meio: x1 → x1,5 → x2 … nas fases chega a x${L.X_MAX_FASES} só no final · na maratona sobe até x${L.X_MAX_MARATONA}`),
+      h('div', { class: 'rs-g-fim' }, naoMostrar, fechar)));
+    overlay.classList.add('on'); overlay.scrollTop = 0; ajusta();
+  }
+  /** Entrada pelo menu: mostra o "como jogar" (a menos que a pessoa tenha pedido pra não mostrar) e depois corre. */
+  function iniciar(n, infinito) { const go = () => comecar(n, false, !!infinito); if (getGame(ID).guiaOculto || window.__rushRapido) go(); else guia(go); }
 
   /* ---------- menu ---------- */
   function menu() {
     limpaFx(); trocarFaixa('rush-cidade'); musicaVolta(); tela = 'menu'; S = null; cancelAnimationFrame(raf); raf = 0; palco.classList.remove('jogando'); hud.classList.remove('on'); banner.textContent = ''; banner.classList.remove('on'); poderes.replaceChildren(); aviso.classList.remove('on');
     const lib = liberadas(); const rec = recordes; const alvo = Math.min(L.NFASES, Math.max(1, lib)); const nEst = concluidas.length;
     const mundos = L.MUNDOS.map((m, w) => h('section', { class: `rs-mundo rs-m-${m.id}`, style: `--a:${m.ceu[0]};--b:${m.ceu[1]}` }, h('div', { class: 'rs-mundo-topo' }, h('span', { class: 'rs-mundo-n' }, String(w + 1)), h('div', {}, h('h3', {}, m.nome), h('small', {}, m.tema))),
-      h('div', { class: 'rs-fases' }, [1, 2, 3].map((k) => { const n = w * 3 + k; const aberta = n <= lib; return h('button', { type: 'button', class: `rs-fase${concluidas.includes(n) ? ' ok' : ''}${aberta ? '' : ' trav'}${n === alvo ? ' alvo' : ''}`, disabled: !aberta, 'aria-label': `fase ${n}${aberta ? '' : ' (trancada)'}`, 'data-fase': n, onclick: () => comecar(n) }, h('b', {}, String(n)), h('small', {}, concluidas.includes(n) ? `✓ ${rec[n] || ''}` : aberta ? 'jogar' : '🔒')); }))));
+      h('div', { class: 'rs-fases' }, [1, 2, 3].map((k) => { const n = w * 3 + k; const aberta = n <= lib; return h('button', { type: 'button', class: `rs-fase${concluidas.includes(n) ? ' ok' : ''}${aberta ? '' : ' trav'}${n === alvo ? ' alvo' : ''}`, disabled: !aberta, 'aria-label': `fase ${n}${aberta ? '' : ' (trancada)'}`, 'data-fase': n, onclick: () => iniciar(n) }, h('b', {}, String(n)), h('small', {}, concluidas.includes(n) ? `✓ ${rec[n] || ''}` : aberta ? 'jogar' : '🔒')); }))));
     overlay.replaceChildren(h('div', { class: 'rs-card rs-menu' },
       h('div', { class: 'rs-heroi' }, h('img', { class: 'rs-paul', src: `${IMG}paul-celular.webp`, alt: '' }), h('div', { class: 'rs-heroi-t' }, h('h2', {}, 'Paul Rush'), h('p', { class: 'rs-sub' }, 'corra, desvie e escolha a pista da resposta musical certa'))),
-      h('button', { type: 'button', class: 'rs-jogar', 'aria-label': `jogar fase ${alvo}`, onclick: () => comecar(alvo) }, h('span', {}, nEst ? 'continuar' : 'jogar'), h('small', {}, `fase ${alvo} · ${L.mundoDe(alvo).nome}`)),
-      h('button', { type: 'button', class: 'rs-inf', 'aria-label': 'maratona infinita', onclick: () => comecar(1, false, true) }, h('span', {}, '∞ maratona'), h('small', {}, recordes.inf ? `sem parar · seu recorde: ${recordes.inf} pontos` : 'sem parar: as fases emendadas, cada vez mais rápido')),
+      h('button', { type: 'button', class: 'rs-jogar', 'aria-label': `jogar fase ${alvo}`, onclick: () => iniciar(alvo) }, h('span', {}, nEst ? 'continuar' : 'jogar'), h('small', {}, `fase ${alvo} · ${L.mundoDe(alvo).nome}`)),
+      h('button', { type: 'button', class: 'rs-inf', 'aria-label': 'maratona infinita', onclick: () => iniciar(1, true) }, h('span', {}, '∞ maratona'), h('small', {}, recordes.inf ? `sem parar · seu recorde: ${recordes.inf} pontos` : 'sem parar: as fases emendadas, cada vez mais rápido')),
       h('div', { class: 'jg-seg sm rs-modo', role: 'radiogroup', 'aria-label': 'modo' }, [['vidas', '3 vidas'], ['uma', '1 vida']].map(([k, t]) => h('button', { type: 'button', role: 'radio', class: k === modo ? 'on' : '', 'aria-checked': String(k === modo), onclick: () => { modo = k; setGame(ID, { modo }); menu(); } }, t))),
+      h('div', { class: 'jg-seg sm rs-ajuda' }, h('button', { type: 'button', class: 'rs-ajuda-b', 'aria-label': 'como jogar', onclick: () => guia(null) }, '? como jogar')),
       h('div', { class: 'rs-mundos' }, mundos),
-      h('p', { class: 'rs-dica' }, 'celular: arraste pro lado (pistas), pra cima (pular) e pra baixo (abaixar) · computador: setas'),
+      h('p', { class: 'rs-dica' }, 'celular: arraste pro lado (pistas), pra cima (pular) e pra baixo (abaixar) · computador: setas · errou 1 pergunta = acabou · 3 batidas = acabou'),
       h('p', { class: 'rs-dica' }, `fases: até ${L.ESTRELAS_MAX_PARTIDA} ★ por partida + ${L.ESTRELAS_BONUS_FASE} ★ ao passar a fase · maratona: até ${L.MARATONA.estrelasMax} ★ (pela pontuação) · ${L.LIMITE_ESTRELAS_DIA} ★ por dia · giro épico ao terminar todos os mundos`)));
     overlay.classList.add('on'); ajusta();
   }
 
-  /** VELOCIDADE: o botão revezar 1x → 1,5x → 2x → 1x (também a tecla T). Vale só na corrida atual. */
-  function alternaTurbo(v) { turbo = v === true ? 1.5 : v === false ? 1 : VELOS[(VELOS.indexOf(turbo) + 1) % VELOS.length]; const lig = turbo > 1; const txt = `x${String(turbo).replace('.', ',')}`; bTurbo.classList.toggle('on', lig); bTurbo.setAttribute('aria-pressed', String(lig)); bTurbo.setAttribute('aria-label', `velocidade ${txt}: toque pra mudar (1x, 1,5x, 2x)`); bTurbo.lastChild.textContent = txt; }
+  /** VELOCIDADE: sobe sozinha de meio em meio (x1 → x3 nas fases, x4 na maratona); o botão do HUD só mostra o valor. */
+  function mostraX(x) { const txt = L.rotuloX(x); bTurbo.classList.toggle('on', x > 1); bTurbo.setAttribute('aria-label', `velocidade ${txt}`); bTurbo.lastChild.textContent = txt; }
   const sair = () => { try { location.hash = '#/jogos'; } catch { /* sem endereço */ } };
   /* ---------- pausa ---------- */
   function pausar() {
@@ -271,7 +314,7 @@ export function mount(host, opcoes = {}) {
   const tecla = (e) => {
     if (tela !== 'jogo') return; const k = e.key;
     if (k === 'ArrowLeft' || k === 'a' || k === 'A') { e.preventDefault(); move(-1); } else if (k === 'ArrowRight' || k === 'd' || k === 'D') { e.preventDefault(); move(1); }
-    else if (k === 'ArrowUp' || k === 'w' || k === 'W' || k === ' ') { e.preventDefault(); pula(); } else if (k === 'ArrowDown' || k === 's' || k === 'S') { e.preventDefault(); abaixa(); } else if (k === 'p' || k === 'P' || k === 'Escape') alternaPausa(); else if (k === 't' || k === 'T') alternaTurbo();
+    else if (k === 'ArrowUp' || k === 'w' || k === 'W' || k === ' ') { e.preventDefault(); pula(); } else if (k === 'ArrowDown' || k === 's' || k === 'S') { e.preventDefault(); abaixa(); } else if (k === 'p' || k === 'P' || k === 'Escape') alternaPausa();
   };
   window.addEventListener('keydown', tecla);
   let ptr = null;
@@ -421,7 +464,7 @@ export function mount(host, opcoes = {}) {
     }
     paul(g);
     for (const q of S.parts) { ctx.globalAlpha = Math.max(0, Math.min(1, q.life / q.max)); ctx.fillStyle = q.cor; if (q.forma === 'q') ctx.fillRect(q.x, q.y, q.r * 1.6, q.r); else { ctx.beginPath(); ctx.arc(q.x, q.y, q.r, 0, 6.3); ctx.fill(); } } ctx.globalAlpha = 1;
-    if (S.f.vel * (S.lenta > 0 ? 0.6 : 1) > 12) { ctx.strokeStyle = 'rgba(255,255,255,.16)'; ctx.lineWidth = 1.5; for (let i = 0; i < 14; i++) { const a = hash(i * 5.3) * 6.283; const r0 = H * (0.3 + 0.15 * hash(i)); const ph = ((S.tempo * 1.8 + hash(i + 1)) % 1); ctx.beginPath(); ctx.moveTo(g.cx + Math.cos(a) * r0 * (0.8 + ph), g.hz + 40 + Math.sin(a) * r0 * 0.55 * (0.8 + ph)); ctx.lineTo(g.cx + Math.cos(a) * r0 * (1.0 + ph), g.hz + 40 + Math.sin(a) * r0 * 0.55 * (1.0 + ph)); ctx.stroke(); } }
+    if (L.velocidade(S.x) * (S.lenta > 0 ? 0.6 : 1) > 12) { ctx.strokeStyle = 'rgba(255,255,255,.16)'; ctx.lineWidth = 1.5; for (let i = 0; i < 14; i++) { const a = hash(i * 5.3) * 6.283; const r0 = H * (0.3 + 0.15 * hash(i)); const ph = ((S.tempo * 1.8 + hash(i + 1)) % 1); ctx.beginPath(); ctx.moveTo(g.cx + Math.cos(a) * r0 * (0.8 + ph), g.hz + 40 + Math.sin(a) * r0 * 0.55 * (0.8 + ph)); ctx.lineTo(g.cx + Math.cos(a) * r0 * (1.0 + ph), g.hz + 40 + Math.sin(a) * r0 * 0.55 * (1.0 + ph)); ctx.stroke(); } }
     if (S.flash > 0) { ctx.globalAlpha = Math.min(0.4, S.flash); ctx.fillStyle = S.flashCor; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
     for (const p of S.popups) { ctx.save(); ctx.globalAlpha = 1 - p.t / 1.2; ctx.fillStyle = p.cor; ctx.strokeStyle = 'rgba(0,0,0,.6)'; ctx.lineWidth = 4; ctx.font = `${Math.round(H * 0.045)}px Anton, Impact, sans-serif`; ctx.textAlign = 'center'; const yy = g.base - H * 0.3 - p.t * H * 0.12; ctx.strokeText(p.txt, W / 2, yy); ctx.fillText(p.txt, W / 2, yy); ctx.restore(); }
     ctx.restore();
@@ -439,8 +482,8 @@ export function mount(host, opcoes = {}) {
     pause: () => pausar(), resume: () => retomar(),
     destroy() { gone = true; limpaFx(); trocarFaixa(null); musicaVolta(); cancelAnimationFrame(raf); raf = 0; window.removeEventListener('keydown', tecla); window.removeEventListener('resize', ajusta); if (ro) ro.disconnect(); },
     /* ganchos de teste (só leitura/atalho; o jogo normal não usa) */
-    _estado: () => (S ? { tela, inf: !!S.inf, seg: S.seg, mundo: S.f.mundo.id, fase: S.f.n, pronto: S.pronto, z: S.z, dist: S.f.dist, score: S.score, estCol: S.estCol, combo: S.combo, comboMax: S.comboMax, vidas: S.vidas, certas: S.certas, erradas: S.erradas, escudo: S.escudo > 0, idx: S.idx, motivo: S.fimMotivo, lane: S.lane, est: S.est, pago: S.pago, giro: S.giro } : { tela }),
-    _bot: (v) => { bot = !!v; }, _turbo: (v) => alternaTurbo(v), _colidir: () => { if (S && tela === 'jogo') bateu(); }, _estrela: (pista, dist) => { if (S) { S.ev.splice(S.idx, S.ev.length - S.idx, ...[...S.ev.slice(S.idx), { k: 'star', d: S.z + dist, pista }].sort((x, y) => x.d - y.d)); } }, _lane: (l) => { if (S) { S.lane = l; S.laneX = l; } }, _poder: (nome) => { if (S && L.DURACAO_PODER[nome]) S[nome] = L.DURACAO_PODER[nome]; }, _bater: () => { for (let i = 0; i < 6 && S && tela === 'jogo'; i++) { S.escudo = 0; bateu(); } }, _lane: (l) => { if (S) S.lane = clamp(l, 0, 2); }, _portal: () => { const g = S && S.ev.slice(S.idx).find((e) => e.k === 'gate'); return g ? { certa: g.q.certa, dist: g.d - S.z, dica: textoOpcao(g.q.opts[g.q.certa]) } : null; }, _acelera: (k) => { acel = Math.max(1, Math.min(8, k || 1)); }, _comecar: (n, rapido) => comecar(n, rapido), _maratona: (rapido) => comecar(1, rapido, true),
+    _estado: () => (S ? { tela, inf: !!S.inf, seg: S.seg, mundo: S.f.mundo.id, fase: S.f.n, pronto: S.pronto, z: S.z, dist: S.f.dist, score: S.score, estCol: S.estCol, combo: S.combo, comboMax: S.comboMax, vidas: S.vidas, certas: S.certas, erradas: S.erradas, escudo: S.escudo > 0, x: S.x, batidas: S.batidas, vel: L.velocidade(S.x), idx: S.idx, motivo: S.fimMotivo, lane: S.lane, est: S.est, pago: S.pago, giro: S.giro } : { tela }),
+    _bot: (v) => { bot = !!v; }, _colidir: () => { if (S && tela === 'jogo') bateu(); }, _estrela: (pista, dist) => { if (S) { S.ev.splice(S.idx, S.ev.length - S.idx, ...[...S.ev.slice(S.idx), { k: 'star', d: S.z + dist, pista }].sort((x, y) => x.d - y.d)); } }, _lane: (l) => { if (S) { S.lane = l; S.laneX = l; } }, _poder: (nome) => { if (S && L.DURACAO_PODER[nome]) S[nome] = L.DURACAO_PODER[nome]; }, _bater: () => { for (let i = 0; i < 6 && S && tela === 'jogo'; i++) { S.escudo = 0; bateu(); } }, _lane: (l) => { if (S) S.lane = clamp(l, 0, 2); }, _portal: () => { const g = S && S.ev.slice(S.idx).find((e) => e.k === 'gate'); return g ? { certa: g.q.certa, dist: g.d - S.z, dica: textoOpcao(g.q.opts[g.q.certa]) } : null; }, _acelera: (k) => { acel = Math.max(1, Math.min(8, k || 1)); }, _comecar: (n, rapido) => comecar(n, rapido), _guia: () => guia(() => comecar(1)), _errar: () => { const g = S && S.ev.slice(S.idx).find((e) => e.k === 'gate'); if (g) S.lane = (g.q.certa + 1) % 3; return !!g; }, _maratona: (rapido) => comecar(1, rapido, true),
   };
   root.__rush = api; return api;
 }
