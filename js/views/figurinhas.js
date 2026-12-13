@@ -15,6 +15,7 @@ import { shareUI } from '../figurinhas/share-ui.js';
 import * as Minhas from '../figurinhas/minhas.js';
 import * as LEND from '../figurinhas/lendarias.js';
 import * as SHW from '../figurinhas/show-lendarias.js';
+import { superAlbum } from '../figurinhas/super-album.js';
 import * as RS from '../resgate.js';
 import * as RM from '../figurinhas/roleta-maluca.js';
 import { WALLPAPERS, PLANNERS, COLORIR_PAGINAS } from '../premios-config.js';
@@ -23,11 +24,12 @@ import * as D from '../figurinhas/dono.js';
 import { rufo } from '../figurinhas/roleta-sfx.js';
 
 const LENDARIAS_ON = true; // aba Lendárias liberada (pedido da Bea): por enquanto os espaços ficam trancados até as figurinhas chegarem
-const TABS = ['Na mão', ...L.SECOES, ...(LENDARIAS_ON ? ['Lendárias'] : []), 'Pacotes']; // "minhas figurinhas" é a primeira aba: as da mão (pra colar) e, embaixo, as que a pessoa criou (pedido da Bea: uma aba só, sem repetir)
+const TABS = ['Super Álbum', 'Na mão', ...L.SECOES, ...(LENDARIAS_ON ? ['Lendárias'] : []), 'Pacotes']; // "minhas figurinhas" é a primeira aba: as da mão (pra colar) e, embaixo, as que a pessoa criou (pedido da Bea: uma aba só, sem repetir)
 const ROTULO = { 'Na mão': 'minhas figurinhas', Beaterista: 'exclusivas' }; // nome na aba (o resto usa o próprio nome)
 const ABA_ANTIGA = { Minhas: 'Na mão' };
 /** O Álbum abre numa LISTA compacta de coleções, cada uma com o seu nível (pedido da Bea, nov/2026). `tab` = qual livro/tela abre ao tocar. */
 const COLECOES = [
+  { tab: 'Super Álbum', nome: 'Super Álbum Beaterista', nivel: 'Premium · com o seu nome', cor: '#7d1020', fg: '#ffd23f', ic: '👑' },
   { tab: 'Beatlemania', nome: 'Beatlemania', nivel: 'Clássico', cor: '#17224a', fg: '#ffd23f', ic: '🪲' },
   { tab: 'Bandas', nome: 'Bandas', nivel: 'Comum', cor: '#c4182c', fg: '#fff6e0', ic: '🎸' },
   { tab: 'Artistas', nome: 'Artistas', nivel: 'Raro', cor: '#e9b824', fg: '#17224a', ic: '🎤' },
@@ -139,13 +141,13 @@ export function mount(host, parts = [], opts = {}) {
     wrap.replaceChildren(
       tab === '' ? h('p', { class: 'fig-total' }, h('b', {}, `${all.got}/${all.total}`), ' coladas no total · ', `${all.missing} faltam · ${hand} no baú`) : null,
       tab === '' ? h('p', { class: 'fig-vaimudar', role: 'note' }, '✨ o álbum ainda vai mudar: vão chegar figurinhas novas e, pra completar de verdade, serão ', h('b', { class: 'fig-300' }, '300 figurinhas!')) : null,
-      voltar, aviso, tab === '' ? listaView() : tab === 'Na mão' ? maoView() : tab === 'Lendárias' ? lendariasView() : collectionView());
-    if (tab && tab !== 'Pacotes' && tab !== 'Lendárias' && tab !== 'Na mão') requestAnimationFrame(() => { const b = books[tab]; if (!b) return; if (b.novo) { b.novo = false; b.jump(b.firstTarget()); } else b.go(b.current(), false); }); // reanexar o livro zera a rolagem: volta pra mesma página
+      voltar, aviso, tab === '' ? listaView() : tab === 'Na mão' ? maoView() : tab === 'Lendárias' ? lendariasView() : tab === 'Super Álbum' ? superView() : collectionView());
+    if (tab && tab !== 'Pacotes' && tab !== 'Lendárias' && tab !== 'Na mão' && tab !== 'Super Álbum') requestAnimationFrame(() => { const b = books[tab]; if (!b) return; if (b.novo) { b.novo = false; b.jump(b.firstTarget()); } else b.go(b.current(), false); }); // reanexar o livro zera a rolagem: volta pra mesma página
   }
 
   /** A lista de coleções: uma linha por coleção, com o nível e o progresso. */
   function listaView() {
-    const prog = (c) => (c.tab === 'Lendárias' ? `${LEND.LENDARIAS.filter((x) => LEND.temLendaria(state, x.codigo)).length}/${LEND.LENDARIAS.length}` : c.tab === 'Na mão' ? 'criar e colar' : (() => { const st = L.stats(state, catalog, c.tab); return `${st.got}/${st.total}`; })());
+    const prog = (c) => (c.tab === 'Super Álbum' ? `${(SHW.temShow(!!CODE.saved()) && SHW.aberto() ? SHW.SHOW_LENDARIAS.length : 0) + LEND.LENDARIAS.filter((x) => LEND.temLendaria(state, x.codigo)).length}/${SHW.SHOW_LENDARIAS.length + LEND.LENDARIAS.length}` : c.tab === 'Lendárias' ? `${LEND.LENDARIAS.filter((x) => LEND.temLendaria(state, x.codigo)).length}/${LEND.LENDARIAS.length}` : c.tab === 'Na mão' ? 'criar e colar' : (() => { const st = L.stats(state, catalog, c.tab); return `${st.got}/${st.total}`; })());
     return h('nav', { class: 'fig-lista', 'aria-label': 'coleções do álbum' }, ...COLECOES.map((c) => h('button', { type: 'button', class: 'fig-li', style: `--c:${c.cor};--f:${c.fg}`, onclick: () => irAba(c.tab) },
       h('span', { class: 'fig-li-ic', 'aria-hidden': 'true' }, c.ic), h('span', { class: 'fig-li-txt' }, h('b', {}, c.nome), h('small', {}, c.nivel)), h('span', { class: 'fig-li-prog' }, prog(c)), h('i', { 'aria-hidden': 'true' }, '›'))));
   }
@@ -247,6 +249,13 @@ export function mount(host, parts = [], opts = {}) {
     return h('div', { class: 'fig-pack-card fig-resgate rs' }, roleta, h('section', { class: 'rs-card' }, tabela), meus, h('small', { class: 'rs-nota' }, 'o 📷 manda o print; a professora Bea confere e o giro chega aqui. precisa do código de aluno.'));
   }
   const LIMITE_USADOS = (rm, hoje) => (rm.dia === hoje ? Math.min(RM.LIMITE_DIA, rm.n | 0) : 0);
+  /** Super Álbum: capa com o nome do aluno + página do Show + página das lendárias do Paul (libera o que já tem, tranca o resto). */
+  function superView() {
+    const cod = !!CODE.saved(); const showOk = SHW.temShow(cod) && SHW.aberto();
+    const sa = superAlbum({ nome: opts.nome, lendarias: LEND.LENDARIAS, temLendaria: (c) => LEND.temLendaria(state, c.codigo), show: SHW.SHOW_LENDARIAS, showOk, codigo: cod,
+      abrirBau, ver: (c, bloq, tipo) => (tipo === 'paul' ? verLendaria(c) : verShow(c, !bloq)), enviarPrint: () => enviarPrint('lendaria') });
+    return h('section', { class: 'fig-col' }, sa.el);
+  }
   function lendariasView() {
     const tem = (c) => LEND.temLendaria(state, c.codigo);
     const slot = (c) => h('button', { type: 'button', class: `ld-slot ld-card${tem(c) ? ' on' : ''}`, 'aria-label': `${c.nome}, lendária${tem(c) ? '' : ', trancada'}`, onclick: () => verLendaria(c) },

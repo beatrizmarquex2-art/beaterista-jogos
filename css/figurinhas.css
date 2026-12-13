@@ -724,3 +724,37 @@
 .sh-bau{font-size:84px;line-height:1;filter:drop-shadow(0 6px 0 #0006);animation:sh-pula 1.6s ease-in-out infinite}@keyframes sh-pula{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-10px) rotate(4deg)}}
 .sh-av-grid img{animation:sh-pop .5s cubic-bezier(.2,.9,.3,1.3) both}@keyframes sh-pop{from{opacity:0;transform:scale(.4) rotate(-8deg)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){.sh-bau,.sh-av-grid img{animation:none}}
 .ld-show .ld-grid{grid-template-columns:repeat(2,1fr)}
+
+/* ===== SUPER ÁLBUM BEATERISTA (livro premium com o nome do aluno) ===== */
+.sa{max-width:520px;margin:0 auto}
+.sa-trilho{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.sa-trilho::-webkit-scrollbar{display:none}
+.sa-folha{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;box-sizing:border-box;padding:2px 3px 6px}
+.sa-pg{position:relative;aspect-ratio:var(--r);container-type:inline-size;border-radius:14px;overflow:hidden;border:2px solid #1b1818;box-shadow:0 10px 26px #0008;background:#111}
+.sa-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none}
+.sa-slot{position:absolute;display:flex;align-items:center;justify-content:center;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sa-slot img{height:100%;width:auto;max-width:100%;object-fit:contain;border-radius:6px;filter:drop-shadow(0 4px 6px #000a);transition:transform .15s}
+.sa-slot:active img{transform:scale(.97)}
+.sa-bloq img{filter:grayscale(.85) brightness(.5)}
+.sa-cad{position:absolute;font-size:clamp(20px,8cqw,40px);filter:drop-shadow(0 2px 0 #000a)}
+.sa-show .sa-cad{font-size:clamp(26px,9cqw,56px)}
+.sa-campo{position:absolute;display:flex;align-items:center;padding-left:2.2%;box-sizing:border-box;white-space:nowrap;overflow:hidden;font-family:'Permanent Marker',cursive;color:#1a1a1a;line-height:1;transform:rotate(-.8deg);pointer-events:none}
+.sa-paul .sa-campo{font-size:3.6cqw}.sa-show .sa-campo{font-size:1.9cqw}
+.sa-placa{position:absolute;left:15.5%;top:88.2%;width:69.6%;height:7.4%;display:flex;transform:rotate(-1.5deg);filter:drop-shadow(0 4px 6px #000a)}
+.sa-placa b{flex:0 0 25.6%;display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,#8d0a16,#c81e2d);color:#fff;font:italic 400 4.2cqw/1 'Anton',sans-serif;letter-spacing:.03em;border:.5cqw solid #f1b82a;border-right:0;border-radius:2cqw 0 0 2cqw}
+.sa-placa span{flex:1;display:flex;align-items:center;padding-left:3%;background:#f8efd6;border:.5cqw solid #f1b82a;border-radius:0 2cqw 2cqw 0;font-family:'Permanent Marker',cursive;font-size:calc(4.85cqw / 1.7);color:#1a1a1a;white-space:nowrap;overflow:hidden}
+.sa-nota{margin:10px 2px 0;padding:12px 14px;border-radius:14px;border:2px solid #1b1818;background:#fff7e6;color:#1b1818;display:grid;gap:6px;box-shadow:3px 3px 0 #1b1818}
+.sa-nota b{font:700 15px/1.25 var(--body)}.sa-nota small{font-size:12.5px;opacity:.8}
+.sa-n-ok{background:#e8f6e0}.sa-n-av{background:#fff1d6}
+.sa-chips{display:flex;flex-wrap:wrap;gap:6px}.sa-chip{background:#7d1020;color:#ffe9a8;font:700 12px var(--body);padding:5px 10px;border-radius:99px}
+.sa-acoes{display:flex;flex-wrap:wrap;gap:8px}.sa-acoes .btn{flex:1 1 140px;text-align:center}
+.sa-pontos{display:flex;justify-content:center;gap:8px;margin:10px 0 2px}
+.sa-pontos button{width:11px;height:11px;border-radius:50%;border:2px solid #7d1020;background:transparent;padding:0}
+.sa-pontos button.on{background:#7d1020;transform:scale(1.2)}
+@media (prefers-reduced-motion:reduce){.sa-slot img{transition:none}}
+
+.sa-slot .sa-cad img.sa-gift{height:auto;width:min(62%,110px);filter:drop-shadow(0 4px 6px #000a);animation:sh-pula 1.6s ease-in-out infinite}.sa-bloq .sa-cad img.sa-gift{filter:drop-shadow(0 4px 6px #000a)}
+@media (prefers-reduced-motion:reduce){.sa-slot .sa-cad img.sa-gift{animation:none}}
+
+.sa-placa span,.sa-campo span{color:#1a1a1a!important;text-shadow:none!important;-webkit-text-fill-color:#1a1a1a}
+.sa-chip{color:#ffe9a8!important}.sa-nota b,.sa-nota small{color:#1b1818!important}
