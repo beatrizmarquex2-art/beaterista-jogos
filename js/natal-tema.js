@@ -34,25 +34,53 @@ export function iniciar() {
   addEventListener('hashchange', atualiza); document.addEventListener('visibilitychange', atualiza); addEventListener('resize', () => { medir(); });
   atualiza();
 
-  // musiquinha: Jingle Bells (refrão), sino sintetizado, baixinho, 1 vez por sessão, depois do 1º toque (regra do navegador)
-  const M = { C: 60, D: 62, E: 64, F: 65, G: 67 };
-  const NOTAS = [['E', 1], ['E', 1], ['E', 2], ['E', 1], ['E', 1], ['E', 2], ['E', 1], ['G', 1], ['C', 1.5], ['D', 0.5], ['E', 4],
-    ['F', 1], ['F', 1], ['F', 1.5], ['F', 0.5], ['F', 1], ['E', 1], ['E', 1], ['E', 0.5], ['E', 0.5], ['E', 1], ['D', 1], ['D', 1], ['E', 1], ['D', 2], ['G', 2]];
+  // musiquinhas de Natal (domínio público, sintetizadas no aparelho): revezam a cada visita (Jingle Bells, Noite Feliz, We Wish You a Merry Christmas, Deck the Halls).
+  // Tocam baixinho no 1º toque numa tela calma; saem de cena sozinhas ao abrir um jogo (os jogos seguem com as músicas deles).
+  const NT = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11, 'F#': 6 };
+  const p = (arr, oit) => arr.map(([n, o, d]) => [n, o + (oit || 0), d]);
+  const JB = [['E', 4, 1], ['E', 4, 1], ['E', 4, 2], ['E', 4, 1], ['E', 4, 1], ['E', 4, 2], ['E', 4, 1], ['G', 4, 1], ['C', 4, 1.5], ['D', 4, 0.5], ['E', 4, 4], ['F', 4, 1], ['F', 4, 1], ['F', 4, 1.5], ['F', 4, 0.5], ['F', 4, 1], ['E', 4, 1], ['E', 4, 1], ['E', 4, 0.5], ['E', 4, 0.5], ['E', 4, 1], ['D', 4, 1], ['D', 4, 1], ['E', 4, 1], ['D', 4, 2], ['G', 4, 2]];
+  const NF = [['G', 4, 1.5], ['A', 4, 0.5], ['G', 4, 1], ['E', 4, 3], ['G', 4, 1.5], ['A', 4, 0.5], ['G', 4, 1], ['E', 4, 3], ['D', 5, 2], ['D', 5, 1], ['B', 4, 3], ['C', 5, 2], ['C', 5, 1], ['G', 4, 3],
+    ['A', 4, 2], ['A', 4, 1], ['C', 5, 1.5], ['B', 4, 0.5], ['A', 4, 1], ['G', 4, 1.5], ['A', 4, 0.5], ['G', 4, 1], ['E', 4, 3], ['A', 4, 2], ['A', 4, 1], ['C', 5, 1.5], ['B', 4, 0.5], ['A', 4, 1], ['G', 4, 1.5], ['A', 4, 0.5], ['G', 4, 1], ['E', 4, 3],
+    ['D', 5, 2], ['D', 5, 1], ['F', 5, 1.5], ['D', 5, 0.5], ['B', 4, 1], ['C', 5, 3], ['E', 5, 3], ['C', 5, 1.5], ['G', 4, 0.5], ['E', 4, 1], ['G', 4, 1.5], ['F', 4, 0.5], ['D', 4, 1], ['C', 4, 3]];
+  const WW = [['D', 4, 1], ['G', 4, 1], ['G', 4, 0.5], ['A', 4, 0.5], ['G', 4, 0.5], ['F#', 4, 0.5], ['E', 4, 1], ['E', 4, 1], ['E', 4, 1], ['A', 4, 1], ['A', 4, 0.5], ['B', 4, 0.5], ['A', 4, 0.5], ['G', 4, 0.5], ['F#', 4, 1], ['D', 4, 1], ['D', 4, 1],
+    ['B', 4, 1], ['B', 4, 0.5], ['C', 5, 0.5], ['B', 4, 0.5], ['A', 4, 0.5], ['G', 4, 1], ['E', 4, 1], ['D', 4, 0.5], ['D', 4, 0.5], ['E', 4, 1], ['A', 4, 1], ['F#', 4, 1], ['G', 4, 3]];
+  const DH = [['G', 5, 1.5], ['F', 5, 0.5], ['E', 5, 1], ['D', 5, 1], ['C', 5, 1], ['D', 5, 1], ['E', 5, 1], ['C', 5, 1], ['D', 5, 0.5], ['E', 5, 0.5], ['F', 5, 0.5], ['D', 5, 0.5], ['E', 5, 1.5], ['D', 5, 0.5], ['C', 5, 1], ['B', 4, 1], ['C', 5, 2]];
+  const MUSICAS = [
+    { nome: 'jingle bells', notas: p(JB, 1), beat: 0.36, voz: 'sino' },
+    { nome: 'noite feliz', notas: NF, beat: 0.78, voz: 'caixa' },
+    { nome: 'we wish you a merry christmas', notas: p(WW, 1), beat: 0.45, voz: 'sino' },
+    { nome: 'deck the halls', notas: DH, beat: 0.42, voz: 'sino', bate: true, vezes: 2 },
+  ];
+  const KV = 'bt-natal-vez'; // qual música toca nesta visita (vai passando uma a uma)
+  const proxima = () => { let n = 0; try { n = (parseInt(localStorage.getItem(KV) || '-1', 10) + 1) % MUSICAS.length; localStorage.setItem(KV, String(n)); } catch { n = Math.floor(Math.random() * MUSICAS.length); } return MUSICAS[n]; };
   let tocou = false; try { tocou = sessionStorage.getItem('bt-natal-musica') === '1'; } catch { /* sem armazenamento */ }
+  let saida = null; // volume geral da música atual: some ao entrar num jogo
+  const parar = () => { if (!saida) return; try { const c = saida.context; saida.gain.cancelScheduledValues(c.currentTime); saida.gain.setValueAtTime(saida.gain.value, c.currentTime); saida.gain.linearRampToValueAtTime(0.0001, c.currentTime + 0.4); } catch { /* ok */ } saida = null; };
   const tocar = () => {
-    if (tocou || isMuted() || !natalAgora()) return; tocou = true; try { sessionStorage.setItem('bt-natal-musica', '1'); } catch { /* ok */ }
-    const c = audio(false), out = destino(); if (!c || !out) return; if (c.state === 'suspended') c.resume().catch(() => {});
-    let t = c.currentTime + 0.15; const beat = 0.4;
-    for (const [n, d] of NOTAS) {
-      const f = 440 * Math.pow(2, (M[n] + 12 - 69) / 12); const dur = d * beat;
-      for (const [mult, vol, tail] of [[1, 0.16, 1.1], [2.76, 0.05, 0.5], [5.4, 0.02, 0.25]]) {
-        const o = c.createOscillator(), a = c.createGain(); o.type = 'sine'; o.frequency.value = f * mult;
-        a.gain.setValueAtTime(0.0001, t); a.gain.exponentialRampToValueAtTime(vol, t + 0.008); a.gain.exponentialRampToValueAtTime(0.0001, t + dur * tail + 0.25);
-        o.connect(a); a.connect(out); o.start(t); o.stop(t + dur * tail + 0.3);
+    if (tocou || isMuted() || !natalAgora() || !telaCalma()) return;
+    const c = audio(false), dest = destino(); if (!c || !dest) return; tocou = true; try { sessionStorage.setItem('bt-natal-musica', '1'); } catch { /* ok */ }
+    if (c.state === 'suspended') c.resume().catch(() => {});
+    const m = proxima(); const out = c.createGain(); out.gain.value = 1; out.connect(dest); saida = out;
+    const soa = (t, f, d, tipo) => {
+      const parts = tipo === 'caixa' ? [[1, 0.18, 4.5], [3, 0.07, 9], [5, 0.03, 14]] : [[1, 0.16, 3.2], [2.76, 0.05, 6], [5.4, 0.02, 10]];
+      for (const [mult, vol, dec] of parts) {
+        const o = c.createOscillator(), a = c.createGain(); o.type = 'sine'; o.frequency.value = f * mult; const fim = t + (tipo === 'caixa' ? 1.6 : d * 1.2 + 1.2);
+        a.gain.setValueAtTime(0.0001, t); a.gain.exponentialRampToValueAtTime(vol, t + 0.008); a.gain.setTargetAtTime(0.0001, t + 0.01, 1 / dec); o.connect(a); a.connect(out); o.start(t); o.stop(fim);
       }
-      t += dur;
+    };
+    const bate = (t, tipo) => { // bumbo (grave que cai) e caixa (ruído curto) bem baixinhos
+      const o = c.createOscillator(), a = c.createGain(); o.type = tipo === 'bumbo' ? 'sine' : 'triangle'; o.frequency.setValueAtTime(tipo === 'bumbo' ? 150 : 220, t); o.frequency.exponentialRampToValueAtTime(tipo === 'bumbo' ? 45 : 140, t + 0.12);
+      a.gain.setValueAtTime(tipo === 'bumbo' ? 0.35 : 0.12, t); a.gain.exponentialRampToValueAtTime(0.0001, t + (tipo === 'bumbo' ? 0.2 : 0.12)); o.connect(a); a.connect(out); o.start(t); o.stop(t + 0.25);
+    };
+    let t0 = c.currentTime + 0.15; const reps = m.vezes || 1;
+    for (let r = 0; r < reps; r++) {
+      let t = t0; let total = 0;
+      for (const [n, o, d] of m.notas) { const mid = 12 * (o + 1) + NT[n]; soa(t, 440 * Math.pow(2, (mid - 69) / 12), d * m.beat, m.voz); t += d * m.beat; total += d; }
+      if (m.bate) for (let b = 0; b < Math.round(total); b++) bate(t0 + b * m.beat, b % 2 ? 'caixa' : 'bumbo');
+      t0 = t;
     }
   };
-  const primeiro = () => { removeEventListener('pointerdown', primeiro, true); removeEventListener('keydown', primeiro, true); tocar(); };
+  const primeiro = () => { if (!telaCalma()) return; removeEventListener('pointerdown', primeiro, true); removeEventListener('keydown', primeiro, true); tocar(); };
+  addEventListener('hashchange', () => { if (!telaCalma()) parar(); });
   if (!tocou) { addEventListener('pointerdown', primeiro, true); addEventListener('keydown', primeiro, true); }
 }
