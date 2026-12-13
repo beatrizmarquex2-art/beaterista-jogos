@@ -281,7 +281,7 @@ const desenhaPills = () => { const p = PERF.perfil(); const v = (c) => (c.k === 
     try { if (localStorage.getItem(KF) === marca) return null; } catch { /* sem armazenamento: mostra */ }
     const card = h('section', { class: `in-festa in-festa-${e.id}`, 'aria-label': e.rotulo },
       h('img', { class: 'in-festa-paul', src: e.corpo, alt: '', decoding: 'async', onerror: () => card.remove() }),
-      h('div', { class: 'in-festa-tx' }, h('small', {}, e.rotulo), h('b', {}, e.oi), h('em', {}, 'toque na sua foto pra usar o Paul da época')),
+      h('div', { class: 'in-festa-tx' }, h('small', {}, e.rotulo), h('b', {}, e.id === 'natal' ? 'o natal está chegando! 🎄' : e.oi), h('em', {}, e.id === 'natal' ? 'teremos evento para resgatar figurinha' : 'toque na sua foto pra usar o Paul da época')),
       h('button', { type: 'button', class: 'in-festa-x', 'aria-label': 'fechar', onclick: () => { try { localStorage.setItem(KF, marca); } catch { /* ok */ } card.remove(); } }, '×'));
     return card;
   })();
