@@ -24,17 +24,17 @@ import * as D from '../figurinhas/dono.js';
 import { rufo } from '../figurinhas/roleta-sfx.js';
 
 const LENDARIAS_ON = true; // aba Lendárias liberada (pedido da Bea): por enquanto os espaços ficam trancados até as figurinhas chegarem
-const TABS = ['Super Álbum', 'Na mão', ...L.SECOES, ...(LENDARIAS_ON ? ['Lendárias'] : []), 'Pacotes']; // "minhas figurinhas" é a primeira aba: as da mão (pra colar) e, embaixo, as que a pessoa criou (pedido da Bea: uma aba só, sem repetir)
+const TABS = ['Super Álbum', ...(LENDARIAS_ON ? ['Lendárias'] : []), 'Na mão', ...L.SECOES, 'Pacotes']; // "minhas figurinhas" é a primeira aba: as da mão (pra colar) e, embaixo, as que a pessoa criou (pedido da Bea: uma aba só, sem repetir)
 const ROTULO = { 'Na mão': 'minhas figurinhas', Beaterista: 'exclusivas' }; // nome na aba (o resto usa o próprio nome)
 const ABA_ANTIGA = { Minhas: 'Na mão' };
 /** O Álbum abre numa LISTA compacta de coleções, cada uma com o seu nível (pedido da Bea, nov/2026). `tab` = qual livro/tela abre ao tocar. */
 const COLECOES = [
-  { tab: 'Super Álbum', nome: 'Super Álbum Beaterista', nivel: 'Premium · com o seu nome', cor: '#7d1020', fg: '#ffd23f', ic: '👑' },
+  { tab: 'Super Álbum', nome: 'Super Álbum Beaterista', nivel: 'Cards de Eventos · com o seu nome', cor: '#7d1020', fg: '#ffd23f', ic: '👑' },
+  { tab: 'Lendárias', nome: 'SUPER PAUL', nivel: 'Lendária', cor: '#0b0b10', fg: '#ffd23f', ic: '⚡' },
   { tab: 'Beatlemania', nome: 'Beatlemania', nivel: 'Clássico', cor: '#17224a', fg: '#ffd23f', ic: '🪲' },
   { tab: 'Bandas', nome: 'Bandas', nivel: 'Comum', cor: '#c4182c', fg: '#fff6e0', ic: '🎸' },
   { tab: 'Artistas', nome: 'Artistas', nivel: 'Raro', cor: '#e9b824', fg: '#17224a', ic: '🎤' },
   { tab: 'Beaterista', nome: 'Beaterista & Paul', nivel: 'Exclusivo', cor: '#2d3d7a', fg: '#ffd23f', ic: '⭐' },
-  { tab: 'Lendárias', nome: 'SUPER PAUL', nivel: 'Lendária', cor: '#0b0b10', fg: '#ffd23f', ic: '⚡' },
   { tab: 'Na mão', nome: 'Minhas figurinhas', nivel: 'Épico', cor: '#5a2bb8', fg: '#ffffff', ic: '📸' },
 ]; // a aba "criadas por mim" foi pra dentro de "minhas figurinhas"
 const NOTE = { Bandas: 'os grupos: todas comuns, pra encher o álbum rápido', Beatlemania: 'os quatro de Liverpool, a banda que deu nome ao Paul', Beaterista: 'as figurinhas da própria Bea e do Paul — todas exclusivas', Artistas: 'cantores são comuns; os músicos e alguns ídolos são raros (★)' };
@@ -147,7 +147,7 @@ export function mount(host, parts = [], opts = {}) {
 
   /** A lista de coleções: uma linha por coleção, com o nível e o progresso. */
   function listaView() {
-    const prog = (c) => (c.tab === 'Super Álbum' ? `${(SHW.temShow(!!CODE.saved()) && SHW.aberto() ? SHW.SHOW_LENDARIAS.length : 0) + LEND.LENDARIAS.filter((x) => LEND.temLendaria(state, x.codigo)).length}/${SHW.SHOW_LENDARIAS.length + LEND.LENDARIAS.length}` : c.tab === 'Lendárias' ? `${LEND.LENDARIAS.filter((x) => LEND.temLendaria(state, x.codigo)).length}/${LEND.LENDARIAS.length}` : c.tab === 'Na mão' ? 'criar e colar' : (() => { const st = L.stats(state, catalog, c.tab); return `${st.got}/${st.total}`; })());
+    const prog = (c) => (c.tab === 'Super Álbum' ? `${SHW.temShow(!!CODE.saved()) && SHW.aberto() ? SHW.SHOW_LENDARIAS.length : 0}/${SHW.SHOW_LENDARIAS.length}` : c.tab === 'Lendárias' ? `${LEND.LENDARIAS.filter((x) => LEND.temLendaria(state, x.codigo)).length}/${LEND.LENDARIAS.length}` : c.tab === 'Na mão' ? 'criar e colar' : (() => { const st = L.stats(state, catalog, c.tab); return `${st.got}/${st.total}`; })());
     return h('nav', { class: 'fig-lista', 'aria-label': 'coleções do álbum' }, ...COLECOES.map((c) => h('button', { type: 'button', class: 'fig-li', style: `--c:${c.cor};--f:${c.fg}`, onclick: () => irAba(c.tab) },
       h('span', { class: 'fig-li-ic', 'aria-hidden': 'true' }, c.ic), h('span', { class: 'fig-li-txt' }, h('b', {}, c.nome), h('small', {}, c.nivel)), h('span', { class: 'fig-li-prog' }, prog(c)), h('i', { 'aria-hidden': 'true' }, '›'))));
   }
@@ -249,7 +249,7 @@ export function mount(host, parts = [], opts = {}) {
     return h('div', { class: 'fig-pack-card fig-resgate rs' }, roleta, h('section', { class: 'rs-card' }, tabela), meus, h('small', { class: 'rs-nota' }, 'o 📷 manda o print; a professora Bea confere e o giro chega aqui. precisa do código de aluno.'));
   }
   const LIMITE_USADOS = (rm, hoje) => (rm.dia === hoje ? Math.min(RM.LIMITE_DIA, rm.n | 0) : 0);
-  /** Super Álbum: capa com o nome do aluno + página do Show + página das lendárias do Paul (libera o que já tem, tranca o resto). */
+  /** Super Álbum: capa com o nome do aluno + página dos Cards de Eventos (Show); as lendárias do Paul têm coleção própria. */
   function superView() {
     const cod = !!CODE.saved(); const showOk = SHW.temShow(cod) && SHW.aberto();
     const sa = superAlbum({ nome: opts.nome, lendarias: LEND.LENDARIAS, temLendaria: (c) => LEND.temLendaria(state, c.codigo), show: SHW.SHOW_LENDARIAS, showOk, codigo: cod,

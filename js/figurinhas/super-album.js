@@ -69,7 +69,7 @@ export function superAlbum(o) {
   /* ---- legendas embaixo de cada página (recado + ação) ---- */
   const nota = (cls, ...f) => h('div', { class: `sa-nota ${cls}` }, ...f);
   const notaCapa = nota('sa-n-capa', h('b', {}, `Super Álbum de ${nome}`), h('div', { class: 'sa-chips' },
-    h('span', { class: 'sa-chip' }, `🎬 Show Beaterista ${nShow}/${o.show.length}`), h('span', { class: 'sa-chip' }, `⚡ lendárias do Paul ${nPaul}/${o.lendarias.length}`)), h('small', {}, 'deslize pra virar a página →'));
+    h('span', { class: 'sa-chip' }, `🎬 Show Beaterista ${nShow}/${o.show.length}`), h('span', { class: 'sa-chip' }, '🎄 evento de natal em breve')), h('small', {}, 'deslize pra virar a página →'));
   const notaShow = o.showOk ? nota('sa-n-ok', h('b', {}, `🎉 você já tem as ${o.show.length} do Show Beaterista!`), h('small', {}, 'exclusivas de quem é aluno, ganhas no Show de filmes 2026.'))
     : o.codigo ? nota('sa-n-av', h('b', {}, '🎁 um baú do Show Beaterista está esperando você'), h('button', { type: 'button', class: 'btn primary wide', onclick: o.abrirBau }, 'abrir o baú'))
       : nota('sa-n-av', h('b', {}, '🔒 entre com o seu código de aluno'), h('small', {}, 'as 4 figurinhas do Show são presente pra quem é aluno.'));
@@ -78,7 +78,9 @@ export function superAlbum(o) {
       h('small', {}, 'o combo da Lojinha libera todas as 6. as do Show você já pode ter!'),
       h('div', { class: 'sa-acoes' }, h('a', { class: 'btn primary', href: '#/lojinha' }, 'ver o combo'), h('button', { type: 'button', class: 'btn', onclick: o.enviarPrint }, 'já comprei: mandar o print')));
 
-  const paginas = [[capa, notaCapa, 'capa'], [show, notaShow, 'Show'], [paul, notaPaul, 'lendárias']];
+  const natal = h('small', { class: 'sa-natal' }, '🎄 Cards de Eventos: teremos um evento de natal, fique ligado para garantir as suas!');
+  notaShow.append(natal);
+  const paginas = [[capa, notaCapa, 'capa'], [show, notaShow, 'Show']]; // as lendárias do Paul ficam na própria coleção (2º lugar do álbum)
   const trilho = h('div', { class: 'sa-trilho', role: 'list' }, ...paginas.map(([pg, nt]) => h('section', { class: 'sa-folha', role: 'listitem' }, pg, nt)));
   const pontos = h('div', { class: 'sa-pontos', role: 'tablist', 'aria-label': 'páginas do álbum' }, ...paginas.map(([, , nm], i) => h('button', { type: 'button', role: 'tab', 'aria-label': `página ${nm}`, onclick: () => ir(i) })));
   const atual = () => Math.round(trilho.scrollLeft / Math.max(1, trilho.clientWidth));
