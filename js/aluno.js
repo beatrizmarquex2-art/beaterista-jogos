@@ -577,7 +577,12 @@ function shell(name) {
     else if (r.name === 'participa') { const el = h('div', {}); view.append(el); let limpa = null; let gone2 = false; import('./participacao/central.js').then((m) => { if (!gone2) limpa = m.mount(el, r.parts); }); c = () => { gone2 = true; try { limpa && limpa(); } catch { /* ok */ } }; }
     else if (r.name === 'ritmo') c = ritmo.mount(view, { student: true, name: getName, parts: r.parts });
     else { location.hash = `#/${HOME}`; return; }
-    if (r.name === 'album' && !(r.parts && r.parts[0] === 'Pacotes')) view.prepend(arteDoPaul('arte-album', 'jogue. colecione. complete seu álbum.', 'conheça as figurinhas da Beaterista', 'o Paul com uma figurinha na mão e o álbum aberto: jogue, colecione, complete seu álbum'));
+    if (r.name === 'album' && !(r.parts && r.parts[0] === 'Pacotes')) { // cartão do Paul recolhido: só uma setinha; tocou, abre o card
+      const card = (() => arteDoPaul('arte-album', 'jogue. colecione. complete seu álbum.', 'conheça as figurinhas da Beaterista', 'o Paul com uma figurinha na mão e o álbum aberto: jogue, colecione, complete seu álbum'))();
+      const seta = h('button', { type: 'button', class: 'pd-seta', 'aria-expanded': 'false', 'aria-label': 'abrir o recado do Robôterista Paul' }, h('span', { 'aria-hidden': 'true' }, '▾'));
+      const caixa = h('div', { class: 'pd-recolhe' }, seta);
+      seta.onclick = () => { caixa.replaceChildren(card); };
+      view.prepend(caixa); }
     if (r.name === 'album' || r.name === 'perfil') { // 3 abas: ÁLBUM · ROLETA · PERFIL (a roleta é a aba "Pacotes" do álbum; o perfil mora junto)
       const roleta = r.name === 'album' && r.parts && r.parts[0] === 'Pacotes';
       let pend = 0; try { pend = FRpend() || 0; } catch { pend = 0; }

@@ -141,7 +141,7 @@ export function mount(host, parts = [], opts = {}) {
     wrap.replaceChildren(
       tab === '' ? h('p', { class: 'fig-total' }, h('b', {}, `${all.got}/${all.total}`), ' coladas no total · ', `${all.missing} faltam · ${hand} no baú`) : null,
       tab === '' ? h('p', { class: 'fig-vaimudar', role: 'note' }, '✨ o álbum ainda vai mudar: vão chegar figurinhas novas e, pra completar de verdade, serão ', h('b', { class: 'fig-300' }, '300 figurinhas!')) : null,
-      voltar, aviso, tab === '' ? listaView() : tab === 'Na mão' ? maoView() : tab === 'Lendárias' ? lendariasView() : tab === 'Super Álbum' ? superView() : collectionView());
+      voltar, tab === '' ? listaView() : tab === 'Na mão' ? maoView() : tab === 'Lendárias' ? lendariasView() : tab === 'Super Álbum' ? superView() : collectionView(), aviso);
     if (tab && tab !== 'Pacotes' && tab !== 'Lendárias' && tab !== 'Na mão' && tab !== 'Super Álbum') requestAnimationFrame(() => { const b = books[tab]; if (!b) return; if (b.novo) { b.novo = false; b.jump(b.firstTarget()); } else b.go(b.current(), false); }); // reanexar o livro zera a rolagem: volta pra mesma página
   }
 

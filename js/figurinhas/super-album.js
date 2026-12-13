@@ -52,7 +52,7 @@ export function superAlbum(o) {
   };
   const show = h('article', { class: 'sa-pg sa-show', style: `--r:${SHOW_W}/${SHOW_H}`, 'aria-label': 'Show Beaterista, filmes 2026' },
     h('img', { class: 'sa-bg', src: `${A}pagina-show.webp`, alt: '', draggable: 'false' }),
-    campo(nome, P(715, 38, 375, 50, SHOW_W, SHOW_H), 'sa-f-aluno', 1.5), campo('Show Beaterista · Filmes 2026', P(715, 103, 375, 50, SHOW_W, SHOW_H), 'sa-f-evento', 0.95),
+    campo(nome, P(715, 38, 375, 50, SHOW_W, SHOW_H), 'sa-f-aluno', 1.5), campo('Show Filmes 2026', P(715, 103, 375, 50, SHOW_W, SHOW_H), 'sa-f-evento', 1.75),
     ...o.show.map(slotShow));
 
   /* ---- página das lendárias do Paul ---- */
@@ -63,7 +63,7 @@ export function superAlbum(o) {
   };
   const paul = h('article', { class: 'sa-pg sa-paul', style: `--r:${LEND_W}/${LEND_H}`, 'aria-label': 'Cartas lendárias do Paul' },
     h('img', { class: 'sa-bg', src: `${A}pagina-lendarias.webp`, alt: '', draggable: 'false' }),
-    campo(nome, P(379, 22, 212, 33, LEND_W, LEND_H), 'sa-f-aluno', 0.92), campo('Combo de estudos', P(379, 65, 212, 33, LEND_W, LEND_H), 'sa-f-evento', 0.78),
+    campo(nome, P(379, 22, 212, 33, LEND_W, LEND_H), 'sa-f-aluno', 0.92), campo('Combo de estudos', P(379, 65, 212, 33, LEND_W, LEND_H), 'sa-f-evento', 1.25),
     ...o.lendarias.map(slotPaul));
 
   /* ---- legendas embaixo de cada página (recado + ação) ---- */

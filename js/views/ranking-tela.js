@@ -58,6 +58,6 @@ export function mount(view, { semBanner = false } = {}) {
   let x0 = null; raiz.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
   raiz.addEventListener('touchend', (e) => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 60) vai(dx < 0 ? 1 : -1); }, { passive: true });
   const tecla = (e) => { if (e.key === 'ArrowLeft') vai(-1); else if (e.key === 'ArrowRight') vai(1); }; document.addEventListener('keydown', tecla);
-  view.append(semBanner ? null : banner('Ranking', 'os melhores da escola'), h('div', { class: semBanner ? '' : 'pad-x' }, raiz)); desenha(); EV.agendar(500);
+  view.append(semBanner ? null : banner('Ranking', 'os melhores do app'), h('div', { class: semBanner ? '' : 'pad-x' }, raiz)); desenha(); EV.agendar(500);
   return () => { gone = true; clearInterval(ao_vivo); document.removeEventListener('keydown', tecla); };
 }

@@ -62,6 +62,8 @@ async function trazerAlbum() {
   } catch { /* sem internet: fica com as daqui */ }
 }
 /** `todas`: foto e rosto de cada banda/cantor do catálogo (pra mostrar um favorito que veio de outro celular); `ganhas`: só as que este aluno já tem. */
+/** quantas figurinhas o aluno já tem (coladas + na mão), do que está salvo neste aparelho */
+function contaFigs() { try { const st = D.albumDados(); return new Set([...Object.keys(st.pasted || {}), ...Object.keys(st.inv || {}).filter((c) => st.inv[c] > 0)]).size; } catch { return 0; } }
 async function figurinhasGanhas() {
   await trazerAlbum();
   catCache ||= await fetch('assets/figurinhas/catalogo.json').then((r) => r.json()).catch(() => []);
@@ -140,7 +142,7 @@ export function mount(host, { nome = '' } = {}) {
     });
   }
   desenhaFav();
-  figurinhasGanhas().then((r) => { ganhas = r.ganhas; todas = r.todas; fav = FAV.favoritos(); desenhaFav(); }).catch(() => { /* fica sem figurinhas */ });
+  figurinhasGanhas().then((r) => { const nf = document.querySelector('.in-figs'); if (nf) nf.textContent = String(contaFigs()); ganhas = r.ganhas; todas = r.todas; fav = FAV.favoritos(); desenhaFav(); }).catch(() => { /* fica sem figurinhas */ });
 
   // foto do passe (opção C, escolha da Bea): quadro redondo com aro; mostra a foto de perfil (ou o Paul que a pessoa escolheu); sem nada escolhido, o Paul na bateria. Toca e abre o Perfil.
   const paulBateria = (FO.epoca() && FO.epoca().rosto) || 'assets/paul/sprites/bateria-idle_02.webp'; // sem foto escolhida: na época aparece o Paul da época; no resto do ano, o Paul na bateria
@@ -216,6 +218,7 @@ const desenhaPills = () => { const p = PERF.perfil(); const v = (c) => (c.k === 
   const tres = h('div', { class: 'in-tres' },
     h('div', {}, h('b', {}, String(seq)), h('small', {}, seq === 1 ? 'dia seguido' : 'dias seguidos')),
     h('div', {}, h('b', {}, String(estrelas)), h('small', {}, 'estrelas')),
+    h('div', {}, h('b', { class: 'in-figs' }, String(contaFigs())), h('small', {}, 'figurinhas')),
     h('div', {}, h('b', {}, faltam == null ? '–' : String(faltam)), h('small', {}, 'pra próxima roleta')));
 
   const continuar = u ? h('a', { class: 'in-cont', href: u.href },

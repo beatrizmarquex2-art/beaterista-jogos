@@ -61,3 +61,6 @@
 @keyframes pd-shine { 0%, 55% { left: -45%; } 100% { left: 125%; } }
 @keyframes pd-float { from { transform: translateY(0); } to { transform: translateY(-4px); } }
 @media (prefers-reduced-motion: reduce) { .pd-arte, .pd.pd-q, .pd-arte::before, .pd.pd-q::before, .pd-arte::after, .pd.pd-q::after, .pd-thumb, .pd-img { animation: none !important; } }
+/* cartão do Paul recolhido no álbum: só uma setinha */
+.pd-recolhe { display: flex; justify-content: center; margin: 2px 0 4px; }
+.pd-seta { width: 44px; height: 26px; border-radius: 14px; border: 2px solid #7fd3ff; background: rgba(20,30,70,.85); color: #cfeaff; font: 700 16px/1 sans-serif; cursor: pointer; box-shadow: 0 0 10px rgba(127,211,255,.5); }

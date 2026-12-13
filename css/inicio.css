@@ -12,7 +12,7 @@ html[data-page="inicio"] body, html:has(#view[data-page="inicio"]) body { backgr
 .in-cod { position: absolute; left: 18px; bottom: 16px; margin: 0; font: 700 12px "Hanken Grotesk", sans-serif; letter-spacing: .14em; }
 .in-selos { position: absolute; right: 14px; bottom: 12px; display: flex; gap: 6px; }
 .in-selos i { width: 26px; height: 26px; border-radius: 50%; background: #2a1a05; color: #ffd36e; font: 400 12px "Anton", sans-serif; font-style: normal; display: flex; align-items: center; justify-content: center; }
-.in-tres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.in-tres { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
 .in-tres div { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); border-radius: 18px; padding: 12px 8px; text-align: center; }
 .in-tres b { display: block; font: 400 28px/1 "Anton", sans-serif; }
 .in-tres small { font: 600 11px "Hanken Grotesk", sans-serif; color: #aab0e0; }
