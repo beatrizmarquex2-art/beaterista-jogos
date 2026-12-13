@@ -151,7 +151,18 @@ export function mount(host, { nome = '' } = {}) {
   let urlFoto = '';
   const legTxt = h('span', {}, 'adicione sua foto'); const legFoto = h('a', { class: 'in-foto-leg', href: '#/perfil', 'aria-label': 'trocar ou adicionar a sua foto do perfil' }, h('i', { 'aria-hidden': 'true' }), legTxt); // legenda embaixo da foto: muda sozinha conforme a pessoa já tem foto ou não
   const carregaFoto = async () => { try { const bl = await D.metaLer('perfil-foto'); if (urlFoto) URL.revokeObjectURL(urlFoto); urlFoto = bl ? URL.createObjectURL(bl) : ''; imgPasse.src = urlFoto || paulBateria; fotoPasse.classList.toggle('com-foto', !!urlFoto); legTxt.textContent = urlFoto ? 'trocar foto' : 'adicione sua foto'; } catch { /* fica o Paul */ } };
-  carregaFoto(); window.addEventListener('bt-foto-perfil', carregaFoto);
+  // Natal: quem ainda não escolheu foto vê "Paul ou Billie?" uma vez, pra escolher o personagem de natal do perfil
+  const escolhaNatal = () => {
+    try {
+      const e = FO.epoca(); const KE = 'bt-natal-escolha-2026'; if (!e || e.id !== 'natal' || urlFoto || localStorage.getItem(KE)) return; localStorage.setItem(KE, '1');
+      const op = (nome, src, close) => h('button', { type: 'button', class: 'in-nt-op', 'aria-label': `usar ${nome} de natal como foto`, onclick: async () => { try { await FO.usarArte(src); toast(`${nome} de natal na sua foto! 🎄`); } catch { toast('não consegui trocar agora. tente de novo.'); } close(); } },
+        h('img', { src, alt: '', draggable: 'false' }), h('b', {}, nome));
+      sheet('Paul ou Billie? 🎄', (close) => h('div', { class: 'sheet-body in-nt-esc' }, h('p', {}, 'escolha quem vai ser a sua foto de natal. você pode trocar quando quiser!'),
+        h('div', { class: 'in-nt-ops' }, op('Paul', 'assets/sazonal/rosto-natal.webp', close), op('Billie', 'assets/sazonal/rosto-natal-billie.webp', close)),
+        h('button', { type: 'button', class: 'btn ghost wide', onclick: close }, 'escolho depois')));
+    } catch { /* sem armazenamento: não pergunta */ }
+  };
+  carregaFoto().then(escolhaNatal); window.addEventListener('bt-foto-perfil', carregaFoto);
   // tocar na foto abre as opções ali mesmo (Pauls, Billie, a foto da própria pessoa ou voltar pro Paul na bateria); o perfil completo continua a um toque
   fotoPasse.addEventListener('click', (e) => {
     e.preventDefault();
