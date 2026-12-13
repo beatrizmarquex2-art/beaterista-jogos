@@ -23,7 +23,7 @@ export function iniciar() {
     raf = 0; if (!rodando) return; const dt = Math.min(0.05, (t - ult) / 1000 || 0.016); ult = t; g.clearRect(0, 0, W, H);
     for (const f of flocos) {
       f.y += f.v * dt; f.o += dt * 0.9; f.x += Math.sin(f.o) * 14 * dt; if (f.y > H + 6) Object.assign(f, novo(true));
-      g.globalAlpha = f.a; g.fillStyle = '#fff'; g.beginPath(); g.arc(f.x, f.y, f.r, 0, 6.283); g.fill();
+      g.globalAlpha = f.a; g.fillStyle = '#fff'; g.strokeStyle = 'rgba(110,140,190,.55)'; g.lineWidth = 0.8; g.beginPath(); g.arc(f.x, f.y, f.r, 0, 6.283); g.fill(); g.stroke(); // contorno azulado: a neve também aparece em fundo creme
     }
     raf = requestAnimationFrame(quadro);
   };

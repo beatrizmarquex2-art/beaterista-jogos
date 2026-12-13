@@ -272,3 +272,22 @@ html[data-natal] .in-festa-natal { margin-top: 40px; } /* desce o recado pra gui
 .in-nv-tx p,.in-nv:not(.in-nv-arte) p{margin:5px 0 9px;font:600 11.5px/1.3 "Hanken Grotesk",sans-serif;opacity:.92;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .in-nv-tx .in-nv-bt{margin-top:auto}
 .in-nv:not(.in-nv-arte) b{font-size:16px}
+/* recados com os fundos de papel da Beaterista (assets/fundos): letra clara nos escuros (azul, vinho), letra escura nos claros (creme). Sempre confira o contraste ao trocar. */
+.in-nov .in-nv.c-azul:not(.in-nv-arte), .in-nov .in-nv-arte.c-azul .in-nv-tx { background: url(../assets/fundos/azul.webp) center / cover no-repeat, #0e1a3b !important; color: #fff !important; }
+.in-nov .in-nv.c-vinho:not(.in-nv-arte), .in-nov .in-nv-arte.c-vinho .in-nv-tx { background: url(../assets/fundos/vinho.webp) center / cover no-repeat, #1b1b1b !important; color: #fff !important; }
+.in-nov .in-nv.c-verde:not(.in-nv-arte), .in-nov .in-nv.c-roxo:not(.in-nv-arte), .in-nov .in-nv.c-ouro:not(.in-nv-arte),
+.in-nov .in-nv-arte.c-verde .in-nv-tx, .in-nov .in-nv-arte.c-roxo .in-nv-tx, .in-nov .in-nv-arte.c-ouro .in-nv-tx { background: url(../assets/fundos/creme.webp) center / cover no-repeat, #f8f2e6 !important; color: #2a1a05 !important; }
+.in-nov .in-nv.c-verde:not(.in-nv-arte) small, .in-nov .in-nv.c-roxo:not(.in-nv-arte) small, .in-nov .in-nv.c-ouro:not(.in-nv-arte) small,
+.in-nov .in-nv-arte.c-verde .in-nv-tx small, .in-nov .in-nv-arte.c-roxo .in-nv-tx small, .in-nov .in-nv-arte.c-ouro .in-nv-tx small { color: #7d1020 !important; text-shadow: none !important; }
+.in-nov .in-nv.c-verde:not(.in-nv-arte) b, .in-nov .in-nv.c-roxo:not(.in-nv-arte) b, .in-nov .in-nv.c-ouro:not(.in-nv-arte) b,
+.in-nov .in-nv-arte.c-verde .in-nv-tx b, .in-nov .in-nv-arte.c-roxo .in-nv-tx b, .in-nov .in-nv-arte.c-ouro .in-nv-tx b { color: #2a1a05 !important; }
+.in-nov .in-nv.c-verde:not(.in-nv-arte) p, .in-nov .in-nv.c-roxo:not(.in-nv-arte) p, .in-nov .in-nv.c-ouro:not(.in-nv-arte) p,
+.in-nov .in-nv-arte.c-verde .in-nv-tx p, .in-nov .in-nv-arte.c-roxo .in-nv-tx p, .in-nov .in-nv-arte.c-ouro .in-nv-tx p { color: #2a1a05 !important; opacity: 1; }
+.in-nov .in-nv.c-verde:not(.in-nv-arte) .in-nv-bt, .in-nov .in-nv.c-roxo:not(.in-nv-arte) .in-nv-bt, .in-nov .in-nv.c-ouro:not(.in-nv-arte) .in-nv-bt,
+.in-nov .in-nv-arte.c-verde .in-nv-bt, .in-nov .in-nv-arte.c-roxo .in-nv-bt, .in-nov .in-nv-arte.c-ouro .in-nv-bt { background: #2a1a05 !important; color: #fff7e6 !important; }
+.in-nv-th { position: relative; }
+.in-nv-selo { position: absolute; left: 6px; top: 6px; width: 46%; max-width: 120px; height: auto !important; object-fit: contain !important; filter: drop-shadow(0 2px 3px rgba(0,0,0,.5)); pointer-events: none; }
+/* recado da época (Natal, Páscoa…) no papel creme da Beaterista, letra escura */
+.in-festa { background: url(../assets/fundos/street.webp) center / cover no-repeat, #fbf7ee !important; color: #2a1a05 !important; border: 2px solid #2a1a05; }
+.in-festa-tx small { color: #7d1020; opacity: 1; } .in-festa-tx b, .in-festa-tx em { color: #2a1a05; opacity: 1; }
+.in-festa-x { border-radius: 50% !important; background: rgba(42,26,5,.12); }

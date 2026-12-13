@@ -21,7 +21,8 @@
     "externo": true,
     "cor": "azul",
     "arte": "assets/novidades/video-relato-ex-alunos.webp",
-    "alt": "Vídeo novo no canal: Relato de ex-alunos, Polo Harmonia, 20 anos"
+    "alt": "Vídeo novo no canal: Relato de ex-alunos, Polo Harmonia, 20 anos",
+    "selo": "assets/selos/novo-video.webp"
   },
   {
     "id": "combo-aprendizado",
