@@ -1883,3 +1883,24 @@ html[data-sazonal] .boot::before { display: none; }
 .nt-neve { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 31; pointer-events: none; }
 .nt-luzes[hidden], .nt-neve[hidden] { display: none; }
 @media (prefers-reduced-motion: reduce) { .nt-neve { display: none; } }
+
+/* ---------- "vamos baixar o app!" (modelo B) ---------- */
+.ba { position: fixed; inset: 0; z-index: 9500; background: linear-gradient(#171b4a, #0b0e2e); color: #fff; display: flex; flex-direction: column; align-items: center; text-align: center; padding: max(28px, env(safe-area-inset-top)) 22px max(22px, env(safe-area-inset-bottom)); overflow-y: auto; font-family: "Hanken Grotesk", system-ui, sans-serif; }
+.ba * { box-sizing: border-box; }
+.ba-paul { width: min(60vw, 230px); height: auto; margin-top: 18px; }
+.ba h2 { margin: 8px 0 0; font: 400 40px/1 "Anton", Impact, sans-serif; text-transform: uppercase; color: #ffd23f; }
+.ba-sub { margin: 8px 0 0; font-weight: 600; color: #dfe3ff; }
+.ba-fluxo { display: flex; align-items: stretch; gap: 8px; margin: 18px 0 8px; width: 100%; max-width: 420px; }
+.ba-cx { flex: 1; background: #fff6e0; color: #17224a; border: 2.5px solid #ffd23f; border-radius: 16px !important; padding: 10px 6px; font-weight: 800; font-size: 13px; }
+.ba-cx i { display: block; font: 400 26px "Anton", Impact, sans-serif; font-style: normal; color: #c4182c; }
+.ba-seta { align-self: center; font-size: 26px; color: #ffd23f; }
+.ba-nota { margin: 8px 0 0; max-width: 420px; color: #ffd23f; font-weight: 800; font-size: 14px; line-height: 1.35; }
+.ba-bt { appearance: none; margin-top: auto; width: 100%; max-width: 420px; min-height: 56px; border: 3px solid #17224a; border-radius: 16px !important; background: #ffd23f; color: #17224a; font: 400 22px "Anton", Impact, sans-serif; letter-spacing: .5px; text-transform: uppercase; box-shadow: 4px 4px 0 #17224a; cursor: pointer; }
+.ba-nota + .ba-bt { margin-top: auto; }
+.ba-fim { appearance: none; background: none; border: 0; color: #cfd4ff; font: 700 15px "Hanken Grotesk", sans-serif; padding: 14px; min-height: 44px; cursor: pointer; }
+.ba-passos { list-style: none; counter-reset: p; margin: 18px 0 6px; padding: 0; width: 100%; max-width: 420px; display: grid; gap: 10px; text-align: left; }
+.ba-passos li { counter-increment: p; display: grid; grid-template-columns: 34px 1fr; column-gap: 12px; background: #fff6e0; color: #17224a; border: 2.5px solid #17224a; border-radius: 16px !important; padding: 10px 12px; box-shadow: 3px 3px 0 #ffd23f; }
+.ba-passos li::before { content: counter(p); grid-row: span 2; width: 30px; height: 30px; border-radius: 50% !important; background: #c4182c; color: #fff; display: grid; place-items: center; font: 400 17px "Anton", Impact, sans-serif; }
+.ba-passos small { font-weight: 600; font-size: 13px; color: #4b5280; }
+.ba-colar { white-space: nowrap; }
+.al-lock-row { flex-wrap: wrap; }

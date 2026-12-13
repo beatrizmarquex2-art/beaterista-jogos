@@ -218,7 +218,7 @@ function lockView(view, what, pv) {
       h('p', { class: 'muted' }, 'sem código você joga o modo livre dos jogos e usa a aba Tocar.'),
       ...(pend ? [h('p', { class: 'al-lock-l' }, 'seu código'), h('div', { class: 'al-lock-code', role: 'status', 'aria-label': `seu código ${pend.split('').join(' ')}` }, pend), h('p', { class: 'al-lock-t' }, 'informe a professora Bea'), h('p', { class: 'muted' }, 'quando ela cadastrar o seu código, isto libera sozinho.'), h('button', { class: 'btn', type: 'button', onclick: () => check(false) }, 'já liberou? conferir')]
         : [ligarCompra(h('a', { class: 'btn primary wide', href: '#/lojinha' }, pixAtivo() ? 'adquirir o passe anual' : 'gerar meu código'), 'bloqueado')]),
-      msg, renova, h('details', { class: 'al-lock-have' }, h('summary', {}, 'já tenho um código'), h('div', { class: 'al-lock-row' }, inp, h('button', { class: 'btn primary', type: 'button', onclick: enter }, 'liberar'))));
+      msg, renova, h('details', { class: 'al-lock-have' }, h('summary', {}, 'já tenho um código'), h('div', { class: 'al-lock-row' }, inp, ...(SALVAR.instalado() ? [SALVAR.botaoColar(inp)] : []), h('button', { class: 'btn primary', type: 'button', onclick: enter }, 'liberar'))));
   };
   const start = () => { clearInterval(timer); if (CODE.pendente()) timer = setInterval(() => { if (!gone && !document.hidden) check(true); }, 8000); };
   inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') enter(); });
@@ -379,7 +379,7 @@ function lojinhaView(view, parts = []) {
     LOJA_ABERTA ? vitrineBox : h('section', { class: 'card pad al-lock' }, h('div', { class: 'al-lock-i', 'aria-hidden': 'true' }, '🛍️'), h('h2', { class: 'hand' }, 'a lojinha vem em breve!'),
       h('p', { class: 'muted' }, 'aqui vão ficar os materiais da Beaterista: exercícios, atividades pra imprimir e o código de acesso.')),
     LOJA_ABERTA ? null : arteDoPaul('arte-por-que-paul', 'por que Paul?', 'a homenagem do nome do robozinho', 'por que Paul? o nome é uma homenagem ao Paul McCartney, um dos músicos favoritos da Bea'),
-    h('section', { class: 'card pad' }, h('b', {}, 'já tem um código?'), h('div', { class: 'al-lock-row' }, inp, h('button', { class: 'btn primary', type: 'button', onclick: entrar }, 'liberar')), msg),
+    h('section', { class: 'card pad' }, h('b', {}, 'já tem um código?'), h('div', { class: 'al-lock-row' }, inp, ...(SALVAR.instalado() ? [SALVAR.botaoColar(inp)] : []), h('button', { class: 'btn primary', type: 'button', onclick: entrar }, 'liberar')), msg),
     h('section', { class: 'card pad' }, h('b', {}, 'ou peça pra professora Bea'), pedido)));
   return () => { gone = true; view.classList.remove('lj-escura'); };
 }
@@ -480,7 +480,7 @@ function abrirCodigo() {
     const renova = ligarCompra(h('a', { class: 'btn small', href: '#/lojinha', hidden: true, onclick: close }, 'renovar meu passe anual'), 'renovacao');
     const entrar = async () => { msg.textContent = 'conferindo…'; renova.hidden = true; try { if (await CODE.entrar(inp.value)) { AC.definir(true); msg.textContent = 'liberado! 🎉'; setTimeout(close, 700); } else { msg.textContent = CODE.msgFalha(); renova.hidden = CODE.motivoFalha() !== 'vencido'; } } catch { msg.textContent = 'sem internet agora. tente de novo.'; } };
     inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') entrar(); });
-    return h('div', { class: 'sheet-body' }, h('div', { class: 'ic-passe-topo' }, iconePaul('passe-beaterista', 56)), h('p', { class: 'muted' }, 'digite o código que a professora Bea te passou.'), h('div', { class: 'al-lock-row' }, inp, h('button', { class: 'btn primary', type: 'button', onclick: entrar }, 'liberar')), msg, renova,
+    return h('div', { class: 'sheet-body' }, h('div', { class: 'ic-passe-topo' }, iconePaul('passe-beaterista', 56)), h('p', { class: 'muted' }, 'digite o código que a professora Bea te passou.'), h('div', { class: 'al-lock-row' }, inp, ...(SALVAR.instalado() ? [SALVAR.botaoColar(inp)] : []), h('button', { class: 'btn primary', type: 'button', onclick: entrar }, 'liberar')), msg, renova,
       h('p', { class: 'muted' }, 'ainda não tem? ', ligarCompra(h('a', { href: '#/lojinha', onclick: close }, pixAtivo() ? 'adquira o passe anual' : 'veja a Lojinha'), 'codigo')));
   });
 }

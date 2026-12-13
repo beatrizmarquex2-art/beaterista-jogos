@@ -9,6 +9,9 @@ const lerAsk = () => { try { return JSON.parse(localStorage.getItem(ASK_KEY) || 
 const gravaAsk = (o) => { try { localStorage.setItem(ASK_KEY, JSON.stringify(o)); } catch { /* sem armazenamento: pergunta de novo na próxima */ } };
 export const jaPerguntou = (tipo, code) => lerAsk()[tipo] === code;
 const marcar = (tipo, code) => gravaAsk({ ...lerAsk(), [tipo]: code });
+/** Android/Chrome: guarda o aviso de instalar pra abrir quando a pessoa tocar em "baixar agora". */
+let promptInstalar = null;
+try { window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); promptInstalar = e; }); } catch { /* sem window */ }
 /** O app está aberto como ícone na tela de início (PWA)? */
 export const instalado = () => { try { return !!(window.matchMedia && matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true; } catch { return false; } };
 
@@ -35,6 +38,45 @@ const PASSO_INSTALAR = {
   android: 'toque nos 3 pontinhos do navegador (canto de cima) e escolha “Instalar app” ou “Adicionar à tela inicial”. depois toque em “Instalar”.',
   outro: 'no menu do navegador, escolha “Instalar app” ou “Adicionar à tela inicial”.',
 };
+/** Tela cheia "vamos baixar o app!" (modelo B, escolhido pela Bea). Ao tocar em "baixar agora": copia o código, mostra como instalar e,
+ *  depois, tira ESTE navegador da conta e libera a vaga dele. Assim o celular fica com 1 vaga só (a do app), não 2. */
+const ADIA_KEY = 'beaterista-baixar-adia';
+export function baixarApp(nome) {
+  const code = CODE.saved(); if (!code || instalado()) return false;
+  try { if (Date.now() < Number(localStorage.getItem(ADIA_KEY) || 0)) return false; } catch { /* ok */ }
+  const sis = plataforma(); const caixa = h('div', { class: 'ba' });
+  const fecha = () => caixa.remove();
+  const sairDoNavegador = () => { try { CODE.liberarAparelho(code); CODE.sair(); } catch { /* ok */ } location.reload(); };
+  const tela1 = () => caixa.replaceChildren(
+    h('img', { class: 'ba-paul', src: 'assets/app/paul-celular.webp', alt: '', draggable: 'false' }),
+    h('h2', {}, 'vamos baixar o app!'),
+    h('p', { class: 'ba-sub' }, 'fica na tela do celular e abre num toque.'),
+    h('div', { class: 'ba-fluxo' },
+      h('div', { class: 'ba-cx' }, h('i', {}, '1ª vez'), 'aqui no site', h('br'), '(você já entrou ✓)'), h('span', { class: 'ba-seta', 'aria-hidden': 'true' }, '➜'),
+      h('div', { class: 'ba-cx' }, h('i', {}, '2ª vez'), 'no app', h('br'), '(cole seu código)')),
+    h('p', { class: 'ba-nota' }, 'são só 2 entradas. o app não gasta uma vaga a mais: o site sai da sua conta quando você terminar. 💛'),
+    h('button', { class: 'ba-bt', type: 'button', onclick: async () => {
+      let ok = false; try { await navigator.clipboard.writeText(code); ok = true; } catch { /* sem permissão */ }
+      toast(ok ? 'código copiado!' : 'anote seu código: não consegui copiar.', { ms: 2400 });
+      if (promptInstalar) { try { promptInstalar.prompt(); const r = await promptInstalar.userChoice; promptInstalar = null; if (r && r.outcome === 'accepted') return tela2(true); } catch { /* cai nos passos */ } }
+      tela2(false);
+    } }, 'baixar agora'),
+    h('button', { class: 'ba-fim', type: 'button', onclick: () => { try { localStorage.setItem(ADIA_KEY, String(Date.now() + 3 * 864e5)); } catch { /* ok */ } fecha(); } }, 'continuar no site'));
+  const tela2 = (instalou) => caixa.replaceChildren(
+    h('h2', {}, instalou ? 'app instalado! 🎉' : 'quase lá!'),
+    h('ol', { class: 'ba-passos' },
+      h('li', {}, h('b', {}, 'seu código já está copiado'), h('small', {}, 'é só colar quando o app pedir.')),
+      ...(instalou ? [] : [h('li', {}, h('b', {}, 'salve o site na tela de início'), h('small', {}, PASSO_INSTALAR[sis]))]),
+      h('li', {}, h('b', {}, 'abra o app pelo ícone novo'), h('small', {}, 'toque em “colar meu código” e pronto: ele fica salvo.'))),
+    h('p', { class: 'ba-nota' }, 'quando terminar, toque no botão: o site sai da sua conta pra liberar a vaga do aparelho.'),
+    h('button', { class: 'ba-bt', type: 'button', onclick: sairDoNavegador }, instalou ? 'pronto, abrir o app' : 'já salvei, sair do site'),
+    h('button', { class: 'ba-fim', type: 'button', onclick: fecha }, 'ainda não salvei'));
+  tela1(); document.body.append(caixa); return true;
+}
+/** Botão "colar meu código" ao lado do campo de entrada (dentro do app o aluno cola o código que foi copiado no site). */
+export function botaoColar(inp) {
+  return h('button', { class: 'btn small ba-colar', type: 'button', onclick: async () => { try { const t = await navigator.clipboard.readText(); inp.value = CODE.norm(t); inp.dispatchEvent(new Event('input', { bubbles: true })); inp.focus(); } catch { toast('não consegui colar. toque no campo e cole o código.', { ms: 3000 }); } } }, 'colar meu código');
+}
 const passo = (n, titulo, ...resto) => h('li', { class: 'al-passo' }, h('span', { class: 'al-passo-n', 'aria-hidden': 'true' }, String(n)), h('div', { class: 'al-passo-c' }, h('b', {}, titulo), ...resto));
 
 /** A folha "guardar o seu código" (sem mostrar o código inteiro na tela). Dois caminhos:
@@ -70,7 +112,7 @@ function folhaGuardar(tipo, nome, code) {
 /** Abre a pergunta "quer guardar o seu código?". `tipo` = 'entrada' (acabou de entrar) ou 'instalado' (adicionou à tela de início). Pergunta 1 vez por tipo e por código. */
 export function perguntarSalvar(tipo, nome) {
   const code = CODE.saved(); if (!code || jaPerguntou(tipo, code)) return false;
-  marcar(tipo, code); folhaGuardar(tipo, nome, code); return true;
+  marcar(tipo, code); if (!instalado() && baixarApp(nome)) return true; folhaGuardar(tipo, nome, code); return true;
 }
 /** Botão "guardar meu código" do Perfil: abre a mesma folha quando a pessoa quiser, sem a regra de perguntar só 1 vez. */
 export function guardarAgora(nome) { const code = CODE.saved(); if (code) folhaGuardar('entrada', nome, code); else toast('ainda sem código neste aparelho.'); }
