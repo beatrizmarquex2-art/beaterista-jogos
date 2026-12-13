@@ -1,5 +1,54 @@
 [
   {
+    "id": "cartas-lendarias-felipe-pm",
+    "tag": "cartas lendárias",
+    "titulo": "Felipe P M foi o 1º a desbloquear!",
+    "texto": "parabéns por adquirir o primeiro combo de estudos do Robôterista",
+    "botao": "quero as minhas",
+    "href": "https://pay.hotmart.com/K108463375K",
+    "externo": true,
+    "cor": "vinho",
+    "arte": "assets/novidades/cartas-lendarias-felipe-pm.webp",
+    "alt": "Cartas lendárias: parabéns, aluno Felipe P M, por adquirir o primeiro combo de estudos do Robôterista. Clique e envie o print para a escola."
+  },
+  {
+    "id": "video-relato-ex-alunos",
+    "tag": "vídeo novo",
+    "titulo": "vídeo novo no canal!",
+    "texto": "relato de ex-alunos da Polo Harmonia",
+    "botao": "assistir",
+    "href": "https://youtu.be/ZlTWOfStIN0",
+    "externo": true,
+    "cor": "azul",
+    "arte": "assets/novidades/video-relato-ex-alunos.webp",
+    "alt": "Vídeo novo no canal: Relato de ex-alunos, Polo Harmonia, 20 anos"
+  },
+  {
+    "id": "combo-aprendizado",
+    "tag": "combo",
+    "titulo": "veja o que você recebe no combo",
+    "texto": "Combo Robôterista Ensina: 3 apostilas + next level, R$ 79,90 até 15/12",
+    "botao": "ver o combo",
+    "href": "https://pay.hotmart.com/K108463375K",
+    "externo": true,
+    "cor": "vinho",
+    "arte": "assets/novidades/combo-aprendizado.webp",
+    "alt": "Aprendizado musical de verdade: Combo Robôterista Ensina, 3 apostilas mais next level, R$ 79,90 até 15/12",
+    "ate": "2026-12-15"
+  },
+  {
+    "id": "combo-next-level",
+    "tag": "combo",
+    "titulo": "Bateria Next Level",
+    "texto": "no combo vem a apostila aprofundada de bateria",
+    "botao": "ver o combo",
+    "href": "https://pay.hotmart.com/K108463375K",
+    "externo": true,
+    "cor": "vinho",
+    "arte": "assets/novidades/combo-next-level.webp",
+    "alt": "Bateria Next Level para adolescentes e adultos: no combo vem a apostila aprofundada"
+  },
+  {
     "id": "show-filmes",
     "tag": "evento",
     "titulo": "Show Beaterista: Filmes",
