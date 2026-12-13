@@ -80,7 +80,17 @@ export function superAlbum(o) {
 
   const natal = h('small', { class: 'sa-natal' }, '🎄 Cards de Eventos: teremos um evento de natal, fique ligado para garantir as suas!');
   notaShow.append(natal);
-  const paginas = [[capa, notaCapa, 'capa'], [show, notaShow, 'Show']]; // as lendárias do Paul ficam na própria coleção (2º lugar do álbum)
+  /* ---- página do evento de natal (cards à mostra, trancadas) ---- */
+  const nNatal = (o.natal || []).filter((c) => o.temNatal && o.temNatal(c)).length;
+  const natalPg = h('article', { class: 'sa-pg sa-natalpg', 'aria-label': 'Cards de Eventos: Natal' },
+    h('div', { class: 'sa-nt-topo' }, h('b', {}, 'CARDS DE EVENTOS'), h('span', {}, '🎄 EVENTO DE NATAL'), h('small', {}, `aluno: ${nome}`)),
+    h('div', { class: 'sa-nt-grade' }, ...(o.natal || []).map((c) => { const tem = o.temNatal && o.temNatal(c);
+      return h('button', { type: 'button', class: `sa-nt-card${tem ? '' : ' sa-bloq'}`, 'aria-label': `${c.nome}, card de natal${tem ? '' : ', em breve'}`, onclick: () => o.ver(c, !tem, 'natal') },
+        h('img', { src: c.img, alt: '', loading: 'lazy', draggable: 'false' }), tem ? null : h('span', { class: 'sa-cad', 'aria-hidden': 'true' }, '🔒')); })),
+    h('p', { class: 'sa-nt-rod' }, 'em breve'));
+  const notaNatal = nota('sa-n-av', h('b', {}, '🎄 vai ter evento de natal!'), h('small', {}, 'Cards de Eventos: fique ligado pra garantir as suas! as 4 já estão aqui, trancadas.'), h('small', {}, `${nNatal}/${(o.natal || []).length} liberadas`));
+  const paginas = [[capa, notaCapa, 'capa'], [show, notaShow, 'Show'], [natalPg, notaNatal, 'Natal']];
+  // as lendárias do Paul ficam na própria coleção (2º lugar do álbum)
   const trilho = h('div', { class: 'sa-trilho', role: 'list' }, ...paginas.map(([pg, nt]) => h('section', { class: 'sa-folha', role: 'listitem' }, pg, nt)));
   const pontos = h('div', { class: 'sa-pontos', role: 'tablist', 'aria-label': 'páginas do álbum' }, ...paginas.map(([, , nm], i) => h('button', { type: 'button', role: 'tab', 'aria-label': `página ${nm}`, onclick: () => ir(i) })));
   const atual = () => Math.round(trilho.scrollLeft / Math.max(1, trilho.clientWidth));

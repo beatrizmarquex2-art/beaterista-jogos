@@ -19,7 +19,7 @@ function guardarEscopo(j) { try { if (Array.isArray(j) && j.length) localStorage
 function remember(c) { try { if (c) { localStorage.setItem(KEY, c); localStorage.setItem(OK_KEY, String(Date.now())); } else { localStorage.removeItem(KEY); localStorage.removeItem(OK_KEY); localStorage.removeItem(ESC_KEY); } } catch { window.__alunoCodigo = c || ''; } }
 const recentlyOk = () => { try { const dias = localStorage.getItem(TIPO_KEY) === 'turma' ? TURMA_OFFLINE_DAYS : OFFLINE_DAYS; return Date.now() - Number(localStorage.getItem(OK_KEY) || 0) < dias * 864e5; } catch { return false; } };
 
-/** Id deste aparelho (aleatório, fica no navegador). O servidor conta no máximo 2 aparelhos por código de aluno. */
+/** Id deste aparelho (aleatório, fica no navegador). O servidor conta no máximo 3 aparelhos por código de aluno. */
 const AP_KEY = 'beaterista-aparelho-id';
 export function aparelhoId() {
   try { let a = localStorage.getItem(AP_KEY); if (!a || a.length < 8) { const b = new Uint8Array(16); crypto.getRandomValues(b); a = [...b].map((x) => x.toString(16).padStart(2, '0')).join(''); localStorage.setItem(AP_KEY, a); } return a; } catch { return window.__aparelhoId || (window.__aparelhoId = Math.random().toString(16).slice(2) + Date.now().toString(16)); }
@@ -30,10 +30,10 @@ let motivo = '';
 let ultimaResposta = null; // última resposta do servidor (só em memória): usada pela tela "Meu passe"
 /** Última resposta de aluno_acesso neste uso do app (ou null). Só leitura. */
 export const ultimoAcesso = () => ultimaResposta;
-/** Por que o último `verificar` disse não: 'codigo' (não existe/desativado), 'vencido' ou 'aparelhos' (já está em 2 aparelhos). */
+/** Por que o último `verificar` disse não: 'codigo' (não existe/desativado), 'vencido' ou 'aparelhos' (já está em 3 aparelhos). */
 export const motivoFalha = () => motivo;
 /** Texto pra mostrar quando o código não entrou. */
-export const msgFalha = () => (motivo === 'matricula' ? 'sua matrícula terminou. para continuar jogando por R$ 49,90 (1 ano), fale com a Beaterista. suas conquistas estão guardadas.' : motivo === 'aparelhos' ? 'esse código já está em 2 aparelhos. saia num deles (trocar aluno) ou fale com a sua professora.' : motivo === 'vencido' ? 'esse código venceu. fale com a sua professora.' : 'não achei esse código. confira com a sua professora.');
+export const msgFalha = () => (motivo === 'matricula' ? 'sua matrícula terminou. para continuar jogando por R$ 49,90 (1 ano), fale com a Beaterista. suas conquistas estão guardadas.' : motivo === 'aparelhos' ? 'esse código já está em 3 aparelhos. saia num deles (trocar aluno) ou fale com a sua professora.' : motivo === 'vencido' ? 'esse código venceu. fale com a sua professora.' : 'não achei esse código. confira com a sua professora.');
 /** Confere um código no servidor (e registra este aparelho). true/false; lança erro se não deu pra falar com o servidor. */
 export async function verificar(code) {
   motivo = ''; const c = norm(code); if (c.length < 4) return false;
@@ -92,7 +92,7 @@ export async function cadastrarMatriculado({ nome, curso, ativo = true, code = '
   if (importado && (codigoImportado.length < 4 || codigoImportado.length > 12 || codigoImportado !== importado.toUpperCase())) throw new Error('código inválido: use 4 a 12 letras ou números');
   for (let tentativa = 0; tentativa < (importado ? 1 : 8); tentativa++) {
     const codigo = importado ? codigoImportado : gerar();
-    const body = { code: codigo, nome: aluno, curso, ativo: !!ativo, tipo: 'turma', categoria: 'aluno', max_aparelhos: 2, expira_em: null, iniciado_em: null };
+    const body = { code: codigo, nome: aluno, curso, ativo: !!ativo, tipo: 'turma', categoria: 'aluno', max_aparelhos: 3, expira_em: null, iniciado_em: null };
     const r = await fetch(`${base}/alunos_codigos`, { method: 'POST', headers: await head({ Prefer: 'return=minimal' }), body: JSON.stringify(body) });
     if (r.ok) return codigo;
     if (r.status === 409) { if (importado) throw new Error('esse código já está cadastrado: nenhum acesso foi alterado'); continue; }
@@ -116,7 +116,7 @@ export const nomeTempo = (d) => (TEMPOS.find((t) => t[0] === d) || [d, `${d} dia
 /** Cria um código (passe do site todo): a contagem do tempo começa no 1º uso, vale em até 2 aparelhos. `ativo` false = nasce desativado (a Bea ativa depois). */
 export async function criarCodigo({ code, categoria = 'aluno', dias = 365, nome = '', ativo = true, jogos = null }) {
   const c = norm(code) || gerar();
-  const body = { code: c, nome: String(nome).slice(0, 60), tipo: 'passe', dias, max_aparelhos: 2, ativo, categoria }; if (jogos && jogos.length) body.jogos = jogos; // sem abas escolhidas = o site todo: não manda a coluna
+  const body = { code: c, nome: String(nome).slice(0, 60), tipo: 'passe', dias, max_aparelhos: 3, ativo, categoria }; if (jogos && jogos.length) body.jogos = jogos; // sem abas escolhidas = o site todo: não manda a coluna
   let r = await fetch(`${base}/alunos_codigos`, { method: 'POST', headers: await head({ Prefer: 'return=minimal' }), body: JSON.stringify(body) });
   if (r.status === 400) { delete body.categoria; r = await fetch(`${base}/alunos_codigos`, { method: 'POST', headers: await head({ Prefer: 'return=minimal' }), body: JSON.stringify(body) }); }
   if (r.status === 409) throw new Error('409');
@@ -141,7 +141,7 @@ async function converterEmPasseAnualLegado(code) {
   const c = norm(code); if (!c) throw new Error('código inválido');
   const { daquiA12Meses } = await import('./passe-anual.js');
   const agora = new Date(), expira = daquiA12Meses(agora);
-  const patch = { tipo: 'passe', ativo: true, dias: 365, iniciado_em: agora.toISOString(), expira_em: expira.toISOString(), max_aparelhos: 2 };
+  const patch = { tipo: 'passe', ativo: true, dias: 365, iniciado_em: agora.toISOString(), expira_em: expira.toISOString(), max_aparelhos: 3 };
   const r = await fetch(`${base}/alunos_codigos?code=eq.${encodeURIComponent(c)}&tipo=eq.turma&ativo=is.false`,
     { method: 'PATCH', headers: await head({ Prefer: 'return=representation' }), body: JSON.stringify(patch) });
   if (!r.ok) throw new Error(String(r.status));
@@ -198,7 +198,7 @@ export async function criarPasse({ prefixo = 'BEA', nome = '', dias = 3, jogos =
   const A4 = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   for (let i = 0; i < 6; i++) {
     const r4 = new Uint32Array(tam); crypto.getRandomValues(r4); const code = norm(prefixo) + [...r4].map((x) => A4[x % A4.length]).join('');
-    const r = await fetch(`${base}/alunos_codigos`, { method: 'POST', headers: await head({ Prefer: 'return=minimal' }), body: JSON.stringify({ code, nome: String(nome).slice(0, 60), tipo: 'passe', dias, ...(jogos && jogos.length ? { jogos } : {}), max_aparelhos: 2, ativo: true }) });
+    const r = await fetch(`${base}/alunos_codigos`, { method: 'POST', headers: await head({ Prefer: 'return=minimal' }), body: JSON.stringify({ code, nome: String(nome).slice(0, 60), tipo: 'passe', dias, ...(jogos && jogos.length ? { jogos } : {}), max_aparelhos: 3, ativo: true }) });
     if (r.ok) return code; if (r.status !== 409) throw new Error(String(r.status));
   }
   throw new Error('não consegui gerar um código livre');

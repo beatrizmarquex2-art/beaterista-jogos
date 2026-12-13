@@ -15,6 +15,7 @@ import { shareUI } from '../figurinhas/share-ui.js';
 import * as Minhas from '../figurinhas/minhas.js';
 import * as LEND from '../figurinhas/lendarias.js';
 import * as SHW from '../figurinhas/show-lendarias.js';
+import * as NAT from '../figurinhas/natal-evento.js';
 import { superAlbum } from '../figurinhas/super-album.js';
 import * as RS from '../resgate.js';
 import * as RM from '../figurinhas/roleta-maluca.js';
@@ -252,8 +253,8 @@ export function mount(host, parts = [], opts = {}) {
   /** Super Álbum: capa com o nome do aluno + página dos Cards de Eventos (Show); as lendárias do Paul têm coleção própria. */
   function superView() {
     const cod = !!CODE.saved(); const showOk = SHW.temShow(cod) && SHW.aberto();
-    const sa = superAlbum({ nome: opts.nome, lendarias: LEND.LENDARIAS, temLendaria: (c) => LEND.temLendaria(state, c.codigo), show: SHW.SHOW_LENDARIAS, showOk, codigo: cod,
-      abrirBau, ver: (c, bloq, tipo) => (tipo === 'paul' ? verLendaria(c) : verShow(c, !bloq)), enviarPrint: () => enviarPrint('lendaria') });
+    const sa = superAlbum({ nome: opts.nome, lendarias: LEND.LENDARIAS, temLendaria: (c) => LEND.temLendaria(state, c.codigo), show: SHW.SHOW_LENDARIAS, natal: NAT.NATAL_EVENTO, temNatal: NAT.temNatal, showOk, codigo: cod,
+      abrirBau, ver: (c, bloq, tipo) => (tipo === 'natal' ? toast('🎄 o evento de natal vem aí! fique ligado.') : tipo === 'paul' ? verLendaria(c) : verShow(c, !bloq)), enviarPrint: () => enviarPrint('lendaria') });
     return h('section', { class: 'fig-col' }, sa.el);
   }
   function lendariasView() {
