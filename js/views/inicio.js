@@ -149,8 +149,8 @@ export function mount(host, { nome = '' } = {}) {
   const imgPasse = h('img', { src: paulBateria, alt: '' });
   const fotoPasse = h('a', { class: 'in-foto in-foto-redonda', href: '#/perfil', 'aria-label': 'sua foto do perfil. toque pra mudar' }, imgPasse);
   let urlFoto = '';
-  const legFoto = h('a', { class: 'in-foto-leg', href: '#/perfil', 'aria-label': 'trocar ou adicionar a sua foto do perfil' }, 'adicione sua foto'); // legenda embaixo da foto: muda sozinha conforme a pessoa já tem foto ou não
-  const carregaFoto = async () => { try { const bl = await D.metaLer('perfil-foto'); if (urlFoto) URL.revokeObjectURL(urlFoto); urlFoto = bl ? URL.createObjectURL(bl) : ''; imgPasse.src = urlFoto || paulBateria; fotoPasse.classList.toggle('com-foto', !!urlFoto); legFoto.textContent = urlFoto ? 'trocar foto' : 'adicione sua foto'; } catch { /* fica o Paul */ } };
+  const legTxt = h('span', {}, 'adicione sua foto'); const legFoto = h('a', { class: 'in-foto-leg', href: '#/perfil', 'aria-label': 'trocar ou adicionar a sua foto do perfil' }, h('i', { 'aria-hidden': 'true' }), legTxt); // legenda embaixo da foto: muda sozinha conforme a pessoa já tem foto ou não
+  const carregaFoto = async () => { try { const bl = await D.metaLer('perfil-foto'); if (urlFoto) URL.revokeObjectURL(urlFoto); urlFoto = bl ? URL.createObjectURL(bl) : ''; imgPasse.src = urlFoto || paulBateria; fotoPasse.classList.toggle('com-foto', !!urlFoto); legTxt.textContent = urlFoto ? 'trocar foto' : 'adicione sua foto'; } catch { /* fica o Paul */ } };
   carregaFoto(); window.addEventListener('bt-foto-perfil', carregaFoto);
   // tocar na foto abre as opções ali mesmo (Pauls, Billie, a foto da própria pessoa ou voltar pro Paul na bateria); o perfil completo continua a um toque
   fotoPasse.addEventListener('click', (e) => {

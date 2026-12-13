@@ -250,4 +250,5 @@ body:has(.inicio) .atualiza-bar { display: none !important; }
 /* novidade só com arte (ex.: cartas lendárias): a imagem é o card inteiro */
 .in-nv.in-nv-arte{width:min(80vw,300px);min-height:0;padding:0;background:none!important;border:0;box-shadow:none}
 .in-nv-arte img{display:block;width:100%;height:auto;border-radius:16px}
-.in-foto-leg { position: absolute; right: 14px; top: 160px; width: 120px; text-align: center; font: 700 12px "Hanken Grotesk", sans-serif; color: #2a1a05; background: #ffe9a8; border: 2px solid #2a1a05; border-radius: 99px; padding: 4px 0; text-decoration: none; box-shadow: 2px 3px 0 rgba(42,26,5,.4); }
+.in-foto-leg { position: absolute; right: 14px; top: 158px; width: 120px; display: flex; align-items: center; justify-content: center; gap: 5px; font: 700 12px "Hanken Grotesk", sans-serif; color: #2a1a05; text-decoration: none; opacity: .85; }
+.in-foto-leg i { width: 14px; height: 14px; flex: none; background: currentColor; -webkit-mask: var(--cam) center / contain no-repeat; mask: var(--cam) center / contain no-repeat; --cam: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M9 4 7.5 6H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-2.5L15 4zm3 4.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z'/></svg>"); }
