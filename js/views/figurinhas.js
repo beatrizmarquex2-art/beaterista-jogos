@@ -89,7 +89,8 @@ export function mount(host, parts = [], opts = {}) {
     const comp = LEND.completarLendarias(state, alvo);
     if (comp.novas.length) {
       save(comp.state); const nomes = comp.novas.map((c) => LEND.LENDARIAS.find((x) => x.codigo === c).nome);
-      import('../paulta/festa.js').then((F) => F.festa({ titulo: comp.novas.length > 1 ? 'figurinhas lendárias!' : 'figurinha lendária!', sub: `a Bea aprovou: você ganhou ${nomes.map((n) => `"${n}"`).join(' e ')}` })).catch(() => {});
+      const combo = comp.novas.length >= LEND.LENDARIAS.length; const quem = String((P.active() || {}).name || '').trim().split(/\s+/)[0];
+      import('../paulta/festa.js').then((F) => F.festa(combo ? { titulo: `PARABÉNS${quem ? `, ${quem}` : ''}!`, sub: 'por adquirir o combo! suas cartas já estão liberadas!' } : { titulo: comp.novas.length > 1 ? 'figurinhas lendárias!' : 'figurinha lendária!', sub: `a Bea aprovou: você ganhou ${nomes.map((n) => `"${n}"`).join(' e ')}` })).catch(() => {});
     }
     if (alive) draw();
   }

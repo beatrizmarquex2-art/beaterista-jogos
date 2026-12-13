@@ -272,3 +272,4 @@ html[data-natal] .in-festa-natal { margin-top: 40px; } /* desce o recado pra gui
 .in-nv-tx p,.in-nv:not(.in-nv-arte) p{margin:5px 0 9px;font:600 11.5px/1.3 "Hanken Grotesk",sans-serif;opacity:.92;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .in-nv-tx .in-nv-bt{margin-top:auto}
 .in-nv:not(.in-nv-arte) b{font-size:16px}
+.in-festa-x { border-radius: 50% !important; }

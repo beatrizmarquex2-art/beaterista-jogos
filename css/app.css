@@ -434,7 +434,59 @@ html[data-motion="off"] :where(:not(.bmr *)), html[data-motion="off"] :where(:no
 :where(:not(.bmr, .bmr *)), :where(:not(.bmr, .bmr *))::before, :where(:not(.bmr, .bmr *))::after { border-radius: 0 !important; }
 .hero-logo, .login-logo, .login-logo img { border-radius: 50% !important; }
 
-/* ---------- metrônomo ---------- */
+/* ---------- metrônomo (modelo A: cartaz vermelho, escolhido pela Bea) ---------- */
+.mt, .mt * { box-sizing: border-box; }
+.mt { max-width: 560px; margin: 0 auto; padding: 8px 14px 28px; font-family: "Hanken Grotesk", system-ui, sans-serif; color: #2a1a05; }
+.mt-ban { position: relative; height: 112px; margin: 6px -4px 14px; }
+.mt-brush { position: absolute; left: 0; right: 72px; top: 18px; height: 76px; background: #c4182c; clip-path: polygon(0 18%, 4% 0, 96% 8%, 100% 40%, 97% 100%, 3% 92%); display: flex; flex-direction: column; justify-content: center; padding: 0 20px; color: #fff; }
+.mt-brush h1 { margin: 0; font: 400 34px/1 "Anton", Impact, sans-serif; letter-spacing: .02em; text-transform: uppercase; color: #fff; }
+.mt-brush small { font: 700 12.5px "Hanken Grotesk", sans-serif; color: #ffe9a8; }
+.mt-ban img { position: absolute; right: -4px; top: -4px; width: 120px; height: auto; }
+.mt-card { background: #fff6e0; border: 3px solid #c4182c !important; border-radius: 22px !important; box-shadow: 5px 6px 0 #7d1020; padding: 14px; }
+.mt-card, .mt-card * { text-shadow: none; }
+.mt-bpm { text-align: center; }
+.mt-bpm i { display: inline-block; background: #ffd23f; border: 2px solid #2a1a05; border-radius: 8px !important; padding: 2px 12px; font: 400 15px "Anton", Impact, sans-serif; font-style: normal; letter-spacing: .04em; }
+.mt-num { display: block; font: italic 400 110px/1.05 "Anton", Impact, sans-serif; color: #2a1a05; font-variant-numeric: tabular-nums; }
+.mt-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 6px 0 12px; }
+.mt-step { appearance: none; border: 2.5px solid #2a1a05; background: #fff; color: #2a1a05; border-radius: 16px !important; padding: 9px 0; min-height: 44px; font: 400 20px "Anton", Impact, sans-serif; box-shadow: 2px 3px 0 #2a1a05; cursor: pointer; }
+.mt-step:active { transform: translate(2px, 3px); box-shadow: none; }
+.mt .mt-card input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 10px; min-height: 0; padding: 0; margin: 6px 0 18px; border: 0; border-radius: 9px !important; background: linear-gradient(90deg, #c4182c var(--p, 30%), #e6d9bd var(--p, 30%)); cursor: pointer; }
+.mt input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; border-radius: 50% !important; background: #fff; border: 3px solid #c4182c; box-shadow: 0 2px 0 #7d1020; }
+.mt input[type=range]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50% !important; background: #fff; border: 3px solid #c4182c; box-shadow: 0 2px 0 #7d1020; }
+.mt-bar { margin: -8px 0 8px; min-height: 1.1em; text-align: center; font: 700 12.5px "Hanken Grotesk", sans-serif; color: #7d1020; }
+.mt-ctl { display: grid; grid-template-columns: 70px 1fr 108px; gap: 8px; align-items: center; margin-bottom: 4px; }
+.mt-tap { appearance: none; border: 2.5px solid #2a1a05; background: #fff; color: #2a1a05; border-radius: 16px !important; padding: 8px 0; min-height: 56px; font: 400 16px "Anton", Impact, sans-serif; text-transform: uppercase; box-shadow: 2px 3px 0 #2a1a05; cursor: pointer; display: grid; justify-items: center; }
+.mt-tap span { font-size: 20px; line-height: 1; }
+.mt-tap:active { transform: translate(2px, 3px); box-shadow: none; }
+.mt-dots { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+.mt-dot { width: 21px; height: 21px; border-radius: 7px !important; border: 2.5px solid #2a1a05; background: #fff; transition: background .05s; }
+.mt-dot.one { border-color: #c4182c; } .mt-dot.on { background: #ffd23f; } .mt-dot.one.on { background: #c4182c; }
+.mt-play { appearance: none; background: #c4182c; color: #fff; border: 3px solid #2a1a05; border-radius: 16px !important; box-shadow: 3px 4px 0 #2a1a05; min-height: 56px; font: 400 21px "Anton", Impact, sans-serif; text-transform: uppercase; letter-spacing: .02em; cursor: pointer; }
+.mt-play.on { background: #2a1a05; }
+.mt-play:active { transform: translate(3px, 4px); box-shadow: none; }
+.mt-opt { margin-top: 16px; }
+.mt-lab { display: inline-block; background: #ffd23f; border: 2px solid #2a1a05; border-radius: 8px !important; padding: 2px 9px; font: 400 14px "Anton", Impact, sans-serif; text-transform: uppercase; margin-bottom: 8px; }
+.mt .mt-sub { margin: -4px 0 0; font: 600 12px "Hanken Grotesk", sans-serif !important; opacity: .75; }
+.mt-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.mt-chips button { appearance: none; border: 2px solid #2a1a05; background: #fff; color: #2a1a05; border-radius: 12px !important; padding: 6px 12px; min-height: 40px; min-width: 44px; font: 400 17px "Anton", Impact, sans-serif; cursor: pointer; }
+.mt-chips button.on { background: #c4182c; color: #fff; }
+.mt-sw { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 48px; margin-top: 10px; border-top: 2px dashed #c9b88f; padding-top: 10px; font: 800 14px "Hanken Grotesk", sans-serif; cursor: pointer; }
+.mt-switch { -webkit-appearance: none; appearance: none; flex: none; width: 46px !important; height: 26px; min-height: 0; margin: 0; border: 2.5px solid #2a1a05; border-radius: 14px !important; background: #ddd; position: relative; cursor: pointer; }
+.mt-switch::after { content: ""; position: absolute; left: 2px; top: 2px; width: 17px; height: 17px; border-radius: 50% !important; background: #fff; border: 2px solid #2a1a05; transition: left .12s; }
+.mt-switch:checked { background: #c4182c; } .mt-switch:checked::after { left: 22px; }
+.mt-extra { padding: 8px 0 2px; } .mt-extra[hidden] { display: none; }
+.mt-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.mt-field { display: grid; gap: 4px; font: 700 12px "Hanken Grotesk", sans-serif; }
+.mt-field input { width: 100%; min-height: 44px; border: 2px solid #2a1a05; background: #fff; color: #2a1a05; border-radius: 10px !important; padding: 6px 10px; font: 700 16px "Hanken Grotesk", sans-serif; }
+.mt-dica { margin-top: 16px; display: flex; gap: 10px; align-items: center; background: #fffdf2; border: 2.5px dashed #c4182c; border-radius: 14px !important; padding: 10px; }
+.mt-dica img { width: 62px; height: auto; flex: none; }
+.mt-dica b { display: block; font: 400 15px "Anton", Impact, sans-serif; text-transform: uppercase; color: #c4182c; }
+.mt-dica span { font: 600 12.5px/1.35 "Hanken Grotesk", sans-serif; }
+@media (min-width: 700px) { .mt { max-width: 620px; padding-top: 18px; } .mt-num { font-size: 124px; } }
+@media (max-width: 360px) { .mt-num { font-size: 92px; } .mt-ctl { grid-template-columns: 62px 1fr 96px; } .mt-brush h1 { font-size: 28px; } }
+@media (prefers-reduced-motion: reduce) { .mt-switch::after, .mt-dot { transition: none; } }
+
+/* ---------- classes antigas do metrônomo (ainda usadas por acentuação, foco e feed) ---------- */
 .met-main { display: grid; gap: 14px; }
 .met-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
 .met-step { min-width: 48px; padding: 6px 8px; }
