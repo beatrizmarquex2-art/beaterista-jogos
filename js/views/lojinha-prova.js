@@ -1,4 +1,5 @@
 // Aba "depoimentos" da Lojinha: só TEXTO, em conversa de WhatsApp (sem foto, vídeo nem nome de aluno).
+import { ampNatal } from '../paul-dicas.js';
 import { h } from '../util.js';
 import { DEPOIMENTOS } from '../prova-data.js';
 
@@ -21,7 +22,7 @@ export function depoimentos() {
       h('div', { class: 'zp-body', role: 'list', 'aria-label': 'depoimentos' },
         h('span', { class: 'zp-dia' }, 'o que dizem'),
         ...DEPOIMENTOS.map((d, k) => h('div', { class: 'zp-m', role: 'listitem' }, h('span', { class: 'zp-nome' }, d.de), d.txt, h('small', {}, '✓✓'), REACOES[k % REACOES.length] ? h('span', { class: 'zp-re', 'aria-hidden': 'true' }, REACOES[k % REACOES.length]) : null))),
-      h('img', { class: 'zp-paul', src: `assets/paul/${POSE_ZAP[tema]}.webp`, alt: '', 'aria-hidden': 'true', draggable: 'false' }));
+      h('img', { class: 'zp-paul', src: `assets/paul/${POSE_ZAP[tema] === 'n-amp' && ampNatal() ? 'n-amp-natal' : POSE_ZAP[tema]}.webp`, alt: '', 'aria-hidden': 'true', draggable: 'false' }));
   };
   desenha();
   return h('div', { class: 'pv' },

@@ -10,7 +10,9 @@ export const VIDEO_URL = `https://www.youtube.com/watch?v=${VIDEO_NOVO.id}`;
 const POSES = ['n-amp', 'n-walk', 'n-break', 'n-stick', 'n-squat', 'n-skate'];
 // os rabiscos antigos (p-*) são vazados por dentro e ficam feios em cima de cor: cada um aponta pro Paul colorido equivalente
 const BOM = { 'p-wave': 'colorido/paul-ouvindo', 'p-selfie': 'colorido/paul-selfie', 'p-point': 'colorido/paul-professor', 'p-cool': 'colorido/paul-oculos', 'p-drink': 'colorido/paul-agua', 'p-run': 'colorido/paul-pandeiro', 'p-book': 'colorido/paul-estudando', 'p-drum2': 'colorido/paul-bateria', 'p-guitar': 'colorido/paul-guitarra', 'p-laptop': 'colorido/paul-produtor' };
-const poseSrc = (pose) => { const p = pose || POSES[Math.floor(Math.random() * POSES.length)]; return `assets/paul/${BOM[p] || (/^p-/.test(p) ? 'colorido/paul-ouvindo' : p)}.webp`; };
+/** Pose do Paul no amplificador: de 1 a 26 de dezembro ele aparece com a roupa de Natal (depois volta sozinho). */
+export const ampNatal = () => { try { const e = window.BtSazonal && window.BtSazonal.estacaoDe(new Date()); return !!(e && e.id === 'natal'); } catch { return false; } };
+const poseSrc = (pose) => { const p = pose || POSES[Math.floor(Math.random() * POSES.length)]; if (p === 'n-amp' && ampNatal()) return 'assets/paul/n-amp-natal.webp'; return `assets/paul/${BOM[p] || (/^p-/.test(p) ? 'colorido/paul-ouvindo' : p)}.webp`; };
 // [assunto, texto, pose (opcional), link (opcional), rótulo do link]
 export const DICAS = [
   ['vídeo novo no canal', `saiu vídeo novo no canal da Bea: ${VIDEO_NOVO.titulo}! corre lá pra assistir e deixa o like 🎬`, 'n-walk', VIDEO_URL, 'assistir no youtube'],
