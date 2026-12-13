@@ -12,7 +12,7 @@ export function mostrar() {
     const box = h('div', { class: 'sh-av' });
     const fechado = () => {
       box.replaceChildren(
-        h('div', { class: 'sh-bau', 'aria-hidden': 'true' }, '🎁'),
+        h('div', { class: 'sh-bau', 'aria-hidden': 'true' }, h('img', { src: 'assets/figurinhas/presente-vermelho.svg', alt: '', width: 120, height: 120, draggable: 'false' })),
         h('h2', {}, 'um baú do Show Beaterista chegou!'),
         h('p', { class: 'muted' }, 'presente do show de filmes 2026: 4 figurinhas lendárias exclusivas, só pra quem é aluno.'),
         h('button', { type: 'button', class: 'btn primary wide', onclick: abrir }, 'abrir o baú'),
