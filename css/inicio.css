@@ -258,3 +258,17 @@ html[data-natal] .in-festa-natal { margin-top: 40px; } /* desce o recado pra gui
 .in-nt-op { display: grid; justify-items: center; gap: 6px; padding: 8px; border: 3px solid #2a1a05; border-radius: 18px; background: #fff7e6; box-shadow: 3px 4px 0 rgba(42,26,5,.4); cursor: pointer; font: inherit; color: #2a1a05; }
 .in-nt-op img { width: 100%; aspect-ratio: 1; object-fit: contain; border-radius: 50%; }
 .in-nt-op b { font: 400 20px "Anton", sans-serif; }
+/* novidades do Paul (design v2): cartaz vira miniatura em cima e o texto vai embaixo; cartões só de texto empilham dois por coluna */
+.in-nov .in-rail{align-items:stretch;gap:10px;padding:2px 0 10px!important}
+.in-nv-col{flex:none;scroll-snap-align:start;display:flex;flex-direction:column;gap:10px;width:min(44vw,176px)}
+.in-nv-col-arte{width:min(62vw,236px)}
+.in-nov .in-nv{width:auto;flex:1 1 auto;min-height:0;padding:12px;border-radius:18px!important;overflow:hidden;scroll-snap-align:none;box-shadow:0 10px 20px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.22)}
+.in-nov .in-nv.in-nv-arte{padding:0;border:1px solid rgba(255,255,255,.22)}
+.in-nv-th{display:block;flex:none;aspect-ratio:16/11;overflow:hidden;background:#0c1330;border-bottom:3px solid rgba(255,255,255,.28)}
+.in-nv-th img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 6%}
+.in-nv-tx{display:flex;flex-direction:column;flex:1;padding:11px 13px 13px}
+.in-nv-tx small{font:700 9.5px "Hanken Grotesk",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#ffd9a0}
+.in-nv-tx b{display:block;margin-top:3px;font:400 18px/1.05 "Anton",sans-serif;text-transform:uppercase}
+.in-nv-tx p,.in-nv:not(.in-nv-arte) p{margin:5px 0 9px;font:600 11.5px/1.3 "Hanken Grotesk",sans-serif;opacity:.92;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.in-nv-tx .in-nv-bt{margin-top:auto}
+.in-nv:not(.in-nv-arte) b{font-size:16px}
