@@ -100,6 +100,7 @@ import { iconePaul } from './icone-paul.js';
 import { SITE, CHAMADAS, MARCA, pixAtivo } from './oferta.js';
 import { ligarCompra, abrirEscolha } from './escolha-pagamento.js';
 import { iniciar as iconesDosEmojis } from './icones-emoji.js';
+import { iniciar as natalTema } from './natal-tema.js'; // luzes, neve e musiquinha de Natal (só até 26/dez)
 import './play-fx.js'; // animações dos ícones do pacote visual (assets/play)
 
 const app = document.getElementById('app');
@@ -510,10 +511,11 @@ function shell(name) {
     try {
       const D = await import('./figurinhas/dono.js'); const b = await D.metaLer('perfil-foto');
       if (urlFotoTopo) { URL.revokeObjectURL(urlFotoTopo); urlFotoTopo = ''; }
-      if (b) { urlFotoTopo = URL.createObjectURL(b); fotoTopo.src = urlFotoTopo; avatarTopo.classList.add('com-foto'); } else { fotoTopo.src = corSrc('ouvindo'); avatarTopo.classList.remove('com-foto'); }
+      if (b) { urlFotoTopo = URL.createObjectURL(b); fotoTopo.src = urlFotoTopo; avatarTopo.classList.add('com-foto'); } else { fotoTopo.src = (window.BtSazonal && (() => { try { const e = window.BtSazonal.estacaoDe(new Date()); return e && e.id === 'natal' ? `assets/sazonal/rosto-${e.id}.webp` : ''; } catch { return ''; } })()) || corSrc('ouvindo'); avatarTopo.classList.remove('com-foto'); }
     } catch { /* sem foto: fica o Paul */ }
   };
   pintaFotoTopo(); window.addEventListener('bt-foto-perfil', pintaFotoTopo);
+  try { natalTema(); } catch { /* sem tema: segue normal */ }
   const head = h('header', { class: 'top top-a' }, // topo da Bea (opção A, 19/nov/2026): Paul, etiqueta amarela com o nome e botões redondos de ícone de linha
     avatarWrap,
     h('div', { class: 'ws', style: 'flex:1' }, h('span', { class: 'on al-quem-top', style: 'padding:5px 12px' }, h('span', {}, name), codigoTopo)),

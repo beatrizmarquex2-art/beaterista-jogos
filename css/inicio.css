@@ -250,3 +250,4 @@ body:has(.inicio) .atualiza-bar { display: none !important; }
 /* novidade só com arte (ex.: cartas lendárias): a imagem é o card inteiro */
 .in-nv.in-nv-arte{width:min(80vw,300px);min-height:0;padding:0;background:none!important;border:0;box-shadow:none}
 .in-nv-arte img{display:block;width:100%;height:auto;border-radius:16px}
+.in-foto-leg { position: absolute; right: 14px; top: 160px; width: 120px; text-align: center; font: 700 12px "Hanken Grotesk", sans-serif; color: #2a1a05; background: #ffe9a8; border: 2px solid #2a1a05; border-radius: 99px; padding: 4px 0; text-decoration: none; box-shadow: 2px 3px 0 rgba(42,26,5,.4); }
