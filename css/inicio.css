@@ -279,6 +279,7 @@ html[data-natal] .in-festa-natal { margin-top: 40px; } /* desce o recado pra gui
 .in-parc small { font: 700 10px "Hanken Grotesk", sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #ffd66b; }
 .in-parc div { display: flex; align-items: center; justify-content: center; gap: 26px; }
 .in-parc div { gap: 20px; }
+.in-parc .in-parc-na { height: 44px; width: 44px; border-radius: 50% !important; box-shadow: 0 0 0 2px #fff; }
 .in-parc .in-parc-pg { height: 30px; }
 .in-parc img { height: 24px; width: auto; object-fit: contain; }
 /* recado de época menor */

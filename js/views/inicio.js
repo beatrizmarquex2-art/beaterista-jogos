@@ -293,7 +293,7 @@ const desenhaPills = () => { const p = PERF.perfil(); const v = (c) => (c.k === 
   // faixa azul de parceiros (pedido da Bea: Nagano, Pad Gorilla e Spark)
   const parceiros = h('section', { class: 'in-parc', 'aria-label': 'parceiros do Beaterista Play' },
     h('small', {}, 'parceiros do Beaterista Play'),
-    h('div', {}, h('img', { src: 'assets/marcas/nagano.png', alt: 'Nagano', decoding: 'async' }), h('img', { class: 'in-parc-pg', src: 'assets/marcas/padgorilla-branco.png', alt: 'Pad Gorilla', decoding: 'async' }), h('img', { src: 'assets/marcas/spark-branco.png', alt: 'Spark', decoding: 'async' })));
+    h('div', {}, h('img', { class: 'in-parc-na', src: 'assets/marcas/nagano.png', alt: 'Nagano', decoding: 'async' }), h('img', { class: 'in-parc-pg', src: 'assets/marcas/padgorilla-branco.png', alt: 'Pad Gorilla', decoding: 'async' }), h('img', { src: 'assets/marcas/spark-branco.png', alt: 'Spark', decoding: 'async' })));
   // Paul da época (pedido da Bea): aparece só no período (Natal, Páscoa, Dia das Mães…), pode ser fechado e volta no ano seguinte
   const festa = (() => {
     const e = FO.epoca(); if (!e) return null; const marca = `${e.id}-${new Date().getFullYear()}`; const KF = 'bt-festa-fechada';
