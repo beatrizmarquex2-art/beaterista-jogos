@@ -1,5 +1,5 @@
 // Service worker: cacheia só o "casco" do app (código + marca). Nenhum dado do usuário passa por aqui.
-const VERSION = 'beaterista-v1895';
+const VERSION = 'beaterista-v1896';
 const SHELL = [
   'js/figurinhas/show-lendarias.js', 'js/figurinhas/show-aviso.js', 'assets/figurinhas/lendarias/S01.webp', 'assets/figurinhas/lendarias/S02.webp', 'assets/figurinhas/lendarias/S03.webp', 'assets/figurinhas/lendarias/S04.webp',
   'css/tutorial.css', 'js/tutorial.js', 'js/tutorial-textos.js', 'assets/tabs/inicio.webp', 'assets/tabs/jogos.webp', 'assets/tabs/estudos.webp', 'assets/tabs/palco.webp', 'assets/tabs/album.webp', 'assets/tabs/lojinha.webp', 'assets/tabs/tutorial.webp', 'assets/tutorial/paul-boas-vindas.webp', 'assets/tutorial/paul-apontando.webp', 'assets/tutorial/paul-apresentando.webp', 'assets/tutorial/paul-sorrindo.webp', 'assets/tutorial/paul-piscando.webp', 'assets/tutorial/paul-acenando.webp', 'assets/tutorial/paul-rosto.webp', 'assets/tutorial/balao.webp', 'assets/tutorial/seta-vermelha.webp', 'assets/tutorial/paul-guia.webp', 'assets/tutorial/ic-perfil.webp', 'assets/tutorial/ic-metas.webp', 'assets/tutorial/ic-ranking.webp', 'assets/tutorial/ic-giro.webp', 'assets/tutorial/ic-novidades.webp', 'css/show-filmes.css', 'js/show-filmes.js', 'assets/show-filmes/jedi.webp', 'assets/show-filmes/jedi-bateria.webp', 'assets/show-filmes/diretor-amp.webp', 'assets/show-filmes/bruxo-teclado.webp', 'assets/show-filmes/diretor-cadeira.webp', 'assets/show-filmes/xerife-violao.webp', 'assets/show-filmes/astro-rock.webp', 'assets/show-filmes/chapeleiro-baixo.webp', 'assets/show-filmes/baterista-cinema.webp', 'assets/show-filmes/morcego-guitarra.webp', 'assets/show-filmes/cinefilo-teclado.webp', 'assets/show-filmes/ingresso.webp', 'assets/show-filmes/bruxo.webp', 'assets/show-filmes/xerife.webp', 'assets/show-filmes/chapeleiro.webp', 'assets/show-filmes/morcego.webp', 'assets/show-filmes/aventureiro.webp',
@@ -751,7 +751,7 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(req.url);
   if (url.origin !== location.origin) return; // Supabase, YouTube etc.: sempre rede, nunca cache
   if (url.pathname.startsWith('/pix/')) return; // checkout do Pix: sempre direto da rede (nunca uma cópia velha de uma tela de pagamento)
-  if (url.pathname.startsWith('/show/') || url.pathname.startsWith('/ingresso/')) return; // página pública do Show (sempre da rede, com o ingresso e o flyer atuais)
+  if (url.pathname.startsWith('/show/') || url.pathname.startsWith('/ingresso/') || url.pathname.startsWith('/naganoproposta')) return; // página pública do Show (sempre da rede, com o ingresso e o flyer atuais)
   if (req.headers.has('range')) return; // áudio/vídeo em pedaços: deixa o navegador cuidar
   // Cópia salva primeiro (abre na hora, mesmo com sinal fraco) e atualiza por trás. A cada versão nova o app baixa tudo de novo (VERSION),
   // então a cópia nunca fica velha por mais de uma abertura.
