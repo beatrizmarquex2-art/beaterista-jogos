@@ -1904,3 +1904,24 @@ html[data-sazonal] .boot::before { display: none; }
 .ba-passos small { font-weight: 600; font-size: 13px; color: #4b5280; }
 .ba-colar { white-space: nowrap; }
 .al-lock-row { flex-wrap: wrap; }
+
+/* barrinha na tela de carregando (não é o progresso real: só mostra que está andando) */
+.boot::after { content: ""; position: fixed; left: 22%; right: 22%; bottom: 7%; height: 6px; border-radius: 6px !important; background: linear-gradient(90deg, transparent 0, #c4182c 30%, #ffd23f 70%, transparent 100%) 0 0 / 200% 100%; animation: bootbar 1.3s linear infinite; opacity: .85; z-index: 60; }
+@keyframes bootbar { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .boot::after { animation: none; background: #c4182c; } }
+
+/* trocar de conta / sair */
+.tc { display: grid; gap: 14px; }
+.tc-atual { display: flex; align-items: center; gap: 12px; padding: 12px; background: var(--card); border: 2px solid var(--line-strong); box-shadow: var(--shadow); }
+.tc-atual small { display: block; color: var(--muted); font-size: 12px; } .tc-atual b { display: block; font-size: 19px; } .tc-atual em { font-style: normal; font-size: 12.5px; color: var(--muted); }
+.tc-av { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50% !important; background: var(--accent); color: var(--accent-ink); font: 700 20px/1 var(--display, serif); }
+.tc-tit { display: block; margin: 0 0 6px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.tc-linha { display: flex; gap: 8px; margin: 6px 0; align-items: stretch; }
+.tc-conta { flex: 1; display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 6px 12px; border: 2px solid var(--line-strong); background: var(--card); color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.tc-conta b { flex: 1; font-size: 17px; } .tc-go { font-size: 26px; opacity: .55; }
+.tc-conta:active { transform: translateY(1px); }
+.tc-x { flex: none; width: 44px; border: 2px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; font-size: 16px; }
+.tc-novo { display: grid; gap: 8px; } .tc-novo[hidden] { display: none; } .tc-msg { margin: 0; min-height: 1.2em; font-weight: 700; font-size: 13.5px; }
+.tc-aviso { margin: 0; font-size: 13px; line-height: 1.4; color: var(--muted); }
+.tc-sair { min-height: 52px; border: 2.5px solid #b5162b; background: transparent; color: #b5162b; font: 800 16px/1 inherit; font-family: inherit; cursor: pointer; }
+.tc-sair:active { background: #b5162b; color: #fff; }

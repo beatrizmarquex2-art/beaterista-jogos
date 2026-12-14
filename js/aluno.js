@@ -10,19 +10,19 @@ import * as TUT from './tutorial.js';
 import * as store from './store.js';
 import * as P from './kids/progress.js';
 import * as RK from './ranking.js';
-import * as rankTela from './views/ranking-tela.js';
-import * as premium from './views/premium.js';
+const rankTela = lazyView(() => import('./views/ranking-tela.js'));
+const premium = lazyView(() => import('./views/premium.js'));
 import * as RKV from './ranking-envio.js';
 import * as ESTRELAS from './figurinhas/estrelas.js';
 import * as CODE from './codigo.js';
 import * as AC from './acesso.js';
-import * as dicas from './views/dicas.js';
+const dicas = lazyView(() => import('./views/dicas.js'));
 import * as DA from './dicas-aluno.js';
-import * as dicionario from './views/dicionario.js';
+const dicionario = lazyView(() => import('./views/dicionario.js'));
 import { GRATIS } from './amostra.js';
 import { TERMS } from './glossary.js';
 import * as META from './estudos-meta.js';
-import * as teoriaBasica from './kids/teoria.js';
+const teoriaBasica = lazyView(() => import('./kids/teoria.js'));
 import { cartoesDosTemas, sessaoPorId, estrelasTema } from './kids/teoria.js';
 import { acordesView, ritmosView } from './views/estudos-som.js';
 import { ganhou as ganhouEstrela } from './jogos/estrelas-jogo.js';
@@ -59,26 +59,26 @@ import { AULAS } from './kids/aulas-paul.js';
 const TERMS_QTD = TERMS.length;
 import { previa, previaDaRota, tituloDaPrevia } from './previas.js';
 import { tipList } from './tipbox.js';
-import * as kids from './views/kids.js';
-import * as paulta from './paulta/view.js';
+const kids = lazyView(() => import('./views/kids.js'));
+const paulta = lazyView(() => import('./paulta/view.js'));
 import { initMusica } from './jogos/musica.js';
 initMusica(); // música de fundo dos jogos (escolhida pela Bea)
-import * as ritmo from './views/jogos-ritmo.js';
-import * as toque from './views/toque.js';
-import * as piano from './views/piano.js';
-import * as violao from './views/violao.js';
-import * as xilofone from './views/xilofone.js';
-import * as roleta from './views/roleta.js';
-import * as parceria from './views/parceria.js';
+const ritmo = lazyView(() => import('./views/jogos-ritmo.js'));
+const toque = lazyView(() => import('./views/toque.js'));
+const piano = lazyView(() => import('./views/piano.js'));
+const violao = lazyView(() => import('./views/violao.js'));
+const xilofone = lazyView(() => import('./views/xilofone.js'));
+const roleta = lazyView(() => import('./views/roleta.js'));
+const parceria = lazyView(() => import('./views/parceria.js'));
 import * as metronome from './views/metronome.js';
-import * as ouvido from './views/ouvido.js';
-import * as focus from './views/focus.js';
+const ouvido = lazyView(() => import('./views/ouvido.js'));
+const focus = lazyView(() => import('./views/focus.js'));
 import { deckView } from './views/tocar-deck.js';
 import './ipad-fit.js';
-import * as jogos from './views/jogos.js';
-import * as album from './views/album-aluno.js';
+let jogosMod = null; const jogos = lazyView(() => import('./views/jogos.js').then((m) => (jogosMod = m)));
+const album = lazyView(() => import('./views/album-aluno.js'));
 import { pending as FRpend } from './figurinhas/rewards.js'; // quantos giros/pacotes esperando (bolinha vermelha na aba roleta)
-import * as perfil from './views/perfil.js';
+const perfil = lazyView(() => import('./views/perfil.js'));
 import * as inicio from './views/inicio.js';
 import { LOJA_ABERTA } from './loja-config.js';
 import { banner, closeSheets, confirmSheet, sheet, toast } from './ui.js';
@@ -102,6 +102,16 @@ import { ligarCompra, abrirEscolha } from './escolha-pagamento.js';
 import { iniciar as iconesDosEmojis } from './icones-emoji.js';
 import { iniciar as natalTema } from './natal-tema.js'; // luzes, neve e musiquinha de Natal (só até 26/dez)
 import './play-fx.js'; // animações dos ícones do pacote visual (assets/play)
+
+/** Carrega a tela só quando a pessoa abre (a 1ª visita não baixa todos os jogos de uma vez). Devolve algo com `mount` igual ao módulo; o `mount` devolve a função de sair. */
+function lazyView(load) {
+  return { mount(host, ...args) {
+    let dead = false; let inner = null;
+    load().then((m) => { if (!dead) inner = m.mount(host, ...args); }).catch(() => { if (!dead) host.append(h('p', { class: 'muted pad-x' }, 'não consegui abrir agora. confira a internet e toque em voltar e abrir de novo.')); });
+    return () => { dead = true; if (typeof inner === 'function') inner(); };
+  } };
+}
+
 
 const app = document.getElementById('app');
 const NAME_KEY = 'beaterista-aluno-nome';
@@ -407,30 +417,34 @@ function tocarView(view) {
 /** Trocar de aluno no mesmo aparelho: voltar a uma conta já conectada, conectar outro código ou entrar com outro nome. */
 function trocarAluno() {
   CONTAS.guardarAtual(); const atual = CONTAS.atual();
-  sheet('trocar de aluno', (close) => {
-    const err = h('p', { class: 'muted', role: 'status' });
+  const sobe = () => { try { PROG.enviar(true); } catch { /* sem internet: o cofre guarda o que ainda não subiu */ } }; // manda o progresso de quem está saindo (a coleta acontece na hora)
+  const ini = (n) => String(n || '?').trim().charAt(0).toUpperCase() || '?';
+  sheet('trocar de conta ou sair', (close) => {
+    const err = h('p', { class: 'tc-msg', role: 'status' });
     const nome = h('input', { class: 'field', type: 'text', maxlength: 20, placeholder: 'nome do aluno', autocomplete: 'off', 'aria-label': 'Nome do aluno' });
-    const cod = h('input', { class: 'field', type: 'text', maxlength: 12, placeholder: 'código', autocapitalize: 'characters', autocomplete: 'off', spellcheck: 'false', 'aria-label': 'Código do aluno' });
-    const ir = (c) => { CONTAS.ativar(c); close(); location.reload(); };
+    const cod = h('input', { class: 'field', type: 'text', maxlength: 12, placeholder: 'código de acesso', autocapitalize: 'characters', autocomplete: 'off', spellcheck: 'false', 'aria-label': 'Código do aluno' });
+    const ir = (c) => { sobe(); CONTAS.ativar(c); close(); location.reload(); };
     const contas = CONTAS.lista().filter((x) => x.code !== CODE.norm(atual.code || ''));
     async function conectar(ev) {
       const b = ev.currentTarget; const n = nome.value.replace(/\s+/g, ' ').trim(), c = CODE.norm(cod.value);
-      if (!n) { err.textContent = 'escreva o nome do aluno.'; return; } if (c.length < 4) { err.textContent = 'escreva o código.'; return; }
+      if (!n) { err.textContent = 'escreva o nome do aluno.'; return; } if (c.length < 4) { err.textContent = 'escreva o código de acesso.'; return; }
       b.disabled = true; err.textContent = 'conferindo…';
       try {
         if (!(await CODE.verificar(c))) { err.textContent = CODE.msgFalha(); return; }
-        CONTAS.ativar({ nome: n, code: c }); try { await ALBUMACESSO.entrar(c); } catch { /* o álbum confere de novo na próxima vez */ }
+        sobe(); CONTAS.ativar({ nome: n, code: c }); try { await ALBUMACESSO.entrar(c); } catch { /* o álbum confere de novo na próxima vez */ }
         CONTAS.guardarConta({ nome: n, code: c }); toast(`${n} conectado`); close(); location.reload();
       } catch { err.textContent = 'sem internet agora. tente de novo.'; } finally { b.disabled = false; }
     }
-    return h('div', { class: 'sheet-body' },
-      atual.nome ? h('p', { class: 'muted' }, `agora: ${atual.nome}`) : null,
-      contas.length ? h('div', {}, h('b', {}, 'voltar pra'), listaCurta(contas.map((c) => h('div', { class: 'row', style: 'gap:8px;margin:6px 0' },
-        h('button', { type: 'button', class: 'btn primary', style: 'flex:1', onclick: () => ir(c) }, c.nome),
-        h('button', { type: 'button', class: 'btn small ghost', 'aria-label': `Tirar ${c.nome} da lista`, onclick: async (ev) => { if (await confirmSheet('tirar da lista?', `${c.nome} some daqui; o código dele continua valendo.`, 'tirar')) { CONTAS.esquecer(c.code); ev.target.closest('.row').remove(); } } }, '✕'))))) : null,
-      h('b', {}, 'conectar outro código'), h('p', { class: 'muted' }, 'um aluno novo neste aparelho: nome e código. cada um fica com as suas figurinhas e a sua foto.'), nome, cod,
-      h('button', { type: 'button', class: 'btn primary wide', onclick: conectar }, 'conectar'), err,
-      h('button', { type: 'button', class: 'btn ghost wide', onclick: async () => { if (!(await confirmSheet('entrar com outro nome?', 'o código deste aparelho sai e quem entrar precisa pedir um código. dá pra voltar pra este aluno depois pela lista.', 'continuar'))) return; CONTAS.semConta(); close(); location.reload(); } }, 'entrar com outro nome (ainda sem código)'));
+    const novo = h('div', { class: 'tc-novo', hidden: true }, nome, cod, h('button', { type: 'button', class: 'btn primary wide', onclick: conectar }, 'entrar nessa conta'), err);
+    return h('div', { class: 'sheet-body tc' },
+      h('div', { class: 'tc-atual' }, h('span', { class: 'tc-av', 'aria-hidden': 'true' }, ini(atual.nome)),
+        h('div', {}, h('small', {}, 'você está como'), h('b', {}, atual.nome || 'sem nome'), atual.code ? h('em', {}, `código ${CODE.mascarar(atual.code)}`) : h('em', {}, 'ainda sem código'))),
+      contas.length ? h('div', { class: 'tc-sec' }, h('small', { class: 'tc-tit' }, 'trocar para'), listaCurta(contas.map((c) => h('div', { class: 'tc-linha' },
+        h('button', { type: 'button', class: 'tc-conta', onclick: () => ir(c) }, h('span', { class: 'tc-av', 'aria-hidden': 'true' }, ini(c.nome)), h('b', {}, c.nome), h('span', { class: 'tc-go', 'aria-hidden': 'true' }, '›')),
+        h('button', { type: 'button', class: 'tc-x', 'aria-label': `Tirar ${c.nome} da lista`, onclick: async (ev) => { if (await confirmSheet('tirar da lista?', `${c.nome} some daqui; o código dele continua valendo.`, 'tirar')) { CONTAS.esquecer(c.code); ev.target.closest('.tc-linha').remove(); } } }, '×'))))) : null,
+      h('button', { type: 'button', class: 'btn wide tc-add', onclick: (e) => { novo.hidden = !novo.hidden; e.currentTarget.setAttribute('aria-expanded', String(!novo.hidden)); if (!novo.hidden) nome.focus(); } }, '＋ entrar com outro código'), novo,
+      h('button', { type: 'button', class: 'tc-sair', onclick: async () => { if (!(await confirmSheet('sair deste aparelho?', 'este aparelho esquece o nome e o código, e a vaga do código fica livre. pra voltar é só escolher o seu nome na lista ou digitar o código de novo.', 'sair'))) return; sobe(); CONTAS.semConta(); close(); location.reload(); } }, '🚪 sair deste aparelho'),
+      h('p', { class: 'tc-aviso' }, '🔒 cada conta começa do zero: nada da conta anterior (figurinhas, estrelas, estudos) vai junto. quando você voltar pra ela, está tudo lá.'));
   });
 }
 
@@ -442,10 +456,6 @@ async function compartilharJogo() {
   try { await navigator.clipboard.writeText(`${texto} ${LINK_JOGO}`); toast('link copiado! cole e mande pra quem você quiser.'); } catch { toast(LINK_JOGO, { ms: 6000 }); }
 }
 /** Sair: este aparelho esquece o nome e o código (a vaga do código é liberada). Dá pra voltar depois pela lista do "trocar aluno". */
-async function sairDoApp() {
-  if (!(await confirmSheet('sair?', 'este aparelho esquece o nome e o código. pra voltar é só escolher o seu nome na lista do "trocar aluno" ou digitar o código de novo.', 'sair'))) return;
-  CONTAS.semConta(); location.reload();
-}
 /** Como instalar o app na tela inicial (o link é o endereço oficial; nada é gravado). */
 function instalarApp() {
   sheet('instalar o app', (close) => h('div', { class: 'sheet-body al-instalar' },
@@ -463,10 +473,9 @@ function opcoes(name) {
     const bt = (rot, fn, cls = 'btn wide') => h('button', { type: 'button', class: cls, onclick: () => { close(); fn(); } }, rot);
     return h('div', { class: 'sheet-body al-opcoes' },
       h('p', { class: 'al-quem' }, h('b', {}, name), code ? h('span', {}, `código ${CODE.mascarar(code)}`) : h('span', {}, 'ainda sem código')),
-      bt('❓ Tutorial do Play', () => TUT.abrir({ temInicio: INICIO_ON }), 'btn wide'), bt('👤 trocar aluno', trocarAluno), bt('↗ compartilhar jogo', compartilharJogo, 'btn wide primary'), bt('📲 instalar o app', instalarApp),
+      bt('❓ Tutorial do Play', () => TUT.abrir({ temInicio: INICIO_ON }), 'btn wide'), bt('🔁 trocar de conta ou sair', trocarAluno), bt('↗ compartilhar jogo', compartilharJogo, 'btn wide primary'), bt('📲 instalar o app', instalarApp),
       code ? null : bt('🔑 tenho código', abrirCodigo),
       misturaOption('btn wide'), h('small', { class: 'muted' }, MISTURA_AJUDA),
-      bt('🚪 sair', sairDoApp, 'btn wide ghost'),
       h('small', { class: 'muted al-termo' }, DIREITOS, h('br'), TERMO_DE_USO),
       code ? h('small', { class: 'muted' }, 'o seu nome e o código ficam salvos neste aparelho: da próxima vez você entra direto. por segurança o código nunca aparece inteiro na tela.') : null);
   });
@@ -531,7 +540,7 @@ function shell(name) {
   function go() {
     cleanup && cleanup(); cleanup = null; closeSheets(); silence(); view.replaceChildren();
     const r = route(); view.dataset.page = r.name; inicio.marcaDia();
-    { const tab = tabOf(r); const jg = (() => { try { return jogos.jogoDoEndereco(location.hash); } catch { return null; } })(); const nome = jg ? jg[1] : (NAV.find(([hr]) => hr === `#/${tab}`) || [])[2] || 'o app';
+    { const tab = tabOf(r); const jg = (() => { try { return jogosMod ? jogosMod.jogoDoEndereco(location.hash) : null; } catch { return null; } })(); const nome = jg ? jg[1] : (NAV.find(([hr]) => hr === `#/${tab}`) || [])[2] || 'o app';
       if (voltouNaFaixa) { voltouNaFaixa = false; voltarA = null; } // tocou em "voltar para": chegou lá, a faixa some (não fica indo e voltando)
       else if (atual && atual.hash !== location.hash) { if (atual.tab !== tab) voltarA = { hash: atual.hash, nome: atual.nome, tab: atual.tab }; else if (voltarA && voltarA.hash === location.hash) voltarA = null; }
       if (voltarA && voltarA.tab === tab) voltarA = null; atual = { hash: location.hash, tab, nome }; inicio.lembrarLugar(location.hash, jg ? jg[1] : ''); }

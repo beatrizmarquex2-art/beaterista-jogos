@@ -60,7 +60,7 @@ export function iniciar() {
     if (tocou || isMuted() || !natalAgora() || !telaCalma()) return;
     const c = audio(false), dest = destino(); if (!c || !dest) return; tocou = true; try { sessionStorage.setItem('bt-natal-musica', '1'); } catch { /* ok */ }
     if (c.state === 'suspended') c.resume().catch(() => {});
-    const m = proxima(); const out = c.createGain(); out.gain.value = 1; out.connect(dest); saida = out;
+    const m = proxima(); const out = c.createGain(); out.gain.value = 0.28; out.connect(dest); saida = out;
     const soa = (t, f, d, tipo) => {
       const parts = tipo === 'caixa' ? [[1, 0.18, 4.5], [3, 0.07, 9], [5, 0.03, 14]] : [[1, 0.16, 3.2], [2.76, 0.05, 6], [5.4, 0.02, 10]];
       for (const [mult, vol, dec] of parts) {
@@ -82,5 +82,6 @@ export function iniciar() {
   };
   const primeiro = () => { if (!telaCalma()) return; removeEventListener('pointerdown', primeiro, true); removeEventListener('keydown', primeiro, true); tocar(); };
   addEventListener('hashchange', () => { if (!telaCalma()) parar(); });
+  window.addEventListener('bt-mute', (e) => { if (e && e.detail) parar(); }); // silenciou: a música para na hora (as notas já agendadas somem junto)
   if (!tocou) { addEventListener('pointerdown', primeiro, true); addEventListener('keydown', primeiro, true); }
 }
