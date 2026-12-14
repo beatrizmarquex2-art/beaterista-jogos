@@ -33,7 +33,7 @@ export const ultimoAcesso = () => ultimaResposta;
 /** Por que o último `verificar` disse não: 'codigo' (não existe/desativado), 'vencido' ou 'aparelhos' (já está em 3 aparelhos). */
 export const motivoFalha = () => motivo;
 /** Texto pra mostrar quando o código não entrou. */
-export const msgFalha = () => (motivo === 'matricula' ? 'sua matrícula terminou. para continuar jogando por R$ 49,90 (1 ano), fale com a Beaterista. suas conquistas estão guardadas.' : motivo === 'aparelhos' ? 'esse código já está em 3 aparelhos. saia num deles (trocar aluno) ou fale com a sua professora.' : motivo === 'vencido' ? 'esse código venceu. fale com a sua professora.' : 'não achei esse código. confira com a sua professora.');
+export const msgFalha = () => (motivo === 'matricula' ? 'sua matrícula terminou. para continuar jogando por R$ 49,90 (1 ano), fale com a Beaterista. suas conquistas estão guardadas.' : motivo === 'aparelhos' ? 'esse código já está em uso no limite de aparelhos. saia num deles (trocar aluno) ou fale com a sua professora.' : motivo === 'vencido' ? 'esse código venceu. fale com a sua professora.' : 'não achei esse código. confira com a sua professora.');
 /** Confere um código no servidor (e registra este aparelho). true/false; lança erro se não deu pra falar com o servidor. */
 export async function verificar(code) {
   motivo = ''; const c = norm(code); if (c.length < 4) return false;
