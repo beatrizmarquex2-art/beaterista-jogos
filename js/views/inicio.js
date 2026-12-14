@@ -290,6 +290,10 @@ const desenhaPills = () => { const p = PERF.perfil(); const v = (c) => (c.k === 
   const avisoAtu = h('section', { class: 'in-atu', role: 'status', 'aria-live': 'polite', hidden: true }, h('span', { 'aria-hidden': 'true' }, '✨'), h('p', {}, h('b', {}, 'tem coisa nova no app!'), h('small', {}, 'toque pra atualizar e ver as novidades')), botAtu);
   const mostraAtu = () => { avisoAtu.hidden = false; };
   try { if (document.querySelector('.atualiza-bar, .top-atu.tem-novo')) mostraAtu(); const tinha = !!navigator.serviceWorker.controller; navigator.serviceWorker.addEventListener('controllerchange', () => { if (tinha) mostraAtu(); }); } catch { /* sem service worker */ }
+  // faixa azul de parceiros (pedido da Bea; Pad Gorilla fica de fora por enquanto)
+  const parceiros = h('section', { class: 'in-parc', 'aria-label': 'parceiros do Beaterista Play' },
+    h('small', {}, 'parceiros do Beaterista Play'),
+    h('div', {}, h('img', { src: 'assets/marcas/nagano.png', alt: 'Nagano', decoding: 'async' }), h('img', { src: 'assets/marcas/spark-branco.png', alt: 'Spark', decoding: 'async' })));
   // Paul da época (pedido da Bea): aparece só no período (Natal, Páscoa, Dia das Mães…), pode ser fechado e volta no ano seguinte
   const festa = (() => {
     const e = FO.epoca(); if (!e) return null; const marca = `${e.id}-${new Date().getFullYear()}`; const KF = 'bt-festa-fechada';
@@ -300,6 +304,6 @@ const desenhaPills = () => { const p = PERF.perfil(); const v = (c) => (c.k === 
       h('button', { type: 'button', class: 'in-festa-x', 'aria-label': 'fechar', onclick: () => { try { localStorage.setItem(KF, marca); } catch { /* ok */ } card.remove(); } }, '×'));
     return card;
   })();
-  host.append(h('div', { class: 'inicio' }, avisoAtu, exAluno, festa, passe, dividir, presenteCard(), tres, rankingCard, continuar, cartaoPasse({ onde: 'inicio' }), roleta, novidades, atalhos, h('p', { class: 'in-dir' }, DIREITOS)));
+  host.append(h('div', { class: 'inicio' }, avisoAtu, exAluno, parceiros, festa, passe, dividir, presenteCard(), tres, rankingCard, continuar, cartaoPasse({ onde: 'inicio' }), roleta, novidades, atalhos, h('p', { class: 'in-dir' }, DIREITOS)));
   return () => { window.removeEventListener('bt-foto-perfil', carregaFoto); if (urlFoto) URL.revokeObjectURL(urlFoto); };
 }
