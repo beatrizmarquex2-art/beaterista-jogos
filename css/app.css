@@ -1925,3 +1925,6 @@ html[data-sazonal] .boot::before { display: none; }
 .tc-aviso { margin: 0; font-size: 13px; line-height: 1.4; color: var(--muted); }
 .tc-sair { min-height: 52px; border: 2.5px solid #b5162b; background: transparent; color: #b5162b; font: 800 16px/1 inherit; font-family: inherit; cursor: pointer; }
 .tc-sair:active { background: #b5162b; color: #fff; }
+
+.al-mais { margin-top: 6px; } .al-mais > summary { min-height: 44px; display: flex; align-items: center; font-weight: 700; color: var(--muted); cursor: pointer; }
+.al-mais[open] { display: grid; gap: 8px; }

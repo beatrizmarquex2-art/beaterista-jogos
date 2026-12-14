@@ -456,6 +456,13 @@ async function compartilharJogo() {
   try { await navigator.clipboard.writeText(`${texto} ${LINK_JOGO}`); toast('link copiado! cole e mande pra quem você quiser.'); } catch { toast(LINK_JOGO, { ms: 6000 }); }
 }
 /** Sair: este aparelho esquece o nome e o código (a vaga do código é liberada). Dá pra voltar depois pela lista do "trocar aluno". */
+/** Sair (alunos): este aparelho esquece o nome e o código e libera a vaga. O progresso de quem sai sobe antes, e a próxima pessoa começa do zero. */
+async function sairDoApp() {
+  if (!(await confirmSheet('sair?', 'este aparelho esquece o seu nome e o código, e a vaga fica livre. pra voltar é só digitar o código de novo: o seu progresso fica guardado.', 'sair'))) return;
+  try { PROG.enviar(true); } catch { /* sem internet: fica guardado no cofre */ }
+  CONTAS.semConta(); location.reload();
+}
+const EMAIL_SUPORTE = 'contato@beaterista.com.br';
 /** Como instalar o app na tela inicial (o link é o endereço oficial; nada é gravado). */
 function instalarApp() {
   sheet('instalar o app', (close) => h('div', { class: 'sheet-body al-instalar' },
@@ -473,9 +480,12 @@ function opcoes(name) {
     const bt = (rot, fn, cls = 'btn wide') => h('button', { type: 'button', class: cls, onclick: () => { close(); fn(); } }, rot);
     return h('div', { class: 'sheet-body al-opcoes' },
       h('p', { class: 'al-quem' }, h('b', {}, name), code ? h('span', {}, `código ${CODE.mascarar(code)}`) : h('span', {}, 'ainda sem código')),
-      bt('❓ Tutorial do Play', () => TUT.abrir({ temInicio: INICIO_ON }), 'btn wide'), bt('🔁 trocar de conta ou sair', trocarAluno), bt('↗ compartilhar jogo', compartilharJogo, 'btn wide primary'), bt('📲 instalar o app', instalarApp),
+      ...(CODE.ehEquipe()
+        ? [bt('🔁 trocar de conta ou sair', trocarAluno), bt('↗ compartilhar jogo', compartilharJogo, 'btn wide primary')]
+        : [bt('🚪 sair', sairDoApp, 'btn wide'), bt('↗ compartilhar', compartilharJogo, 'btn wide primary'), h('a', { class: 'btn wide', href: `mailto:${EMAIL_SUPORTE}`, onclick: () => close() }, `💬 suporte · ${EMAIL_SUPORTE}`)]),
       code ? null : bt('🔑 tenho código', abrirCodigo),
-      misturaOption('btn wide'), h('small', { class: 'muted' }, MISTURA_AJUDA),
+      h('details', { class: 'al-mais' }, h('summary', {}, 'mais opções'),
+        bt('❓ Tutorial do Play', () => TUT.abrir({ temInicio: INICIO_ON }), 'btn wide'), bt('📲 instalar o app', instalarApp), misturaOption('btn wide'), h('small', { class: 'muted' }, MISTURA_AJUDA)),
       h('small', { class: 'muted al-termo' }, DIREITOS, h('br'), TERMO_DE_USO),
       code ? h('small', { class: 'muted' }, 'o seu nome e o código ficam salvos neste aparelho: da próxima vez você entra direto. por segurança o código nunca aparece inteiro na tela.') : null);
   });

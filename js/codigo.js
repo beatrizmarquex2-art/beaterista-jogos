@@ -25,6 +25,8 @@ export function aparelhoId() {
   try { let a = localStorage.getItem(AP_KEY); if (!a || a.length < 8) { const b = new Uint8Array(16); crypto.getRandomValues(b); a = [...b].map((x) => x.toString(16).padStart(2, '0')).join(''); localStorage.setItem(AP_KEY, a); } return a; } catch { return window.__aparelhoId || (window.__aparelhoId = Math.random().toString(16).slice(2) + Date.now().toString(16)); }
 }
 const PROF_KEY = 'beaterista-aparelho-prof'; // aparelho da professora (já entrou com código de professora): não ocupa vaga dos alunos
+/** Quem é da equipe (professora/Bea): aparelho de professora ou código que começa com BEA. Só essas contas veem "trocar de conta". */
+export const ehEquipe = () => { try { return aparelhoProf() || /^BEA/i.test(localStorage.getItem(KEY) || ''); } catch { return false; } };
 const aparelhoProf = () => { try { return localStorage.getItem(PROF_KEY) === '1'; } catch { return false; } };
 let motivo = '';
 let ultimaResposta = null; // última resposta do servidor (só em memória): usada pela tela "Meu passe"
