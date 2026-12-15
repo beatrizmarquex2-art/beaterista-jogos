@@ -123,8 +123,9 @@ export const opcoesDistintas = (q) => new Set(q.opts.map((o) => JSON.stringify([
 
 /* ---------- percurso ---------- */
 /** Gera o percurso da fase: lista de eventos ordenada por distância (m). Sempre dá pra passar (nunca fecha as 3 pistas com bloco). */
-export function percurso(n, rnd = Math.random, espMin = velocidade(xMaxDaFase(n)) * 0.95) {
-  const f = fase(n); const ev = []; const D = f.dist; let ultimo; const espaco = Math.max(f.espacoObst, Math.round(espMin)); // espMin: em velocidade alta as fileiras de obstáculos ficam mais longe (sempre ~1 s entre elas)
+export function percurso(n, rnd = Math.random, espMin = velocidade(xMaxDaFase(n)) * 0.95, escala = 1) {
+  let f = fase(n); if (escala !== 1) f = { ...f, dist: Math.round(f.dist * escala), desafios: Math.max(3, Math.round(f.desafios * escala)) }; // maratona: trecho mais curto (menos metros e menos perguntas)
+  const ev = []; const D = f.dist; let ultimo; const espaco = Math.max(f.espacoObst, Math.round(espMin)); // espMin: em velocidade alta as fileiras de obstáculos ficam mais longe (sempre ~1 s entre elas)
   const gates = [];
   for (let i = 0; i < f.desafios; i++) { const d = Math.round(D * (0.16 + 0.78 * (i / Math.max(1, f.desafios - 1)))); gates.push(d); const q = desafio(n, rnd, ultimo); ultimo = q.tipo; ev.push({ d, k: 'gate', q }); }
   const livre = (d, margemAntes = 60, margemDepois = 24) => gates.every((g) => d < g - margemAntes || d > g + margemDepois);
@@ -180,7 +181,7 @@ export const giroFinal = (concluidas) => { const c = Array.isArray(concluidas) ?
 export { FIGS };
 
 /* ---------- MARATONA (modo infinito): as 12 fases emendadas sem parar e, depois do 12, os mundos de novo com a velocidade subindo ---------- */
-export const MARATONA = { estrelasMax: 60, metrosGiro: 600, trechoBase: 4 };
+export const MARATONA = { estrelasMax: 60, metrosGiro: 600, trechoBase: 4, escalaTrecho: 0.6 }; // escalaTrecho: cada trecho tem 60% da fase (o mundo muda a cada ~2 min em vez de ~3; pedido da Bea, 15/dez)
 /** Estrelas pela pontuação: cresce devagar (raiz quadrada) e para em 60 por partida. 1000 pts = 4 ★ · 5000 = 10 ★ · 20000 = 20 ★ · 45000 = 30 ★ · 180000 = 60 ★. O limite de ★ por dia continua valendo. */
 export const estrelasMaratona = (pontos) => Math.min(MARATONA.estrelasMax, Math.floor(Math.sqrt(Math.max(0, Number(pontos) || 0) / 50)));
 /** Trecho s (0, 1, 2…): nos 12 primeiros é a fase s+1; depois sorteia entre as fases 4 a 12 e a velocidade continua subindo até x4 (`xDaMaratona`). `f.vel` = velocidade média do trecho. */
@@ -190,6 +191,6 @@ export function trecho(s) {
 }
 /** Eventos do trecho (distâncias já somadas a `ini`) e onde ele termina. */
 export function percursoTrecho(s, ini, rnd = Math.random) {
-  const t = trecho(s); const { fase: f, eventos } = percurso(t.n, rnd, velocidade(xDaMaratona(s + 1)) * 0.95);
+  const t = trecho(s); const { fase: f, eventos } = percurso(t.n, rnd, velocidade(xDaMaratona(s + 1)) * 0.95, MARATONA.escalaTrecho);
   return { ...t, ini, fim: ini + f.dist, eventos: eventos.map((e) => ({ ...e, d: e.d + ini })) };
 }
