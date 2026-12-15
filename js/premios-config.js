@@ -10,9 +10,19 @@ export const WALLPAPERS_BASE = [
   wp('05', 'paul-e-billie-case-bege', 'Paul e Billie · clara'), wp('06', 'paul-e-billie-case-vermelho', 'Paul e Billie · vermelha'),
   wp('03', 'paul-trio-bege', 'Paul · trio claro'), wp('04', 'paul-trio-escuro', 'Paul · trio escuro'),
 ];
-// dez/2026: 2 wallpapers novos aparecem PRIMEIRO na lista (Paul no tapete vermelho e Paul no Natal). O prêmio fixo da semana continua usando só a base, pra quem já pegou não mudar.
 const wpNovo = (slug, nome) => ({ nome, arquivo: `${P}wallpaper-${slug}.jpg`, mini: `${P}wallpaper-${slug}-mini.jpg` });
-export const WALLPAPERS = [wpNovo('paul-tapete-vermelho', 'Paul · tapete vermelho'), wpNovo('paul-natal', 'Paul · Natal'), ...WALLPAPERS_BASE];
+/** Curadoria da Bea (dez/2026): aba bônus mostra só 8 wallpapers, nesta ordem —
+    Billie e Paul (a música transforma; seu ritmo, sua voz), Paul e Billie juntos
+    (só a versão com a Billie sem touca), Paul de skate fundo preto e, por último,
+    eventos especiais (Natal e gala). Os demais continuam em assets/premios/, só
+    saíram da lista. WALLPAPERS_BASE não muda: o prêmio fixo da semana usa a base. */
+export const WALLPAPERS = [
+  wp('07', 'billie-a-musica-transforma', 'Billie · a música transforma'), wp('10', 'paul-a-musica-transforma', 'Paul · a música transforma'),
+  wp('09', 'billie-seu-ritmo-sua-voz', 'Billie · seu ritmo, sua voz'), wp('12', 'paul-seu-ritmo-sua-voz', 'Paul · seu ritmo, sua voz'),
+  wp('05', 'paul-e-billie-case-bege', 'Paul e Billie · sem touca'),
+  wp('04', 'paul-trio-escuro', 'Paul · skate fundo preto'),
+  wpNovo('paul-natal', 'Eventos especiais · Paul de Natal'), wpNovo('paul-tapete-vermelho', 'Eventos especiais · Paul de gala'),
+];
 const bn = (slug, nome, dica = 'PNG sem fundo') => ({ nome, dica, arquivo: `${P}banner-${slug}.png`, mini: `${P}banner-${slug}-mini.png` });
 export const BANNERS = [
   bn('seu-talento', 'Seu talento faz a diferença'), bn('acredite-em-voce', 'Acredite em você'), bn('um-acorde-de-cada-vez', 'Um acorde de cada vez'),
