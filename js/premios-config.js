@@ -18,14 +18,18 @@ export const BANNERS = [
   bn('seu-talento', 'Seu talento faz a diferença'), bn('acredite-em-voce', 'Acredite em você'), bn('um-acorde-de-cada-vez', 'Um acorde de cada vez'),
   bn('a-pratica-amplifica', 'A prática amplifica o talento'), bn('tres-frases', 'Três frases do Paul'), bn('nunca-desista', 'Nunca desista dos seus sonhos'), bn('transforme-paixao', 'Transforme paixão em música'),
 ];
-const pl = (slug, nome) => ({ nome, dica: 'planner semanal', arquivo: `${P}planner-${slug}.jpg`, mini: `${P}planner-${slug}-mini.jpg` });
+const pl = (slug, nome) => ({ nome, dica: 'planner semanal para colorir', arquivo: `${P}planner-${slug}-colorir.svg`, mini: `${P}planner-${slug}-colorir.svg` });
+// dez/2026 (pedido da Bea): 1 planner por instrumento, versão para colorir (fundo branco). Os antigos continuam em assets/premios/, só saíram da lista.
 export const PLANNERS = [
-  pl('bateria-vermelho', 'Bateria · vermelho'), pl('guitarra-vermelho', 'Guitarra · vermelho'), pl('teclado-vermelho', 'Teclado · vermelho'), pl('violao-vermelho', 'Violão · vermelho'),
-  pl('bateria-escuro-a', 'Bateria · escuro 1'), pl('bateria-escuro-b', 'Bateria · escuro 2'), pl('teclado-escuro', 'Teclado · escuro'), pl('violao-escuro', 'Violão · escuro'), pl('violao-acustico-escuro', 'Violão acústico · escuro'),
+  pl('bateria', 'Bateria · para colorir'), pl('guitarra', 'Guitarra · para colorir'), pl('teclado', 'Teclado · para colorir'), pl('violao', 'Violão · para colorir'),
 ];
-/** As 9 folhas de colorir novas da Bea (28/nov/2026), com as frases do Paul: é isso que o passe libera (no lugar do PDF antigo de 3 folhas). Nomes dos arquivos em assets/premios/colorir/. */
-export const COLORIR_NOVAS = [[35, 'a-musica-acompanha', 'A música acompanha a gente'], [36, 'brincar-e-aprender', 'Brincar também é aprender'], [38, 'a-musica-desenvolve', 'A música desenvolve'], [39, 'crie-sem-medo', 'Crie sem medo'], [40, 'foco-no-ritmo', 'Foco no ritmo'], [41, 'sobe-o-som', 'Sobe o som'], [42, 'aqui-e-beaterista', 'Aqui é Beaterista'], [43, 'musica-e-atitude', 'Música é atitude'], [47, 'escola-beaterista', 'Escola de música Beaterista']]
-  .map(([n, slug, nome]) => ({ nome, arquivo: `${P}colorir/colorir-${n}-${slug}.jpg`, mini: `${P}colorir/colorir-${n}-mini.jpg`, dica: 'folha A4' }));
+/** Colorir do passe (dez/2026, pedido da Bea): 3 folhas — Paul com pad, Aqui é Beaterista e a promocional Adquira já.
+    As outras folhas continuam em assets/premios/colorir/, só saíram da lista. Check-in não muda. */
+export const COLORIR_NOVAS = [
+  { nome: 'A música desenvolve', arquivo: `${P}colorir/colorir-38-a-musica-desenvolve.jpg`, mini: `${P}colorir/colorir-38-mini.jpg`, dica: 'folha A4' },
+  { nome: 'Aqui é Beaterista', arquivo: `${P}colorir/colorir-42-aqui-e-beaterista.jpg`, mini: `${P}colorir/colorir-42-mini.jpg`, dica: 'folha A4' },
+  { nome: 'Apostila para colorir · adquira já', arquivo: `${P}colorir/colorir-adquira-ja.svg`, mini: `${P}colorir/colorir-adquira-ja.svg`, dica: 'folha A4' },
+];
 export const COLORIR = { nome: 'Folhas de colorir', dica: '3 folhas A4 em PDF', arquivo: `${P}colorir-paul-3-folhas.pdf`, mini: `${P}colorir-paul-mini.jpg` };
 // 3 exclusivas (catálogo): P03 Paul no breakdance, P10 Paul professor, F010 retrato da Bea. Mudar os códigos muda o prêmio de quem ainda não pegou.
 export const FIGURINHAS = { id: 'dado:P03,P10,F010:passe', codigos: ['P03', 'P10', 'F010'] };
