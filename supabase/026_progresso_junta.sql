@@ -1,0 +1,6 @@
+-- 026 · progresso na nuvem JUNTA em vez de substituir (aplicado no beaterista-app em 15/dez/2026, pedido da Bea).
+-- Antes: prog_salvar gravava por cima do progresso inteiro, então um aparelho com pouco progresso podia apagar o de outro.
+-- Agora: jogos = por jogo vale o mais recente (__t) e as marcas est/recs/best/rec/vistos nunca diminuem; outros = números o maior, listas somadas.
+-- Backup antes da troca: tabela public.aluno_progresso_bkp_20261215 (38 registros, RLS ligado, sem policies).
+-- As funções _prog_mescla, _prog_mescla_jogos e prog_salvar estão no banco; este arquivo guarda o histórico (ver pg_get_functiondef para o texto exato).
+-- Para voltar atrás: restaurar prog_salvar para "insert ... on conflict (code) do update set dados = excluded.dados, atualizado_em = now(), salvos = salvos + 1".
