@@ -69,7 +69,10 @@
     .ok-grande{font:400 clamp(30px,9vw,40px)/1 Anton;text-transform:uppercase;color:var(--ok);margin:0 0 10px}
     .passos-ok{list-style:none;padding:0;margin:14px 0;text-align:left;display:grid;gap:8px;font-weight:600}
     .passos-ok li::before{content:"✓ ";color:var(--ok);font-weight:900}
-    .rodape{font-size:13px;color:#f6ecd9cc;margin-top:22px;text-align:center}
+    .rodape{font-size:13px;line-height:1.7;color:#f6ecd9cc;margin-top:22px;text-align:center}
+    .rodape .lin{display:block}
+    .rodape .dir{margin:8px 0 2px;font-weight:700}
+    .rodape{padding:0 12px 8px}
     .rodape a{color:var(--ouro)}
     .confianca{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;color:var(--creme);font:700 12px/1.3 Hanken;margin:0 0 14px;opacity:.9}
     .confianca span::before{content:"✓ ";color:var(--ouro)}
@@ -157,7 +160,13 @@
     <a class="botao principal" href="https://jogos.beaterista.com.br/?entrar" style="display:flex;align-items:center;justify-content:center;text-decoration:none">entrar na plataforma</a>
   </section>
 
-  <p class="rodape">pagamento processado pelo Mercado Pago · código enviado automaticamente por e-mail · Beaterista Team<br>dúvidas? WhatsApp da escola: <a href="https://wa.me/5518991804150">(18) 99180-4150</a><br>© 2026 Beaterista. Todos os direitos reservados.</p>
+  <p class="rodape">
+    <span class="lin">pagamento processado pelo Mercado Pago</span>
+    <span class="lin">código enviado automaticamente por e-mail</span>
+    <span class="lin">dúvidas? <a href="mailto:contato@beaterista.com.br">contato@beaterista.com.br</a></span>
+    <span class="lin dir">Beaterista Team</span>
+    <span class="lin">© <span id="ano-rodape">2026</span> Beaterista escola de música.<br>Todos os direitos reservados.</span>
+  </p>
 </main>
 <script>
 (() => {
@@ -179,6 +188,7 @@
   for (const [d, v] of PRECOS_CARTAO) if (Date.parse(d) <= Date.now()) cartaoAgora = v;
   document.getElementById("preco-cartao").textContent = "R$ " + cartaoAgora.toFixed(2).replace(".", ",");
   document.getElementById("preco-pix").textContent = TXT_PRECO;
+  document.getElementById("ano-rodape").textContent = String(new Date().getFullYear()); // vira 2027 sozinho
   const FIM_BF = Date.parse("2026-12-16T00:00:00-03:00"); // Black Friday até 15/12; do dia 16 em diante, Natal até 31/12 (igual a js/oferta-precos.js)
   document.getElementById("selo-pix").textContent = Date.now() >= FIM_NATAL ? "Pagamento único" : "Oferta de Natal · até 31/12";
   document.getElementById("gerar").textContent = "gerar Pix de " + TXT_PRECO;
