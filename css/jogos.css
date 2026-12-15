@@ -2734,7 +2734,7 @@ body:has(.jg-pausa) .fl-btn,body:has(.jg-pausa) .fl-painel,body:has(.jg-pausa) .
 .pm-atalho .pm-ic img{display:block;width:40px;height:auto;filter:drop-shadow(0 2px 0 rgb(0 0 0/.35))}
 
 /* Paul Rush: regras novas (1 erro de pergunta acaba · 3 batidas acaba), velocidade automática e tela "como jogar" */
-.jg-rush .rs-turbo.rs-vel{cursor:default;pointer-events:none}.jg-rush .rs-turbo.rs-vel.on{background:#ff9a3b;color:#1b1818}
+.jg-rush .rs-turbo.rs-vel{cursor:pointer;pointer-events:auto;touch-action:manipulation}.jg-rush .rs-turbo.rs-vel.on{background:#ff9a3b;color:#1b1818}
 .jg-rush .rs-ajuda{justify-content:center;margin:-2px 0 8px}
 .jg-rush .rs-motivo{display:flex;flex-direction:column;gap:2px;margin:6px 0 8px;padding:8px 12px;border-radius:14px;border:2.5px solid #1b1818;text-align:left;font-size:13px;line-height:1.25}
 .jg-rush .rs-motivo b{font:400 17px Anton,Impact,sans-serif;letter-spacing:.02em}

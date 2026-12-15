@@ -45,7 +45,7 @@ export function mount(host, opcoes = {}) {
   const ctx = canvas.getContext('2d');
   const st = {}; const pill = (k, rot) => { const b = h('b', {}, '0'); st[k] = b; return h('div', { class: 'rs-pill', 'aria-label': rot }, h('small', {}, rot), b); };
   const ALCANCE_IMA = 7;
-  const bTurbo = h('div', { class: 'rs-turbo rs-vel', role: 'status', 'aria-label': 'velocidade x1' }, h('span', { 'aria-hidden': 'true' }, '⏩'), h('small', {}, 'x1')); // só mostra a velocidade (sobe sozinha, de meio em meio)
+  const bTurbo = h('button', { type: 'button', class: 'rs-turbo rs-vel', 'aria-label': 'velocidade x1: toque para acelerar', onclick: () => ciclaVel() }, h('span', { 'aria-hidden': 'true' }, '⏩'), h('small', {}, 'x1')); // mostra a velocidade e, tocando, sobe o piso de meio em meio (x1 → … → x3 → volta ao automático); a escada normal continua subindo sozinha por cima
   const barra = h('i', { class: 'rs-barra-i' }); const bPausa = h('button', { type: 'button', class: 'rs-pausa', 'aria-label': 'pausar', onclick: () => alternaPausa() }, '❚❚');
   const hud = h('div', { class: 'rs-hud' }, bPausa, bTurbo, h('div', { class: 'rs-hud-mid' }, h('div', { class: 'rs-barra', role: 'progressbar', 'aria-label': 'progresso da fase' }, barra), h('div', { class: 'rs-pills' }, pill('pts', 'pontos'), pill('est', 'estrelas'), pill('combo', 'combo'), pill('vidas', 'vidas'))));
   const banner = h('div', { class: 'rs-banner', role: 'status', 'aria-live': 'polite' }); const poderes = h('div', { class: 'rs-poderes' }); const aviso = h('div', { class: 'rs-aviso', role: 'status', 'aria-live': 'polite' });
@@ -288,7 +288,13 @@ export function mount(host, opcoes = {}) {
   }
 
   /** VELOCIDADE: sobe sozinha de meio em meio (x1 → x3 nas fases, x4 na maratona); o botão do HUD só mostra o valor. */
-  function mostraX(x) { const txt = L.rotuloX(x); bTurbo.classList.toggle('on', x > 1); bTurbo.setAttribute('aria-label', `velocidade ${txt}`); bTurbo.lastChild.textContent = txt; }
+  function mostraX(x) { const txt = L.rotuloX(x); bTurbo.classList.toggle('on', x > 1); bTurbo.setAttribute('aria-label', `velocidade ${txt}: toque para acelerar`); bTurbo.lastChild.textContent = txt; }
+  /** Toque no ⏩ durante a corrida: piso x1 → x1,5 → x2 → x2,5 → x3 → x1. Vale na hora e fica salvo pra próxima partida; a velocidade nunca fica abaixo da escada normal. */
+  function ciclaVel() {
+    const i = L.PISOS_X.indexOf(velIni); velIni = L.PISOS_X[(i + 1) % L.PISOS_X.length]; setGame(ID, { velIni });
+    if (S && tela === 'jogo') { popup(velIni > 1 ? `velocidade mínima ${L.rotuloX(velIni)}` : 'velocidade automática', '#ff9a3b'); FX.tocar('abrir'); }
+    else mostraX(L.xComPiso(S ? S.x : 1, velIni));
+  }
   const sair = () => { try { location.hash = '#/jogos'; } catch { /* sem endereço */ } };
   /* ---------- pausa ---------- */
   function pausar() {
