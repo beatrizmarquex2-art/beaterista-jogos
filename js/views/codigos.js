@@ -155,8 +155,6 @@ export function mount(host) {
   const codeEl = h('p', { class: 'rg-code cod-big', 'aria-live': 'polite' }, code);
   let modoNovo = 'gerar'; // 'gerar' (código novo) ou 'importar' (o código que o ALUNO gerou no app dele): o mesmo card, os mesmos campos
   const codeIn = h('input', { class: 'field cod-imp-in', type: 'text', maxlength: 12, placeholder: 'código do aluno', autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', 'aria-label': 'Código que o aluno gerou' });
-  const codeEscolhe = h('input', { class: 'field cod-imp-in', type: 'text', maxlength: 12, placeholder: 'ex.: NAGANO2027', autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', 'aria-label': 'Código que eu escolho' });
-  codeEscolhe.addEventListener('input', () => { const n = CODE.norm(codeEscolhe.value); if (codeEscolhe.value !== n) codeEscolhe.value = n; });
   const status = h('p', { class: 'muted', role: 'status' });
 
   // Cadastro escolar: independente do gerador legado de passes pagos/temporizados.
@@ -224,15 +222,6 @@ export function mount(host) {
     } catch (e) { status.textContent = ''; toast(e.message === 'entre no app' ? 'entre no app pra importar' : `não deu (${e.message})`, { id: 'cod-err', ms: 3500 }); }
     busy = false; desenhaLista();
   };
-  const criarEscolhido = async () => {
-    const c = CODE.norm(codeEscolhe.value); if (c.length < 4) { status.textContent = 'escolha o código: de 4 a 12 letras e números, sem espaço, acento ou símbolo.'; return; }
-    if (busy) return;
-    if (list.some((x) => x.code === c)) { status.textContent = `o código ${c} já existe. escolha outro, esse eu não sobrescrevo.`; return; }
-    busy = true; status.textContent = 'criando…';
-    try { await CODE.criarCodigo({ code: c, categoria: cat, dias, nome: nomeIn.value.trim(), ativo, jogos: abas.length ? rotasDe(abas) : null }); code = c; salvo = true; status.textContent = `código ${c} criado ✓ (${nomeCat(cat)} · ${CODE.nomeTempo(dias)} · ${resumoAbas()}${ativo ? '' : ' · desativado'})`; await carrega(); }
-    catch (e) { status.textContent = ''; toast(e.message === '409' ? `o código ${c} já existe. escolha outro.` : e.message === 'entre no app' ? 'entre no app pra criar' : `não deu (${e.message})`, { id: 'cod-err', ms: 3500 }); }
-    busy = false; desenhaNovo(); desenhaLista();
-  };
   const copiar = async () => { if (!(await salvar())) return; await copy(code, 'código copiado'); };
   const compartilhar = async () => {
     if (!(await salvar())) return; const texto = msgNovo(code, dias);
@@ -250,8 +239,8 @@ export function mount(host) {
   };
   const desenhaNovo = () => novoCard.replaceChildren(
     h('div', { class: 'row between' }, h('b', {}, 'novo código'), modoNovo === 'gerar' ? h('button', { class: 'btn small ghost', type: 'button', onclick: novoOutro }, '↻ outro código') : null),
-    h('div', { class: 'cod-modo', role: 'group', 'aria-label': 'gerar um código novo ou importar o do aluno' }, ...[['gerar', 'gerar novo'], ['escolher', 'escolher o meu'], ['importar', 'importar do aluno']].map(([id, rot]) => h('button', { type: 'button', class: `cod-modo-bt${modoNovo === id ? ' on' : ''}`, 'aria-pressed': String(modoNovo === id), onclick: () => { modoNovo = id; salvo = false; if (id === 'escolher' && cat === 'aluno') cat = 'marca'; status.textContent = ''; desenhaNovo(); } }, rot))),
-    modoNovo === 'gerar' ? codeEl : modoNovo === 'escolher' ? h('label', { class: 'field' }, h('span', {}, 'escreva o código que você quer (marcas e parceiros): 4 a 12 letras e números'), codeEscolhe) : h('label', { class: 'field' }, h('span', {}, 'código do aluno (ele toca em "gerar meu código" no app dele e te fala)'), codeIn),
+    h('div', { class: 'cod-modo', role: 'group', 'aria-label': 'gerar um código novo ou importar o do aluno' }, ...[['gerar', 'gerar novo'], ['importar', 'importar do aluno']].map(([id, rot]) => h('button', { type: 'button', class: `cod-modo-bt${modoNovo === id ? ' on' : ''}`, 'aria-pressed': String(modoNovo === id), onclick: () => { modoNovo = id; status.textContent = ''; desenhaNovo(); } }, rot))),
+    modoNovo === 'gerar' ? codeEl : h('label', { class: 'field' }, h('span', {}, 'código do aluno (ele toca em "gerar meu código" no app dele e te fala)'), codeIn),
     h('div', { class: 'cod-form' },
       h('div', { class: 'field' }, h('span', {}, 'tipo'), tiles(CODE.CATEGORIAS, cat, (v) => { cat = v; salvo = false; status.textContent = ''; desenhaNovo(); }, 'Tipo do código', 'data-tipo')),
       h('div', { class: 'field' }, h('span', {}, 'tempo de acesso'), tiles(CODE.TEMPOS, dias, (v) => { dias = Number(v); salvo = false; status.textContent = ''; desenhaNovo(); }, 'Tempo de acesso', 'data-tempo')),
@@ -259,7 +248,6 @@ export function mount(host) {
       h('label', { class: 'field' }, h('span', {}, 'nome'), nomeIn)),
     h('div', { class: 'cod-imp' }, h('span', {}, 'código ativo'), interruptor(ativo, ativo ? 'ativado' : 'desativado', () => { ativo = !ativo; salvo = false; status.textContent = ''; desenhaNovo(); }, 'Importar código')),
     modoNovo === 'gerar' ? h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', disabled: busy, onclick: copiar }, '📋 copiar código'), h('button', { class: 'btn', type: 'button', disabled: busy, onclick: compartilhar }, '📤 compartilhar'))
-      : modoNovo === 'escolher' ? h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', disabled: busy, onclick: criarEscolhido }, 'criar meu código'), ...(salvo ? [h('button', { class: 'btn', type: 'button', disabled: busy, onclick: () => (CODE.norm(codeEscolhe.value) === code ? copiar() : (status.textContent = 'toque em "criar meu código" primeiro.')) }, '📋 copiar'), h('button', { class: 'btn', type: 'button', disabled: busy, onclick: () => (CODE.norm(codeEscolhe.value) === code ? compartilhar() : (status.textContent = 'toque em "criar meu código" primeiro.')) }, '📤 compartilhar')] : []))
       : h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', disabled: busy, onclick: importarAgora }, 'importar agora')),
     status);
   const tempoDe = (x) => (x.dias ? CODE.nomeTempo(x.dias) : '—');
