@@ -2788,3 +2788,9 @@ body:has(.jg-pausa) .fl-btn,body:has(.jg-pausa) .fl-painel,body:has(.jg-pausa) .
 .fg-wrap:has(.fg-cena) .dc-chip.ok{background:linear-gradient(180deg,#58f0a0,#27c97a)!important;border-color:#a8ffd0!important;color:#082418!important}
 @media (prefers-reduced-motion:reduce){.fg-wrap:has(.fg-cena) .dc-grid.dc-easy .dc-c{transition:none}.fg-wrap:has(.fg-cena) .dc-grid.dc-easy .dc-c.sel{transform:none}}
 .fg-wrap:has(.fg-cena) .dc-cacabox .tr-count{font:800 13px/1 "Hanken Grotesk",system-ui,sans-serif;letter-spacing:.04em;text-transform:none;padding:9px 14px;border-radius:999px;background:linear-gradient(180deg,#1b2a4d,#101a33);border:1.5px solid #3a4f7e;color:#ffe9b0;text-align:center}
+
+/* Paul Rush: velocidade inicial (v1906) */
+.jg-rush .rs-vel-t{margin:10px 0 2px;text-align:center;font:800 11px/1 var(--body);letter-spacing:.09em;text-transform:uppercase;opacity:.8}
+.jg-rush .rs-velini{justify-content:center;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.jg-rush .rs-velini button{min-width:52px}
+.jg-rush .rs-vel-d{margin:0 0 8px;text-align:center}

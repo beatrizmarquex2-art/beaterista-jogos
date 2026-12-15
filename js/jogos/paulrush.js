@@ -33,7 +33,7 @@ const pronta = (im) => im && im.complete && im.naturalWidth > 0;
 
 export function mount(host, opcoes = {}) {
   const salvo = getGame(ID);
-  let modo = salvo.modo === 'uma' ? 'uma' : 'vidas'; let concluidas = Array.isArray(salvo.concluidas) ? salvo.concluidas.filter((n) => Number.isInteger(n)) : []; let recordes = salvo.recordes && typeof salvo.recordes === 'object' ? salvo.recordes : {};
+  let modo = salvo.modo === 'uma' ? 'uma' : 'vidas'; let velIni = L.pisoValido(salvo.velIni); let concluidas = Array.isArray(salvo.concluidas) ? salvo.concluidas.filter((n) => Number.isInteger(n)) : []; let recordes = salvo.recordes && typeof salvo.recordes === 'object' ? salvo.recordes : {};
   let gone = false; let raf = 0; let ultimoTs = 0; let tela = 'menu'; // menu | jogo | fim
   let S = null; let pausado = false; let bot = false; let acel = 1;
   const bea = () => !ALUNO();
@@ -73,9 +73,9 @@ export function mount(host, opcoes = {}) {
   const limpaFx = () => { if (S && S.cont) { try { S.cont.cancelar(); } catch { /* ok */ } S.cont = null; } if (S && S.trans) { clearTimeout(S.trans); S.trans = 0; } palco.querySelectorAll('.bfx-fig').forEach((e) => e.remove()); };
   const liberar = () => { if (!S || gone || tela !== 'jogo') return; S.pronto = true; S.cont = null; trocarFaixa(`rush-${S.f.mundo.id}`); musicaVolta(); ultimoTs = 0; };
   function comecar(n, rapido, infinito) {
-    mostraX(1); limpaFx(); audio(); FX.carregar(); FX.preImagens(); const inf = !!infinito; let f; let eventos; let segs = null;
+    mostraX(L.xComPiso(1, velIni)); limpaFx(); audio(); FX.carregar(); FX.preImagens(); const inf = !!infinito; let f; let eventos; let segs = null;
     if (inf) { const t0 = L.percursoTrecho(0, 0); const t1 = L.percursoTrecho(1, t0.fim); f = t0.f; eventos = [...t0.eventos, ...t1.eventos]; segs = [t0, t1]; } else { ({ fase: f, eventos } = L.percurso(n)); }
-    S = { inf, segs, seg: 0, x: inf ? L.xDaMaratona(0) : L.xDaFase(f.n, 0), batidas: 0, f, ev: eventos, idx: 0, z: 0, lane: 1, laneX: 1, jumpT: 0, slideT: 0, y: 0, vidas: L.VIDAS[modo], score: 0, estCol: 0, estSeguidas: 0, combo: 0, comboMax: 0, certas: 0, erradas: 0, desvios: 0, escudo: 0, ima: 0, lenta: 0, dobro: 0, stun: 0, tempo: 0, flash: 0, flashCor: '#fff', tremer: 0, dica: null, fimMotivo: null, popups: [], entrada: 0, parts: [], poeira: 0, rastro: [], pronto: false, cont: null, trans: 0 };
+    S = { inf, segs, seg: 0, x: L.xComPiso(inf ? L.xDaMaratona(0) : L.xDaFase(f.n, 0), velIni), batidas: 0, f, ev: eventos, idx: 0, z: 0, lane: 1, laneX: 1, jumpT: 0, slideT: 0, y: 0, vidas: L.VIDAS[modo], score: 0, estCol: 0, estSeguidas: 0, combo: 0, comboMax: 0, certas: 0, erradas: 0, desvios: 0, escudo: 0, ima: 0, lenta: 0, dobro: 0, stun: 0, tempo: 0, flash: 0, flashCor: '#fff', tremer: 0, dica: null, fimMotivo: null, popups: [], entrada: 0, parts: [], poeira: 0, rastro: [], pronto: false, cont: null, trans: 0 };
     tela = 'jogo'; pausado = false; overlay.replaceChildren(); overlay.classList.remove('on'); hud.classList.add('on'); palco.classList.add('jogando'); atualizaHud(); atualizaBanner(); ajusta(); ultimoTs = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(quadro);
     S.cont = FX.contagem(palco, { aoLiberar: liberar, fator: rapido || (typeof window !== 'undefined' && window.__rushRapido) ? 0 : 1 }); // fator 0 só nos testes
   }
@@ -144,7 +144,7 @@ export function mount(host, opcoes = {}) {
     S.poeira += dt; if (S.poeira > 0.045 && S.jumpT <= 0 && S.entrada > 0.2) { S.poeira = 0; const g0 = geo(); S.parts.push({ x: px(S.laneX, 1, g0) + (Math.random() - 0.5) * 16, y: g0.base + 2, vx: (Math.random() - 0.5) * 40, vy: -30 - Math.random() * 40, life: 0.35, max: 0.35, cor: 'rgba(255,255,255,.5)', r: 2.5 + Math.random() * 2, forma: 'c' }); }
     S.rastro.unshift({ x: S.laneX, y: S.y }); if (S.rastro.length > 5) S.rastro.pop();
     if (bot) robo();
-    const xNovo = S.inf ? L.xDaMaratona(S.seg + prog()) : L.xDaFase(f.n, prog());
+    const xNovo = L.xComPiso(S.inf ? L.xDaMaratona(S.seg + prog()) : L.xDaFase(f.n, prog()), velIni);
     if (xNovo !== S.x) { const subiu = xNovo > S.x; S.x = xNovo; mostraX(xNovo); if (subiu) { popup(`${L.rotuloX(xNovo)}: mais rápido!`, '#ff9a3b'); FX.tocar('abrir'); S.flash = 0.25; S.flashCor = '#ff9a3b'; } }
     const vel = L.velocidade(S.x) * (S.lenta > 0 ? 0.6 : 1) * (S.stun > 0 ? 0.55 : 1) * (0.55 + 0.45 * S.entrada);
     S.z += vel * dt; S.score += vel * dt * 0.4 * L.PONTOS.porMetro * 0.25;
@@ -259,7 +259,7 @@ export function mount(host, opcoes = {}) {
       h('h3', { class: 'rs-g-t rs-g-t-bom' }, 'poderes (bolinhas coloridas)'),
       h('div', { class: 'rs-g-lista' }, PODERES_GUIA.map(([k, sig, nome, txt]) => h('div', { class: 'rs-g-linha' }, h('span', { class: `rs-g-poder rs-gp-${k}`, 'aria-hidden': 'true' }, sig), h('p', {}, h('b', {}, nome), h('span', {}, txt))))),
       h('h3', { class: 'rs-g-t' }, 'velocidade'),
-      h('p', { class: 'rs-g-vel' }, `vai acelerando sozinho, de meio em meio: x1 → x1,5 → x2 … nas fases chega a x${L.X_MAX_FASES} só no final · na maratona sobe até x${L.X_MAX_MARATONA}`),
+      h('p', { class: 'rs-g-vel' }, `vai acelerando sozinho, de meio em meio (ou comece mais rápido escolhendo a velocidade inicial no menu): x1 → x1,5 → x2 … nas fases chega a x${L.X_MAX_FASES} só no final · na maratona sobe até x${L.X_MAX_MARATONA}`),
       h('div', { class: 'rs-g-fim' }, naoMostrar, fechar)));
     overlay.classList.add('on'); overlay.scrollTop = 0; ajusta();
   }
@@ -277,6 +277,9 @@ export function mount(host, opcoes = {}) {
       h('button', { type: 'button', class: 'rs-jogar', 'aria-label': `jogar fase ${alvo}`, onclick: () => iniciar(alvo) }, h('span', {}, nEst ? 'continuar' : 'jogar'), h('small', {}, `fase ${alvo} · ${L.mundoDe(alvo).nome}`)),
       h('button', { type: 'button', class: 'rs-inf', 'aria-label': 'maratona infinita', onclick: () => iniciar(1, true) }, h('span', {}, '∞ maratona'), h('small', {}, recordes.inf ? `sem parar · seu recorde: ${recordes.inf} pontos` : 'sem parar: as fases emendadas, cada vez mais rápido')),
       h('div', { class: 'jg-seg sm rs-modo', role: 'radiogroup', 'aria-label': 'modo' }, [['vidas', '3 vidas'], ['uma', '1 vida']].map(([k, t]) => h('button', { type: 'button', role: 'radio', class: k === modo ? 'on' : '', 'aria-checked': String(k === modo), onclick: () => { modo = k; setGame(ID, { modo }); menu(); } }, t))),
+      h('p', { class: 'rs-vel-t' }, 'velocidade inicial'),
+      h('div', { class: 'jg-seg sm rs-velini', role: 'radiogroup', 'aria-label': 'velocidade inicial' }, L.PISOS_X.map((v) => h('button', { type: 'button', role: 'radio', class: v === velIni ? 'on' : '', 'aria-checked': String(v === velIni), onclick: () => { velIni = v; setGame(ID, { velIni }); menu(); } }, L.rotuloX(v)))),
+      h('p', { class: 'rs-dica rs-vel-d' }, velIni > 1 ? `começa em ${L.rotuloX(velIni)} e só acelera de novo quando o jogo chegaria além disso sozinho` : 'começa devagar e vai acelerando sozinho'),
       h('div', { class: 'jg-seg sm rs-ajuda' }, h('button', { type: 'button', class: 'rs-ajuda-b', 'aria-label': 'como jogar', onclick: () => guia(null) }, '? como jogar')),
       h('div', { class: 'rs-mundos' }, mundos),
       h('p', { class: 'rs-dica' }, 'celular: arraste pro lado (pistas), pra cima (pular) e pra baixo (abaixar) · computador: setas · errou 1 pergunta = acabou · 3 batidas = acabou'),

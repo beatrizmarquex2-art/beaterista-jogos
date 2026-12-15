@@ -38,6 +38,11 @@ export const xDaFase = (n, frac) => escadaX(((clampFase(n) - 1) + frac01(frac)) 
 /** Maratona: u = trechos já feitos + fração do atual. Igual às fases até o trecho 12 (x3); depois x3,5 (trecho 13) e x4 (trecho 15). */
 export const xDaMaratona = (u) => { u = Math.max(0, Number(u) || 0); if (u < NFASES + 1) return escadaX(u / NFASES); return u < NFASES + 3 ? X_MAX_FASES + PASSO_X : X_MAX_MARATONA; };
 export const velocidade = (x) => VEL_BASE * x;
+/** Velocidade INICIAL escolhida pela pessoa (piso): x1, x1,5, x2, x2,5 ou x3. */
+export const PISOS_X = [1, 1.5, 2, 2.5, 3];
+export const pisoValido = (v) => { const n = Number(v); return PISOS_X.includes(n) ? n : 1; };
+/** Velocidade da partida = a maior entre a escolhida e a da escada normal: com o piso em x3 ela fica em x3 até onde a escada chegaria ao x3 e, dali em diante, segue subindo sozinha (maratona: x3,5 e x4). */
+export const xComPiso = (xEscada, piso) => Math.max(Number(xEscada) || 1, pisoValido(piso));
 export const rotuloX = (x) => `x${String(Math.round(x * 10) / 10).replace('.', ',')}`;
 /** Maior velocidade (x) que a fase/trecho pode ter, pra espaçar os obstáculos. */
 export const xMaxDaFase = (n) => xDaFase(n, 1);
