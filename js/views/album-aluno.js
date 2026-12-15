@@ -6,7 +6,10 @@ import * as fig from './figurinhas.js';
 
 export function mount(host, parts = []) {
   let inner = null, alive = true;
-  const open = (r) => { box.remove(); if (alive) inner = fig.mount(host, parts, { estado: r.estado, salvar: (st) => A.salvar(r.code, st), codigo: r.code, nome: r.nome }); };
+  let ntOff = null;
+  const open = (r) => { box.remove(); if (alive) { inner = fig.mount(host, parts, { estado: r.estado, salvar: (st) => A.salvar(r.code, st), codigo: r.code, nome: r.nome });
+    // Coleção Nagano × Tagima: só aparece para 5 códigos específicos (js/colecao-nt.js); para qualquer outro aluno não acontece nada.
+    import('../colecao-nt.js').then((m) => m.ofertar(host, r.code)).then((off) => { if (off) { ntOff = off; if (!alive) off(); } }).catch(() => {}); } };
   const msg = h('p', { class: 'fig-gate-msg', role: 'alert' });
   const input = h('input', { class: 'field', type: 'text', inputmode: 'text', autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', 'aria-label': 'Seu código', placeholder: 'seu código', maxlength: 14 });
   const btn = h('button', { type: 'submit', class: 'btn primary wide' }, 'entrar');
@@ -31,5 +34,5 @@ export function mount(host, parts = []) {
     const r = await tentar(mem, true);
     if (r === 'offline') { open({ code: mem, estado: null, nome: '' }); } // sem internet: abre com o que o aparelho já tem
   })();
-  return () => { alive = false; if (typeof inner === 'function') inner(); };
+  return () => { alive = false; if (typeof ntOff === 'function') ntOff(); if (typeof inner === 'function') inner(); };
 }
