@@ -5,6 +5,14 @@ import { h, reducedMotion } from '../util.js';
 import { sfx } from '../play-sfx.js';
 
 const A = 'assets/ui-kit/';
+// Garante o estilo do kit mesmo se o aparelho abriu uma cópia velha do aluno.html (sem o <link> do ui-kit.css) com o JS já novo:
+// sem isso a vitória aparece sem estilo (figurinhas gigantes, cartão cortado). Idempotente.
+(function garantirCss() {
+  try {
+    if (typeof document === 'undefined' || document.querySelector('link[href*="ui-kit.css"]')) return;
+    const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'css/ui-kit.css'; l.setAttribute('data-uk-css', '1'); document.head.appendChild(l);
+  } catch { /* sem DOM */ }
+})();
 export const img = (nome, alt = '', cls = '') => h('img', { src: `${A}${nome}.webp`, alt, class: cls, decoding: 'async', draggable: 'false' });
 const quieto = () => { try { return reducedMotion(); } catch { return false; } };
 
