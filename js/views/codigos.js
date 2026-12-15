@@ -156,10 +156,8 @@ export function mount(host) {
   let modoNovo = 'gerar'; // 'gerar' (código novo) ou 'importar' (o código que o ALUNO gerou no app dele): o mesmo card, os mesmos campos
   const codeIn = h('input', { class: 'field cod-imp-in', type: 'text', maxlength: 12, placeholder: 'código do aluno', autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', 'aria-label': 'Código que o aluno gerou' });
   const codeEscolhe = h('input', { class: 'field cod-imp-in', type: 'text', maxlength: 12, placeholder: 'ex.: NAGANO2027', autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', 'aria-label': 'Código que eu escolho' });
-  const contaEsc = h('span', { class: 'cod-cnt', 'aria-live': 'off' }, '0/12');
-  codeEscolhe.addEventListener('input', () => { const n = CODE.norm(codeEscolhe.value); if (codeEscolhe.value !== n) codeEscolhe.value = n; contaEsc.textContent = `${n.length}/12`; contaEsc.classList.toggle('ok', n.length >= 4); });
+  codeEscolhe.addEventListener('input', () => { const n = CODE.norm(codeEscolhe.value); if (codeEscolhe.value !== n) codeEscolhe.value = n; });
   const status = h('p', { class: 'muted', role: 'status' });
-  new MutationObserver(() => status.classList.toggle('ok', /✓/.test(status.textContent))).observe(status, { childList: true, characterData: true, subtree: true }); // verde só quando deu certo
 
   // Cadastro escolar: independente do gerador legado de passes pagos/temporizados.
   const escolaNome = h('input', { class: 'field', type: 'text', maxlength: 60, placeholder: 'nome completo', autocomplete: 'off', 'aria-label': 'Nome do aluno' });
@@ -253,7 +251,7 @@ export function mount(host) {
   const desenhaNovo = () => novoCard.replaceChildren(
     h('div', { class: 'row between' }, h('b', {}, 'novo código'), modoNovo === 'gerar' ? h('button', { class: 'btn small ghost', type: 'button', onclick: novoOutro }, '↻ outro código') : null),
     h('div', { class: 'cod-modo', role: 'group', 'aria-label': 'gerar um código novo ou importar o do aluno' }, ...[['gerar', 'gerar novo'], ['escolher', 'escolher o meu'], ['importar', 'importar do aluno']].map(([id, rot]) => h('button', { type: 'button', class: `cod-modo-bt${modoNovo === id ? ' on' : ''}`, 'aria-pressed': String(modoNovo === id), onclick: () => { modoNovo = id; salvo = false; if (id === 'escolher' && cat === 'aluno') cat = 'marca'; status.textContent = ''; desenhaNovo(); } }, rot))),
-    modoNovo === 'gerar' ? codeEl : modoNovo === 'escolher' ? h('label', { class: 'field cod-esc' }, h('span', { class: 'cod-lbl' }, 'escreva o código que você quer', contaEsc), codeEscolhe, h('small', { class: 'cod-dica' }, 'marcas e parceiros · 4 a 12 letras e números · ex.: NAGANO2027')) : h('label', { class: 'field' }, h('span', {}, 'código do aluno (ele toca em "gerar meu código" no app dele e te fala)'), codeIn),
+    modoNovo === 'gerar' ? codeEl : modoNovo === 'escolher' ? h('label', { class: 'field' }, h('span', {}, 'escreva o código que você quer (marcas e parceiros): 4 a 12 letras e números'), codeEscolhe) : h('label', { class: 'field' }, h('span', {}, 'código do aluno (ele toca em "gerar meu código" no app dele e te fala)'), codeIn),
     h('div', { class: 'cod-form' },
       h('div', { class: 'field' }, h('span', {}, 'tipo'), tiles(CODE.CATEGORIAS, cat, (v) => { cat = v; salvo = false; status.textContent = ''; desenhaNovo(); }, 'Tipo do código', 'data-tipo')),
       h('div', { class: 'field' }, h('span', {}, 'tempo de acesso'), tiles(CODE.TEMPOS, dias, (v) => { dias = Number(v); salvo = false; status.textContent = ''; desenhaNovo(); }, 'Tempo de acesso', 'data-tempo')),
