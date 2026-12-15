@@ -1953,3 +1953,11 @@ section.cod-novo { display: grid; gap: 14px; padding: 18px 16px 16px; border-rad
 .cod-novo p[role=status]:not(:empty) { margin: 0; padding: 10px 12px; border-radius: 12px; background: rgb(var(--ink-rgb) / .07); color: var(--ink); font: 700 13px/1.35 var(--body); }
 .cod-novo p[role=status].ok { background: rgb(47 158 91 / .14); color: #1d6b3d; }
 .cod-novo > .row > .btn { flex-direction: row; white-space: nowrap; height: auto; }
+/* aba Códigos: nada passa da largura da tela no celular (v1900) */
+.pad-x[style*="display:grid"] { grid-template-columns: minmax(0, 1fr); }
+.pad-x[style*="display:grid"] > * { min-width: 0; max-width: 100%; }
+section.cod-novo, section.cod-novo * { min-width: 0; max-width: 100%; box-sizing: border-box; }
+section.cod-novo { overflow: hidden; overflow-wrap: anywhere; }
+.cod-novo .cod-tiles { grid-template-columns: repeat(auto-fit, minmax(64px, 1fr)); }
+.cod-novo .cod-big { font-size: clamp(20px, 7.5vw, 30px); letter-spacing: .12em; padding: 10px 8px; }
+.cod-novo .cod-esc .cod-imp-in { font-size: clamp(18px, 6.4vw, 24px); letter-spacing: .12em; }
