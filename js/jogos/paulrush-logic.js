@@ -110,9 +110,12 @@ const GERADORES = {
 // (as perguntas de SOMAR — "qual ritmo dura N tempos?" — saíram de todos os níveis a pedido da Bea, 28/nov)
 export const TIPOS_DO_MUNDO = [['figNome', 'figTempos'], ['pausaNome', 'pausaTempos', 'figNome'], ['figNome', 'razao', 'figTempos'], ['simbolo', 'pausaNome', 'pausaTempos', 'figNome']];
 /** Pergunta nova do mundo/fase. `ultimo` = tipo anterior (evita repetir duas seguidas). */
+/** Cidade do Ritmo (fases 1 a 3): só figuras na fase 1; as PAUSAS entram já na fase 2 (pedido da Bea, 15/dez: ficava tempo demais só com figuras) e na 3 aparecem os dois tipos de pausa. */
+export const TIPOS_CIDADE = [['figNome', 'figTempos'], ['figNome', 'figTempos', 'pausaNome'], ['figNome', 'figTempos', 'pausaNome', 'pausaTempos']];
 export function desafio(n, rnd = Math.random, ultimo) {
   n = clampFase(n); const w = Math.floor((n - 1) / 3); const sub = subDe(n);
-  const tipos = TIPOS_DO_MUNDO[w].filter((t) => t !== ultimo); const t = pick(tipos.length ? tipos : TIPOS_DO_MUNDO[w], rnd);
+  const lista = w === 0 ? TIPOS_CIDADE[sub] : TIPOS_DO_MUNDO[w];
+  const tipos = lista.filter((t) => t !== ultimo); const t = pick(tipos.length ? tipos : lista, rnd);
   return GERADORES[t](sub, rnd);
 }
 /** Duas opções iguais (mesma figura, mesmo valor) tornariam a pergunta injusta: a tela e o teste usam isto. */
