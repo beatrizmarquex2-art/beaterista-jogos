@@ -154,6 +154,7 @@ export const MODELOS_BATERIA = [['acustica', 'acústica'], ['eletronica', 'eletr
    por scripts/ (assets/sons/bateria/lista.json diz qual arquivo é de qual peça). Duas forças (suave/forte), 1–2 variações cada.
    Se o arquivo não carregar (sem internet na 1ª vez), toca o som sintético de antes. */
 const AMOSTRAS = {}; const carregando = {};
+const pratoNovo = () => { try { if (/[?&]prato=novo\b/.test(location.search)) localStorage.setItem('bt-prato', 'novo'); if (/[?&]prato=velho\b/.test(location.search)) localStorage.removeItem('bt-prato'); return localStorage.getItem('bt-prato') === 'novo'; } catch { return false; } };
 export function warmKit(modelo) {
   if ((modelo !== 'acustica' && modelo !== 'cajon') || AMOSTRAS[modelo]) return Promise.resolve();
   if (carregando[modelo]) return carregando[modelo];
@@ -162,6 +163,12 @@ export function warmKit(modelo) {
       const c = init(); const lista = await (await fetch('assets/sons/bateria/lista.json')).json(); const out = {};
       const dec = async (f) => c.decodeAudioData(await (await fetch(`assets/sons/bateria/${f}`)).arrayBuffer());
       for (const [pc, d] of Object.entries(lista[modelo])) out[pc] = { rate: d.rate, s: await Promise.all(d.s.map(dec)), f: await Promise.all(d.f.map(dec)) };
+      // TESTE do prato de ritmo gravado pela Bea: só toca neste aparelho se ele estiver ligado (abra o app com ?prato=novo; ?prato=velho desliga). Para os outros alunos nada muda.
+      if (modelo === 'acustica' && pratoNovo()) {
+        const decN = async (f) => c.decodeAudioData(await (await fetch(`assets/sons/bateria/novo/${f}`)).arrayBuffer());
+        out.rd = { rate: 1, s: [await decN('acustica_rd_s1.wav')], f: [await decN('acustica_rd_f1.wav')] };
+        out.rd_sino = { rate: 1, s: [await decN('acustica_rd_sino_s1.wav')], f: [await decN('acustica_rd_sino_f1.wav')] };
+      }
       AMOSTRAS[modelo] = out;
     } catch { /* fica o sintético */ }
     delete carregando[modelo];
