@@ -20,7 +20,8 @@ export function tocaNota(midi, t, dur = 0.42, vol = 0.5, tim = timbre()) {
   try {
     const c = audio(); t = t || c.currentTime + 0.01;
     if (tim === 'violao') { pluck(midi, Math.min(1, vol * 1.7), t, 'acoustic'); return; }
-    if (tim === 'sinos') { mallet(midi, Math.min(1, vol * 1.9), 'glockenspiel', t); return; }
+    // glockenspiel soa uma oitava acima (up: 2); midi - 12 compensa: lá4 = 440 Hz exato
+    if (tim === 'sinos') { mallet(midi - 12, Math.min(1, vol * 1.9), 'glockenspiel', t); return; }
     const g = c.createGain();
     g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.012); g.gain.exponentialRampToValueAtTime(vol * 0.45, t + dur * 0.5); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     for (const [tipo, mult, v] of [['triangle', 1, 1], ['sine', 2, 0.28]]) { const o = c.createOscillator(); const og = c.createGain(); o.type = tipo; o.frequency.value = freq(midi) * mult; og.gain.value = v; o.connect(og).connect(g); o.start(t); o.stop(t + dur + 0.05); }
