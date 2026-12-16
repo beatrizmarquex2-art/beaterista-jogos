@@ -2794,3 +2794,25 @@ body:has(.jg-pausa) .fl-btn,body:has(.jg-pausa) .fl-painel,body:has(.jg-pausa) .
 .jg-rush .rs-velini{justify-content:center;flex-wrap:wrap;gap:6px;margin-bottom:6px}
 .jg-rush .rs-velini button{min-width:52px}
 .jg-rush .rs-vel-d{margin:0 0 8px;text-align:center}
+
+
+/* ---- escala "de uma vez" (escala-pro.js): bpm, contagem, resultado nota por nota ---- */
+.vv-pro .vv-bpm{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px}.vv-pro .vv-bpm .vv-lab{flex-basis:100%;text-align:center}
+.vv-pro .vv-bpm-n{font:400 30px/1 var(--vv-tit,inherit);color:var(--vv-navy,#17365b);min-width:7ch;white-space:nowrap;text-align:center}
+.vv-pro .vv-bpm-b{min-width:44px;min-height:40px;padding:6px 10px;font-weight:800}
+.vv-pro .vv-bpm-b:disabled{opacity:.35}
+.vv-pro .vv-bpm-i{flex-basis:100%;font-size:13px;color:#16233dcc}
+.vv-pro .vv-n.r-ok{background:var(--nc);outline:4px solid #1f6f78;outline-offset:1px}
+.vv-pro .vv-n.r-cedo{background:#d99a2b;outline:4px solid #16233d;outline-offset:1px}
+.vv-pro .vv-n.r-tarde{background:#e0702b;outline:4px solid #16233d;outline-offset:1px}
+.vv-pro .vv-n.r-errada{background:#8e1b2c}
+.vv-pro .vv-n.r-faltou{background:#8a8f99;text-decoration:line-through}
+.vv-pro .vv-n.r-ok::after{content:" ✓"}.vv-pro .vv-n.r-cedo::after{content:" ←"}.vv-pro .vv-n.r-tarde::after{content:" →"}.vv-pro .vv-n.r-errada::after{content:" ✕"}
+.vv-pro-res small{font-size:13px;color:#16233dcc;text-align:center}
+.vv-pro-lista{margin:4px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:center;font-size:15px}
+.vv-pro-dica{font-weight:700}
+.vv-pro-bts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}
+@media (prefers-reduced-motion:reduce){.vv-pro .vv-n{transition:none}}
+.vv-livre>*,.vv-pro,.vv-pro>*{min-width:0;max-width:100%}
+.vv-pro .vv-linha{flex-wrap:wrap;justify-content:center}
+.vv-pro .vv-go{white-space:normal}

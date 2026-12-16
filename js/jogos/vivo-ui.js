@@ -74,17 +74,23 @@ const atrasoMic = () => atrasoCalibrado();
 export const INSTRUMENTOS_MIC = [['violao', 'violão / guitarra', { min: 75, max: 760, clareza: 0.8 }], ['teclado', 'teclado / voz', { min: 110, max: 1100, clareza: 0.8 }], ['sinos', 'sinos', { min: 250, max: 2400, clareza: 0.72 }]];
 export const instrumentoMic = () => { const t = getGame('vivo').mic; return INSTRUMENTOS_MIC.some((x) => x[0] === t) ? t : 'violao'; };
 export const setInstrumentoMic = (t) => setGame('vivo', { mic: t });
+/** Lá de referência do instrumento de quem toca (Hz). O app toca sempre em 440; isto só ajusta o que o microfone aceita, pra quem tem piano/violão fora de 440 treinar sem levar "erro". */
+export const A4_MIC = [432, 438, 440, 442, 444];
+export const a4Mic = () => { const v = Number(getGame('vivo').a4); return A4_MIC.includes(v) ? v : 440; };
+export const setA4Mic = (v) => setGame('vivo', { a4: A4_MIC.includes(v) ? v : 440 });
+/** Fileira de chips "lá do instrumento" (só aparece onde o microfone vale). */
+export const chipsA4 = (onPick) => chips('lá do instrumento', A4_MIC.map((hz) => [hz, `${hz} Hz`]), a4Mic(), (v) => { setA4Mic(v); onPick && onPick(v); });
 /** Uma leitura do microfone → nota MIDI (ou null): só vale com volume e clareza suficientes na faixa do instrumento. Pura: testável com sinais gerados. */
-export function lerNota(buf, sampleRate, instrumento = 'violao') {
+export function lerNota(buf, sampleRate, instrumento = 'violao', a4 = 440) {
   const cfg = (INSTRUMENTOS_MIC.find((x) => x[0] === instrumento) || INSTRUMENTOS_MIC[0])[2]; const nivel = rms(buf); if (nivel <= 0.012) return { midi: null, nivel };
-  const r = detectPitch(buf, sampleRate, { min: cfg.min, max: cfg.max }); return { midi: r && r.clarity >= cfg.clareza ? noteOf(r.freq).midi : null, nivel };
+  const r = detectPitch(buf, sampleRate, { min: cfg.min, max: cfg.max }); return { midi: r && r.clarity >= cfg.clareza ? noteOf(r.freq, a4).midi : null, nivel };
 }
 /** Microfone → notas: chama onNota(midi) uma vez por nota tocada (violão, guitarra, teclado, sinos, voz). Devolve { stop }. Lança se não abrir. */
-export async function ouvirNotas(onNota, { instrumento = instrumentoMic() } = {}) {
+export async function ouvirNotas(onNota, { instrumento = instrumentoMic(), a4 = a4Mic() } = {}) {
   const stream = await getMic(); const c = audio(); const src = c.createMediaStreamSource(stream); const an = c.createAnalyser(); an.fftSize = 2048; src.connect(an);
   const buf = new Float32Array(an.fftSize); const tr = rastreador(); let surdo = false;
   const iv = setInterval(() => {
-    an.getFloatTimeDomainData(buf); const r = surdo ? { midi: null, nivel: 0 } : lerNota(buf, c.sampleRate, instrumento);
+    an.getFloatTimeDomainData(buf); const r = surdo ? { midi: null, nivel: 0 } : lerNota(buf, c.sampleRate, instrumento, a4);
     const ev = tr.push(r.midi, r.nivel); if (ev != null) onNota(ev);
   }, 45);
   return { /** enquanto o app toca o exemplo, o microfone não vale (senão ele ouve o próprio alto-falante) */ surdo(v) { surdo = !!v; }, stop() { clearInterval(iv); try { src.disconnect(); } catch { /* já desligado */ } stream.getTracks().forEach((t) => t.stop()); } };
