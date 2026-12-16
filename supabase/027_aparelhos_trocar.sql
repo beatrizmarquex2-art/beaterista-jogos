@@ -1,0 +1,5 @@
+-- 16/dez/2026 (pedido da Bea): código no limite de aparelhos -> mostra a lista e deixa liberar o mais antigo ou o mais recente.
+-- Já aplicado no projeto beaterista-app. Só adiciona funções; aluno_acesso não mudou. Reverter: drop das 3 funções abaixo.
+-- _aparelho_rotulo(ua)            nome amigável ("iPad · Safari"); o servidor nunca devolve o id nem o user-agent inteiro
+-- aluno_aparelhos_lista(code)     {ok,max,aparelhos:[{rotulo,ultimo_uso}]} só para código válido/ativo/não vencido
+-- aluno_aparelho_trocar(code, aparelho, ua, 'antigo'|'recente')  libera um aparelho e registra o novo; máx. 3 trocas por código a cada 24 h; grava em codigos_historico (acao 'aparelho_trocado')

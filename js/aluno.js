@@ -7,6 +7,7 @@ import { iconeTopo } from './top-icons.js';
 import { atualizarButton, atualizarAgora } from './atualizar-btn.js';
 import { statusVersao } from './versao.js';
 import * as TUT from './tutorial.js';
+import * as LIM from './aparelhos-limite.js';
 import * as store from './store.js';
 import * as P from './kids/progress.js';
 import * as RK from './ranking.js';
@@ -219,7 +220,7 @@ function lockView(view, what, pv) {
   const renova = ligarCompra(h('a', { class: 'btn small', href: '#/lojinha', hidden: true }, 'renovar meu passe anual'), 'renovacao'); // aparece só quando o código digitado venceu
   const enter = async () => {
     msg.textContent = 'conferindo…'; renova.hidden = true;
-    try { if (await CODE.entrar(inp.value)) return done(); msg.textContent = CODE.msgFalha(); renova.hidden = CODE.motivoFalha() !== 'vencido'; } catch { msg.textContent = 'sem internet agora. tente de novo.'; }
+    try { if (await CODE.entrar(inp.value)) return done(); msg.textContent = CODE.msgFalha(); renova.hidden = CODE.motivoFalha() !== 'vencido'; if (CODE.motivoFalha() === 'aparelhos') LIM.painel(msg, inp.value, done); } catch { msg.textContent = 'sem internet agora. tente de novo.'; }
   };
   const box = h('section', { class: 'card pad al-lock' });
   const draw = () => {
@@ -376,7 +377,7 @@ function lojinhaView(view, parts = []) {
   const secaoLoja = ['cards', 'ensina', 'evoluir', 'passe', 'universo', 'banca', 'combos', 'musicos', 'gratis', 'participe'].includes(parts[0]) ? parts[0] : ''; // `#/lojinha/<seção>` abre os produtos daquela seção
   let gone = false; const msg = h('p', { class: 'al-lock-msg', role: 'status', 'aria-live': 'polite' });
   const inp = h('input', { class: 'field al-cod', type: 'text', maxlength: 14, autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', placeholder: 'CÓDIGO DE ACESSO', 'aria-label': 'Código de acesso' });
-  const entrar = async () => { msg.textContent = 'conferindo…'; try { if (await CODE.entrar(inp.value)) { AC.definir(true); msg.textContent = 'liberado! 🎉'; setTimeout(() => { if (!gone) location.hash = `#/${HOME}`; }, 700); } else msg.textContent = CODE.msgFalha(); } catch { msg.textContent = 'sem internet agora. tente de novo.'; } };
+  const entrar = async () => { msg.textContent = 'conferindo…'; try { if (await CODE.entrar(inp.value)) { AC.definir(true); msg.textContent = 'liberado! 🎉'; setTimeout(() => { if (!gone) location.hash = `#/${HOME}`; }, 700); } else { msg.textContent = CODE.msgFalha(); if (CODE.motivoFalha() === 'aparelhos') LIM.painel(msg, inp.value, () => { AC.definir(true); setTimeout(() => { if (!gone) location.hash = `#/${HOME}`; }, 300); }); } } catch { msg.textContent = 'sem internet agora. tente de novo.'; } };
   inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') entrar(); });
   // enquanto a lojinha não abre: a aluna ainda pode pedir um código pra professora Bea cadastrar (aparece nas telas trancadas e no Perfil)
   const pedido = h('div', { class: 'al-pedido' });
@@ -430,7 +431,7 @@ function trocarAluno() {
       if (!n) { err.textContent = 'escreva o nome do aluno.'; return; } if (c.length < 4) { err.textContent = 'escreva o código de acesso.'; return; }
       b.disabled = true; err.textContent = 'conferindo…';
       try {
-        if (!(await CODE.verificar(c))) { err.textContent = CODE.msgFalha(); return; }
+        if (!(await CODE.verificar(c))) { err.textContent = CODE.msgFalha(); if (CODE.motivoFalha() === 'aparelhos') LIM.painel(err, c, () => { err.textContent = 'pronto! toque em conectar de novo.'; }); return; }
         sobe(); CONTAS.ativar({ nome: n, code: c }); try { await ALBUMACESSO.entrar(c); } catch { /* o álbum confere de novo na próxima vez */ }
         CONTAS.guardarConta({ nome: n, code: c }); toast(`${n} conectado`); close(); location.reload();
       } catch { err.textContent = 'sem internet agora. tente de novo.'; } finally { b.disabled = false; }
@@ -497,7 +498,7 @@ function abrirCodigo() {
     const msg = h('p', { class: 'al-lock-msg', role: 'status', 'aria-live': 'polite' });
     const inp = h('input', { class: 'field al-cod', type: 'text', maxlength: 14, autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', placeholder: 'CÓDIGO DE ACESSO', 'aria-label': 'Código de acesso' });
     const renova = ligarCompra(h('a', { class: 'btn small', href: '#/lojinha', hidden: true, onclick: close }, 'renovar meu passe anual'), 'renovacao');
-    const entrar = async () => { msg.textContent = 'conferindo…'; renova.hidden = true; try { if (await CODE.entrar(inp.value)) { AC.definir(true); msg.textContent = 'liberado! 🎉'; setTimeout(close, 700); } else { msg.textContent = CODE.msgFalha(); renova.hidden = CODE.motivoFalha() !== 'vencido'; } } catch { msg.textContent = 'sem internet agora. tente de novo.'; } };
+    const entrar = async () => { msg.textContent = 'conferindo…'; renova.hidden = true; try { if (await CODE.entrar(inp.value)) { AC.definir(true); msg.textContent = 'liberado! 🎉'; setTimeout(close, 700); } else { msg.textContent = CODE.msgFalha(); renova.hidden = CODE.motivoFalha() !== 'vencido'; if (CODE.motivoFalha() === 'aparelhos') LIM.painel(msg, inp.value, () => { AC.definir(true); setTimeout(close, 300); }); } } catch { msg.textContent = 'sem internet agora. tente de novo.'; } };
     inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') entrar(); });
     return h('div', { class: 'sheet-body' }, h('div', { class: 'ic-passe-topo' }, iconePaul('passe-beaterista', 56)), h('p', { class: 'muted' }, 'digite o código que a professora Bea te passou.'), h('div', { class: 'al-lock-row' }, inp, ...(SALVAR.instalado() ? [SALVAR.botaoColar(inp)] : []), h('button', { class: 'btn primary', type: 'button', onclick: entrar }, 'liberar')), msg, renova,
       h('p', { class: 'muted' }, 'ainda não tem? ', ligarCompra(h('a', { href: '#/lojinha', onclick: close }, pixAtivo() ? 'adquira o passe anual' : 'veja a Lojinha'), 'codigo')));
@@ -644,7 +645,7 @@ function askName() {
     if (modo === 'codigo') {
       if (!CODE.pendente()) {
         err.textContent = 'conferindo o código…';
-        try { if (!(await CODE.entrar(codV))) { err.textContent = CODE.msgFalha(); return; } } catch { err.textContent = 'sem internet agora. tente de novo.'; return; }
+        try { if (!(await CODE.entrar(codV))) { err.textContent = CODE.msgFalha(); if (CODE.motivoFalha() === 'aparelhos') LIM.painel(err, codV, () => { err.textContent = 'pronto! toque no botão de novo.'; }); return; } } catch { err.textContent = 'sem internet agora. tente de novo.'; return; }
       }
       err.textContent = '';
     }

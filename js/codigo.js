@@ -48,6 +48,16 @@ export async function verificar(code) {
   }
   throw new Error(String(r.status));
 }
+/** Quando o código está no limite de aparelhos: lista os aparelhos (só nome amigável e último uso; o servidor não entrega o id) para a pessoa saber onde está. */
+export async function aparelhosLista(code) {
+  const c = norm(code); const r = await fetch(`${base}/rpc/aluno_aparelhos_lista`, { method: 'POST', headers: anon, body: JSON.stringify({ p_code: c }) });
+  if (!r.ok) throw new Error(String(r.status)); const j = await r.json(); return j && j.ok ? j : null;
+}
+/** Libera o aparelho mais antigo ('antigo') ou o mais recente ('recente') e já registra este aparelho no lugar. Devolve { ok, liberado } ou { ok:false, motivo }. */
+export async function trocarAparelho(code, qual) {
+  const c = norm(code); const r = await fetch(`${base}/rpc/aluno_aparelho_trocar`, { method: 'POST', headers: anon, body: JSON.stringify({ p_code: c, p_aparelho: aparelhoId(), p_ua: String(navigator.userAgent || '').slice(0, 160), p_qual: qual === 'recente' ? 'recente' : 'antigo' }) });
+  if (!r.ok) throw new Error(String(r.status)); return r.json();
+}
 /** Libera a vaga deste aparelho no servidor (saiu do código / tirou da lista). Sem esperar resposta. */
 export function liberarAparelho(code) { const c = norm(code); if (c.length < 4 || aparelhoProf()) return; try { fetch(`${base}/rpc/aluno_sair`, { method: 'POST', headers: anon, body: JSON.stringify({ p_code: c, p_aparelho: aparelhoId() }), keepalive: true }).catch(() => {}); } catch { /* sem rede */ } }
 /** Aluno digitou um código novo: confere e guarda se valer. */

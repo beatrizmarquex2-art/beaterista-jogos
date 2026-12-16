@@ -1,4 +1,5 @@
 // Jogos musicais: catálogo (3 por fileira) e cada jogo dentro da mesma moldura (voltar, som, nova partida).
+import * as LIM from '../aparelhos-limite.js';
 import { cabeNaTela } from '../jogos/cabe.js';
 import { h } from '../util.js';
 import { banner, toast, confirmSheet } from '../ui.js';
@@ -154,7 +155,7 @@ function atalhoCodigoAluno() {
     onkeydown: (e) => { if (e.key === 'Enter') ir(); } });
   async function ir() {
     msg.textContent = 'conferindo…';
-    try { if (await CODE.entrar(inp.value)) { AC.definir(true); msg.textContent = 'liberado! 🎉'; } else msg.textContent = CODE.msgFalha(); } catch { msg.textContent = 'sem internet agora. tente de novo.'; }
+    try { if (await CODE.entrar(inp.value)) { AC.definir(true); msg.textContent = 'liberado! 🎉'; } else { msg.textContent = CODE.msgFalha(); if (CODE.motivoFalha() === 'aparelhos') LIM.painel(msg, inp.value, () => { AC.definir(true); msg.textContent = 'liberado! 🎉'; }); } } catch { msg.textContent = 'sem internet agora. tente de novo.'; }
   }
   const box = h('section', { class: 'card pad jg-cod-aluno', 'aria-label': 'já tenho código' }, h('b', {}, 'já tem código de aluno? coloque aqui'), h('div', { class: 'jg-actions row jg-entrar' }, inp, h('button', { class: 'btn primary', type: 'button', onclick: ir }, 'liberar')), msg);
   document.addEventListener('aluno-acesso', () => box.remove(), { once: true });

@@ -36,3 +36,8 @@
 @media (prefers-reduced-motion: reduce) {
   .uk-res, .uk-vitoria .uk-card-img, .uk-brilhos span, .uk-combo, .uk-tag, .uk-cont-img { animation: none; } .uk-est.on { animation: none; transform: none; opacity: 1; } .uk-est { transform: none; } .uk-fill { transition: none; } .uk-btn { transition: none; }
 }
+
+/* código no limite de aparelhos */
+.ap-lim{margin:10px 0 0;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);text-align:left;font-size:.9rem;line-height:1.4}
+.ap-lim-t{margin:0 0 6px;font-weight:700}.ap-lim-l{margin:0 0 8px;padding-left:18px}.ap-lim-d{margin:0 0 8px;opacity:.85}
+.ap-lim-b{display:flex;gap:8px;flex-wrap:wrap}.ap-lim-b .btn{flex:1 1 140px}.ap-lim-s{margin:8px 0 0;min-height:1em}
