@@ -23,7 +23,7 @@ export async function painel(ancora, code, onOk) {
     try {
       const r = await CODE.trocarAparelho(code, qual);
       if (r && r.ok) { const okEntrar = await CODE.entrar(code); st.textContent = okEntrar ? 'pronto! 🎉' : CODE.msgFalha(); if (okEntrar) { box.remove(); ancora.textContent = ''; if (onOk) onOk(); return; } }
-      else st.textContent = r && r.motivo === 'limite_trocas' ? 'você já trocou de aparelho 3 vezes hoje. tente amanhã ou fale com a sua professora.' : CODE.msgFalha();
+      else st.textContent = r && r.motivo === 'limite_trocas' ? 'não consegui liberar agora. fale com a sua professora.' : CODE.msgFalha();
     } catch { st.textContent = 'sem internet agora. tente de novo.'; }
     btns.forEach((b) => { b.disabled = false; });
   };
