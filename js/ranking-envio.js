@@ -8,7 +8,7 @@ import * as P from './kids/progress.js';
 import * as ESTRELAS from './figurinhas/estrelas.js';
 import * as PL from './paulta/save.js';
 import * as PLS from './paulta/score.js';
-import { nomePublico, mesDe, quadro, progressoDeJogos, contaEstudos, baseDoMes, sequenciaDeDias, CATEGORIAS } from './ranking-dados.js';
+import { nomePublico, mesDe, quadro, progressoDeJogos, contaEstudos, mundosPorJogo, estudosPorTipo, baseDoMes, sequenciaDeDias, CATEGORIAS } from './ranking-dados.js';
 
 const K_NOME = 'beaterista-aluno-nome'; const K_ON = 'bt-rank-aparecer'; const K_BASE = 'bt-rank-base';
 const ls = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
@@ -33,7 +33,8 @@ export function coletar(agora = new Date()) {
   // pauLta: cada mundo de 12/15 fases todo concluído vale 1 mundo (antes só Fuga, Figurix, Toca e Detetive entravam: o Fernando fechou 3 mundos do pauLta e aparecia com 1)
   let plMundos = 0; let plFases = 0;
   try { const me = P.active(); if (me) { const pp = PL.getP(me.id); plMundos = ['drumF', 'drumI', 'drumD', 'sol', 'fa', 'duel'].filter((w) => PLS.worldDone(pp, w)).length; plFases = PLS.doneCount(pp); } } catch { /* sem pauLta */ }
-  return { mundos: pj.mundos + plMundos, longe: pj.fases + plFases, figurinhas, estudos, estrelas, dias, eco, paulrush, mes: m.mes };
+  const detalhe = { mundos: mundosPorJogo(jogos, { paulta: plMundos }), estudos: estudosPorTipo({ teoria: json('beaterista-teoria-feitas'), vistos: json('beaterista-estudos-vistos'), caminhos: json('beaterista-caminhos-feitos') }) }; // quais jogos/estudos formam o número (aparece junto do 1º lugar)
+  return { mundos: pj.mundos + plMundos, longe: pj.fases + plFases, figurinhas, estudos, estrelas, dias, eco, paulrush, detalhe, mes: m.mes };
 }
 /** Valor do aluno em cada quadro (pra mostrar "você: 7"). */
 export const meu = (n, catId, periodo) => (periodo === 'mes' ? (n.mes[catId] ?? 0) : (n[catId] ?? 0));
@@ -47,6 +48,7 @@ export function agendar(ms = 4000) {
       const geral = meu(n, c.id, 'geral'); if (geral > 0) RK.enviar(quadro(c.id, 'geral', agora), geral);
       if (c.mensal) { const mes = meu(n, c.id, 'mes'); if (mes > 0) RK.enviar(quadro(c.id, 'mes', agora), mes); }
     }
+    for (const id of ['mundos', 'estudos']) if (n.detalhe[id] && Object.keys(n.detalhe[id]).length) RK.enviarDetalhe(quadro(id, 'geral', agora), n.detalhe[id]);
   }, ms);
 }
 

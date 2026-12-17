@@ -1,0 +1,28 @@
+// Ranking: o 1º lugar de "mundos terminados" e "quem mais estudou" mostra em quais jogos / estudos ele conseguiu o número (detalhe vem do servidor).
+import { serve, launch, sleep, check, done } from './harness.mjs';
+const { srv, url } = await serve(); const { browser, ctx } = await launch();
+const page = await ctx.newPage(); const errs = []; page.on('pageerror', (e) => errs.push(String(e)));
+await ctx.route('**/rest/v1/rpc/aluno_acesso', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true,"tipo":"aluno"}' }));
+await ctx.route('**/rest/v1/rpc/aluno_codigo_ok', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: 'true' }));
+const json = (o) => ({ status: 200, contentType: 'application/json', body: JSON.stringify(o) });
+let semDetalhe = false; const pedidos = [];
+await ctx.route('**/rest/v1/rpc/ranking_top_codigo', (r) => r.fulfill(json([{ nome: 'Fernando S.', score: 6, eu: false }, { nome: 'Maria P.', score: 4, eu: true }])));
+await ctx.route('**/rest/v1/rpc/ranking_top1_detalhe', (r) => { const b = JSON.parse(r.request().postData() || '{}'); pedidos.push(b.p_board); r.fulfill(json(semDetalhe ? null : { nome: 'Fernando S.', detalhe: b.p_board.includes('estudos') ? { teoria: 12, caminhos: 4, vistos: 0 } : { figurix: 2, paulta: 3, lixo: 5 } })); });
+await ctx.route('**/rest/v1/rpc/ranking_enviar', (r) => r.fulfill(json({ ok: true })));
+await ctx.route('**/rest/v1/rpc/ranking_detalhe_salvar', (r) => r.fulfill(json({ ok: true })));
+await page.addInitScript(() => { try { localStorage.setItem('beaterista-aluno-nome', 'Teste'); localStorage.setItem('beaterista-aluno-codigo', 'TESTE1'); } catch (e) {} });
+const espera = (fn, ms = 12000) => page.waitForFunction(fn, null, { timeout: ms });
+await page.goto(url + '/aluno.html#/ranking'); await page.waitForSelector('.rk-podio', { timeout: 15000 });
+await espera(() => { const d = document.querySelector('.rk-det'); return d && !d.hidden && d.textContent.length > 5; });
+const t1 = await page.evaluate(() => document.querySelector('.rk-det').textContent);
+check('mundos: o 1º mostra os jogos, maior primeiro, sem nome desconhecido', t1 === '🥇 Fernando S. fechou mundos em: pauLta 3 · Figurix 2', t1);
+check('o pedido foi do quadro de mundos "de sempre"', pedidos.includes('rk|mundos|geral'));
+await page.evaluate(() => [...document.querySelectorAll('.rk-pts button')].find((b) => b.getAttribute('aria-label') === 'Quem mais estudou').click());
+await espera(() => { const d = document.querySelector('.rk-det'); return d && !d.hidden && /estudou/.test(d.textContent); });
+check('estudos: mostra teoria e caminhos (zero some)', await page.evaluate(() => document.querySelector('.rk-det').textContent === '🥇 Fernando S. estudou: teoria 12 · caminhos 4'), await page.evaluate(() => document.querySelector('.rk-det').textContent));
+await page.evaluate(() => [...document.querySelectorAll('.rk-pts button')].find((b) => b.getAttribute('aria-label') === 'Mais figurinhas').click()); await sleep(800);
+check('outros quadros não mostram detalhe', await page.evaluate(() => !document.querySelector('.rk-det')));
+semDetalhe = true;
+await page.evaluate(() => [...document.querySelectorAll('.rk-pts button')].find((b) => b.getAttribute('aria-label') === 'Mundos terminados').click()); await sleep(1200);
+check('sem detalhe ainda: a linha fica escondida, sem erro', await page.evaluate(() => { const d = document.querySelector('.rk-det'); return !d || d.hidden; }) && errs.length === 0, errs.join(' | '));
+await browser.close(); srv.close(); done();

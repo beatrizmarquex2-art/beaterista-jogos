@@ -49,6 +49,16 @@ export async function enviar(board, score) {
   const code = CODE.saved(); score = Math.round(Number(score) || 0); if (!code || score <= 0) return false;
   try { const r = await rpc('ranking_enviar', { p_code: code, p_board: board, p_score: score }); const k = cacheC.get(board); if (k) k.at = 0; return !!(r && r.ok); } catch { return false; }
 }
+/** Manda o detalhe de um quadro (ex.: mundos por jogo) pra aparecer junto do 1º lugar. Só `rk|mundos|geral` e `rk|estudos|geral`. Falha em silêncio. */
+export async function enviarDetalhe(board, detalhe) {
+  const code = CODE.saved(); if (!code || !detalhe || typeof detalhe !== 'object') return false;
+  try { const r = await rpc('ranking_detalhe_salvar', { p_code: code, p_board: board, p_detalhe: detalhe }); return !!(r && r.ok); } catch { return false; }
+}
+/** Detalhe do 1º lugar do quadro: { nome, detalhe } ou null (sem internet, sem código, sem detalhe ainda). */
+export async function top1Detalhe(board) {
+  const code = CODE.saved(); if (!code) return null;
+  try { const r = await rpc('ranking_top1_detalhe', { p_code: code, p_board: board }); return r && r.detalhe && typeof r.detalhe === 'object' ? { nome: String(r.nome || ''), detalhe: r.detalhe } : null; } catch { return null; }
+}
 /** { ok, nome, aparecer, padrao, nomes:[...] } — os nomes que a pessoa já usou, pra escolher um. */
 export async function meuPerfil() { const code = CODE.saved(); if (!code) return { ok: false }; try { return await rpc('ranking_meu_perfil', { p_code: code }); } catch { return { ok: false }; } }
 export async function salvarPerfil(nome, aparecer = true) { const code = CODE.saved(); if (!code) return { ok: false }; try { const r = await rpc('ranking_perfil_salvar', { p_code: code, p_nome: nome || null, p_aparecer: !!aparecer }); cacheC.clear(); return r; } catch { return { ok: false }; } }

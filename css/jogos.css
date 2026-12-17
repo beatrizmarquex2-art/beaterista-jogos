@@ -2816,3 +2816,6 @@ body:has(.jg-pausa) .fl-btn,body:has(.jg-pausa) .fl-painel,body:has(.jg-pausa) .
 .vv-livre>*,.vv-pro,.vv-pro>*{min-width:0;max-width:100%}
 .vv-pro .vv-linha{flex-wrap:wrap;justify-content:center}
 .vv-pro .vv-go{white-space:normal}
+
+.rk-det{margin:6px 12px 0;padding:8px 12px;text-align:center;font-weight:700;font-size:14px;line-height:1.35;background:#fffaf0;border:2px solid #16233d;border-radius:12px;box-shadow:3px 3px 0 #16233d;color:#16233d}
+.rk-det[hidden]{display:none}

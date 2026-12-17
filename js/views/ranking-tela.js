@@ -3,7 +3,7 @@
 import { h } from '../util.js';
 import { banner, sheet, toast } from '../ui.js';
 import * as RK from '../ranking.js';
-import { CATEGORIAS, anda, podio, quadro, textoUnidade, MEDALHAS } from '../ranking-dados.js';
+import { CATEGORIAS, anda, podio, quadro, textoUnidade, MEDALHAS, legendaDetalhe, NOME_JOGO, NOME_ESTUDO } from '../ranking-dados.js';
 import * as EV from '../ranking-envio.js';
 import { icone } from '../ranking-icones.js';
 // medalhas, coroa, taça e selo Top 10: artes da Bea (assets/ranking/*.webp)
@@ -47,7 +47,10 @@ export function mount(view, { semBanner = false } = {}) {
     const lista = p.resto.length ? h('div', { class: 'rk-top10' }, IMG('selo-top10', 'rk-selo', 30, 30), h('b', {}, 'top 10')) : null;
     const lista2 = p.resto.length ? h('ol', { class: 'rk-lista', start: 4 }, ...p.resto.map((x) => h('li', { class: souEu(x.nome) ? 'eu' : '' }, h('span', { class: 'rk-pos' }, `${x.pos}º`), h('span', { class: 'rk-nm' }, x.nome), h('b', {}, textoUnidade(c, x.pontos))))) : null;
     const dentro = [...p.top3, ...p.resto].some((x) => souEu(x.nome));
-    corpo.replaceChildren(pod, lista, lista2, null, !dentro && eu > 0 && EV.aparecer() ? h('p', { class: 'rk-fora' }, 'você ainda não está entre os 10. continua que chega lá!') : null);
+    // 1º lugar de "mundos" e "estudos": em quais jogos / estudos ele conseguiu esse número (vem do aparelho dele; some se ainda não mandou)
+    const det = (c.id === 'mundos' || c.id === 'estudos') && per() === 'geral' ? h('p', { class: 'rk-det', hidden: true }) : null;
+    if (det) RK.top1Detalhe(quadro(c.id, 'geral')).then((r) => { if (gone || !det.isConnected || !r) return; const t = legendaDetalhe(r.detalhe, c.id === 'mundos' ? NOME_JOGO : NOME_ESTUDO); if (!t) return; det.textContent = `🥇 ${p.top3[0].nome} ${c.id === 'mundos' ? 'fechou mundos em' : 'estudou'}: ${t}`; det.hidden = false; }).catch(() => {});
+    corpo.replaceChildren(pod, det, lista, lista2, null, !dentro && eu > 0 && EV.aparecer() ? h('p', { class: 'rk-fora' }, 'você ainda não está entre os 10. continua que chega lá!') : null);
   }
   // ao vivo: enquanto a tela está aberta e visível, busca o quadro de novo a cada 20 s e repinta sem piscar (sem 'carregando…')
   const ao_vivo = setInterval(() => {

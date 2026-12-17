@@ -46,6 +46,24 @@ export function progressoDeJogos(games, fasesPorMundo = 12) {
   if (pr) { fases += pr.size; if (pr.size >= 12) mundos++; }
   return { fases, mundos };
 }
+/** Nome de cada jogo nos números do ranking (o "1º lugar fechou mundos em…"). */
+export const NOME_JOGO = { fuga: 'Fuga', figurix: 'Figurix', toca: 'Toca Aqui', detetive: 'Detetive Note', paulrush: 'Paul Rush', paulta: 'pauLta' };
+export const NOME_ESTUDO = { teoria: 'teoria', vistos: 'aulinhas e dicas', caminhos: 'caminhos' };
+/** Mundos terminados em cada jogo: { fuga: 1, figurix: 2, … } (só os que têm ao menos 1). O pauLta entra por fora (`extra` = { paulta: n }). */
+export function mundosPorJogo(games, extra = {}) {
+  const out = {};
+  for (const j of ['fuga', 'figurix', 'toca', 'detetive', 'paulrush']) { const n = progressoDeJogos({ [j]: games && games[j] }).mundos; if (n > 0) out[j] = n; }
+  for (const [k, v] of Object.entries(extra)) if (Number(v) > 0) out[k] = Math.floor(Number(v));
+  return out;
+}
+/** Estudos por tipo: `listas` = { teoria, vistos, caminhos } (valores guardados; mesma conta do contaEstudos). Só os maiores que 0. */
+export function estudosPorTipo(listas) {
+  const out = {}; for (const [k, v] of Object.entries(listas || {})) { const n = contaEstudos([v]); if (n > 0) out[k] = n; } return out;
+}
+/** Texto do detalhe: { figurix: 2, paulta: 3 } → "pauLta 3 · Figurix 2" (maior primeiro; nome desconhecido ou valor ruim some). */
+export function legendaDetalhe(det, nomes) {
+  return Object.entries(det && typeof det === 'object' ? det : {}).filter(([k, v]) => nomes[k] && Number(v) > 0).sort((a, b) => Number(b[1]) - Number(a[1]) || (nomes[a[0]] < nomes[b[0]] ? -1 : 1)).map(([k, v]) => `${nomes[k]} ${Math.floor(Number(v))}`).join(' · ');
+}
 /** Conta estudos feitos: valores guardados (lista = tamanho; objeto = nº de chaves; número = ele mesmo). */
 export function contaEstudos(valores) {
   return (valores || []).reduce((t, v) => t + (Array.isArray(v) ? v.length : v && typeof v === 'object' ? Object.keys(v).length : Number(v) > 0 ? Math.floor(Number(v)) : 0), 0);
