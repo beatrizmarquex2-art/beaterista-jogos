@@ -262,9 +262,15 @@ export function mount(host, parts = [], opts = {}) {
   async function abreAlbumLendario() {
     try {
       const M = await import('./album-lendario.js');
-      const a = M.albumLendario({ lista: LEND.LENDARIAS, tem: (c) => LEND.temLendaria(state, c.codigo), colada: (c) => LEND.estaColadaLendaria(state, c.codigo),
-        onColar: (cod) => { state = LEND.colarLendaria(state, cod); store.upsert('figurinhas', ID, state); guardarNaNuvem(); }, onVoltar: () => draw(), onLoja: () => { location.hash = '#/lojinha'; } });
-      document.body.append(a);
+      const abre = () => {
+        const a = M.albumLendario({ lista: LEND.LENDARIAS, tem: (c) => LEND.temLendaria(state, c.codigo), colada: (c) => LEND.estaColadaLendaria(state, c.codigo),
+          onColar: (cod) => { state = LEND.colarLendaria(state, cod); store.upsert('figurinhas', ID, state); guardarNaNuvem(); }, onVoltar: () => draw(), onLoja: () => { location.hash = '#/lojinha'; } });
+        document.body.append(a);
+      };
+      const pend = LEND.festaPendentes(state);
+      if (!pend.length) { abre(); return; }
+      /* a festa toca uma vez por carta: ao terminar, marca e abre o álbum */
+      document.body.append(M.festaLendaria({ cartas: pend, onFim: () => { state = LEND.marcarFesta(state, pend.map((c) => c.codigo)); store.upsert('figurinhas', ID, state); guardarNaNuvem(); abre(); } }));
     } catch { toast('não consegui abrir o álbum lendário. tente de novo.'); }
   }
   function lendariasView() {

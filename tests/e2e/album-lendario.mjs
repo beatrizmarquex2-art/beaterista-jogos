@@ -10,7 +10,18 @@ await page.goto(`${url}/aluno.html#/album`); await page.waitForSelector('.fig-li
 await page.evaluate(async () => { const S = await import('/js/store.js'); const D = await import('/js/figurinhas/dono.js'); const L = await import('/js/figurinhas/album-logic.js'); const base = (await S.get('figurinhas', D.albumId())) || L.emptyState(); await S.upsert('figurinhas', D.albumId(), { ...base, lend: ['L01', 'L04'] }); });
 await page.goto(`${url}/aluno.html#/album/Lendárias`); await page.reload(); await sleep(1800);
 const abrir = page.locator('.ld-abrir'); check('botão do álbum lendário na aba, com 2 pra colar', (await abrir.count()) === 1 && /2 pra colar/.test(await abrir.innerText()), await abrir.count() ? await abrir.innerText() : 'sem botão');
-await abrir.click(); await page.waitForSelector('.al-tela', { timeout: 8000 }); await sleep(900);
+await abrir.click(); await page.waitForSelector('.ft', { timeout: 8000 }); await sleep(900);
+check('a festa abre antes do álbum, com a carta fechada', (await page.locator('.ft-carta').count()) === 1 && (await page.locator('.al-tela').count()) === 0);
+await page.screenshot({ path: '/tmp/claude-0/s/253708485141/scratchpad/fest-1.png' });
+await page.locator('.ft-carta').click({ force: true }); await sleep(1700);
+check('tocar revela a 1ª (nome aparece)', (await page.locator('.ft-carta.revelada').count()) === 1 && /lendária 1 de 2/i.test(await page.locator('.ft-nome small').innerText()));
+await page.screenshot({ path: '/tmp/claude-0/s/253708485141/scratchpad/fest-2.png' });
+await page.locator('.ft-carta').click({ force: true }); await sleep(900);
+await page.locator('.ft-carta').click({ force: true }); await sleep(1500);
+await page.locator('.ft-carta').click({ force: true }); await sleep(1200);
+check('depois das 2, aparece o fim com "colar no álbum"', (await page.locator('.ft-colar').count()) === 1);
+await page.screenshot({ path: '/tmp/claude-0/s/253708485141/scratchpad/fest-3.png' });
+await page.locator('.ft-colar').click({ force: true }); await page.waitForSelector('.al-tela', { timeout: 8000 }); await sleep(900);
 check('o álbum abre com 6 espaços e 0 coladas', (await page.locator('.al-slot').count()) === 6 && (await page.locator('.lg-cont b').innerText()) === '0');
 await page.locator('.al-colar').click({ force: true }); await sleep(2200);
 check('depois de colar, o contador é 1 e o espaço 1 está colado', (await page.locator('.lg-cont b').innerText()) === '1' && (await page.locator('.al-slot.on').count()) === 1);
@@ -23,6 +34,7 @@ await page.screenshot({ path: '/tmp/claude-0/s/253708485141/scratchpad/ale-2.png
 await page.locator('.lg-voltar').last().click(); await sleep(300); await page.locator('.al-tela .lg-voltar').first().click(); await sleep(600);
 check('fechou o álbum e a aba mostra 0 pra colar', (await page.locator('.al-tela').count()) === 0 && !/pra colar/.test(await page.locator('.ld-abrir').innerText()));
 await page.reload(); await sleep(1500); await page.locator('.ld-abrir').click(); await page.waitForSelector('.al-tela'); await sleep(700);
+check('a festa não repete: abriu direto no álbum', (await page.locator('.ft').count()) === 0);
 check('depois de recarregar, as 2 continuam coladas', (await page.locator('.lg-cont b').innerText()) === '2');
 check('sem erros de página', errs.length === 0, errs.join(' | '));
 await browser.close(); srv.close(); done();

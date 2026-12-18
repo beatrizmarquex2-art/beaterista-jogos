@@ -121,3 +121,35 @@
 
 .al-slot{border:0;padding:0;font:inherit;color:inherit}.al-slot.on{cursor:pointer}
 .lg-voltar{z-index:3}
+
+/* ===== a festa da lendária ===== */
+.ft-cena{position:relative;z-index:2;height:100%;display:grid;place-items:center;padding:max(18px,env(safe-area-inset-top)) 18px max(22px,env(safe-area-inset-bottom))}
+.ft-palco{display:grid;justify-items:center;align-content:center;gap:16px;width:100%}
+.ft-entra>*:not(.ft-nome){animation:ft-sobe .7s cubic-bezier(.2,1,.3,1) both}.ft-entra>*:nth-child(2){animation-delay:.05s}.ft-entra>*:nth-child(3){animation-delay:.1s}.ft-entra>*:nth-child(4){animation-delay:.2s}
+.ft-raios{position:absolute;left:50%;top:44%;width:200vmax;height:200vmax;translate:-50% -50%;pointer-events:none;mix-blend-mode:screen;opacity:.55;background:repeating-conic-gradient(from 0deg,rgba(233,196,106,.16) 0 4deg,transparent 4deg 14deg);-webkit-mask:radial-gradient(closest-side,#000 0,transparent 60%);mask:radial-gradient(closest-side,#000 0,transparent 60%);animation:lg-gira 90s linear infinite;transition:opacity .6s}
+.ft-luzmax .ft-raios{opacity:1}
+.ft-luz{position:absolute;left:50%;top:42%;width:120vw;max-width:620px;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--tom) 55%,rgba(233,196,106,.4)),transparent 72%);filter:blur(10px);opacity:.55;animation:lg-resp 3.6s ease-in-out infinite;pointer-events:none}
+.ft-luzmax .ft-luz{opacity:1}
+.ft-carta{position:relative;width:min(66vw,300px);aspect-ratio:720/950;padding:0;border:0;background:none;perspective:1100px;animation:lg-flutua 5s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
+.ft-giro{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.3,1.25,.4,1)}
+.ft-carta.revelada .ft-giro{transform:rotateY(180deg)}
+.ft-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:6%}
+.ft-costa{filter:drop-shadow(0 26px 44px rgba(0,0,0,.65)) drop-shadow(0 0 40px rgba(233,196,106,.45));animation:ft-pulso 2.2s ease-in-out infinite}.ft-costa svg{width:100%;height:100%;display:block}
+.ft-frente{transform:rotateY(180deg)}
+.ft-frente img{width:100%;height:100%;display:block;border-radius:6%;box-shadow:0 30px 60px rgba(0,0,0,.65),0 0 0 1px rgba(233,196,106,.5),0 0 90px color-mix(in srgb,var(--tom) 55%,rgba(233,196,106,.5))}
+.ft-nome{display:grid;justify-items:center;gap:6px;text-align:center;min-height:54px;opacity:0;translate:0 14px;transition:opacity .5s .5s,translate .5s .5s}
+.ft-nome small{font:600 10px/1 'Hanken Grotesk',system-ui,sans-serif;letter-spacing:.36em;text-transform:uppercase;color:var(--ouro)}
+.ft-nome b{font:600 24px/1.1 'Bodoni Moda',Georgia,serif;color:#fff4d6;text-shadow:0 0 20px rgba(233,196,106,.45)}
+.ft-carta.revelada~.ft-nome{opacity:1;translate:0 0}
+.ft-dica{margin:6px 0 0;text-align:center;max-width:300px;font:500 11.5px/1 'Hanken Grotesk',system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:rgba(246,236,214,.75);animation:p 2.4s ease-in-out infinite}
+@keyframes p{50%{opacity:.35}}
+.ft-pular{position:absolute;right:16px;top:max(14px,env(safe-area-inset-top));min-height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(233,196,106,.4);background:rgba(8,12,34,.6);backdrop-filter:blur(10px);font:600 11px/1 'Hanken Grotesk',system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--ouro);z-index:3}
+.ft-tit{font-size:clamp(30px,9vw,42px);text-align:center}
+.ft-leque{position:relative;display:flex;justify-content:center;height:min(34vh,260px);width:100%}
+.ft-leque img{position:absolute;bottom:0;height:100%;aspect-ratio:720/950;border-radius:6%;transform-origin:50% 120%;transform:rotate(calc((var(--k) - (var(--n) - 1) / 2) * 9deg));box-shadow:0 16px 30px rgba(0,0,0,.6),0 0 0 1px rgba(233,196,106,.4);animation:ft-abre .8s cubic-bezier(.2,1.2,.4,1) both;animation-delay:calc(var(--k) * .08s)}
+.ft-colar{min-width:min(78vw,320px);min-height:58px;font-size:14px}
+.ft-sai{animation:ft-fora .45s ease forwards}
+@keyframes ft-sobe{from{opacity:0;translate:0 40px;scale:.92}to{opacity:1;translate:0 0;scale:1}}
+@keyframes ft-pulso{50%{filter:drop-shadow(0 26px 44px rgba(0,0,0,.65)) drop-shadow(0 0 64px rgba(233,196,106,.8))}}
+@keyframes ft-abre{from{transform:rotate(0) translateY(30px);opacity:0}}
+@keyframes ft-fora{to{opacity:0;scale:1.04}}

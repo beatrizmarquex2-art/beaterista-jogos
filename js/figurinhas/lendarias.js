@@ -27,3 +27,8 @@ export function completarLendarias(state, total) {
 export const estaColadaLendaria = (state, codigo) => !!(state && state.lendCol && state.lendCol[codigo]);
 export const pendentesLendarias = (state) => LENDARIAS.filter((x) => temLendaria(state, x.codigo) && !estaColadaLendaria(state, x.codigo));
 export const colarLendaria = (state, codigo) => (temLendaria(state, codigo) && !estaColadaLendaria(state, codigo) ? { ...state, lendCol: { ...(state.lendCol || {}), [codigo]: true } } : state);
+
+/** Festa da lendária: a tela de revelação toca uma vez por carta (`lendFesta`). Puro. */
+export const festaFeita = (state, codigo) => !!(state && state.lendFesta && state.lendFesta[codigo]);
+export const festaPendentes = (state) => LENDARIAS.filter((x) => temLendaria(state, x.codigo) && !festaFeita(state, x.codigo));
+export const marcarFesta = (state, codigos) => { const novos = (codigos || []).filter((c) => !festaFeita(state, c)); return novos.length ? { ...state, lendFesta: { ...(state.lendFesta || {}), ...Object.fromEntries(novos.map((c) => [c, true])) } } : state; };
