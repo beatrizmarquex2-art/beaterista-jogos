@@ -22,3 +22,8 @@ export function completarLendarias(state, total) {
   for (const x of LENDARIAS) { if (((s && s.lend) || []).length >= total) break; if (!temLendaria(s, x.codigo)) { s = darLendaria(s, x.codigo); novas.push(x.codigo); } }
   return { state: s, novas };
 }
+
+/** Álbum lendário: a lendária chega no baú (`lend`) e a pessoa COLA no álbum (`lendCol`). Puro. */
+export const estaColadaLendaria = (state, codigo) => !!(state && state.lendCol && state.lendCol[codigo]);
+export const pendentesLendarias = (state) => LENDARIAS.filter((x) => temLendaria(state, x.codigo) && !estaColadaLendaria(state, x.codigo));
+export const colarLendaria = (state, codigo) => (temLendaria(state, codigo) && !estaColadaLendaria(state, codigo) ? { ...state, lendCol: { ...(state.lendCol || {}), [codigo]: true } } : state);

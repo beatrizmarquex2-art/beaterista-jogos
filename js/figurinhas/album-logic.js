@@ -243,6 +243,7 @@ export function mergeStates(a, b) {
   // o que ficava de fora (e se perdia a cada vez que o álbum abria): o check-in da semana (vale o mais adiantado), as lendárias entregues (união) e a semente dos sorteios
   const sem = semMelhor(A.sem, B.sem); if (sem) out.sem = sem;
   const lend = [...new Set([...(Array.isArray(A.lend) ? A.lend : []), ...(Array.isArray(B.lend) ? B.lend : [])])].sort(); if (lend.length) out.lend = lend;
+  const lendCol = { ...(A.lendCol || {}), ...(B.lendCol || {}) }; if (Object.keys(lendCol).length) out.lendCol = lendCol; // lendárias já coladas no álbum lendário (união)
   const seed = [A.seed, B.seed].filter(Boolean).sort()[0]; if (seed) out.seed = seed;
   return out;
 }
@@ -253,4 +254,4 @@ function semMelhor(x, y) {
   const a = k(x), b = k(y); for (let i = 0; i < 3; i++) if (a[i] !== b[i]) return a[i] > b[i] ? x : y;
   return x;
 }
-export const sameProgress = (a, b) => JSON.stringify([Object.keys(a.pasted || {}).sort(), Object.keys(a.opened || {}).sort(), [...(a.granted || [])].sort()]) === JSON.stringify([Object.keys(b.pasted || {}).sort(), Object.keys(b.opened || {}).sort(), [...(b.granted || [])].sort()]);
+export const sameProgress = (a, b) => JSON.stringify([Object.keys(a.pasted || {}).sort(), Object.keys(a.opened || {}).sort(), [...(a.granted || [])].sort(), Object.keys(a.lendCol || {}).sort()]) === JSON.stringify([Object.keys(b.pasted || {}).sort(), Object.keys(b.opened || {}).sort(), [...(b.granted || [])].sort(), Object.keys(b.lendCol || {}).sort()]);
