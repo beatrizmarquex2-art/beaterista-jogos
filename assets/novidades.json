@@ -1,5 +1,28 @@
 [
   {
+    "id": "boas-festas",
+    "tag": "boas festas",
+    "titulo": "Beaterista Team deseja boas festas!",
+    "texto": "que venham as festas e um 2027 cheio de música",
+    "cor": "vinho",
+    "arte": "assets/novidades/boas-festas.webp",
+    "alt": "Beaterista Team deseja boas festas!",
+    "desde": "2026-12-19"
+  },
+  {
+    "id": "adquira-material-2027",
+    "tag": "material",
+    "titulo": "adquira seu material para os estudos em 2027!",
+    "texto": "as apostilas Robôterista Ensina pra voltar às aulas no dia 11/01",
+    "botao": "ver o combo",
+    "href": "https://pay.hotmart.com/K108463375K",
+    "externo": true,
+    "cor": "azul",
+    "arte": "assets/novidades/adquira-material-2027.webp",
+    "alt": "Adquira seu material para os estudos em 2027! Volta às aulas: dia 11/01",
+    "desde": "2026-12-19"
+  },
+  {
     "id": "apostilas-desconto-ultimo-dia",
     "tag": "último dia",
     "titulo": "último dia com desconto!",
@@ -26,186 +49,14 @@
     "ate": "2026-12-18"
   },
   {
-    "id": "cartas-lendarias-felipe-pm",
-    "tag": "cartas lendárias",
-    "titulo": "Felipe P M foi o 1º a desbloquear!",
-    "texto": "parabéns por adquirir o primeiro combo de estudos do Robôterista",
-    "botao": "quero as minhas",
-    "href": "https://pay.hotmart.com/K108463375K",
-    "externo": true,
-    "cor": "vinho",
-    "arte": "assets/novidades/cartas-lendarias-felipe-pm.webp",
-    "alt": "Cartas lendárias: parabéns, aluno Felipe P M, por adquirir o primeiro combo de estudos do Robôterista. Clique e envie o print para a escola."
-  },
-  {
-    "id": "video-relato-ex-alunos",
-    "tag": "vídeo novo",
-    "titulo": "vídeo novo no canal!",
-    "texto": "relato de ex-alunos da Polo Harmonia",
-    "botao": "assistir",
-    "href": "https://youtu.be/ZlTWOfStIN0",
-    "externo": true,
-    "cor": "azul",
-    "arte": "assets/novidades/video-relato-ex-alunos.webp",
-    "alt": "Vídeo novo no canal: Relato de ex-alunos, Polo Harmonia, 20 anos"
-  },
-  {
-    "id": "combo-aprendizado",
-    "tag": "combo",
-    "titulo": "veja o que você recebe no combo",
-    "texto": "Combo Robôterista Ensina: 3 apostilas + next level, R$ 79,90 até 15/12",
-    "botao": "ver o combo",
-    "href": "https://pay.hotmart.com/K108463375K",
-    "externo": true,
-    "cor": "vinho",
-    "arte": "assets/novidades/combo-aprendizado.webp",
-    "alt": "Aprendizado musical de verdade: Combo Robôterista Ensina, 3 apostilas mais next level, R$ 79,90 até 15/12",
-    "ate": "2026-12-15"
-  },
-  {
-    "id": "combo-next-level",
-    "tag": "combo",
-    "titulo": "Bateria Next Level",
-    "texto": "no combo vem a apostila aprofundada de bateria",
-    "botao": "ver o combo",
-    "href": "https://pay.hotmart.com/K108463375K",
-    "externo": true,
-    "cor": "vinho",
-    "arte": "assets/novidades/combo-next-level.webp",
-    "alt": "Bateria Next Level para adolescentes e adultos: no combo vem a apostila aprofundada"
-  },
-  {
-    "id": "show-filmes",
-    "tag": "evento",
-    "titulo": "Show Beaterista: Filmes",
-    "texto": "no Alice's Rock Pub, com o lançamento oficial do Beaterista Play",
-    "botao": "convidar alguém",
-    "href": "ingresso/",
-    "externo": true,
-    "cor": "vinho",
-    "data": "7 e 8 de dezembro",
-    "ate": "2026-12-08"
-  },
-  {
-    "id": "brindes",
-    "tag": "novidade",
-    "titulo": "tem a aba Brindes!",
-    "texto": "wallpapers, planners e folhas de colorir do Paul na Lojinha. agora com 2 wallpapers novos: tapete vermelho e Natal",
+    "id": "brindes-aqui",
+    "tag": "brindes",
+    "titulo": "acesse a aba Brindes",
+    "texto": "wallpaper, planner de estudo e mais",
     "botao": "ver os brindes",
     "href": "#/lojinha/premios",
-    "cor": "verde"
-  },
-  {
-    "id": "lojinha-nova",
-    "tag": "novidade",
-    "titulo": "tem novidade na lojinha!",
-    "texto": "combos novos, os preferidos da turma e o passe anual. se não aparecer, toque na setinha ⟳ lá em cima pra atualizar",
-    "botao": "ver a lojinha",
-    "href": "#/lojinha",
-    "cor": "ouro"
-  },
-  {
-    "id": "video",
-    "tag": "vídeo novo",
-    "titulo": "unboxing Tagima",
-    "texto": "a Bea abriu a caixa da camiseta da Tagima",
-    "botao": "assistir",
-    "href": "https://youtu.be/9wW9pxaL7Dk",
-    "externo": true,
     "cor": "azul",
-    "rodizio": [
-      {
-        "titulo": "unboxing Tagima",
-        "texto": "a Bea abriu a caixa da camiseta da Tagima",
-        "href": "https://youtu.be/9wW9pxaL7Dk"
-      },
-      {
-        "titulo": "vlog TikTok",
-        "texto": "um vlog da Bea no canal",
-        "href": "https://youtu.be/UvdaoUHo3XU"
-      },
-      {
-        "titulo": "Bea e aluno: Like a Stone",
-        "texto": "a Bea tocando com um aluno",
-        "href": "https://youtu.be/3km01eQ4Sn8"
-      },
-      {
-        "titulo": "aula: Jota Quest",
-        "texto": "aula da Bea no canal",
-        "href": "https://youtu.be/J0Y5j8daA4s"
-      },
-      {
-        "titulo": "aula: Tim Maia",
-        "texto": "aula da Bea no canal",
-        "href": "https://youtu.be/XR0tyCVex-4"
-      },
-      {
-        "titulo": "curso online da Bea",
-        "texto": "de R$ 299 por R$ 79,90 na Black Friday",
-        "href": "https://youtu.be/26CxIe6nt-E",
-        "ate": "2026-12-15"
-      },
-      {
-        "titulo": "curso online da Bea",
-        "texto": "o curso de bateria da Bea, no canal",
-        "href": "https://youtu.be/26CxIe6nt-E",
-        "desde": "2026-12-16"
-      },
-      {
-        "titulo": "Bea tocando Metallica",
-        "texto": "a Bea no palco da bateria",
-        "href": "https://youtu.be/YIHRPoBsIX8"
-      },
-      {
-        "titulo": "Bea no SESC",
-        "texto": "a Bea ao vivo",
-        "href": "https://youtu.be/KVdYE35tK1Y"
-      }
-    ]
-  },
-  {
-    "id": "quebra",
-    "tag": "jogo",
-    "titulo": "Quebra-cabeça até 70 peças",
-    "texto": "agora abre livre, sem tempo, e tem versão difícil",
-    "botao": "montar",
-    "href": "#/jogos/quebra",
-    "cor": "roxo"
-  },
-  {
-    "id": "cards",
-    "tag": "pra imprimir",
-    "titulo": "Cards do Robôterista Paul",
-    "texto": "3 baralhos em PDF: imprima, recorte e aprenda brincando",
-    "botao": "ver na lojinha",
-    "href": "#/lojinha",
-    "cor": "vinho"
-  },
-  {
-    "id": "baterias",
-    "tag": "no palco",
-    "titulo": "3 baterias novas",
-    "texto": "acústica, eletrônica e cajón, com som de verdade",
-    "botao": "tocar",
-    "href": "#/toque",
-    "cor": "verde"
-  },
-  {
-    "id": "caca",
-    "tag": "jogo",
-    "titulo": "Caça Musical com dicas",
-    "texto": "travou numa palavra? o Paul dá uma força",
-    "botao": "jogar",
-    "href": "#/dicas/caca",
-    "cor": "roxo"
-  },
-  {
-    "id": "dicionario",
-    "tag": "estudos",
-    "titulo": "Dicionário com 145 termos",
-    "texto": "banda, estúdio e jeito de falar de músico",
-    "botao": "abrir",
-    "href": "#/dicionario",
-    "cor": "ouro"
+    "arte": "assets/novidades/brindes-aqui.webp",
+    "alt": "Acesse a aba Brindes: wallpaper, planner de estudo e mais"
   }
 ]
