@@ -2819,3 +2819,7 @@ body:has(.jg-pausa) .fl-btn,body:has(.jg-pausa) .fl-painel,body:has(.jg-pausa) .
 
 .rk-det{margin:6px 12px 0;padding:8px 12px;text-align:center;font-weight:700;font-size:14px;line-height:1.35;background:#fffaf0;border:2px solid #16233d;border-radius:12px;box-shadow:3px 3px 0 #16233d;color:#16233d}
 .rk-det[hidden]{display:none}
+
+/* botão de começar do Uno Musical: grande, de dedo, largura toda (pedido da Bea, dez/2026) */
+.jg-iniciar-grande{display:grid;gap:10px;margin:16px 0 20px}
+.jg-game .jg-actions.jg-iniciar-grande .btn,.jg-game .jg-actions.jg-iniciar-grande .btn.primary{min-height:68px;width:100%;font-size:26px;font-weight:800;padding:12px 24px;border-radius:16px}

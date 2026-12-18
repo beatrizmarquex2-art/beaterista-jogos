@@ -18,7 +18,10 @@ export function cabeNaTela(wrap, body) {
     if (!fluido) { body.style.transform = ''; body.style.transformOrigin = ''; body.style.height = ''; body.style.overflowY = ''; wrap.classList.remove('jg-fit-rola', 'jg-fit-reduzido'); } // (só os jogos que reduzem precisam medir o tamanho natural)
     const nav = document.querySelector('.bottom-nav'); const ns = nav ? getComputedStyle(nav) : null;
     const navTop = nav && ns.display !== 'none' && ns.visibility !== 'hidden' && ns.position === 'fixed' ? nav.getBoundingClientRect().top : altura();
-    const topo = wrap.getBoundingClientRect().top; const folga = Math.floor(navTop - topo - 8);
+    // o botão amarelo flutuante ("‹ Álbum", "‹ Início"…) fica no canto de baixo: o jogo termina acima dele (antes ele cobria o "iniciar" e a tela não rolava)
+    const og = document.getElementById('voltar-origem'); const ogTop = og && !og.hidden && getComputedStyle(og).display !== 'none' ? og.getBoundingClientRect().top - 6 : Infinity;
+    const limite = Math.min(navTop, ogTop);
+    const topo = wrap.getBoundingClientRect().top; const folga = Math.floor(limite - topo - 8);
     const cab = body.getBoundingClientRect().top - topo; // cabeçalho do jogo (voltar, título, pausa…): não depende da altura do corpo
     const disp = folga - cab; if (disp < 80) return;
     // jogo "fluido" (refeito pra se redistribuir sozinho, ex.: quebra-cabeça): ocupa EXATAMENTE o espaço que sobra e organiza o próprio layout.

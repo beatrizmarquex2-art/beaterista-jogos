@@ -171,7 +171,7 @@ export function mount(host, opts) {
         h('li', {}, 'ficou com uma carta? aperte UNO. ninguém avisa: se você esquecer e outro apertar “pegou!” antes da próxima jogada, você compra 2. mas se acusar sem ninguém ter esquecido, quem acusou compra 2.'),
         h('li', {}, 'nada brilha: você descobre quais cartas servem.')))] : []),
       prefs.mode === 'online' ? (lob = lobby({ jogo: ID, makeState: () => C.newGame({ mode: 'online', un: UN }), n: { makeState: (num, nomes) => ({ ...C.newGame({ mode: 'online', players: num, un: UN }), nomes: nomes.map((x) => String(x || '').slice(0, 14)) }) }, onStart: startOnline })).el
-        : h('div', { class: 'jg-actions' }, resume ? h('button', { class: 'btn primary', type: 'button', onclick: () => begin(resume, true) }, 'continuar partida') : null,
+        : h('div', { class: 'jg-actions jg-iniciar-grande' }, resume ? h('button', { class: 'btn primary', type: 'button', onclick: () => begin(resume, true) }, 'continuar partida') : null,
           h('button', { class: resume ? 'btn' : 'btn primary', type: 'button', onclick: () => novoJogo(() => C.newGame({ mode: prefs.mode, players: prefs.opps + 1, un: UN })) }, resume ? 'nova partida' : 'iniciar')),
       r.w + r.l + r.e ? h('p', { class: 'jg-p muted' }, `contra o computador: ${r.w} vitória${r.w === 1 ? '' : 's'} · ${r.l} derrota${r.l === 1 ? '' : 's'} · ${r.e} empate${r.e === 1 ? '' : 's'}`) : null,
     ].filter(Boolean));
