@@ -62,6 +62,7 @@ function poeira(fundo) {
 
 export function abrir({ code = CODE.saved(), aoFechar } = {}) {
   carregaCss();
+  lsSet(kVisto(code), '1'); lsSet(kBau(code), '1'); // pedido da Bea (18/dez): aparece UMA vez só; abriu, já fica guardado no baú (Perfil) mesmo se fechar sem terminar
   const fundo = h('div', { class: 'rf-fundo', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'recado do Robôterista Paul' });
   const cena = h('div', { class: 'rf-cena' }); const nevoa = h('div', { class: 'rf-nevoa', 'aria-hidden': 'true' }, h('i'), h('i'), h('i'));
   const raios = h('div', { class: 'rf-raios', 'aria-hidden': 'true' }); const grao = h('div', { class: 'rf-grao', 'aria-hidden': 'true' }); const vinheta = h('div', { class: 'rf-vinheta', 'aria-hidden': 'true' });
@@ -69,7 +70,7 @@ export function abrir({ code = CODE.saved(), aoFechar } = {}) {
   fundo.append(nevoa, raios, anel, grao, vinheta, cena); document.body.append(fundo); document.documentElement.classList.add('rf-aberto');
   const fx = poeira(fundo);
   let passo = 0; // 0 cartão · 1 pergaminho · 2..8 adesivos · 9 fim
-  const fecha = (completo) => { if (completo) lsSet(kVisto(code), '1'); try { fx.parar(); } catch { /* ok */ } fundo.remove(); document.documentElement.classList.remove('rf-aberto'); aoFechar && aoFechar(completo); };
+  const fecha = (completo) => { try { fx.parar(); } catch { /* ok */ } fundo.remove(); document.documentElement.classList.remove('rf-aberto'); aoFechar && aoFechar(completo); };
   const msg = h('p', { class: 'rf-msg', role: 'status', 'aria-live': 'polite' });
   const feito = async (fn, ok) => { try { await fn(); msg.textContent = ok; } catch (e) { if (e && e.name === 'AbortError') return; msg.textContent = 'não consegui agora. tente de novo.'; } };
   const salvar = () => feito(async () => { const b = await blobPng(); const u = URL.createObjectURL(b); const a = h('a', { href: u, download: 'recado-do-paul.png' }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); }, 'imagem salva. se não abrir, procure em Arquivos ou Downloads.');
@@ -106,11 +107,12 @@ export function abrir({ code = CODE.saved(), aoFechar } = {}) {
   desenha(); return { fecha };
 }
 const emTelaPrincipal = () => /^#\/?(jogos|inicio|estudos|tocar|album|lojinha|perfil|palco)?\/?$/.test(location.hash || '') && !document.querySelector('.sheet-back, .pf, .sf-fundo, .login, .al-entry, .rf-fundo');
-/** Chamado depois de entrar. Felipe: aparece até ele terminar. Bea: prévia, aparece em toda entrada (ou com ?recado). */
+/** Chamado depois de entrar. Aparece UMA vez só (Felipe e Bea): depois fica só no baú do Perfil. A Bea revê a prévia com ?recado no endereço. */
 export async function iniciar() {
   const code = CODE.saved(); const q = await quem(code); if (!q) return;
   if (q === 'aluno' && hojeStr() !== DIA_ALUNO) return;
-  if (q === 'aluno' && lsGet(kVisto(code)) === '1') return;
+  const forca = q === 'bea' && /[?&]recado\b/.test(location.search + location.hash);
+  if (!forca && lsGet(kVisto(code)) === '1') return;
   let tentou = 0; const tenta = () => { if (document.querySelector('.rf-fundo')) return; if (!emTelaPrincipal() && tentou++ < 10) { setTimeout(tenta, 4000); return; } abrir({ code }); };
   setTimeout(tenta, 2800);
 }
