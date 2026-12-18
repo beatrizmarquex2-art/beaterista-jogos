@@ -6,6 +6,9 @@ import * as CODE from './codigo.js';
 
 /* Felipe e Bea veem o recado ao entrar (a Bea aprovou em 18/dez/2026). Para desligar o dele, troque para false. */
 const LIGADO_ALUNO = true;
+// o pergaminho fala de "hoje até as 18:00": o aluno só vê neste dia (Bea sempre vê).
+const DIA_ALUNO = '2026-12-18';
+const hojeStr = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 const HASH_ALUNO = 'fbb5855b3c3828d79400171f0953803d9f72edcd3186701f6acfb46556812ebc';
 const HASH_BEA = '5a0ce61d1f29a271eb7916f64f17674cd758d45e3325e42c81ccbe925724e315';
 const IMG = 'assets/recado-felipe/';
@@ -106,6 +109,7 @@ const emTelaPrincipal = () => /^#\/?(jogos|inicio|estudos|tocar|album|lojinha|pe
 /** Chamado depois de entrar. Felipe: aparece até ele terminar. Bea: prévia, aparece em toda entrada (ou com ?recado). */
 export async function iniciar() {
   const code = CODE.saved(); const q = await quem(code); if (!q) return;
+  if (q === 'aluno' && hojeStr() !== DIA_ALUNO) return;
   if (q === 'aluno' && lsGet(kVisto(code)) === '1') return;
   let tentou = 0; const tenta = () => { if (document.querySelector('.rf-fundo')) return; if (!emTelaPrincipal() && tentou++ < 10) { setTimeout(tenta, 4000); return; } abrir({ code }); };
   setTimeout(tenta, 2800);
