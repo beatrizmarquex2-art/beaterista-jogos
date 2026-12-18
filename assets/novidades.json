@@ -1,5 +1,31 @@
 [
   {
+    "id": "apostilas-desconto-ultimo-dia",
+    "tag": "último dia",
+    "titulo": "último dia com desconto!",
+    "texto": "as apostilas ficarão disponíveis ainda, então não precisa se preocupar. mas garanta o desconto de lançamento!",
+    "botao": "garantir o desconto",
+    "href": "https://pay.hotmart.com/K108463375K",
+    "externo": true,
+    "cor": "vinho",
+    "arte": "assets/novidades/ultimo-dia-desconto.webp",
+    "alt": "Último dia com desconto: apostilas pela metade do preço. Garanta a sua!",
+    "ate": "2026-12-18"
+  },
+  {
+    "id": "app-preco-lancamento-compartilhe",
+    "tag": "preço de lançamento",
+    "titulo": "compartilhe com seus amigos e familiares",
+    "texto": "app com preço de lançamento R$ 49,90 · acesso anual!",
+    "botao": "garantir no Pix",
+    "href": "https://jogos.beaterista.com.br/pix/",
+    "externo": true,
+    "cor": "azul",
+    "arte": "assets/novidades/modo-ferias-preco-lancamento.webp",
+    "alt": "Modo férias on: último dia de aula 19/12, volta às aulas 11/01. Toque e jogue com Beaterista Play.",
+    "ate": "2026-12-18"
+  },
+  {
     "id": "cartas-lendarias-felipe-pm",
     "tag": "cartas lendárias",
     "titulo": "Felipe P M foi o 1º a desbloquear!",
