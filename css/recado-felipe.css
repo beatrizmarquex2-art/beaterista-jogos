@@ -1,0 +1,26 @@
+/* Recado do Paul (js/recado-felipe.js): tela cheia, um passo de cada vez */
+.rf-aberto{overflow:hidden}
+.rf-fundo{position:fixed;inset:0;z-index:99990;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:max(16px,env(safe-area-inset-top)) 16px max(18px,env(safe-area-inset-bottom));background:radial-gradient(120% 90% at 50% 20%,#1d3a7a 0%,#0e1d44 70%,#08122b 100%);color:#fff;text-align:center;overflow:auto;animation:rf-in .35s ease both}
+.rf-fundo button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rf-cartao,.rf-perg,.rf-adesivo{background:none;border:0;padding:0;max-width:min(94vw,720px);max-height:72vh;display:flex;justify-content:center}
+.rf-cartao img,.rf-perg img,.rf-adesivo img{max-width:100%;max-height:72vh;width:auto;height:auto;border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.45);user-select:none;-webkit-user-drag:none}
+.rf-cartao{animation:rf-pulso 1.6s ease-in-out infinite}
+.rf-perg{animation:rf-abre .6s cubic-bezier(.2,.9,.3,1.2) both;transform-origin:top center}
+.rf-perg img{max-height:74vh}
+.rf-adesivo{animation:rf-pop .5s cubic-bezier(.2,1.4,.4,1) both}
+.rf-adesivo img{box-shadow:none;border-radius:0;filter:drop-shadow(0 10px 16px rgba(0,0,0,.45));max-width:min(88vw,520px);max-height:46vh}
+.rf-cont{font:800 34px/1 system-ui,sans-serif;letter-spacing:.04em;background:#fff;color:#0e1d44;border-radius:999px;padding:8px 22px;box-shadow:0 5px 0 #d62839}
+.rf-pontos{display:flex;gap:8px}.rf-pontos i{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.28)}.rf-pontos i.on{background:#f2a91b}
+.rf-dica{margin:0;font-weight:700;opacity:.9;animation:rf-pisca 1.4s ease-in-out infinite}
+.rf-tit{margin:0;font-size:26px}
+.rf-mini{max-height:32vh;width:auto;max-width:80vw;border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.45)}
+.rf-acoes{display:grid;gap:10px;width:min(92vw,420px)}
+.rf-btn{border:3px solid #0e1d44;background:#fff;color:#0e1d44;border-radius:14px;padding:12px 18px;font-weight:800;box-shadow:4px 4px 0 #0e1d44;min-height:48px}
+.rf-btn:disabled{opacity:.6}.rf-prim{background:#f2a91b}
+.rf-msg{min-height:1.3em;margin:0;font-weight:700;color:#bfe7ff}
+@keyframes rf-in{from{opacity:0}to{opacity:1}}
+@keyframes rf-pulso{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@keyframes rf-abre{from{opacity:0;transform:scaleY(.15)}to{opacity:1;transform:scaleY(1)}}
+@keyframes rf-pop{from{opacity:0;transform:scale(.4) rotate(-8deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes rf-pisca{0%,100%{opacity:.95}50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){.rf-fundo,.rf-cartao,.rf-perg,.rf-adesivo,.rf-dica{animation:none}}

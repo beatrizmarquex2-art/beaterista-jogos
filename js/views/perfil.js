@@ -52,6 +52,7 @@ export function mount(host) {
       h('div', { class: 'row' }, ...[['compartilhar', false], ['salvar', true]].map(([t, baixar]) => h('button', { type: 'button', class: 'btn', 'data-acao': t, onclick: (ev) => { const b = ev.currentTarget; import('../figurinhas/formato-sheet.js').then((M) => M.escolherFormato(t, async (f) => { b.disabled = true; try { const r = await EstCard.compartilhar({ nome: nomeAtual() || me.name, total: await total(), formato: f, baixar }); if (r === 'baixado') toast(baixar ? 'imagem salva!' : 'imagem baixada: é só postar!'); else if (r === 'compartilhado') toast('compartilhado!'); } catch { toast('não consegui montar a imagem agora.'); } b.disabled = false; })); } }, t))));
   };
   setTimeout(() => { if (alive) { const s = compartilhaEst(); if (s) body.append(s); } }, 0);
+  import('../recado-felipe.js').then((M) => M.cartaoBau()).then((c) => { if (c && alive) body.append(c); }).catch(() => { /* sem baú de recados */ });
 
   const avatar = h('div', { class: 'pf-avatar', 'aria-label': 'Sua foto' });
   const moldPerfil = h('img', { class: 'pf-mold', alt: '', hidden: true, draggable: 'false', 'aria-hidden': 'true' }); let offMold = () => {}; import('../molduras.js').then((M) => { offMold = M.ligarImg(moldPerfil); }).catch(() => {});
