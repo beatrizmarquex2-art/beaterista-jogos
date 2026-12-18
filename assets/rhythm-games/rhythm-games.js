@@ -860,8 +860,15 @@ function rzBuild(){rzSyncKeys();if(RZ.tr&&HD&&RZ.song&&RZ.song.rud){rzBuildRud()
   if(RZ.tr&&RZ.tr.metro&&HD){const cl0=A.lead*16*st;bg=bg.concat(HD.clicks(60/(4*st),A.dur).filter(e=>e.t>=cl0-1e-6))}/* treino: clique em todo tempo, depois da contagem */
   notes.sort((a,b)=>a.t-b.t);notes.forEach(n=>{n.res=null;n.hit=false});RZ.chart=notes;bg.sort((a,b)=>a.t-b.t);RZ.bg=bg}
 function rzTime(){var l=AE.lat();if(!isFinite(l)) l=0;var o=Number(ensureHero().offset);if(!isFinite(o)) o=0;return AE.ctx.currentTime-RZ.t0-l-o/1000}
+const RZ_MAXV=24,RZ_PRI={click:1,drum:1,bass:1,rkb:1,lead:1,voice:1};
+/* conta quantas fontes de som (osciladores e amostras) estão tocando agora neste AudioContext */
+function rzContaSons(c){if(c._rzN) return;const N=c._rzN={live:0};['createOscillator','createBufferSource'].forEach(function(nm){const o=c[nm];if(!o) return;c[nm]=function(){const n=o.apply(this,arguments);N.live++;let fim=false;const f=function(){if(!fim){fim=true;N.live--}};try{n.addEventListener('ended',f)}catch(e){fim=true;N.live--}return n}})}
 function rzSched(){if(RZ.phase!=='play') return;const c=AE.ctx;const ahead=c.currentTime-RZ.t0+.3;const mute={guitar:RZ.game==='hero'&&RZ.inst==='guitarra'};
-  while(RZ.ptr<RZ.bg.length&&RZ.bg[RZ.ptr].t<ahead){const e=RZ.bg[RZ.ptr++];const at=RZ.t0+e.t;if(at>=c.currentTime-.02) try{rzPlayEv(e,Math.max(at,c.currentTime),mute)}catch(x){}}}
+  rzContaSons(c);
+  while(RZ.ptr<RZ.bg.length&&RZ.bg[RZ.ptr].t<ahead){const e=RZ.bg[RZ.ptr++];const at=RZ.t0+e.t;if(at>=c.currentTime-.02){
+    /* limite de 24 sons ao mesmo tempo: aparelhos fracos engasgavam do meio pro fim da música. Bateria, baixo, melodia e clique sempre tocam; acordes e camadas de fundo cedem primeiro */
+    if(c._rzN&&c._rzN.live>=RZ_MAXV&&!RZ_PRI[e.k]){RZ._cortados=(RZ._cortados||0)+1;continue}
+    try{rzPlayEv(e,Math.max(at,c.currentTime),mute)}catch(x){}}}}
 /* patch Beaterista (andamento): o jogador escolhe 50%–150% do andamento antes de começar; vale pra todas as músicas (prontas e MIDI). O id muda
    (id@pct) pra o recorde e o ranking de um andamento não se misturarem com os do andamento original. */
 function rzTempo(song){var base=song&&song._base||song;if(!base) return song;var p=RZ.tempoPct||100;if(p===100) return base;var k=100/p;
@@ -1938,5 +1945,5 @@ global.BeaterRhythm={_AE:AE,mount:mount,unmount:unmount,setSongs:setSongs,refres
   const mu={};const W=t=>t>=fr&&t<fr+secs;A.ev.forEach(e=>{if(W(e.t)&&e.k!=='click') rzPlayEv(e,e.t-fr,mu)});A.drums.forEach(d=>{if(W(d.t)) AE.drum(d.snd,d.t-fr,d.v)});
   A.mel.forEach(n=>{if(W(n.t)) rzPlayEv({k:'lead',m:n.m,d:n.d},n.t-fr,mu)});
   const b=await oc.startRendering();AE.ctx=null;AE.master=null;RK_SND.lead='flauta';RK_SND.gtr='distorcida';RK_SND.kit='rock';RK_SND.ride='ride';RK_OVR.ci=null;RK_OVR.bt=null;return {L:Array.from(b.getChannelData(0)),R:Array.from(b.getChannelData(1)),bars:A.bars,dur:A.dur}},
-  _cfg:function(o){Object.assign(RZ,o)},_hd:function(){return {tr:RZ.tr,stats:RZ.stats,chart:RZ.chart,A:RZ.A,phase:RZ.phase,time:rzTime,hit:rzHit,hero:ensureHero()}},_auto:function(v){RZ.auto=v!==false},_build:function(style,i,game,maxLen){RZ.style=style;RZ.game=game;if(maxLen!=null) RZ.maxLen=maxLen;RZ.song=rsSong(style,i);rzBuild();return {chart:RZ.chart,A:RZ.A}},importMidi:function(files){return mImport(files)},games:['hero','tiles','beat','setas','figuras']};
+  _cfg:function(o){Object.assign(RZ,o)},_hd:function(){return {cortados:RZ._cortados||0,sons:(AE.ctx&&AE.ctx._rzN&&AE.ctx._rzN.live)||0,tr:RZ.tr,stats:RZ.stats,chart:RZ.chart,A:RZ.A,phase:RZ.phase,time:rzTime,hit:rzHit,hero:ensureHero()}},_auto:function(v){RZ.auto=v!==false},_build:function(style,i,game,maxLen){RZ.style=style;RZ.game=game;if(maxLen!=null) RZ.maxLen=maxLen;RZ.song=rsSong(style,i);rzBuild();return {chart:RZ.chart,A:RZ.A}},importMidi:function(files){return mImport(files)},games:['hero','tiles','beat','setas','figuras']};
 })(typeof window!=='undefined'?window:this);
