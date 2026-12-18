@@ -681,6 +681,7 @@ async function start() {
   Promise.all([import('./colecao-nt.js'), import('./figurinhas/acesso.js')]).then(([M, A]) => M.aoEntrar(A.lembrado())).catch(() => { /* coleção especial: só aparece para 5 códigos; qualquer falha aqui não atrapalha o app */ });
   if (window.__primeiraVez) { window.__primeiraVez = false; import('./boas-vindas.js').then((M) => M.mostrar({ nome: name, aoCodigo: abrirCodigo })).catch(() => { /* sem boas-vindas */ }); }
   import('./recado-felipe.js').then((M) => M.iniciar()).catch(() => { /* sem recado */ }); // recado do Paul: só 2 códigos (hash)
+  import('./figurinhas/festa-entrada.js').then((M) => M.iniciar()).catch(() => { /* sem a festa */ }); // lendária nova: a revelação abre sozinha ao entrar
   import('./figurinhas/show-aviso.js').then((M) => M.iniciar()).catch(() => { /* sem o aviso */ }); // 4 lendárias do Show Beaterista (19h30 de 7/dez/2026)
   sendScores();
   store.subscribe((i) => { if (!i.kind || i.kind === 'setting') sendScores(); });
