@@ -100,7 +100,7 @@ function somCola() { try { AC = AC || new (window.AudioContext || window.webkitA
  * Tela cheia do álbum. `tem(c)`: a pessoa tem a lendária; `colada(c)`: já está colada; `onColar(codigo)`: grava (quem chama salva o estado);
  * `onVoltar()`: fecha; `onLoja()`: abre a Lojinha. O estado interno acompanha o que `colada` responde depois de cada colagem.
  */
-export function albumLendario({ lista, tem, colada, onColar, onVoltar, onLoja, reduzMovimento = false }) {
+export function albumLendario({ lista, tem, colada, onColar, onVoltar, onLoja, auto = false, reduzMovimento = false }) {
   garanteCss();
   const n = lista.length; const reduz = reduzMovimento || (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches);
   const local = new Set(lista.filter((c) => colada(c)).map((c) => c.codigo)); // o que já está colado (cresce a cada colagem)
@@ -181,6 +181,8 @@ export function albumLendario({ lista, tem, colada, onColar, onVoltar, onLoja, r
   const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(() => { W = 0; if (reduz) quadro(0); }) : null; if (ro) ro.observe(poeira);
   raiz.cleanup = () => { fim = true; cancelAnimationFrame(raf); if (ro) ro.disconnect(); };
   raf = requestAnimationFrame(quadro); marca(); bandejaDesenha();
+  /* `auto`: as cartas do baú são coladas sozinhas, uma atrás da outra, sem precisar tocar */
+  if (auto) { raiz.classList.add('al-auto'); const passo = () => { if (fim) return; const f = fila(); if (!f.length) return; const b = bandeja.querySelector('.al-carta:last-child'); if (!ocupado && b) cola(f[0], b); setTimeout(passo, 450); }; setTimeout(passo, 1100); }
   return raiz;
 }
 

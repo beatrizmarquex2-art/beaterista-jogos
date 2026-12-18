@@ -153,3 +153,5 @@
 @keyframes ft-pulso{50%{filter:drop-shadow(0 26px 44px rgba(0,0,0,.65)) drop-shadow(0 0 64px rgba(233,196,106,.8))}}
 @keyframes ft-abre{from{transform:rotate(0) translateY(30px);opacity:0}}
 @keyframes ft-fora{to{opacity:0;scale:1.04}}
+
+.al-auto .al-colar,.al-auto .al-txt span{display:none}.al-auto .al-txt small::after{content:' · colando…'}

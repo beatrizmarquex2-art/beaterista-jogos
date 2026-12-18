@@ -63,6 +63,7 @@ export function mount(host, parts = [], opts = {}) {
     const noAluno = /^#\/album(\/|$)/.test(location.hash), naRoleta = /^#\/album\/Pacotes/.test(location.hash);
     if (noAluno && t === 'Pacotes' && !naRoleta) { location.hash = '#/album/Pacotes'; return; }
     if (noAluno && t !== 'Pacotes' && naRoleta) { location.hash = `#/album/${encodeURIComponent(t)}`; return; }
+    if (t !== 'Lendárias') delete wrap.dataset.la;
     tab = t; artist = ''; draw();
   };
   let alive = true; let io = null; let justPasted = null;
@@ -143,7 +144,7 @@ export function mount(host, parts = [], opts = {}) {
     wrap.replaceChildren(
       tab === '' ? h('p', { class: 'fig-total' }, h('b', {}, `${all.got}/${all.total}`), ' coladas no total · ', `${all.missing} faltam · ${hand} no baú`) : null,
       tab === '' ? h('p', { class: 'fig-vaimudar', role: 'note' }, '✨ o álbum ainda vai mudar: vão chegar figurinhas novas e, pra completar de verdade, serão ', h('b', { class: 'fig-300' }, '300 figurinhas!')) : null,
-      voltar, tab === '' ? listaView() : tab === 'Na mão' ? maoView() : tab === 'Lendárias' ? lendariasView() : tab === 'Super Álbum' ? superView() : collectionView(), aviso);
+      voltar, tab === '' ? listaView() : tab === 'Na mão' ? maoView() : tab === 'Lendárias' ? (autoLend(), lendariasView()) : tab === 'Super Álbum' ? superView() : collectionView(), aviso);
     if (tab && tab !== 'Pacotes' && tab !== 'Lendárias' && tab !== 'Na mão' && tab !== 'Super Álbum') requestAnimationFrame(() => { const b = books[tab]; if (!b) return; if (b.novo) { b.novo = false; b.jump(b.firstTarget()); } else b.go(b.current(), false); }); // reanexar o livro zera a rolagem: volta pra mesma página
   }
 
@@ -259,12 +260,14 @@ export function mount(host, parts = [], opts = {}) {
     return h('section', { class: 'fig-col' }, sa.el);
   }
   /** Álbum lendário em tela cheia: a carta que está no baú voa e é colada no espaço dela. */
+  /** Entrou na aba Lendárias: o álbum já abre colando (uma vez por visita à aba; fechar não reabre). */
+  function autoLend() { if (wrap.dataset.la) return; wrap.dataset.la = '1'; if (LEND.LENDARIAS.some((c) => LEND.temLendaria(state, c.codigo))) setTimeout(abreAlbumLendario, 120); }
   async function abreAlbumLendario() {
     try {
       const M = await import('./album-lendario.js');
       const abre = () => {
         const a = M.albumLendario({ lista: LEND.LENDARIAS, tem: (c) => LEND.temLendaria(state, c.codigo), colada: (c) => LEND.estaColadaLendaria(state, c.codigo),
-          onColar: (cod) => { state = LEND.colarLendaria(state, cod); store.upsert('figurinhas', ID, state); guardarNaNuvem(); }, onVoltar: () => draw(), onLoja: () => { location.hash = '#/lojinha'; } });
+          onColar: (cod) => { state = LEND.colarLendaria(state, cod); store.upsert('figurinhas', ID, state); guardarNaNuvem(); }, onVoltar: () => draw(), onLoja: () => { location.hash = '#/lojinha'; }, auto: true });
         document.body.append(a);
       };
       const pend = LEND.festaPendentes(state);
@@ -281,12 +284,11 @@ export function mount(host, parts = [], opts = {}) {
     return h('section', { class: 'fig-col ld' },
       h('h2', { class: 'tag' }, '⚡ SUPER PAUL · lendária'),
       h('p', { class: 'muted' }, `a coleção mais rara: figurinhas lendárias de quem compra um combo na Lojinha da Beaterista. não saem na roleta. você tem ${n} de ${LEND.LENDARIAS.length}.`),
-      h('button', { type: 'button', class: 'btn primary wide ld-abrir', onclick: abreAlbumLendario }, LEND.pendentesLendarias(state).length ? `abrir o álbum lendário · ${LEND.pendentesLendarias(state).length} pra colar` : 'abrir o álbum lendário'),
+      h('button', { type: 'button', class: 'btn primary wide ld-abrir', onclick: abreAlbumLendario }, LEND.pendentesLendarias(state).length ? `colar as ${LEND.pendentesLendarias(state).length} cartas novas` : 'ver meu álbum'),
       h('div', { class: 'ld-grid' }, ...LEND.LENDARIAS.map(slot)),
       h('p', { class: 'fig-note' }, `pra liberar as lendárias é preciso comprar pelo menos 1 combo da Lojinha: o combo libera todas as ${LEND.LENDARIAS.length}.`),
       rsLista.some((x) => x.tipo === 'lendaria' && x.status === 'pendente') ? h('p', { class: 'fig-note' }, 'seu resgate: esperando a Bea') : n >= LEND.LENDARIAS.length ? h('p', { class: 'fig-note' }, 'você já tem todas as lendárias! 🎉')
         : h('button', { type: 'button', class: 'btn primary wide', onclick: () => enviarPrint('lendaria') }, n ? 'comprei outro combo (mandar o print)' : 'comprei um combo: mandar o print'),
-      showSecao(),
       h('a', { class: 'btn wide', href: '#/lojinha' }, 'ver a Lojinha'));
   }
   /** Exclusivas do Show Beaterista (filmes 2026): entram sozinhas às 19h30 de 7/dez pra todo aluno com código (src/figurinhas/show-lendarias.js). Antes disso a seção nem aparece. */
