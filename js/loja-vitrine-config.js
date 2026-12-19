@@ -50,5 +50,11 @@ export const GRATIS_ITENS = [
   { id: 'xilofone', titulo: 'Xilofone', frase: 'toque de verdade, dó maior', href: '#/xilofone', img: 'assets/entrada/s-acordes.jpg' },
   { id: 'aulinha', titulo: 'Aulinha do Paul', frase: 'o 1º passo da aula', href: '#/estudos', img: 'assets/entrada/s-aulas.jpg' },
   { id: 'dicionario', titulo: 'Dicionário musical', frase: '2 termos pra conhecer', href: '#/dicionario', img: 'assets/entrada/s-estudos.jpg' },
-  { id: 'paginas', titulo: 'Folhear as apostilas', frase: 'páginas de dentro, sem comprar', href: '#lj-universo', img: 'assets/loja/ritmo.webp' },
+  { id: 'paginas', enxuta: false, titulo: 'Folhear as apostilas', frase: 'páginas de dentro, sem comprar', href: '#lj-universo', img: 'assets/loja/ritmo.webp' },
 ];
+
+// Lojinha enxuta (pedido da Bea, 19/dez/2026): só 3 coisas na vitrine: Robôterista Ensina (combo), Robôterista Cards (combo) e Beaterista Toca (bateria, teclado e violão).
+// Pra voltar a mostrar tudo, é só trocar LOJA_ENXUTA pra false (nada foi apagado).
+export const LOJA_ENXUTA = true;
+export const COMBOS_VISIVEIS = ['combo-ensina', 'combo-cards'];
+export const TOCA_VISIVEIS = ['toca-bateria', 'toca-teclado', 'toca-violao'];
