@@ -197,7 +197,7 @@ function areaRobo(combos, banca) {
     h('div', { class: 'ljv-hero-top' },
       h('div', {}, h('small', { class: 'ljv-kick' }, 'área · pra crianças'), h('h1', {}, 'Robôterista'), h('p', { class: 'ljv-area-sub' }, 'o Paul ensina música brincando: apostilas, jogos e colorir pra imprimir')),
       h('img', { class: 'ljv-hero-paul', src: paulLoja(), alt: 'Paul', width: 140, height: 140 })),
-    LOJA_ENXUTA ? null : h('img', { class: 'ljv-combos-arte', src: BANNER_COMBOS.img, alt: BANNER_COMBOS.alt, width: BANNER_COMBOS.w, height: BANNER_COMBOS.h, draggable: 'false' }),
+    h('img', { class: 'ljv-combos-arte', src: BANNER_COMBOS.img, alt: BANNER_COMBOS.alt, width: BANNER_COMBOS.w, height: BANNER_COMBOS.h, draggable: 'false' }),
     h('ul', { class: 'ljv-vale' }, ...['pagamento único, sem mensalidade', 'PDF na hora: imprima quantas vezes quiser', 'feito pra imprimir com pouca tinta', 'brincar e aprender, sem tela'].map((t) => h('li', {}, t))),
     combos, banca);
 }
@@ -257,7 +257,7 @@ function participe() {
 export function vitrine(secao_ = '', { abrirCodigo, inicio = '#/inicio' } = {}) {
   const universo = secao('universo', 'Universo Robôterista', 'as apostilas do Paul: toque na capa e folheie por dentro', { src: 'assets/entrada/paul-professor.webp', alt: 'Paul professor' }, produtos(UNIVERSO));
   const comboLista = LOJA_ENXUTA ? COMBOS.filter((c) => COMBOS_VISIVEIS.includes(c.id)) : COMBOS;
-  const comece = secao('comece', LOJA_ENXUTA ? 'Beaterista Toca' : 'Comece por aqui', 'bateria, teclado e violão do zero, pra adolescentes e adultos', { src: 'assets/paul/animacoes/web/paul-pensativo.webp', alt: 'Paul pensando' }, produtos(LOJA_ENXUTA ? TOCA_VISIVEIS : COMECE));
+  const comece = secao('comece', 'Comece por aqui', 'bateria, teclado e violão do zero, pra adolescentes e adultos', { src: 'assets/paul/animacoes/web/paul-pensativo.webp', alt: 'Paul pensando' }, produtos(LOJA_ENXUTA ? TOCA_VISIVEIS : COMECE));
   const combos = secao('combos', 'Combos completos', 'cada combo reúne tudo de um jeito de aprender', { src: 'assets/paul/animacoes/web/paul-bau.webp', alt: 'Paul com o baú' }, ...comboLista.map(combo));
   const resp = h('details', { class: 'ljv-resp' },
     h('summary', {}, 'para os responsáveis: pagamento e informações'),
@@ -275,14 +275,14 @@ export function vitrine(secao_ = '', { abrirCodigo, inicio = '#/inicio' } = {}) 
   const painelPrem = prem ? h('div', { class: 'ljv-painel-aba', id: 'lj-aba-premios', role: 'tabpanel', hidden: true }, prem) : null; // 3ª aba, só pra quem tem o passe
   const painelPasse = prem ? h('div', { class: 'ljv-painel-aba', id: 'lj-aba-passe', role: 'tabpanel', hidden: true }, convidar(), hero(), passe()) : null; // 4ª aba, só pra quem já tem o passe: adquirir de novo + compartilhar
   const lend = lendarias(); // só aparece na aba Robôterista Ensina (só o combo do Robôterista libera essas figurinhas)
-  const ABAS = LOJA_ENXUTA ? [['robo', 'Robôterista Ensina', painelRobo], ['comece', 'Beaterista Toca', painelComece]] : [['comece', 'Comece por aqui', painelComece], ['robo', 'Robôterista Ensina', painelRobo]];
+  const ABAS = LOJA_ENXUTA ? [['robo', 'Robôterista Ensina', painelRobo], ['comece', 'Comece por aqui', painelComece]] : [['comece', 'Comece por aqui', painelComece], ['robo', 'Robôterista Ensina', painelRobo]];
   const ABAS_MAIS = [ ...(prem ? [['premios', 'Brindes', painelPrem], ['passe', 'Passe', painelPasse]] : [])];
   ABAS.push(...ABAS_MAIS);
   const botoes = ABAS.map(([id, t]) => h('button', { type: 'button', class: 'ljv-aba', role: 'tab', 'data-aba': id, onclick: () => abrirAba(id) }, t));
   function abrirAba(id) { lend.hidden = id !== 'robo'; /* as lendárias vêm só com o combo do Robôterista */ ABAS.forEach(([k, , p], i) => { const on = k === id; p.hidden = !on; botoes[i].classList.toggle('on', on); botoes[i].setAttribute('aria-selected', String(on)); }); }
   const abasEl = h('div', { class: 'ljv-abas', role: 'tablist', 'aria-label': 'escolha por onde começar' }, ...botoes);
   const heroEl = prem ? null : hero(); // quem já tem o passe vê os prêmios no topo; quem não tem vê o passe depois das abas
-  const raiz = h('div', { class: 'ljv ljv-azul bmr' }, topo, faixaParticipe, abasEl, painelRobo, painelComece, painelPrem, painelPasse, lend, heroEl, heroEl ? passe() : null, LOJA_ENXUTA ? null : banners(), gratis(), resp);
+  const raiz = h('div', { class: 'ljv ljv-azul bmr' }, topo, faixaParticipe, abasEl, painelRobo, painelComece, painelPrem, painelPasse, lend, heroEl, heroEl ? passe() : null, banners(), gratis(), resp);
   const NA_ABA = { premios: 'premios', passe: prem ? 'passe' : 'robo', acesso: prem ? 'passe' : 'robo', comece: 'comece', evoluir: 'comece', musicos: 'comece', adultos: 'comece', robo: 'robo', combos: 'robo', banca: 'robo', universo: 'robo', ensina: 'robo', cards: 'robo' };
   abrirAba(NA_ABA[secao_] || 'robo'); // abre a aba onde está o que a pessoa pediu (padrão: Robôterista Ensina, com os combos)
   const alvo = ALVO[secao_] || (secao_ && document.getElementById ? secao_ : '');

@@ -53,8 +53,9 @@ export const GRATIS_ITENS = [
   { id: 'paginas', enxuta: false, titulo: 'Folhear as apostilas', frase: 'páginas de dentro, sem comprar', href: '#lj-universo', img: 'assets/loja/ritmo.webp' },
 ];
 
-// Lojinha enxuta (pedido da Bea, 19/dez/2026): só 3 coisas na vitrine: Robôterista Ensina (combo), Robôterista Cards (combo) e Beaterista Toca (bateria, teclado e violão).
+// Lojinha enxuta (pedido da Bea, 19/dez/2026): só os 3 combos (Ensina, Aprende Brincando e Cria e Revisa) + Beaterista Mood e Toca (bateria, teclado e violão).
+// Saíram: Bateria Start, Bateria Kids, as 3 apostilas soltas, os cards soltos, a memória e o colorir (tudo isso já vem nos combos).
 // Pra voltar a mostrar tudo, é só trocar LOJA_ENXUTA pra false (nada foi apagado).
 export const LOJA_ENXUTA = true;
-export const COMBOS_VISIVEIS = ['combo-ensina', 'combo-cards'];
-export const TOCA_VISIVEIS = ['toca-bateria', 'toca-teclado', 'toca-violao'];
+export const COMBOS_VISIVEIS = ['combo-ensina', 'combo-brincando', 'combo-cards'];
+export const TOCA_VISIVEIS = ['mood', 'toca-bateria', 'toca-teclado', 'toca-violao'];
