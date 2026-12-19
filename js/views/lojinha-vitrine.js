@@ -149,6 +149,13 @@ const FRASES_COMBO = {
   'combo-brincando': 'jogo da memória, colorir e jogo de cartas: a criança aprende música brincando, sem tela',
   'combo-cards': '360 cartas pra imprimir, recortar e revisar: estudar fica um jogo',
 };
+/** Cupom do combo (ex.: BEATERISTAPLAY, 20%): só aparece depois da data de início, com o preço final calculado. */
+function cupomEl(c, alvo) {
+  const k = c.cupom; if (!k || Date.now() < Date.parse(k.desde) || !alvo.preco) return null;
+  const v = parseFloat(String(alvo.preco).replace(/[^\d,]/g, '').replace(',', '.')); if (!v) return null;
+  const fim = `R$ ${(Math.round(v * (100 - k.off)) / 100).toFixed(2).replace('.', ',')}`;
+  return h('small', { class: 'ljv-cupom' }, `com o cupom `, h('b', {}, k.codigo), `: ${k.off}% off, fica ${fim}`);
+}
 function combo(c) {
   const itens = (COMBO_ITENS[c.id] || []).map(prod).filter(Boolean);
   const alvo = c.link ? c : c.provisorio ? { id: c.id, nome: c.provisorio.nome, preco: c.provisorio.preco, link: c.provisorio.link } : c;
@@ -159,7 +166,7 @@ function combo(c) {
     h('div', { class: 'ljv-combo-itens', style: `--n:${itens.length}`, 'aria-label': 'o que vem no combo' }, ...itens.map((p) => h('button', { type: 'button', class: 'ljv-mini', 'aria-label': `ver ${p.nome}`, onclick: () => ampliar(p) }, h('img', { src: p.img, alt: p.nome, loading: 'lazy', draggable: 'false' })))),
     h('div', { class: 'ljv-combo-fim' },
       h('div', { class: 'ljv-combo-nome' }, h('b', {}, c.nome), h('small', {}, frase || `${c.itens.length || itens.length} materiais`)),
-      h('div', { class: 'ljv-combo-preco' }, alvo.preco ? h('b', { class: 'ljv-preco' }, c.precoDe ? [h('s', { class: 'lj-de' }, c.precoDe), ' ', alvo.preco] : alvo.preco) : null)),
+      h('div', { class: 'ljv-combo-preco' }, alvo.preco ? h('b', { class: 'ljv-preco' }, c.precoDe ? [h('s', { class: 'lj-de' }, c.precoDe), ' ', alvo.preco] : alvo.preco) : null, cupomEl(c, alvo))),
     breve ? h('button', { type: 'button', class: 'lj-btn breve', onclick: () => abrirPagamento({}) }, 'em breve') : botao(c.link ? 'Adquirir' : 'Levar o jogo', alvo, 'amarelo'));
 }
 

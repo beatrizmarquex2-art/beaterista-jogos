@@ -461,3 +461,4 @@ body:has(#view.lj-escura) { background: #070b19; }
 .ljv-participe[open] .ljv-part-seta { transform: translateY(-50%) rotate(-90deg); }
 .ljv-participe > summary:focus-visible { outline: 3px solid #f2c230; outline-offset: 3px; border-radius: 10px; }
 @media (prefers-reduced-motion: reduce) { .ljv-part-seta { transition: none; } }
+.ljv-cupom{display:block;margin-top:4px;font-size:12px;line-height:1.3;color:var(--ouro,#ffc928)}.ljv-cupom b{letter-spacing:.06em}
