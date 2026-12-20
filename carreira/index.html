@@ -167,6 +167,14 @@ em.s{font-style:italic;font-weight:500;color:var(--must2)}
 .tnote{margin-top:12px;font-size:13px;color:var(--mut)}
 
 /* mídia */
+/* trechos de televisão — carreira */
+#midia .tvclips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 26px}
+#midia .tvclip{margin:0;min-width:0;display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(243,234,212,.16);border-radius:8px;background:rgba(0,0,0,.16)}
+#midia .tvclip video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#080f20}
+#midia .tvclip figcaption{padding:9px 11px 11px;font-size:13px;line-height:1.35;font-weight:700;color:var(--cream)}
+@media(min-width:1024px){#midia .tvclips{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:600px){#midia .tvclips{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 0 9px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}#midia .tvclip{flex:0 0 min(84%,315px);scroll-snap-align:start}}
+
 .tvrow{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:40px;max-width:760px}
 .tvrow figure{position:relative;margin:0;border-radius:6px;overflow:hidden;border:1px solid rgba(243,234,212,.16);aspect-ratio:3/4;background:#0a1326}
 .tvrow img{width:100%;height:100%;object-fit:cover;display:block}
@@ -749,6 +757,12 @@ body :is(p,blockquote,.mood-desc,.rp-intro,.rp-buy,.rp-commission){text-wrap:pre
   <h2 class="rv">TV e <em class="s">imprensa.</em></h2>
   <p class="lead rv d1">Matérias de jornais, portais e prefeituras que registram minha trajetória, com links para os textos originais e recortes do meu acervo.</p>
   <h3 class="tvh rv"><span class="beaterista-nowrap-tail">Na TV</span></h3>
+  <div class="tvclips rv" aria-label="Trechos de programas de televisão">
+   <figure class="tvclip"><video controls playsinline preload="none" poster="img/sbt-entrevista-beatriz-marques.webp" width="640" height="360" aria-label="Entrevista com Beatriz Marques · SBT"><source src="videos/sbt-entrevista-beatriz-marques.mp4" type="video/mp4">Seu navegador não suporta a reprodução deste vídeo.</video><figcaption>Entrevista com Beatriz Marques · SBT</figcaption></figure>
+   <figure class="tvclip"><video controls playsinline preload="none" poster="img/sbt-radix-two-three.webp" width="640" height="360" aria-label="Radix e Two Three · SBT"><source src="videos/sbt-radix-two-three.mp4" type="video/mp4">Seu navegador não suporta a reprodução deste vídeo.</video><figcaption>Radix e Two Three · SBT</figcaption></figure>
+   <figure class="tvclip"><video controls playsinline preload="none" poster="img/sbt-dia-mundial-rock.webp" width="640" height="360" aria-label="Dia Mundial do Rock · TH+ SBT"><source src="videos/sbt-dia-mundial-rock.mp4" type="video/mp4">Seu navegador não suporta a reprodução deste vídeo.</video><figcaption>Dia Mundial do Rock · TH+ SBT</figcaption></figure>
+   <figure class="tvclip"><video controls playsinline preload="none" poster="img/sbt-chega-mais.webp" width="640" height="360" aria-label="Chega Mais · SBT"><source src="videos/sbt-chega-mais.mp4" type="video/mp4">Seu navegador não suporta a reprodução deste vídeo.</video><figcaption>Chega Mais · SBT</figcaption></figure>
+  </div>
   <div class="tvrow rv">
    <figure><img src="img/beatriz-marques-tv-01.webp" alt="Beatriz Marques em participação em programa de TV" title="Beatriz Marques" width="1050" height="1400" loading="lazy"><figcaption>Participação em programa <span class="beaterista-nowrap-tail">de TV</span></figcaption></figure>
    <figure><img src="img/beatriz-marques-tv-02.webp" alt="Beatriz Marques em reportagem de TV com equipe do SBT" title="Beatriz Marques" width="788" height="1400" loading="lazy"><figcaption>Reportagem de TV, equipe <span class="beaterista-nowrap-tail">do SBT</span></figcaption></figure>
