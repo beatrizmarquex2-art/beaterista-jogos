@@ -2823,3 +2823,38 @@ body:has(.jg-pausa) .fl-btn,body:has(.jg-pausa) .fl-painel,body:has(.jg-pausa) .
 /* botão de começar do Uno Musical: grande, de dedo, largura toda (pedido da Bea, dez/2026) */
 .jg-iniciar-grande{display:grid;gap:10px;margin:16px 0 20px}
 .jg-game .jg-actions.jg-iniciar-grande .btn,.jg-game .jg-actions.jg-iniciar-grande .btn.primary{min-height:68px;width:100%;font-size:26px;font-weight:800;padding:12px 24px;border-radius:16px}
+
+/* ---- Eco do Paul: bateria e teclado em pé (genius-cena.js) ---- */
+.jg-genius.gn-scene .qz-stats { display: none; }
+.jg-genius .gn-palco { width: 100%; height: 100%; min-height: 0; display: flex; flex-direction: column; }
+.jg-genius .gn-cena-wrap { flex: 1; min-height: 0; display: flex; align-items: flex-end; justify-content: center; }
+.jg-genius .gn-cena { position: relative; overflow: hidden; border-radius: 16px; background: #14122c; max-width: 100%; touch-action: manipulation; }
+.jg-genius .gn-cena img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; user-select: none; -webkit-user-select: none; }
+.jg-genius .gn-zonas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.jg-genius .gn-zona { fill: transparent; cursor: pointer; pointer-events: all; outline: none; }
+.jg-genius .gn-zona * { fill: transparent; pointer-events: all; }
+.jg-genius .gn-stage.gn-trava .gn-zona { cursor: default; }
+.jg-genius .gn-pump { animation: gn-pump .2s ease-out; } @keyframes gn-pump { 0% { transform: scale(1.018) translateY(2px); } 100% { transform: none; } }
+.jg-genius .gn-fx { position: absolute; pointer-events: none; z-index: 3; }
+.jg-genius .gn-fx-luz { border-radius: 50%; background: radial-gradient(closest-side, rgb(255 244 205 / .95), rgb(255 214 130 / .7) 55%, rgb(255 200 110 / 0)); animation: gn-fxl .6s ease-out forwards; }
+.jg-genius .gn-fx-luz.f { background: radial-gradient(closest-side, #fff, rgb(255 240 190 / .95) 50%, rgb(255 210 120 / 0)); animation-duration: .8s; }
+.jg-genius .gn-fx-anel { border-radius: 50%; border: 5px solid #ffe7a8; box-shadow: 0 0 22px 6px rgb(255 200 110 / .8); animation: gn-fxa .7s ease-out forwards; }
+.jg-genius .gn-fx-anel.f { border-width: 9px; border-color: #fff4d0; } .jg-genius .gn-fx-anel.f2 { animation-delay: .1s; opacity: 0; animation-fill-mode: both; }
+.jg-genius .gn-fx-tecla { opacity: 0; animation: gn-fxt .5s ease-out forwards; } .jg-genius .gn-fx-tecla.f { animation-duration: .8s; }
+@keyframes gn-fxl { 0% { opacity: 1; transform: scale(.85); } 100% { opacity: 0; transform: scale(1.45); } }
+@keyframes gn-fxa { 0% { opacity: 1; transform: scale(.75); } 100% { opacity: 0; transform: scale(1.5); } }
+@keyframes gn-fxt { 0% { opacity: .95; } 100% { opacity: 0; } }
+.jg-genius .gn-topo { position: absolute; z-index: 2; left: 4%; right: 4%; top: 2%; display: flex; flex-direction: column; gap: 6px; pointer-events: none; }
+.jg-genius .gn-neon { padding: 7px 12px; border-radius: 14px; background: rgb(5 8 26 / .78); border: 1px solid rgb(255 120 200 / .55); box-shadow: 0 0 18px rgb(255 90 190 / .4), 0 10px 30px rgb(0 0 0 / .5); }
+.jg-genius .gn-neon h2 { margin: 0 0 4px; font: 600 9px/1 var(--body, system-ui); letter-spacing: .32em; text-transform: uppercase; color: #ff9be0; text-shadow: 0 0 10px #ff4fc2; }
+.jg-genius .gn-lin { display: flex; align-items: center; gap: 9px; padding: 3px 0; border-top: 1px solid rgb(255 155 224 / .14); font: 600 12px/1.2 var(--body, system-ui); color: #f6ecd6; }
+.jg-genius .gn-lin b { font: 700 13px/1 'Bodoni Moda', Georgia, serif; width: 16px; color: #ffe3a1; } .jg-genius .gn-lin span { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.jg-genius .gn-lin i { font-style: normal; font-size: 11px; color: #9fe7ff; } .jg-genius .gn-lin.eu, .jg-genius .gn-lin.eu i { color: #ffe3a1; }
+.jg-genius .gn-led { position: relative; height: 64px; border-radius: 14px; background: #03040c; border: 2px solid #20284f; box-shadow: 0 0 40px rgb(120 90 255 / .4), inset 0 0 30px #000; overflow: hidden; }
+.jg-genius .gn-led canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.jg-genius .gn-led-info { position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 8%; }
+.jg-genius .gn-led-info small { display: block; font: 600 8px/1 var(--body, system-ui); letter-spacing: .3em; text-transform: uppercase; color: #9fe7ff; margin-bottom: 3px; }
+.jg-genius .gn-led-info big { display: block; font: 600 30px/.95 'Bodoni Moda', Georgia, serif; background: linear-gradient(180deg, #fff4d6, #e9c46a 70%, #b8862b); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.jg-genius .gn-led-info .rec { text-align: right; } .jg-genius .gn-led-info .rec big { font-size: 26px; background: linear-gradient(180deg, #e4f9ff, #7fdcff 70%, #3a9fd0); -webkit-background-clip: text; background-clip: text; }
+@media (prefers-reduced-motion: reduce) { .jg-genius .gn-pump, .jg-genius .gn-fx { animation: none; } }
+.jg-genius .gn-msg { white-space: normal; font-size: 13px; text-align: center; padding: 0 6px; }
