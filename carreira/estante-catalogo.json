@@ -1,0 +1,604 @@
+[
+  {
+    "id": 26,
+    "title": "Alto Desempenho",
+    "author": "Harvard Business Review",
+    "category": "Harvard Business Review",
+    "cover": "estante-capas/026.webp",
+    "url": "https://www.amazon.com.br/s?k=Alto+Desempenho+Harvard+Business+Review&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 76,
+    "title": "Inteligência Emocional",
+    "author": "Harvard Business Review",
+    "cover": "estante-capas/076.webp",
+    "url": "https://www.amazon.com.br/s?k=Intelig%C3%AAncia+emocional+Harvard+Business+Review+9788543107189&i=stripbooks&tag=beaterista-20",
+    "source": "https://sextante.com.br/products/inteligencia-emocional",
+    "category": "Harvard Business Review"
+  },
+  {
+    "id": 27,
+    "title": "Gerenciando a Si Mesmo",
+    "author": "Harvard Business Review",
+    "category": "Harvard Business Review",
+    "cover": "estante-capas/027.webp",
+    "url": "https://www.amazon.com.br/s?k=Gerenciando+a+Si+Mesmo+Harvard+Business+Review&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 28,
+    "title": "Força Mental",
+    "author": "Harvard Business Review",
+    "category": "Harvard Business Review",
+    "cover": "estante-capas/028.webp",
+    "url": "https://www.amazon.com.br/s?k=For%C3%A7a+Mental+Harvard+Business+Review&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 29,
+    "title": "Gerenciando Pessoas",
+    "author": "Harvard Business Review",
+    "category": "Harvard Business Review",
+    "cover": "estante-capas/029.webp",
+    "url": "https://www.amazon.com.br/s?k=Gerenciando+Pessoas+Harvard+Business+Review&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 30,
+    "title": "Desafios da Liderança",
+    "author": "Harvard Business Review",
+    "category": "Harvard Business Review",
+    "cover": "estante-capas/030.webp",
+    "url": "https://www.amazon.com.br/s?k=Desafios+da+Lideran%C3%A7a+Harvard+Business+Review&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 31,
+    "title": "Mindfulness",
+    "author": "Harvard Business Review",
+    "category": "Harvard Business Review",
+    "cover": "estante-capas/031.webp",
+    "url": "https://www.amazon.com.br/s?k=Mindfulness+Harvard+Business+Review&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 32,
+    "title": "Empatia",
+    "author": "Harvard Business Review",
+    "category": "Harvard Business Review",
+    "cover": "estante-capas/032.webp",
+    "url": "https://www.amazon.com.br/s?k=Empatia+Harvard+Business+Review&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 33,
+    "title": "Resiliência",
+    "author": "Harvard Business Review",
+    "category": "Harvard Business Review",
+    "cover": "estante-capas/033.webp",
+    "url": "https://www.amazon.com.br/s?k=Resili%C3%AAncia+Harvard+Business+Review&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 34,
+    "title": "Felicidade",
+    "author": "Harvard Business Review",
+    "category": "Harvard Business Review",
+    "cover": "estante-capas/034.webp",
+    "url": "https://www.amazon.com.br/s?k=Felicidade+Harvard+Business+Review&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 35,
+    "title": "Gestão do Tempo",
+    "author": "Harvard Business Review",
+    "category": "Harvard Business Review",
+    "cover": "estante-capas/035.webp",
+    "url": "https://www.amazon.com.br/s?k=Gest%C3%A3o+do+Tempo+Harvard+Business+Review&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 36,
+    "title": "Feedbacks Produtivos",
+    "author": "Harvard Business Review",
+    "category": "Harvard Business Review",
+    "cover": "estante-capas/036.webp",
+    "url": "https://www.amazon.com.br/s?k=Feedbacks+Produtivos+Harvard+Business+Review&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 37,
+    "title": "Reuniões Objetivas",
+    "author": "Harvard Business Review",
+    "category": "Harvard Business Review",
+    "cover": "estante-capas/037.webp",
+    "url": "https://www.amazon.com.br/s?k=Reuni%C3%B5es+Objetivas+Harvard+Business+Review&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 38,
+    "title": "Conversas Desafiadoras",
+    "author": "Harvard Business Review",
+    "category": "Harvard Business Review",
+    "cover": "estante-capas/038.webp",
+    "url": "https://www.amazon.com.br/s?k=Conversas+Desafiadoras+Harvard+Business+Review&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 39,
+    "title": "A Arte de Dar Feedback",
+    "author": "Harvard Business Review",
+    "category": "Harvard Business Review",
+    "cover": "estante-capas/039.webp",
+    "url": "https://www.amazon.com.br/s?k=A+Arte+de+Dar+Feedback+Harvard+Business+Review&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 40,
+    "title": "Faça o Trabalho que Precisa Ser Feito",
+    "author": "Harvard Business Review",
+    "category": "Harvard Business Review",
+    "cover": "estante-capas/040.webp",
+    "url": "https://www.amazon.com.br/s?k=Fa%C3%A7a+o+Trabalho+que+Precisa+Ser+Feito+Harvard+Business+Review&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 41,
+    "title": "Como Melhorar a Saúde Mental no Trabalho",
+    "author": "Harvard Business Review",
+    "category": "Harvard Business Review",
+    "cover": "estante-capas/041.webp",
+    "url": "https://www.amazon.com.br/s?k=Como+Melhorar+a+Sa%C3%BAde+Mental+no+Trabalho+Harvard+Business+Review&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 7,
+    "title": "Gestão de Alta Performance",
+    "author": "Andrew S. Grove",
+    "category": "Gestão, liderança, negócios e performance",
+    "cover": "estante-capas/007.webp",
+    "url": "https://www.amazon.com.br/s?k=Gest%C3%A3o+de+Alta+Performance+Andrew+S.+Grove&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 8,
+    "title": "Comece pelo Porquê",
+    "author": "Simon Sinek",
+    "category": "Gestão, liderança, negócios e performance",
+    "cover": "estante-capas/008.webp",
+    "url": "https://www.amazon.com.br/s?k=Comece+pelo+Porqu%C3%AA+Simon+Sinek&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 9,
+    "title": "O Monge e o Executivo",
+    "author": "James C. Hunter",
+    "category": "Gestão, liderança, negócios e performance",
+    "cover": "estante-capas/009.webp",
+    "url": "https://www.amazon.com.br/s?k=O+Monge+e+o+Executivo+James+C.+Hunter&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 10,
+    "title": "Gente de Resultados",
+    "author": "Eduardo Ferraz",
+    "category": "Gestão, liderança, negócios e performance",
+    "cover": "estante-capas/010.webp",
+    "url": "https://www.amazon.com.br/s?k=Gente+de+Resultados+Eduardo+Ferraz&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 11,
+    "title": "Não Tenha Medo de Ser Chefe",
+    "author": "Bruce Tulgan",
+    "category": "Gestão, liderança, negócios e performance",
+    "cover": "estante-capas/011.webp",
+    "url": "https://www.amazon.com.br/s?k=N%C3%A3o+Tenha+Medo+de+Ser+Chefe+Bruce+Tulgan&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 14,
+    "title": "Quem Mexeu no Meu Queijo?",
+    "author": "Spencer Johnson",
+    "category": "Gestão, liderança, negócios e performance",
+    "cover": "estante-capas/014.webp",
+    "url": "https://www.amazon.com.br/s?k=Quem+Mexeu+no+Meu+Queijo%3F+Spencer+Johnson&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 16,
+    "title": "Venda ou Seja Vendido",
+    "author": "Grant Cardone",
+    "category": "Gestão, liderança, negócios e performance",
+    "cover": "estante-capas/016.webp",
+    "url": "https://www.amazon.com.br/s?k=Venda+ou+Seja+Vendido+Grant+Cardone&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 17,
+    "title": "Transformando Palavras em Dinheiro",
+    "author": "Ícaro de Carvalho",
+    "category": "Gestão, liderança, negócios e performance",
+    "cover": "estante-capas/017.webp",
+    "url": "https://www.amazon.com.br/s?k=Transformando+Palavras+em+Dinheiro+%C3%8Dcaro+de+Carvalho&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 18,
+    "title": "Brinde Grátis! Aproveite!",
+    "author": "Seth Godin",
+    "category": "Gestão, liderança, negócios e performance",
+    "cover": "estante-capas/018.webp",
+    "url": "https://www.amazon.com.br/s?k=Brinde+Gr%C3%A1tis%21+Aproveite%21+Seth+Godin&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 25,
+    "title": "Arriscando a Própria Pele",
+    "author": "Nassim Nicholas Taleb",
+    "category": "Gestão, liderança, negócios e performance",
+    "cover": "estante-capas/025.webp",
+    "url": "https://www.amazon.com.br/s?k=Arriscando+a+Pr%C3%B3pria+Pele+Nassim+Nicholas+Taleb&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 55,
+    "title": "A Arte da Guerra",
+    "author": "Sun Tzu",
+    "category": "Gestão, liderança, negócios e performance",
+    "cover": "estante-capas/055.webp",
+    "url": "https://www.amazon.com.br/s?k=A+Arte+da+Guerra+Sun+Tzu&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 54,
+    "title": "Dialética Erística: Como Vencer um Debate",
+    "author": "Arthur Schopenhauer",
+    "category": "Gestão, liderança, negócios e performance",
+    "cover": "estante-capas/054.webp",
+    "url": "https://www.amazon.com.br/s?k=Dial%C3%A9tica+Er%C3%ADstica%3A+Como+Vencer+um+Debate+Arthur+Schopenhauer&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 15,
+    "title": "Como Fazer Amigos e Influenciar Pessoas",
+    "author": "Dale Carnegie",
+    "category": "Gestão, liderança, negócios e performance",
+    "cover": "estante-capas/015.webp",
+    "url": "https://www.amazon.com.br/s?k=Como+Fazer+Amigos+e+Influenciar+Pessoas+Dale+Carnegie&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 19,
+    "title": "Geração de Valor 1",
+    "author": "Flávio Augusto da Silva",
+    "category": "Gestão, liderança, negócios e performance",
+    "cover": "estante-capas/019.webp",
+    "url": "https://www.amazon.com.br/s?k=Gera%C3%A7%C3%A3o+de+Valor+1+Fl%C3%A1vio+Augusto+da+Silva&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 20,
+    "title": "Geração de Valor 2",
+    "author": "Flávio Augusto da Silva",
+    "category": "Gestão, liderança, negócios e performance",
+    "cover": "estante-capas/020.webp",
+    "url": "https://www.amazon.com.br/s?k=Gera%C3%A7%C3%A3o+de+Valor+2+Fl%C3%A1vio+Augusto+da+Silva&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 21,
+    "title": "Geração de Valor 3",
+    "author": "Flávio Augusto da Silva",
+    "category": "Gestão, liderança, negócios e performance",
+    "cover": "estante-capas/021.webp",
+    "url": "https://www.amazon.com.br/s?k=Gera%C3%A7%C3%A3o+de+Valor+3+Fl%C3%A1vio+Augusto+da+Silva&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 1,
+    "title": "O Ato Criativo",
+    "author": "Rick Rubin",
+    "category": "Disciplina, foco e investimento",
+    "cover": "estante-capas/001.webp",
+    "url": "https://www.amazon.com.br/dp/6555646748?tag=beaterista-20",
+    "direct": true
+  },
+  {
+    "id": 2,
+    "title": "Roube como um Artista",
+    "author": "Austin Kleon",
+    "category": "Disciplina, foco e investimento",
+    "cover": "estante-capas/002.webp",
+    "url": "https://www.amazon.com.br/s?k=Roube+como+um+Artista+Austin+Kleon&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 3,
+    "title": "Roube como um Artista: O Diário",
+    "author": "Austin Kleon",
+    "category": "Disciplina, foco e investimento",
+    "cover": "estante-capas/003.webp",
+    "url": "https://www.amazon.com.br/s?k=Roube+como+um+Artista%3A+O+Di%C3%A1rio+Austin+Kleon&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 4,
+    "title": "Não Chame de Arte",
+    "author": "Austin Kleon",
+    "category": "Disciplina, foco e investimento",
+    "cover": "estante-capas/004.webp",
+    "url": "https://www.amazon.com.br/s?k=N%C3%A3o+Chame+de+Arte+Austin+Kleon&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 5,
+    "title": "Mostre Seu Trabalho!",
+    "author": "Austin Kleon",
+    "category": "Disciplina, foco e investimento",
+    "cover": "estante-capas/005.webp",
+    "url": "https://www.amazon.com.br/s?k=Mostre+Seu+Trabalho%21+Austin+Kleon&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 6,
+    "title": "Siga em Frente",
+    "author": "Austin Kleon",
+    "category": "Disciplina, foco e investimento",
+    "cover": "estante-capas/006.webp",
+    "url": "https://www.amazon.com.br/s?k=Siga+em+Frente+Austin+Kleon&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 12,
+    "title": "Essencialismo",
+    "author": "Greg McKeown",
+    "category": "Disciplina, foco e investimento",
+    "cover": "estante-capas/012.webp",
+    "url": "https://www.amazon.com.br/s?k=Essencialismo+Greg+McKeown&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 13,
+    "title": "A Única Coisa",
+    "author": "Gary Keller e Jay Papasan",
+    "category": "Disciplina, foco e investimento",
+    "cover": "estante-capas/013.webp",
+    "url": "https://www.amazon.com.br/s?k=A+%C3%9Anica+Coisa+Gary+Keller+e+Jay+Papasan&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 56,
+    "title": "O Poder do Hábito",
+    "author": "Charles Duhigg",
+    "category": "Disciplina, foco e investimento",
+    "cover": "estante-capas/056.webp",
+    "url": "https://www.amazon.com.br/s?k=O+Poder+do+H%C3%A1bito+Charles+Duhigg&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 58,
+    "title": "12 Regras para a Vida: Um Antídoto para o Caos",
+    "author": "Jordan B. Peterson",
+    "category": "Disciplina, foco e investimento",
+    "cover": "estante-capas/058.webp",
+    "url": "https://www.amazon.com.br/s?k=12+Regras+para+a+Vida%3A+Um+Ant%C3%ADdoto+para+o+Caos+Jordan+B.+Peterson&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 61,
+    "title": "Faça Suas Próprias Leis",
+    "author": "Sam Jolen",
+    "category": "Disciplina, foco e investimento",
+    "cover": "estante-capas/061.webp",
+    "url": "https://www.amazon.com.br/s?k=Fa%C3%A7a+Suas+Pr%C3%B3prias+Leis+Sam+Jolen&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 62,
+    "title": "A Semente da Vitória",
+    "author": "Nuno Cobra",
+    "category": "Disciplina, foco e investimento",
+    "cover": "estante-capas/062.webp",
+    "url": "https://www.amazon.com.br/s?k=A+Semente+da+Vit%C3%B3ria+Nuno+Cobra&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 59,
+    "title": "Mais Esperto que o Diabo",
+    "author": "Napoleon Hill",
+    "category": "Disciplina, foco e investimento",
+    "cover": "estante-capas/059.webp",
+    "url": "https://www.amazon.com.br/s?k=Mais+Esperto+que+o+Diabo+Napoleon+Hill&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 60,
+    "title": "O Poder da Autorresponsabilidade",
+    "author": "Paulo Vieira",
+    "category": "Disciplina, foco e investimento",
+    "cover": "estante-capas/060.webp",
+    "url": "https://www.amazon.com.br/s?k=O+Poder+da+Autorresponsabilidade+Paulo+Vieira&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 22,
+    "title": "O Homem Mais Rico da Babilônia",
+    "author": "George S. Clason",
+    "category": "Disciplina, foco e investimento",
+    "cover": "estante-capas/022.webp",
+    "url": "https://www.amazon.com.br/s?k=O+Homem+Mais+Rico+da+Babil%C3%B4nia+George+S.+Clason&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 23,
+    "title": "Empreendedores Inteligentes Enriquecem Mais",
+    "author": "Gustavo Cerbasi",
+    "category": "Disciplina, foco e investimento",
+    "cover": "estante-capas/023.webp",
+    "url": "https://www.amazon.com.br/s?k=Empreendedores+Inteligentes+Enriquecem+Mais+Gustavo+Cerbasi&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 24,
+    "title": "Pai Rico, Pai Pobre",
+    "author": "Robert T. Kiyosaki",
+    "category": "Disciplina, foco e investimento",
+    "cover": "estante-capas/024.webp",
+    "url": "https://www.amazon.com.br/s?k=Pai+Rico%2C+Pai+Pobre+Robert+T.+Kiyosaki&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 64,
+    "title": "Água Viva",
+    "author": "Clarice Lispector",
+    "category": "Literatura",
+    "cover": "estante-capas/064.webp",
+    "url": "https://www.amazon.com.br/s?k=%C3%81gua+Viva+Clarice+Lispector&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 65,
+    "title": "Uma Aprendizagem ou O Livro dos Prazeres",
+    "author": "Clarice Lispector",
+    "category": "Literatura",
+    "cover": "estante-capas/065.webp",
+    "url": "https://www.amazon.com.br/s?k=Uma+Aprendizagem+ou+O+Livro+dos+Prazeres+Clarice+Lispector&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 66,
+    "title": "A Paixão Segundo G.H.",
+    "author": "Clarice Lispector",
+    "category": "Literatura",
+    "cover": "estante-capas/066.webp",
+    "url": "https://www.amazon.com.br/s?k=A+Paix%C3%A3o+Segundo+G.H.+Clarice+Lispector&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 67,
+    "title": "A Hora da Estrela",
+    "author": "Clarice Lispector",
+    "category": "Literatura",
+    "cover": "estante-capas/067.webp",
+    "url": "https://www.amazon.com.br/s?k=A+Hora+da+Estrela+Clarice+Lispector&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 68,
+    "title": "Memórias Póstumas de Brás Cubas",
+    "author": "Machado de Assis",
+    "category": "Literatura",
+    "cover": "estante-capas/068.webp",
+    "url": "https://www.amazon.com.br/s?k=Mem%C3%B3rias+P%C3%B3stumas+de+Br%C3%A1s+Cubas+Machado+de+Assis&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 69,
+    "title": "Todos os Contos de Machado de Assis (box)",
+    "author": "Machado de Assis",
+    "category": "Literatura",
+    "cover": "estante-capas/069.webp",
+    "url": "https://www.amazon.com.br/s?k=Todos+os+Contos+de+Machado+de+Assis+%28box%29+Machado+de+Assis&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 70,
+    "title": "O Alienista",
+    "author": "Machado de Assis",
+    "category": "Literatura",
+    "cover": "estante-capas/070.webp",
+    "url": "https://www.amazon.com.br/s?k=O+Alienista+Machado+de+Assis&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 71,
+    "title": "Livro Sobre Nada",
+    "author": "Manoel de Barros",
+    "category": "Literatura",
+    "cover": "estante-capas/071.webp",
+    "url": "https://www.amazon.com.br/s?k=Livro+Sobre+Nada+Manoel+de+Barros&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 72,
+    "title": "Cartas a um Jovem Poeta",
+    "author": "Rainer Maria Rilke",
+    "category": "Literatura",
+    "cover": "estante-capas/072.webp",
+    "url": "https://www.amazon.com.br/s?k=Cartas+a+um+Jovem+Poeta+Rainer+Maria+Rilke&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 73,
+    "title": "Hamlet",
+    "author": "William Shakespeare",
+    "category": "Literatura",
+    "cover": "estante-capas/073.webp",
+    "url": "https://www.amazon.com.br/s?k=Hamlet+William+Shakespeare&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 74,
+    "title": "Auto da Barca do Inferno",
+    "author": "Gil Vicente",
+    "category": "Literatura",
+    "cover": "estante-capas/074.webp",
+    "url": "https://www.amazon.com.br/s?k=Auto+da+Barca+do+Inferno+Gil+Vicente&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 75,
+    "title": "O Pequeno Príncipe",
+    "author": "Antoine de Saint-Exupéry",
+    "category": "Literatura",
+    "cover": "estante-capas/075.webp",
+    "url": "https://www.amazon.com.br/s?k=O+Pequeno+Pr%C3%ADncipe+Antoine+de+Saint-Exup%C3%A9ry&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 48,
+    "title": "As Coisas que Você Só Vê Quando Desacelera",
+    "author": "Haemin Sunim",
+    "category": "Descanso e serenidade da alma",
+    "cover": "estante-capas/048.webp",
+    "url": "https://www.amazon.com.br/s?k=As+Coisas+que+Voc%C3%AA+S%C3%B3+V%C3%AA+Quando+Desacelera+Haemin+Sunim&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 49,
+    "title": "Amor pelas Coisas Imperfeitas",
+    "author": "Haemin Sunim",
+    "category": "Descanso e serenidade da alma",
+    "cover": "estante-capas/049.webp",
+    "url": "https://www.amazon.com.br/s?k=Amor+pelas+Coisas+Imperfeitas+Haemin+Sunim&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 50,
+    "title": "Quando as Coisas Não Saem Como Você Espera",
+    "author": "Haemin Sunim",
+    "category": "Descanso e serenidade da alma",
+    "cover": "estante-capas/050.webp",
+    "url": "https://www.amazon.com.br/s?k=Quando+as+Coisas+N%C3%A3o+Saem+Como+Voc%C3%AA+Espera+Haemin+Sunim&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 43,
+    "title": "Sidarta",
+    "author": "Hermann Hesse",
+    "category": "Descanso e serenidade da alma",
+    "cover": "estante-capas/043.webp",
+    "url": "https://www.amazon.com.br/s?k=Sidarta+Hermann+Hesse&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 44,
+    "title": "Demian",
+    "author": "Hermann Hesse",
+    "category": "Descanso e serenidade da alma",
+    "cover": "estante-capas/044.webp",
+    "url": "https://www.amazon.com.br/s?k=Demian+Hermann+Hesse&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 42,
+    "title": "Em Busca do Eu Interior",
+    "author": "Osho",
+    "category": "Descanso e serenidade da alma",
+    "cover": "estante-capas/042.webp",
+    "url": "https://www.amazon.com.br/s?k=Em+Busca+do+Eu+Interior+Osho&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 45,
+    "title": "Ikigai",
+    "author": "Héctor García e Francesc Miralles",
+    "category": "Descanso e serenidade da alma",
+    "cover": "estante-capas/045.webp",
+    "url": "https://www.amazon.com.br/s?k=Ikigai+H%C3%A9ctor+Garc%C3%ADa+e+Francesc+Miralles&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 46,
+    "title": "A Arte de Sentar",
+    "author": "Thich Nhat Hanh",
+    "category": "Descanso e serenidade da alma",
+    "cover": "estante-capas/046.webp",
+    "url": "https://www.amazon.com.br/s?k=A+Arte+de+Sentar+Thich+Nhat+Hanh&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 47,
+    "title": "A Arte do Silêncio",
+    "author": "Amber Hatch",
+    "category": "Descanso e serenidade da alma",
+    "cover": "estante-capas/047.webp",
+    "url": "https://www.amazon.com.br/s?k=A+Arte+do+Sil%C3%AAncio+Amber+Hatch&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 51,
+    "title": "Sobre a Brevidade da Vida",
+    "author": "Sêneca",
+    "category": "Descanso e serenidade da alma",
+    "cover": "estante-capas/051.webp",
+    "url": "https://www.amazon.com.br/s?k=Sobre+a+Brevidade+da+Vida+S%C3%AAneca&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 52,
+    "title": "A Arte de Viver",
+    "author": "Epicteto",
+    "category": "Descanso e serenidade da alma",
+    "cover": "estante-capas/052.webp",
+    "url": "https://www.amazon.com.br/s?k=A+Arte+de+Viver+Epicteto&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 53,
+    "title": "Reflexões Estoicas",
+    "author": "Marco Aurélio, Sêneca e outros",
+    "category": "Descanso e serenidade da alma",
+    "cover": "estante-capas/053.webp",
+    "url": "https://www.amazon.com.br/s?k=Reflex%C3%B5es+Estoicas+Marco+Aur%C3%A9lio%2C+S%C3%AAneca+e+outros&i=stripbooks&tag=beaterista-20"
+  },
+  {
+    "id": 63,
+    "title": "O Chapéu do Mago",
+    "author": "Italo Marsili",
+    "category": "Descanso e serenidade da alma",
+    "cover": "estante-capas/063.webp",
+    "url": "https://www.amazon.com.br/s?k=O+Chap%C3%A9u+do+Mago+Italo+Marsili&i=stripbooks&tag=beaterista-20"
+  }
+]
