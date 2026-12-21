@@ -6,7 +6,7 @@ export const INTERVALO_PESQUISA_DIAS = 30;
 /** As 7 perguntas da pesquisa (a 1 e a 5 são notas). A recompensa NÃO depende de nenhuma resposta. */
 export const APRENDENDO = [['sim', 'sim, bastante'], ['mais-ou-menos', 'mais ou menos'], ['nao', 'ainda não']];
 export const INSTRUMENTOS = ['bateria', 'teclado', 'violão', 'guitarra', 'baixo', 'canto', 'outro'];
-export const JOGOS_FAVORITOS = ['Paul Rush', 'PaulBox', 'Hero Drum', 'Piano Hero', 'Beat Hero', 'Toca Aqui', 'Detetive Note', 'Figurix', 'Rudimentix', 'pauLta', 'Eco do Paul', 'Mundo do Ouvido', 'Escalas', 'Uno Musical', 'Jogo da Velha', 'Memória', 'Stop', 'Cara a Cara', 'outro'];
+export const JOGOS_FAVORITOS = ['Paul Rush', 'PaulBox', 'Hero Drum', 'Piano Hero', 'Beat Hero', 'Toca Aqui', 'Detetive Note', 'Figurix', 'Rudimentix', 'pauLta', 'Eco', 'Mundo do Ouvido', 'Escalas', 'Uno Musical', 'Jogo da Velha', 'Memória', 'Stop', 'Cara a Cara', 'outro'];
 
 export const CATEGORIAS_PEDIDO = [
   ['novo-jogo', 'Novo jogo'], ['novas-fases', 'Novas fases'], ['instrumentos', 'Instrumentos virtuais'], ['visual', 'Melhorias visuais'],

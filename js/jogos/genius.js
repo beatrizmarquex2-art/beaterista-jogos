@@ -1,4 +1,4 @@
-// Eco do Paul (Genius infinito): o Paul toca uma sequência, você repete; a cada rodada ela ganha 1 nota e fica mais rápida. Errou, acabou: "você decorou N notas".
+// Eco (Genius infinito, antes "Eco do Paul"): o Paul toca uma sequência, você repete; a cada rodada ela ganha 1 nota e fica mais rápida. Errou, acabou: "você decorou N notas".
 // 4 instrumentos (xilofone, piano, bateria com as peças do kit acústico do app, violão); recorde de cada um. Estrelas pelas notas decoradas (3=1★, 7=2★, 10=3★, 15=6★, 20=9★), só com código de aluno.
 // Tela "fluida" (se redistribui sozinha pra caber em qualquer aparelho, como o quebra-cabeça e o cara a cara). Lógica em genius-logic.js.
 import { h } from '../util.js';
@@ -18,7 +18,7 @@ import { quadro, nomePublico } from '../ranking-dados.js';
 const ID = 'genius';
 export function mount(host) {
   const saved = getGame(ID);
-  let inst = soRobo() ? 'xilofone' : L.instrumentoValido(saved.inst); /* plano grátis: só o xilofone */ let recs = saved.recs && typeof saved.recs === 'object' ? saved.recs : {};
+  let inst = soRobo() ? 'piano' : L.instrumentoValido(saved.inst); /* plano grátis: só o piano */ let recs = saved.recs && typeof saved.recs === 'object' ? saved.recs : {};
   let pn = null; let cenaEl = null; const comCena = () => inst === 'bateria' || inst === 'piano'; let seq = []; let rodada = 0; let pos = 0; let vez = false; let jogando = false; let over = false; let ouvirRest = L.OUVIR_DE_NOVO; let gone = false; let batido = false; // batido: já bateu o recorde nesta partida
   const timers = []; const later = (fn, ms) => { const t = setTimeout(() => { if (!gone) fn(); }, ms); timers.push(t); return t; };
   const limpa = () => { timers.splice(0).forEach(clearTimeout); };
@@ -105,7 +105,7 @@ export function mount(host) {
     } catch { meu.ranking([]); }
   }
   function desenhaTabs() {
-    tabs.replaceChildren(...L.ORDEM.map((k) => h('button', { type: 'button', role: 'radio', class: `gn-tab${soRobo() && k !== 'xilofone' ? ' jg-trav' : ''}`, 'data-i': k, 'aria-checked': String(k === inst), onclick: () => { if (jogando && !over) return; if (soRobo() && k !== 'xilofone') { pedir(`o ${L.INSTRUMENTOS[k].nome} no Eco do Paul`); return; } inst = k; setGame(ID, { inst, recs }); fimLimpa(); desenhaInstrumento(); pinta(); } }, L.INSTRUMENTOS[k].nome)));
+    tabs.replaceChildren(...L.ORDEM.map((k) => h('button', { type: 'button', role: 'radio', class: `gn-tab${soRobo() && k !== 'piano' ? ' jg-trav' : ''}`, 'data-i': k, 'aria-checked': String(k === inst), onclick: () => { if (jogando && !over) return; if (soRobo() && k !== 'piano') { pedir(`o ${L.INSTRUMENTOS[k].nome} no Eco`); return; } inst = k; setGame(ID, { inst, recs }); fimLimpa(); desenhaInstrumento(); pinta(); } }, L.INSTRUMENTOS[k].nome)));
   }
 
   /* ---------- a partida ---------- */

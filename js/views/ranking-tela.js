@@ -1,4 +1,4 @@
-// Tela do Ranking dos alunos: setinhas pro lado trocam o quadro (mundos terminados, chegou mais longe, mais figurinhas, quem mais estudou, Eco do Paul);
+// Tela do Ranking dos alunos: setinhas pro lado trocam o quadro (mundos terminados, chegou mais longe, mais figurinhas, quem mais estudou, Eco);
 // pódio com 1º, 2º e 3º lugar e o nome, e a lista até o 10º. Quadros de figurinhas e estudos têm "este mês" e "de sempre". Dados em ranking-dados.js / ranking-envio.js.
 import { h } from '../util.js';
 import { banner, sheet, toast } from '../ui.js';

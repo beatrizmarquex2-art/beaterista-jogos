@@ -194,7 +194,7 @@ function sendScores() {
     const me = P.profiles().find((p) => p.name.toLowerCase() === name.toLowerCase());
     if (me) RK.add('kids|estrelas', name, ESTRELAS.estrelasTotais(me.id)); // Kids + ritmo + aventura (tudo que vale roleta)
     const xp = store.get('setting-xp'); if (xp && xp.data.total) RK.add('xp', name, xp.data.total);
-    RKV.agendar(0); // quadros novos do ranking (mundos, fases, figurinhas, estudos, Eco do Paul)
+    RKV.agendar(0); // quadros novos do ranking (mundos, fases, figurinhas, estudos, Eco)
     RKV.buscarPremios(); // giro especial de sexta 18h pro 1º de cada quadro
   }, 3000);
 }
@@ -685,7 +685,7 @@ async function start() {
   import('./figurinhas/show-aviso.js').then((M) => M.iniciar()).catch(() => { /* sem o aviso */ }); // 4 lendárias do Show Beaterista (19h30 de 7/dez/2026)
   sendScores();
   store.subscribe((i) => { if (!i.kind || i.kind === 'setting') sendScores(); });
-  window.addEventListener('bt-rank-sujo', () => RKV.agendar(1500)); // bateu recorde no Eco do Paul
+  window.addEventListener('bt-rank-sujo', () => RKV.agendar(1500)); // bateu recorde no Eco
 }
 
 (async () => {

@@ -29,7 +29,7 @@ export const cruzUsar = () => { try { localStorage.setItem(KEYC, String(cruzUsad
 
 /* ---------- Plano grátis dos jogos de mesa (pedido da Bea, 28/nov/2026) ----------
    Sem código de aluno: Velha, Stop e Uno Musical só contra o robô e só 2 partidas cada; nada de sala (2 celulares, dupla, sala de aula).
-   Cara a cara só com o tema "instrumentos". Eco do Paul só o xilofone. Memória só 2 temas (kids/memoria.js). Com código tudo abre. É trava de tela, como o resto. */
+   Cara a cara só com o tema "instrumentos". Eco só o piano. Memória só 2 temas (kids/memoria.js). Com código tudo abre. É trava de tela, como o resto. */
 export const PARTIDAS_GRATIS = { velha: 1, stop: 1, cartas: 1 };
 const kPartidas = (id) => `beaterista-gratis-partidas-${id}`;
 /** Partidas grátis já usadas neste aparelho. */

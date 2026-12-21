@@ -1,4 +1,4 @@
-// Junta os números do aluno (mundos, fases, figurinhas, estudos, Eco do Paul) e manda pro ranking. Só quem tem CÓDIGO de aluno e deixou "aparecer no ranking" ligado.
+// Junta os números do aluno (mundos, fases, figurinhas, estudos, Eco) e manda pro ranking. Só quem tem CÓDIGO de aluno e deixou "aparecer no ranking" ligado.
 // Manda só o nome público ("Ana C.") e os números; nada mais sai do aparelho. Falha em silêncio (sem internet manda depois). Contas em ranking-dados.js.
 import * as RK from './ranking.js';
 import * as CODE from './codigo.js';

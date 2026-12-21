@@ -6,7 +6,7 @@ import { dadosDaPrevia } from '../previas.js';
 
 // jogos que já têm a arte nova (assets/jogos/cartoes): o nome está escrito na própria imagem
 const ARTE = { 'Beat Hero': 'beat_hero', PaulBox: 'paulbox', 'Figurix (leitura de ritmo)': 'figurix', 'Jogo da memória': 'memoria', 'Uno Musical': 'uno_musical', 'Jogo da velha': 'jogo_da_velha', 'Quebra-cabeça': 'quebra_cabeca', 'Cara a cara': 'cara_a_cara', Stop: 'stop',
-  'Toca Aqui': 'toca_aqui', 'Detetive Note': 'detetive_note', Rudimentix: 'rudimentix', 'Paul Rush': 'paul_rush', 'Eco do Paul': 'eco_do_paul', 'Treino livre': 'treino_livre', 'Mundo do Ouvido': 'mundo_do_ouvido', Escalas: 'escalas', pauLta: 'paulta', 'A Fuga do Estúdio': 'fuga_estudio' };
+  'Toca Aqui': 'toca_aqui', 'Detetive Note': 'detetive_note', Rudimentix: 'rudimentix', 'Paul Rush': 'paul_rush', Eco: 'eco_do_paul', 'Treino livre': 'treino_livre', 'Mundo do Ouvido': 'mundo_do_ouvido', Escalas: 'escalas', pauLta: 'paulta', 'A Fuga do Estúdio': 'fuga_estudio' };
 // a partir dos textos da vitrine (js/previas.js), pra não escrever duas vezes
 const dePrevia = (id, nome, how) => { const d = dadosDaPrevia(id); return d ? [nome, '', d.sobre, d.desenvolve, how] : null; };
 // [nome, ícone, o que é, [o que desenvolve], como ajuda na aprendizagem]
@@ -15,7 +15,7 @@ const GROUPS = [
     dePrevia('toca', 'Toca Aqui', 'O jogo escuta o toque (tela ou microfone) e mostra na hora se foi no tempo. Ler, ouvir e tocar juntos é o que liga a figura escrita ao som que ela faz.'),
     dePrevia('rudimentos', 'Rudimentix', 'Os rudimentos são a base técnica da bateria. Mostrar qual mão toca (E ou D) e pedir o tempo certo treina a alternância limpa, fase a fase, no ritmo de cada aluno.'),
     ['Paul Rush', '', 'Corrida em 3 pistas: desvie dos obstáculos e escolha a resposta musical certa na hora, em 12 fases com velocidade crescente.', ['atenção e reflexo', 'decisão rápida sobre conteúdo musical', 'persistência por fases'], 'A pergunta aparece no meio da ação, então o aluno responde sobre música com o corpo em movimento. A velocidade escolhida deixa o desafio no tamanho de cada um.'],
-    ['Eco do Paul', '', 'O Paul toca e o aluno repete; a cada rodada entra mais uma nota (xilofone, piano, bateria e violão).', ['memória auditiva e sequencial', 'atenção', 'relação entre som e tecla ou peça'], 'Repetir de ouvido uma sequência que cresce treina a memória musical, a mesma que o aluno usa para tirar uma música de ouvido.'],
+    ['Eco', '', 'O Paul toca e o aluno repete; a cada rodada entra mais uma nota (piano e bateria).', ['memória auditiva e sequencial', 'atenção', 'relação entre som e tecla ou peça'], 'Repetir de ouvido uma sequência que cresce treina a memória musical, a mesma que o aluno usa para tirar uma música de ouvido.'],
     dePrevia('treino', 'Treino livre', 'Cada rodada completa vale estrela e deixa o aluno praticar sem pressão, escolhendo o jogo de estudo que quiser. A repetição espaçada é o que fixa o conteúdo.'),
     ['Beat Hero', 'ritmo.svg', 'Toque no tempo certo em músicas e fases (Ritmo/Melodia, Piano Tiles, Setinhas e leitura de ritmo), com pontos, estrelas e ranking.',
       ['coordenação motora e precisão de tempo', 'atenção sustentada e tempo de reação', 'percepção de pulso e andamento'],

@@ -63,7 +63,7 @@ const GAMES = [
   ['figurix', 'Figurix', '@figurix.webp', figurix, 'figuras rítmicas em 12 fases'],
   ['rudimentos', 'Rudimentix', '@rudimentix.webp', rudimentos, 'toque os padrões das mãos: E e D · 11 fases'],
   ['paulrush', 'Paul Rush', '@paul_rush.webp', paulrush, 'corra em 3 pistas, desvie e escolha a resposta musical certa · 12 fases'],
-  ['genius', 'Eco do Paul', '@eco_do_paul.webp', genius, 'o Paul toca, você repete · cada rodada ganha 1 nota · xilofone, piano, bateria e violão'],
+  ['genius', 'Eco', '@eco_do_paul.webp', genius, 'o Paul toca, você repete · cada rodada ganha 1 nota · piano e bateria'],
   ['treino', 'Treino livre', '@treino_livre.webp', treino, 'jogue à vontade os jogos da Fuga · cada rodada completa vale 1 ★'],
   ['copia', 'Copia Aí', 'copia.svg', copia, 'o Paul toca, você copia · a melodia cresce'],
   ['paultavivo', 'pauLta ao Vivo', 'pauta-vivo.svg', paultavivo, 'leia a nota e toque de verdade'],

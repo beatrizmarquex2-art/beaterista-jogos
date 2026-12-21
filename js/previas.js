@@ -50,7 +50,7 @@ const PREVIAS = {
     desenvolve: ['cultura musical: bandas, cantores e bateristas', 'constância: um pouquinho todo dia', 'o prazer de completar uma coleção'],
     imgs: [['album-1', 'o álbum e as coleções'], ['album-2', 'estrelas, roleta e baú']] },
   ranking: { titulo: 'Ranking', frase: 'veja quem terminou mundos e quem treina mais',
-    sobre: 'Quadros com setinhas: mundos terminados, quem chegou mais longe, mais estrelas, mais figurinhas, quem mais estudou, Eco do Paul e dias em sequência. Pódio com 1º, 2º e 3º lugar. Só aparece o primeiro nome e a inicial.',
+    sobre: 'Quadros com setinhas: mundos terminados, quem chegou mais longe, mais estrelas, mais figurinhas, quem mais estudou, Eco e dias em sequência. Pódio com 1º, 2º e 3º lugar. Só aparece o primeiro nome e a inicial.',
     faz: ['passe pelos quadros com as setinhas', 'veja o pódio de cada um, do mês e de sempre', 'suba de posição estudando e jogando'],
     desenvolve: ['motivação e meta pessoal', 'constância nos estudos', 'brincar com os colegas, sem expor ninguém'],
     imgs: [['ranking-1', 'quadros e setinhas'], ['ranking-2', 'o pódio com 1º, 2º e 3º']] },

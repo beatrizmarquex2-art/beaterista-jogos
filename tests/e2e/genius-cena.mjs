@@ -1,4 +1,4 @@
-// Eco do Paul em pé (bateria e teclado): a cena aparece, as regras seguem (sequência, erro = fim, ouvir de novo), a luz acende e o LED anima.
+// Eco em pé (bateria e teclado): a cena aparece, as regras seguem (sequência, erro = fim, ouvir de novo), a luz acende e o LED anima.
 import { serve, launch, sleep, check, done } from './harness.mjs';
 const { srv, url } = await serve(); const { browser, ctx } = await launch(); const page = await ctx.newPage(); await page.setViewportSize({ width: 390, height: 844 });
 const errs = []; page.on('pageerror', (e) => errs.push(String(e).slice(0, 200)));
@@ -32,7 +32,7 @@ for (const inst of ['bateria', 'piano']) {
   await page.screenshot({ path: `/tmp/claude-0/s/253708485141/scratchpad/gn-${inst}.png` });
   const rec = page.locator('button[aria-label="recomeçar"]'); await rec.click({ force: true }); await sleep(300);
 }
-await page.locator('.gn-tab[data-i="xilofone"]').click({ force: true }); await sleep(300);
-check('xilofone continua normal (sem cena)', (await page.locator('.gn-cena').count()) === 0 && (await page.locator('.gn-bar').count()) === 8);
+check('só piano e bateria nas abas (xilofone e violão saíram)', (await page.locator('.gn-tab').count()) === 2);
+check('título do painel é só "eco"', /ranking · eco$/i.test((await page.locator('.gn-neon h2').first().textContent()) || ''));
 check('sem erros de página', errs.length === 0, errs.join(' | '));
 await browser.close(); srv.close(); done();

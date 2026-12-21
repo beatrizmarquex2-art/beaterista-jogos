@@ -13,8 +13,8 @@ export const INSTRUMENTOS = {
   bateria: { nome: 'bateria', pads: [['cr', 'prato de ataque'], ['hh', 'chimbal'], ['tt', 'tom 1'], ['mt', 'tom 2'], ['sn', 'caixa'], ['ft', 'surdo'], ['rd', 'prato de condução'], ['bd', 'bumbo']].map(([id, nome], i) => ({ id, nome, cor: COR[i] })) },
   violao: { nome: 'violão', pads: [['mi', 40], ['lá', 45], ['ré', 50], ['sol', 55], ['si', 59], ['mi', 64]].map(([nome, midi], i) => ({ nome, midi, cor: COR[i] })) },
 };
-export const ORDEM = ['xilofone', 'piano', 'bateria', 'violao'];
-export const instrumentoValido = (k) => (INSTRUMENTOS[k] ? k : 'xilofone');
+export const ORDEM = ['piano', 'bateria']; // xilofone e violão saíram das abas (a Bea, dez/2026); os recordes antigos deles continuam valendo no ranking
+export const instrumentoValido = (k) => (ORDEM.includes(k) ? k : 'piano');
 
 /** Acrescenta 1 nota à sequência (nunca 2 iguais seguidas). `n` = quantos pads o instrumento tem. */
 export function proximaNota(seq, n, rnd = Math.random) {

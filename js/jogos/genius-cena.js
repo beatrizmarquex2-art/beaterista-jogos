@@ -54,7 +54,7 @@ export function luz(cena, inst, i, forte) {
 export function painel() {
   const rk = h('div', { class: 'gn-rk' }); const cv = document.createElement('canvas'); const rodada = h('big', {}, '0'); const rec = h('big', {}, '0');
   const led = h('div', { class: 'gn-led' }, cv, h('div', { class: 'gn-led-info' }, h('div', {}, h('small', {}, 'rodada'), rodada), h('div', { class: 'rec' }, h('small', {}, 'recorde'), rec)));
-  const el = h('div', { class: 'gn-topo' }, h('div', { class: 'gn-neon' }, h('h2', {}, 'ranking · eco do paul'), rk), led);
+  const el = h('div', { class: 'gn-topo' }, h('div', { class: 'gn-neon' }, h('h2', {}, 'ranking · eco'), rk), led);
   const cx = cv.getContext('2d'); const N = 26; const al = new Array(N).fill(0); let W = 0; let H = 0; let en = 0; let hue0 = 270; let raf = 0; let vivo = true;
   const aj = () => { const d = Math.min(devicePixelRatio || 1, 2); const w = Math.round(cv.clientWidth * d); const hh = Math.round(cv.clientHeight * d); if (w && hh && (w !== W || hh !== H)) { cv.width = w; cv.height = hh; W = w; H = hh; } };
   const desenha = (t) => {
