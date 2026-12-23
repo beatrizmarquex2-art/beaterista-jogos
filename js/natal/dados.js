@@ -56,7 +56,8 @@ export const SINOS = [
   { id: 'fa-verde', nota: 'FÁ', cor: '#37923c', hz: 349.228231, img: `${A}sinos/fa-verde.webp`, som: `${A}sinos/fa-verde.wav`, luz: `${A}luzes/fa-verde.webp`, nome: 'verde' },
   { id: 'sol-azul-claro', nota: 'SOL', cor: '#5cbced', hz: 391.995436, img: `${A}sinos/sol-azul-claro.webp`, som: `${A}sinos/sol-azul-claro.wav`, luz: `${A}luzes/sol-azul-claro.webp`, nome: 'azul-claro' },
 ];
-export const SINOS_SEQ = ['DÓ', 'RÉ', 'MI', 'FÁ', 'SOL'];
+/** Melodia pedida pela Bea (23 notas), na ordem exata. */
+export const SINOS_SEQ = ['MI', 'MI', 'MI', 'MI', 'MI', 'MI', 'MI', 'SOL', 'DÓ', 'RÉ', 'MI', 'FÁ', 'FÁ', 'FÁ', 'MI', 'MI', 'MI', 'RÉ', 'MI', 'RÉ', 'MI', 'RÉ', 'SOL'];
 export const ARVORE = { apagada: `${A}cena/arvore-apagada.webp`, acesa: `${A}cena/arvore-acesa.webp`, w: 642, h: 647 };
 
 /** As 4 figurinhas oficiais (arte intacta). `codigo` segue o Super Álbum que já existia (N01–N04); `fase` diz qual fase entrega. */

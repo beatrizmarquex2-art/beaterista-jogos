@@ -107,8 +107,9 @@ export function tocarSino(prog, i) {
   if (SINOS_SEQ[prog] === sino.nota) return { prog: prog + 1, ok: true, dica: null, fim: prog + 1 === SINOS_SEQ.length };
   return { prog, ok: false, dica: SINOS_SEQ[prog], fim: false };
 }
-/** Camadas de luz acesas com `prog` acertos (na ordem dos sinos; o SOL traz a estrela). */
-export const luzesAcesas = (prog) => SINOS.slice(0, Math.max(0, Math.min(SINOS.length, prog))).map((s) => s.luz);
+/** Quantas das 5 camadas de luz estão acesas com `prog` notas certas da melodia (a 5ª, com a estrela, só no fim). */
+export const nLuzes = (prog) => Math.floor((Math.max(0, Math.min(SINOS_SEQ.length, prog)) * SINOS.length) / SINOS_SEQ.length);
+export const luzesAcesas = (prog) => SINOS.slice(0, nLuzes(prog)).map((s) => s.luz);
 
 /* ---------- álbum: 4 posições fixas ---------- */
 export const posicoesAlbum = (s) => CARTAS.map((c) => ({ ...c, tem: temCarta(s, c.codigo) }));

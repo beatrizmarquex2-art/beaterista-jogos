@@ -61,11 +61,15 @@ test('memória: 8 cartas, 4 pares, par certo fica, erro trava o 3º toque, acert
   assert.equal(N.memoriaCompleta(m), true); assert.equal(N.virarCarta(m, p1[0]).r, 'ignorado'); // par certo continua visível
 });
 
-test('sinos: ordem DÓ RÉ MI FÁ SOL; fora de ordem toca mas não avança e dá a pista; luzes em etapas', () => {
-  assert.deepEqual(SINOS.map((s) => s.nota), SINOS_SEQ);
-  let r = N.tocarSino(0, 2); assert.equal(r.ok, false); assert.equal(r.prog, 0); assert.equal(r.dica, 'DÓ');
-  let prog = 0; for (let i = 0; i < 5; i++) { r = N.tocarSino(prog, i); assert.equal(r.ok, true); prog = r.prog; assert.equal(N.luzesAcesas(prog).length, i + 1); }
-  assert.equal(r.fim, true); assert.equal(N.luzesAcesas(5).at(-1), SINOS[4].luz);
+test('sinos: melodia de 23 notas na ordem pedida; fora de ordem não avança e dá a pista; luzes em 5 etapas', () => {
+  const seq = 'MI MI MI MI MI MI MI SOL DÓ RÉ MI FÁ FÁ FÁ MI MI MI RÉ MI RÉ MI RÉ SOL'.split(' ');
+  assert.deepEqual(SINOS_SEQ, seq); assert.equal(SINOS_SEQ.length, 23);
+  const idx = (n) => SINOS.findIndex((s) => s.nota === n);
+  let r = N.tocarSino(0, idx('SOL')); assert.equal(r.ok, false); assert.equal(r.prog, 0); assert.equal(r.dica, 'MI');
+  let prog = 0; const acesas = [];
+  for (const n of seq) { r = N.tocarSino(prog, idx(n)); assert.equal(r.ok, true); prog = r.prog; acesas.push(N.luzesAcesas(prog).length); }
+  assert.equal(r.fim, true); assert.equal(prog, 23); assert.equal(N.luzesAcesas(23).length, 5); assert.equal(N.luzesAcesas(23).at(-1), SINOS[4].luz);
+  assert.equal(N.luzesAcesas(0).length, 0); assert.deepEqual([...new Set(acesas)], [0, 1, 2, 3, 4, 5]); // sobe de uma em uma, só chega a 5 no fim
   assert.ok(Math.abs(SINOS[0].hz - 261.63) < 0.1 && Math.abs(SINOS[4].hz - 392) < 0.1);
 });
 

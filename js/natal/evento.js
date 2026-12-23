@@ -241,21 +241,24 @@ export function mount(root, parts = []) {
 
   /* ---------- 5. acenda a árvore ---------- */
   function sinos() {
-    const fase = T.FASES[4]; let prog = 0; const msg = h('p', { class: 'nev-status' }, 'Toque cada sino para acender as luzes.');
+    const fase = T.FASES[4]; let prog = 0; const msg = h('p', { class: 'nev-status' }, 'Toque os sinos na ordem da melodia para acender as luzes.');
     T.SINOS.forEach((s) => baixar(s.som));
     const arvore = h('div', { class: 'nev-arvore', style: `aspect-ratio:${T.ARVORE.w}/${T.ARVORE.h}` }, img(T.ARVORE.apagada, 'Árvore de Natal', 'nev-arv-base'), ...T.SINOS.map((s, i) => img(s.luz, '', `nev-luz l${i}`)), img(T.ARVORE.acesa, '', 'nev-arv-acesa'));
     const paul = img(`${A}cena/paul-noel.webp`, 'Paul de gorro de Natal, ao lado da árvore', 'nev-paul-cena'); const presente = img(`${A}cena/presente-fechado.webp`, 'Presente fechado no chão', 'nev-presente');
     const palco = cenario(paul, arvore, presente);
     const cont = h('b', { class: 'nev-luzes' }, '0/5 luzes');
-    const botoes = h('div', { class: 'nev-sinos', role: 'group', 'aria-label': 'cinco sinos, de DÓ a SOL' }, ...T.SINOS.map((s, i) => h('button', { type: 'button', class: 'nev-sino', 'aria-label': `sino ${s.nota}, ${s.nome}`, style: `--c:${s.cor}`, onclick: () => bate(i) }, img(s.img, ''), h('span', { class: 'nev-sino-n' }, s.nota))));
+    const botoes = h('div', { class: 'nev-sinos', role: 'group', 'aria-label': 'cinco sinos: dó, ré, mi, fá e sol' }, ...T.SINOS.map((s, i) => h('button', { type: 'button', class: 'nev-sino', 'aria-label': `sino ${s.nota}, ${s.nome}`, style: `--c:${s.cor}`, onclick: () => bate(i) }, img(s.img, ''), h('span', { class: 'nev-sino-n' }, s.nota))));
+    const ordem = h('ol', { class: 'nev-ordem', 'aria-label': `melodia de ${T.SINOS_SEQ.length} notas` }, ...T.SINOS_SEQ.map((n) => h('li', {}, n)));
+    const marcaOrdem = () => [...ordem.children].forEach((li, k) => { li.className = k < prog ? 'ok' : k === prog ? 'cur' : ''; });
+    marcaOrdem();
     const bate = (i) => {
       const s = T.SINOS[i]; tocarSino(s); const bt = botoes.children[i]; bt.classList.remove('bate'); void bt.offsetWidth; bt.classList.add('bate');
       const r = N.tocarSino(prog, i);
-      if (r.ok) { prog = r.prog; arvore.querySelector(`.l${i}`).classList.add('on'); cont.textContent = `${prog}/5 luzes`; msg.textContent = `${s.nota}! ${prog < 5 ? `Agora ${T.SINOS_SEQ[prog]}.` : 'A árvore acendeu!'}`; aviso(`${s.nota} certo. ${prog} de 5 luzes.`);
+      if (r.ok) { prog = r.prog; const nl = N.nLuzes(prog); for (let k = 0; k < nl; k++) arvore.querySelector(`.l${k}`).classList.add('on'); cont.textContent = `${nl}/5 luzes`; marcaOrdem(); msg.textContent = `${s.nota}! ${prog < T.SINOS_SEQ.length ? `Agora ${T.SINOS_SEQ[prog]}.` : 'A árvore acendeu!'}`; aviso(`${s.nota} certo. ${prog} de ${T.SINOS_SEQ.length} notas.`);
         if (r.fim) { arvore.classList.add('acesa'); botoes.querySelectorAll('button').forEach((x) => { x.disabled = true; }); paul.src = `${A}cena/paul-com-presente.webp`; paul.alt = 'Paul segurando o presente'; presente.classList.add('some'); tempo(() => sfx.vitoria(), 500); tempo(() => fechar('sinos', seguinte('sinos')), 2200); } }
-      else if (r.dica) { msg.textContent = `Quase! A próxima nota é ${r.dica}.`; aviso(`Fora de ordem. A próxima é ${r.dica}.`); const d = botoes.children[T.SINOS_SEQ.indexOf(r.dica)]; d.classList.remove('dica'); void d.offsetWidth; d.classList.add('dica'); }
+      else if (r.dica) { msg.textContent = `Quase! A próxima nota é ${r.dica}.`; aviso(`Fora de ordem. A próxima é ${r.dica}.`); const d = botoes.children[T.SINOS.findIndex((x) => x.nota === r.dica)]; d.classList.remove('dica'); void d.offsetWidth; d.classList.add('dica'); }
     };
-    moldura(fase, [palco, h('div', { class: 'nev-linha' }, h('span', { class: 'nev-chip' }, cont), h('span', { class: 'nev-ordem' }, T.SINOS_SEQ.join(' → '))), botoes, msg], botao('VER ÁLBUM', 'vermelho', () => telaAlbum(() => jogar('sinos'))));
+    moldura(fase, [palco, h('div', { class: 'nev-linha' }, h('span', { class: 'nev-chip' }, cont), ordem), botoes, msg], botao('VER ÁLBUM', 'vermelho', () => telaAlbum(() => jogar('sinos'))));
   }
 
   const JOGOS = { caca: cacaPalavras, figuras, boneco, memoria, sinos };

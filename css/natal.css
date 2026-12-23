@@ -131,7 +131,10 @@
 /* sinos */
 .nev-linha { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 14px 0 10px; }
 .nev-chip { padding: 8px 14px; background: #ffc94d; border: 3px solid var(--marinho); border-radius: 14px; font-weight: 800; }
-.nev-ordem { font-weight: 800; letter-spacing: .02em; }
+.nev-linha { flex-wrap: wrap; }
+.nev-ordem { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; flex: 1 1 100%; justify-content: center; font-weight: 800; }
+.nev-ordem li { min-width: 2.7em; padding: 3px 4px; text-align: center; font-size: .72rem; border-radius: 8px; border: 2px solid rgb(18 32 58 / .25); background: #fffaf0; color: rgb(18 32 58 / .6); }
+.nev-ordem li.ok { background: #bdeacb; border-color: #1f7a3d; color: #14532d; } .nev-ordem li.cur { background: #ffc94d; border-color: var(--marinho); color: var(--marinho); transform: scale(1.12); }
 .nev-sinos { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
 .nev-sino { position: relative; padding: 8px 2px 6px; border: 3px solid var(--marinho); border-radius: 14px; background: #fffaf0; box-shadow: 0 4px 0 var(--c); display: grid; justify-items: center; gap: 4px; }
 .nev-sino img { width: 88%; } .nev-sino-n { min-width: 70%; padding: 3px 4px; border-radius: 8px; border: 2px solid var(--marinho); background: var(--c); font-weight: 800; font-size: .9rem; color: #fff; }
