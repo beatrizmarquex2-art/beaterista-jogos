@@ -246,7 +246,15 @@ export function mergeStates(a, b) {
   const lendCol = { ...(A.lendCol || {}), ...(B.lendCol || {}) }; if (Object.keys(lendCol).length) out.lendCol = lendCol;
   const lendFesta = { ...(A.lendFesta || {}), ...(B.lendFesta || {}) }; if (Object.keys(lendFesta).length) out.lendFesta = lendFesta; // lendárias já coladas no álbum lendário (união)
   const seed = [A.seed, B.seed].filter(Boolean).sort()[0]; if (seed) out.seed = seed;
+  const nat = mergeNat(A.nat, B.nat); if (nat) out.nat = nat; // Evento de Natal 2026: fases feitas e figurinhas ganhas (união, nunca apaga)
   return out;
+}
+/** Junta o progresso do Evento de Natal de dois aparelhos (união das fases e das figurinhas). */
+function mergeNat(x, y) {
+  const ok = (v) => (v && typeof v === 'object' ? v : {});
+  const fases = { ...(ok(x).fases || {}), ...(ok(y).fases || {}) };
+  const cards = [...new Set([...(Array.isArray(ok(x).cards) ? ok(x).cards : []), ...(Array.isArray(ok(y).cards) ? ok(y).cards : [])])].sort();
+  return Object.keys(fases).length || cards.length ? { fases, cards } : undefined;
 }
 /** Dos dois check-ins da semana, o mais adiantado (mais ciclos, depois dia mais recente, depois mais dias seguidos). */
 function semMelhor(x, y) {
@@ -255,4 +263,5 @@ function semMelhor(x, y) {
   const a = k(x), b = k(y); for (let i = 0; i < 3; i++) if (a[i] !== b[i]) return a[i] > b[i] ? x : y;
   return x;
 }
-export const sameProgress = (a, b) => JSON.stringify([Object.keys(a.pasted || {}).sort(), Object.keys(a.opened || {}).sort(), [...(a.granted || [])].sort(), Object.keys(a.lendCol || {}).sort(), Object.keys(a.lendFesta || {}).sort()]) === JSON.stringify([Object.keys(b.pasted || {}).sort(), Object.keys(b.opened || {}).sort(), [...(b.granted || [])].sort(), Object.keys(b.lendCol || {}).sort(), Object.keys(b.lendFesta || {}).sort()]);
+const natKey = (x) => { const n = x && x.nat && typeof x.nat === 'object' ? x.nat : {}; return [Object.keys(n.fases || {}).sort(), [...(Array.isArray(n.cards) ? n.cards : [])].sort()]; };
+export const sameProgress = (a, b) => JSON.stringify([Object.keys(a.pasted || {}).sort(), Object.keys(a.opened || {}).sort(), [...(a.granted || [])].sort(), Object.keys(a.lendCol || {}).sort(), Object.keys(a.lendFesta || {}).sort(), natKey(a)]) === JSON.stringify([Object.keys(b.pasted || {}).sort(), Object.keys(b.opened || {}).sort(), [...(b.granted || [])].sort(), Object.keys(b.lendCol || {}).sort(), Object.keys(b.lendFesta || {}).sort(), natKey(b)]);

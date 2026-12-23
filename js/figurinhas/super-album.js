@@ -78,7 +78,7 @@ export function superAlbum(o) {
       h('small', {}, 'o combo da Lojinha libera todas as 6. as do Show você já pode ter!'),
       h('div', { class: 'sa-acoes' }, h('a', { class: 'btn primary', href: '#/lojinha' }, 'ver o combo'), h('button', { type: 'button', class: 'btn', onclick: o.enviarPrint }, 'já comprei: mandar o print')));
 
-  const natal = h('small', { class: 'sa-natal' }, '🎄 Cards de Eventos: teremos um evento de natal, fique ligado para garantir as suas!');
+  const natal = h('small', { class: 'sa-natal' }, '🎄 Cards de Eventos: jogue o evento de natal e garanta as suas!');
   notaShow.append(natal);
   /* ---- página do evento de natal (cards à mostra, trancadas) ---- */
   const nNatal = (o.natal || []).filter((c) => o.temNatal && o.temNatal(c)).length;
@@ -87,8 +87,8 @@ export function superAlbum(o) {
     h('div', { class: 'sa-nt-grade' }, ...(o.natal || []).map((c) => { const tem = o.temNatal && o.temNatal(c);
       return h('button', { type: 'button', class: `sa-nt-card${tem ? '' : ' sa-bloq'}`, 'aria-label': `${c.nome}, card de natal${tem ? '' : ', em breve'}`, onclick: () => o.ver(c, !tem, 'natal') },
         h('img', { src: c.img, alt: '', loading: 'lazy', draggable: 'false' }), tem ? null : h('span', { class: 'sa-cad', 'aria-hidden': 'true' }, '🔒')); })),
-    h('p', { class: 'sa-nt-rod' }, 'em breve'));
-  const notaNatal = nota('sa-n-av', h('b', {}, '🎄 vai ter evento de natal!'), h('small', {}, 'Cards de Eventos: fique ligado pra garantir as suas! as 4 já estão aqui, trancadas.'), h('small', {}, `${nNatal}/${(o.natal || []).length} liberadas`));
+    h('p', { class: 'sa-nt-rod' }, nNatal === (o.natal || []).length ? 'coleção completa! 🎄' : 'jogue o evento de natal pra liberar'));
+  const notaNatal = nota('sa-n-av', h('b', {}, '🎄 evento de natal'), h('small', {}, 'Cards de Eventos: jogue os 5 desafios (24/12 13h a 25/12 23h) e libere as 4 figurinhas.'), h('small', {}, `${nNatal}/${(o.natal || []).length} liberadas`));
   const paginas = [[capa, notaCapa, 'capa'], [show, notaShow, 'Show'], [natalPg, notaNatal, 'Natal']];
   // as lendárias do Paul ficam na própria coleção (2º lugar do álbum)
   const trilho = h('div', { class: 'sa-trilho', role: 'list' }, ...paginas.map(([pg, nt]) => h('section', { class: 'sa-folha', role: 'listitem' }, pg, nt)));

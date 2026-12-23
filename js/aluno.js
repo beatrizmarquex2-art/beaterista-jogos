@@ -120,7 +120,7 @@ const INICIO_ON = (() => { try { if (/[?&]inicio=0\b/.test(location.search)) loc
 // aba em que o app abre (e pra onde volta numa rota desconhecida): o Início (pedido da Bea); com ?inicio=0 fica Jogos
 const HOME = INICIO_ON ? 'inicio' : 'jogos';
 const NAV = [...(INICIO_ON ? [['#/inicio', 'home', 'Início']] : []), ['#/jogos', 'bulb', 'Jogos'], ['#/estudos', 'study', 'Estudos'], ['#/tocar', 'nota', 'Palco'], ['#/album', 'gallery', 'Álbum'], ['#/lojinha', 'bag', 'Lojinha']]; // lâmpada, livro, nota musical, galeria e sacola (o Perfil mora junto do Álbum)
-const TAB_OF = { premium: 'jogos', nagano: 'tocar', perfil: 'album', toque: 'tocar', piano: 'tocar', violao: 'tocar', xilofone: 'tocar', roleta: 'tocar', metronomo: 'tocar', ouvido: 'tocar', foco: 'tocar', kids: 'jogos', ritmo: 'jogos', dicionario: 'estudos', paulta: 'jogos', dicas: 'estudos', erros: 'estudos' };
+const TAB_OF = { natal: 'inicio', premium: 'jogos', nagano: 'tocar', perfil: 'album', toque: 'tocar', piano: 'tocar', violao: 'tocar', xilofone: 'tocar', roleta: 'tocar', metronomo: 'tocar', ouvido: 'tocar', foco: 'tocar', kids: 'jogos', ritmo: 'jogos', dicionario: 'estudos', paulta: 'jogos', dicas: 'estudos', erros: 'estudos' };
 /** Aba que acende pra tela atual: a aulinha do Paul e o relatório "Jogos Ensinam" moram em Estudos. */
 const tabOf = (r) => ((r.name === 'kids' && r.parts[0] === 'figuras' && r.parts[1] === 'aula') || (r.name === 'jogos' && r.parts[0] === 'relatorio') ? 'estudos' : (TAB_OF[r.name] || r.name)); // telas que acendem outra aba (todos os jogos moram na aba Jogos)
 const NAV_IC = { '#/inicio': 'inicio', '#/jogos': 'jogos', '#/estudos': 'estudos', '#/tocar': 'palco', '#/album': 'album', '#/lojinha': 'lojinha' }; // artes da Bea nas abas (assets/tabs)
@@ -595,6 +595,7 @@ function shell(name) {
     else if (r.name === 'erros') c = errosView(view);
     else if (r.name === 'inicio' && INICIO_ON) { c = inicio.mount(view, { nome: getName() }); view.append(h('button', { type: 'button', class: 'tut-rever', 'aria-label': 'Tutorial do Play: rever o tutorial', onclick: () => TUT.abrir({ temInicio: INICIO_ON }) }, h('img', { src: 'assets/tabs/tutorial.webp', alt: '', draggable: 'false' })), versaoApp()); } // a versão do app e o botão "atualizar agora" moraram no Perfil; agora ficam no fim do Início
     else if (r.name === 'lojinha') c = lojinhaView(view, r.parts);
+    else if (r.name === 'natal') { const el = h('div', {}); view.append(el); let limpa = null; let gone3 = false; import('./natal/evento.js').then((m) => { if (!gone3) limpa = m.mount(el, r.parts); }); c = () => { gone3 = true; try { limpa && limpa(); } catch { /* ok */ } }; } // Evento de Natal 2026 (24/12 13h a 25/12 23h)
     else if (r.name === 'participa') { const el = h('div', {}); view.append(el); let limpa = null; let gone2 = false; import('./participacao/central.js').then((m) => { if (!gone2) limpa = m.mount(el, r.parts); }); c = () => { gone2 = true; try { limpa && limpa(); } catch { /* ok */ } }; }
     else if (r.name === 'ritmo') c = ritmo.mount(view, { student: true, name: getName, parts: r.parts });
     else { location.hash = `#/${HOME}`; return; }

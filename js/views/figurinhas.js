@@ -255,8 +255,8 @@ export function mount(host, parts = [], opts = {}) {
   /** Super Álbum: capa com o nome do aluno + página dos Cards de Eventos (Show); as lendárias do Paul têm coleção própria. */
   function superView() {
     const cod = !!CODE.saved(); const showOk = SHW.temShow(cod) && SHW.aberto();
-    const sa = superAlbum({ nome: opts.nome, lendarias: LEND.LENDARIAS, temLendaria: (c) => LEND.temLendaria(state, c.codigo), show: SHW.SHOW_LENDARIAS, natal: NAT.NATAL_EVENTO, temNatal: NAT.temNatal, showOk, codigo: cod,
-      abrirBau, ver: (c, bloq, tipo) => (tipo === 'natal' ? toast('🎄 o evento de natal vem aí! fique ligado.') : tipo === 'paul' ? verLendaria(c) : verShow(c, !bloq)), enviarPrint: () => enviarPrint('lendaria') });
+    const sa = superAlbum({ nome: opts.nome, lendarias: LEND.LENDARIAS, temLendaria: (c) => LEND.temLendaria(state, c.codigo), show: SHW.SHOW_LENDARIAS, natal: NAT.NATAL_EVENTO, temNatal: (c) => NAT.temNatal(state, c), showOk, codigo: cod,
+      abrirBau, ver: (c, bloq, tipo) => (tipo === 'natal' ? (NAT.temNatal(state, c) ? verNatal(c) : toast('🎄 complete os desafios do evento de natal pra liberar esta figurinha!')) : tipo === 'paul' ? verLendaria(c) : verShow(c, !bloq)), enviarPrint: () => enviarPrint('lendaria') });
     return h('section', { class: 'fig-col' }, sa.el);
   }
   /** Álbum lendário em tela cheia: a carta que está no baú voa e é colada no espaço dela. */
@@ -308,6 +308,10 @@ export function mount(host, parts = [], opts = {}) {
   function verShow(c, ok) {
     sheet(c.nome, (close) => h('div', { class: 'ld-ver' }, h('img', { class: ok ? '' : 'ld-bloq', src: c.img, alt: c.nome }),
       h('p', { class: 'muted' }, ok ? 'lendária exclusiva do Show Beaterista · sua!' : 'trancada: entre com o seu código de aluno.'), h('button', { type: 'button', class: 'btn wide', onclick: close }, 'fechar')));
+  }
+  function verNatal(c) {
+    sheet(c.nome, (close) => h('div', { class: 'ld-ver' }, h('img', { src: c.img, alt: c.nome }),
+      h('p', { class: 'muted' }, 'figurinha do Evento de Natal · sua!'), h('button', { type: 'button', class: 'btn wide', onclick: close }, 'fechar')));
   }
   function verLendaria(c) {
     sheet(c.nome, (close) => h('div', { class: 'ld-ver' }, h('img', { class: LEND.temLendaria(state, c.codigo) ? '' : 'ld-bloq', src: c.img, alt: c.nome }),
