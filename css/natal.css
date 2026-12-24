@@ -267,3 +267,5 @@ body:has(.nev-papel) .nev-nevasca { opacity: .5; }
 .nev-cupom p { margin: 0; font: 700 1rem/1.35 Inter, sans-serif; color: var(--creme); } .nev-cupom strong { color: var(--ouro); }
 .nev-cupom-cod b { display: inline-block; padding: 3px 12px; border: 2px dashed var(--ouro); border-radius: 10px; color: var(--ouro); letter-spacing: .08em; }
 .nev-cupom .nev-btn { width: 100%; display: grid; place-items: center; text-decoration: none; text-align: center; }
+
+.nev-brinde .nev-nota { font: 600 .85rem/1.3 Inter, sans-serif; color: var(--ouro); opacity: .95; }
