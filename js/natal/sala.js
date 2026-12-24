@@ -2,7 +2,7 @@
 // Reusa a sala por código e a mesa da memória (4, 8 ou 12 pares, 12 cartas novas). Sem passe só entra em sala de Natal: ver `salaLivre` em jogos/online.js.
 import { h } from '../util.js';
 import { toast } from '../ui.js';
-import { lobby, definirSalaAuto, meuNomeSala } from '../jogos/online.js';
+import { lobby, definirSalaAuto, meuNomeSala, salaAtual, FRASES, falaRotulo } from '../jogos/online.js';
 import { montarFalas } from '../jogos/falas-sala.js';
 import { mostrarSala, mesaNova } from '../kids/memoria-sala.js';
 import { TEMA_NATAL_SALA, PARES_SALA } from './sala-tema.js';
@@ -55,6 +55,18 @@ function cartaoPasse() {
   document.body.append(veu); document.addEventListener('keydown', esc); const b = veu.querySelector('a,button'); if (b) b.focus();
 }
 
+/** Chat da sala: SÓ as 6 frases prontas (sem texto livre). Mostra as últimas mensagens dos dois e os botões pra responder. */
+function montarChat() {
+  const log = h('ul', { class: 'ns-chat-log', 'aria-live': 'polite', 'aria-label': 'conversa da sala' }); const msgs = [];
+  const nomeDe = (seat) => { const s = salaAtual(); return s && s.conn ? s.conn.nomeDe(seat, 'o outro') : 'o outro'; };
+  const pinta = () => log.replaceChildren(...msgs.slice(-4).map((m) => h('li', { class: m.eu ? 'eu' : '' }, h('b', {}, m.eu ? 'você' : m.quem), ': ', m.txt)));
+  const onFala = (e) => { const d = e.detail; if (!d || typeof d.k !== 'string' || !d.k.startsWith('f:')) return; msgs.push({ eu: !!d.eu, quem: nomeDe(d.seat), txt: falaRotulo(d.k) }); pinta(); };
+  document.addEventListener('bt-fala-sala', onFala);
+  const bots = FRASES.map(([id, rot]) => h('button', { type: 'button', class: 'ns-frase', onclick: () => { const s = salaAtual(); if (s && s.conn) s.conn.falar(`f:${id}`); } }, rot));
+  const el = h('section', { class: 'ns-chat', 'aria-label': 'chat da sala (só frases prontas)' }, h('p', { class: 'ns-lab' }, 'chat da sala'), log, h('div', { class: 'ns-frases', role: 'group', 'aria-label': 'frases prontas' }, ...bots));
+  return { el, off() { document.removeEventListener('bt-fala-sala', onFala); } };
+}
+
 function compartilhar({ me, placar, nome }) {
   const eu = placar[me]; const outro = placar[1 - me]; const rival = nome(1 - me);
   const texto = `Joguei a Memória de Natal do Beaterista Play com ${rival}: eu ${eu} x ${outro}! Joga com a gente, é de graça: ${SITE}`;
@@ -65,12 +77,12 @@ function compartilhar({ me, placar, nome }) {
 
 /** Tela da sala de Natal. Devolve a função de limpeza. */
 export function mount(host) {
-  css(); let gone = false; let sala = null; let lob = null; let falas = null;
+  css(); let gone = false; let sala = null; let lob = null; let falas = null; let chat = null;
   const raiz = h('div', { class: 'ns bmr' }); host.replaceChildren(raiz);
   const aberta = salaNatalAberta();
   const avatar = () => ler(AV_KEY, 'paul'); let pares = PARES_SALA.includes(Number(ler(PARES_KEY, 8))) ? Number(ler(PARES_KEY, 8)) : 8;
   function lobbyTela() {
-    if (sala) { sala.destroy(); sala = null; } if (falas) { falas.off(); falas.el.remove(); falas = null; } if (lob) { lob.close(); lob = null; }
+    if (sala) { sala.destroy(); sala = null; } if (falas) { falas.off(); falas.el.remove(); falas = null; } if (chat) { chat.off(); chat = null; } if (lob) { lob.close(); lob = null; }
     if (!aberta) { raiz.replaceChildren(h('div', { class: 'ns-topo' }, h('h1', {}, 'SALA DE NATAL'), h('p', {}, N.janela(agora()) === 'antes' ? 'a sala abre junto com o evento: dia 25/12 às 09:00!' : 'a sala de Natal já encerrou. até o próximo!')), h('a', { class: 'nev-btn amarelo', href: '#/jogos' }, 'VOLTAR PRA JOGOS')); return; }
     const botAv = (id, nm, src) => h('button', { type: 'button', role: 'radio', class: `ns-av${avatar() === id ? ' on' : ''}`, 'aria-checked': String(avatar() === id), onclick: () => { gravar(AV_KEY, id); lobbyTela(); } }, h('img', { src, alt: '', draggable: 'false' }), h('span', {}, nm));
     const botPares = (n) => h('button', { type: 'button', role: 'radio', class: `ns-pares${pares === n ? ' on' : ''}`, 'aria-checked': String(pares === n), onclick: () => { pares = n; gravar(PARES_KEY, String(n)); lobbyTela(); } }, `${n} pares`);
@@ -87,11 +99,11 @@ export function mount(host) {
     const [id, nm, src] = AVATARES.find((a) => a[0] === avatar()) || AVATARES[0];
     const bot = { set() { /* o avatar fica fixo */ } };
     raiz.replaceChildren(h('div', { class: 'ns-topo peq' }, h('img', { class: 'ns-eu', src, alt: nm }), h('h1', {}, 'SALA DE NATAL'), h('small', {}, meuNomeSala() ? `${meuNomeSala()} · ${nm}` : nm)), stage);
-    falas = montarFalas(); raiz.append(falas.el);
+    falas = montarFalas(); raiz.append(falas.el); chat = montarChat(); raiz.append(chat.el);
     sala = mostrarSala({ stage, themes: () => [TEMA_NATAL_SALA], locked: () => false, face, bot, confirmaRevanche: true, compartilhar,
       aoFim: () => setTimeout(() => { if (!gone) cartaoPasse(); }, 1400), back: () => { sala = null; lobbyTela(); } }, conn, estado);
     void id;
   }
   lobbyTela();
-  return () => { gone = true; if (sala) sala.destroy(); if (falas) falas.off(); if (lob) lob.close(); document.querySelectorAll('.ns-veu').forEach((x) => x.remove()); };
+  return () => { gone = true; if (sala) sala.destroy(); if (falas) falas.off(); if (chat) chat.off(); if (lob) lob.close(); document.querySelectorAll('.ns-veu').forEach((x) => x.remove()); };
 }
