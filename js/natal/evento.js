@@ -57,7 +57,7 @@ export function mount(root, parts = []) {
   }));
   const logo = () => img(`${A}logo-triplo.webp`, 'Escola de Música Beaterista, Beaterista Play e beaterista.com.br', 'nev-logo');
   const barra = (s, atual) => h('header', { class: 'nev-barra' }, logo(), h('div', { class: 'nev-barra-d' }, h('b', {}, 'EVENTO DE NATAL'), stepper(s, atual)));
-  const pagina = (cls, ...filhos) => { frame.className = `nev bmr ${cls}`; frame.replaceChildren(...filhos, live); window.scrollTo(0, 0); };
+  const pagina = (cls, ...filhos) => { frame.className = `nev bmr ${cls}`; frame.replaceChildren(...filhos.filter(Boolean), live); window.scrollTo(0, 0); };
   const flutuantes = () => h('div', { class: 'nev-flocos', 'aria-hidden': 'true' }, ...Array.from({ length: 14 }, (_, i) => h('i', { style: `left:${(i * 37) % 100}%;animation-delay:${(i * 0.7) % 6}s;animation-duration:${7 + (i % 5)}s` })));
   const cenario = (...itens) => h('div', { class: 'nev-cena' }, h('div', { class: 'nev-neve', 'aria-hidden': 'true' }), ...itens);
 
