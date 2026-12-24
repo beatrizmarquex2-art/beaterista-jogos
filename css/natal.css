@@ -53,8 +53,8 @@
 .nev-arv-acesa { opacity: 0; transition: opacity 1.1s ease .2s; }
 .nev-arvore.acesa .nev-arv-acesa { opacity: 1; }
 .nev-arvore.mini { position: relative; inset: auto; width: 40%; margin: 14px auto 28px; z-index: 2; }
-.nev-fim .nev-cena { display: flex; align-items: flex-end; justify-content: center; gap: 4%; padding: 0 6%; }
-.nev-fim .nev-paul-solo { height: 280px; margin: 18px 0 26px; } .nev-fim .nev-arvore.mini { margin: 18px 0 26px; width: 38%; align-self: flex-end; }
+.nev-fim .nev-cena { display: flex; align-items: flex-end; justify-content: center; gap: 2%; padding: 0 4%; }
+.nev-fim .nev-paul-solo { height: auto; width: 46%; max-height: 300px; object-fit: contain; margin: 18px 0 22px; flex: 0 0 auto; } .nev-fim .nev-arvore.mini { margin: 18px 0 22px; width: 50%; flex: 0 0 50%; align-self: flex-end; }
 .nev-presente { position: absolute; z-index: 3; right: 3%; bottom: 7%; width: 12%; transition: opacity .5s, transform .5s; }
 .nev-presente.some { opacity: 0; transform: translateY(14px) scale(.8); }
 
