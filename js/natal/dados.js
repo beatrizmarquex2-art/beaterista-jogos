@@ -115,5 +115,11 @@ export const SINOS_LACUNAS = [
   [22], // o SOL final
 ];
 
-/** Memória 2: pares das 4 figurinhas oficiais. */
-export const MEMORIA_PARES2 = CARTAS.map((c) => ({ id: c.codigo, nome: c.nome, img: c.img }));
+/** Memória em 3 rodadas (pedido da Bea): 4 pares (as 4 cartas novas), 6 pares e 8 pares (com as 4 cartas do início). */
+export const MEMORIA_NOVAS = [
+  { id: 'rena', nome: 'Rena', img: `${A}memoria/rena.webp` },
+  { id: 'papai-noel', nome: 'Papai Noel', img: `${A}memoria/papai-noel.webp` },
+  { id: 'biscoito-de-natal', nome: 'Biscoito de Natal', img: `${A}memoria/biscoito-de-natal.webp` },
+  { id: 'meia-de-natal', nome: 'Meia de Natal', img: `${A}memoria/meia-de-natal.webp` },
+];
+export const MEMORIA_RODADAS = [MEMORIA_NOVAS, [...MEMORIA_NOVAS, MEMORIA_PARES[1], MEMORIA_PARES[2]], [...MEMORIA_NOVAS, ...MEMORIA_PARES]];

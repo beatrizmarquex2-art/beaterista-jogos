@@ -134,13 +134,13 @@ export function mount(root, parts = []) {
   const seguinte = (id) => () => { const i = T.FASES.findIndex((f) => f.id === id); if (i === T.FASES.length - 1) conclusao(); else jogar(T.FASES[i + 1].id); };
 
   /* ---------- moldura comum das fases (papel creme) ---------- */
-  const TOTAL = { caca: 2, figuras: 2, boneco: 3, memoria: 2, sinos: 4 };
-  const SUB2 = { caca: 'Rodada 2: encontre 5 palavras de Natal.', figuras: 'Rodada 2: quanto tempo vale cada figura?', boneco: 'Complete a escala. Agora tem mais lacunas e as notas vêm misturadas.', memoria: 'Rodada 2: ache os pares das 4 figurinhas.', sinos: 'Toque só as notas que faltam na melodia.' };
+  const TOTAL = { caca: 2, figuras: 2, boneco: 3, memoria: 3, sinos: 4 };
+  const SUB2 = { caca: 'Rodada 2: encontre 5 palavras de Natal.', figuras: 'Rodada 2: quanto tempo vale cada figura?', boneco: 'Complete a escala. Agora tem mais lacunas e as notas vêm misturadas.', memoria: (r) => `Rodada ${r}: ache os ${T.MEMORIA_RODADAS[r - 1].length} pares.`, sinos: 'Toque só as notas que faltam na melodia.' };
   /** Fim de uma rodada: abre a próxima; na última, fecha a fase (e só então vem a figurinha). */
   const rodada = (id, r, fn) => () => { if (r < TOTAL[id]) { sfx.conquista(); fn(r + 1); aviso(`Rodada ${r + 1} de ${TOTAL[id]}`); const sc = frame.querySelector('.nev-script'); if (sc) { sc.classList.add('nova-rodada'); } } else fechar(id, seguinte(id)); };
   function moldura(fase, corpo, rodape, r = 1) {
     const s = estadoAtual(); const i = T.FASES.findIndex((f) => f.id === fase.id);
-    pagina('nev-papel', barra(s, fase.id), h('div', { class: 'nev-corpo' }, h('em', { class: 'nev-script' }, `desafio ${i + 1} de ${T.FASES.length} · rodada ${r} de ${TOTAL[fase.id]}`), h('h2', { class: 'nev-fita' }, h('span', {}, fase.titulo.toUpperCase())), h('p', { class: 'nev-sub' }, r > 1 ? SUB2[fase.id] : fase.sub), corpo,
+    pagina('nev-papel', barra(s, fase.id), h('div', { class: 'nev-corpo' }, h('em', { class: 'nev-script' }, `desafio ${i + 1} de ${T.FASES.length} · rodada ${r} de ${TOTAL[fase.id]}`), h('h2', { class: 'nev-fita' }, h('span', {}, fase.titulo.toUpperCase())), h('p', { class: 'nev-sub' }, r > 1 || fase.id === 'memoria' ? (typeof SUB2[fase.id] === 'function' ? SUB2[fase.id](r) : SUB2[fase.id]) : fase.sub), corpo,
       h('div', { class: 'nev-rodape' }, rodape || h('span', {}), botao('SAIR', 'ghost', abrir))));
   }
 
@@ -240,16 +240,16 @@ export function mount(root, parts = []) {
 
   /* ---------- 4. jogo da memória ---------- */
   function memoria(rd = 1) {
-    const fase = T.FASES[3]; let m = N.criarMemoria(Math.random, rd === 2 ? T.MEMORIA_PARES2 : T.MEMORIA_PARES); const nomeDe = (id) => (m.pares.find((p) => p.id === id) || {}).nome;
-    const msg = h('p', { class: 'nev-status' }, 'Vire duas cartas por vez e encontre os pares.'); const mesa = h('div', { class: `nev-mesa${rd === 2 ? ' figs' : ''}`, role: 'group', 'aria-label': 'oito cartas viradas para baixo' });
+    const fase = T.FASES[3]; let m = N.criarMemoria(Math.random, T.MEMORIA_RODADAS[rd - 1]); const np = m.total; const nomeDe = (id) => (m.pares.find((p) => p.id === id) || {}).nome;
+    const msg = h('p', { class: 'nev-status' }, 'Vire duas cartas por vez e encontre os pares.'); const mesa = h('div', { class: 'nev-mesa', role: 'group', 'aria-label': `${np * 2} cartas viradas para baixo` });
     const desenha = () => mesa.replaceChildren(...m.cartas.map((c, i) => { const aberta = m.viradas.includes(i) || m.achados.includes(c.par); const par = m.achados.includes(c.par);
       return h('button', { type: 'button', class: `nev-mc${aberta ? ' virada' : ''}${par ? ' par' : ''}`, 'aria-label': aberta ? `carta ${i + 1}: ${nomeDe(c.par)}${par ? ', par encontrado' : ''}` : `carta ${i + 1}, virada para baixo`, 'aria-disabled': par ? 'true' : null, onclick: () => vira(i) },
         h('span', { class: 'nev-mc-int' }, h('span', { class: 'nev-mc-v' }, img(T.MEMORIA_VERSO, '')), h('span', { class: 'nev-mc-f' }, img(m.pares.find((p) => p.id === c.par).img, '')))); }));
     const vira = (i) => {
       const r = N.virarCarta(m, i); if (r.r === 'ignorado') return; m = r.m; sfx.clique(); desenha();
       if (r.r === 'erro') { msg.textContent = 'Quase! Essas não combinam.'; aviso('Não combinam.'); tempo(() => { m = N.esconderErradas(m); desenha(); msg.textContent = 'Tente de novo.'; }, reducedMotion() ? 700 : 1000); }
-      else if (r.r === 'par') { sfx.acerto(); msg.textContent = `Par encontrado: ${nomeDe(r.par)}!`; aviso(`Par encontrado: ${nomeDe(r.par)}. ${m.achados.length} de 4.`); }
-      else if (r.r === 'fim') { sfx.vitoria(); msg.textContent = rd === 2 ? 'Você achou os 4 pares! O desafio final está liberado.' : 'Você achou os 4 pares!'; aviso('Todos os pares encontrados.'); tempo(rodada('memoria', rd, memoria), 1300); }
+      else if (r.r === 'par') { sfx.acerto(); msg.textContent = `Par encontrado: ${nomeDe(r.par)}!`; aviso(`Par encontrado: ${nomeDe(r.par)}. ${m.achados.length} de ${np}.`); }
+      else if (r.r === 'fim') { sfx.vitoria(); msg.textContent = rd === 3 ? `Você achou os ${np} pares! O desafio final está liberado.` : `Você achou os ${np} pares!`; aviso('Todos os pares encontrados.'); tempo(rodada('memoria', rd, memoria), 1300); }
     };
     desenha(); moldura(fase, [mesa, msg], null, rd);
   }

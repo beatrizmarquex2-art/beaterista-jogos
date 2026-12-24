@@ -54,7 +54,7 @@
 .nev-arvore.acesa .nev-arv-acesa { opacity: 1; }
 .nev-arvore.mini { position: relative; inset: auto; width: 40%; margin: 14px auto 28px; z-index: 2; }
 .nev-fim .nev-cena { display: flex; align-items: flex-end; justify-content: center; gap: 2%; padding: 0 4%; }
-.nev-fim .nev-paul-solo { height: auto; width: 46%; max-height: 300px; object-fit: contain; margin: 18px 0 22px; flex: 0 0 auto; } .nev-fim .nev-arvore.mini { margin: 18px 0 22px; width: 50%; flex: 0 0 50%; align-self: flex-end; }
+.nev-fim .nev-paul-solo { height: auto; width: 52%; max-height: 300px; object-fit: contain; margin: 18px 0 22px; flex: 0 0 auto; } .nev-fim .nev-arvore.mini { margin: 18px 0 22px; width: 34%; flex: 0 0 34%; align-self: flex-end; }
 .nev-presente { position: absolute; z-index: 3; right: 3%; bottom: 7%; width: 12%; transition: opacity .5s, transform .5s; }
 .nev-presente.some { opacity: 0; transform: translateY(14px) scale(.8); }
 
@@ -121,7 +121,7 @@
 
 /* memória */
 .nev-mesa { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; perspective: 900px; }
-.nev-mc { aspect-ratio: 420 / 522; padding: 0; border: 0; background: transparent; border-radius: 12px; }
+.nev-mc { aspect-ratio: 420 / 571; padding: 0; border: 0; background: transparent; border-radius: 12px; }
 .nev-mc-int { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .45s; }
 .nev-mc.virada .nev-mc-int { transform: rotateY(180deg); }
 .nev-mc-v, .nev-mc-f { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 10px; overflow: hidden; } .nev-mc-f { transform: rotateY(180deg); }
@@ -204,7 +204,7 @@
 .nev-op.fig { aspect-ratio: 1; min-height: 0; padding: 8px; display: grid; place-items: center; text-decoration: none; }
 .nev-op.fig img { width: 86%; height: 86%; object-fit: contain; }
 .nev-op.fig.errada { opacity: .35; filter: grayscale(.6); }
-.nev-mesa.figs .nev-mc-f { background: #0f1c35; border: 2px solid var(--ouro2); } .nev-mesa.figs .nev-mc-f img { object-fit: contain; padding: 3px; }
+.nev-mc-f { background: #0f1d3a; } .nev-mc-f img { object-fit: contain; } .nev-mc-v img { object-fit: cover; }
 .nev-ordem li.falta { background: #fff1c7; border-style: dashed; border-color: var(--verm); color: var(--verm2); }
 .nev-ordem li.cur.falta { background: #ffc94d; border-style: solid; border-color: var(--marinho); color: var(--marinho); }
 .nev-rodape-bt { display: flex; gap: 8px; flex-wrap: wrap; } .nev-rodape-bt .nev-btn { min-height: 44px; font-size: .9rem; }

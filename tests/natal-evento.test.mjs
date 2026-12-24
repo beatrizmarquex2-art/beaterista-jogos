@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as N from '../js/natal/logic.js';
-import { GRADE, PALAVRAS, GRADE2, PALAVRAS2, FIGURAS_TEMPO, BONECO_NIVEIS, SINOS_LACUNAS, MEMORIA_PARES2, CARTAS, FASES, SINOS, SINOS_SEQ, MEMORIA_PARES } from '../js/natal/dados.js';
+import { GRADE, PALAVRAS, GRADE2, PALAVRAS2, FIGURAS_TEMPO, BONECO_NIVEIS, SINOS_LACUNAS, MEMORIA_RODADAS, CARTAS, FASES, SINOS, SINOS_SEQ, MEMORIA_PARES } from '../js/natal/dados.js';
 import * as L from '../js/figurinhas/album-logic.js';
 import { temNatal } from '../js/figurinhas/natal-evento.js';
 
@@ -153,10 +153,14 @@ test('sinos 2: só as notas que faltam (3 MI, 3 FÁ, SOL final), na ordem, com l
   }
 });
 
-test('memória 2: pares das 4 figurinhas oficiais; fecha com o total certo', () => {
-  assert.deepEqual(MEMORIA_PARES2.map((p) => p.nome), CARTAS.map((c) => c.nome));
-  let m = N.criarMemoria(Math.random, MEMORIA_PARES2); assert.equal(m.cartas.length, 8); assert.equal(m.total, 4);
-  const por = {}; m.cartas.forEach((c, i) => (por[c.par] ||= []).push(i));
-  for (const [k, [a, b]] of Object.values(por).entries()) { let r = N.virarCarta(m, a); m = r.m; r = N.virarCarta(m, b); m = r.m; assert.equal(r.r, k === 3 ? 'fim' : 'par'); }
-  assert.equal(N.memoriaCompleta(m), true);
+test('memória em 3 rodadas: 4, 6 e 8 pares, sem figura repetida e fechando com o total certo', () => {
+  assert.deepEqual(MEMORIA_RODADAS.map((r) => r.length), [4, 6, 8]);
+  assert.deepEqual(MEMORIA_RODADAS[0].map((p) => p.nome), ['Rena', 'Papai Noel', 'Biscoito de Natal', 'Meia de Natal']);
+  for (const pares of MEMORIA_RODADAS) {
+    assert.equal(new Set(pares.map((p) => p.id)).size, pares.length); assert.equal(new Set(pares.map((p) => p.img)).size, pares.length);
+    let m = N.criarMemoria(Math.random, pares); assert.equal(m.cartas.length, pares.length * 2); assert.equal(m.total, pares.length);
+    const por = {}; m.cartas.forEach((c, i) => (por[c.par] ||= []).push(i));
+    for (const [k, [a, b]] of Object.values(por).entries()) { let r = N.virarCarta(m, a); m = r.m; r = N.virarCarta(m, b); m = r.m; assert.equal(r.r, k === pares.length - 1 ? 'fim' : 'par'); }
+    assert.equal(N.memoriaCompleta(m), true);
+  }
 });
