@@ -14,6 +14,7 @@ import { createBook } from '../figurinhas/livro.js';
 import { shareUI } from '../figurinhas/share-ui.js';
 import * as Minhas from '../figurinhas/minhas.js';
 import * as LEND from '../figurinhas/lendarias.js';
+import * as NL from '../natal/logic.js';
 import * as SHW from '../figurinhas/show-lendarias.js';
 import * as NAT from '../figurinhas/natal-evento.js';
 import { superAlbum } from '../figurinhas/super-album.js';
@@ -78,6 +79,7 @@ export function mount(host, parts = [], opts = {}) {
     for (const r of rsLista) {
       if (r.status !== 'aprovado' || r.entregue) continue;
       let ok = false; try { ok = await RS.entregar(r.id); } catch { /* tenta na próxima */ } if (!ok) continue; r.entregue = true;
+      if (r.tipo === RS.TIPO_NATAL) { toast('a Bea aprovou o seu print do evento de natal! toque em atualizar e confira o baú ★', { ms: 6000 }); continue; } // as estrelas do evento a Bea credita no baú (sem giro, sem as 5 ★ da missão comum)
       if (RS.VALE_GIRO(r.tipo)) { // missão aprovada: 1 giro da ROLETA MALUCA (o id do resgate garante que só conta uma vez)
         const s2 = RM.ganharGiro(state, r.id, todayKey()); if (s2 !== state) save(s2);
         toast('a Bea aprovou o seu print: +1 giro na roleta maluca (vale só hoje)!', { ms: 5000 }); continue;
@@ -238,8 +240,11 @@ export function mount(host, parts = [], opts = {}) {
     const linha = (nome, vale, ...acoes) => h('tr', {}, h('td', {}, nome), h('td', { class: 'rs-v' }, vale), h('td', { class: 'rs-a' }, ...acoes));
     const google = RS.MISSOES.find((m) => m.tipo === 'google'); const amigo = RS.MISSOES.find((m) => m.tipo === 'amigo');
     const sel = h('select', { class: 'fig-post-sel', 'aria-label': 'qual jogo você postou' }, ...RS.JOGOS_POST.map(([id, nome]) => h('option', { value: id }, nome)));
-    const nAmigos = quantos('amigo'); const nPosts = rsLista.filter((x) => x.status !== 'recusado' && x.tipo.startsWith('post:') && !/^post:(desafio|rede-|amigo|indicou|depoimento)/.test(x.tipo)).length;
+    const nAmigos = quantos('amigo'); const nPosts = rsLista.filter((x) => x.status !== 'recusado' && x.tipo.startsWith('post:') && !/^post:(desafio|natal|rede-|amigo|indicou|depoimento)/.test(x.tipo)).length;
+    const natalAberto = NL.janela(Date.now()) === 'aberto'; const lendPend = rsLista.some((x) => x.tipo === 'lendaria' && x.status === 'pendente');
     const tabela = h('table', { class: 'rs-tab' }, h('thead', {}, h('tr', {}, h('th', {}, 'missão'), h('th', {}, 'vale'), h('th', {}, ''))), h('tbody', {},
+      natalAberto || statusRs(RS.TIPO_NATAL) ? linha(h('span', { class: 'rs-n' }, ico('missao-postagem'), 'compartilhei o evento'), h('span', {}, 'estrelas', h('small', {}, ' (print)')), ic(RS.TIPO_NATAL, 'compartilhei o evento de natal')) : null,
+      linha(h('span', { class: 'rs-n' }, ico('missao-indicar'), 'comprei o combo'), h('span', {}, 'lendárias', h('small', {}, ' (print)')), lendPend ? h('span', { class: 'rs-st' }, '⏳') : h('button', { type: 'button', class: 'rs-ic', 'aria-label': 'mandar o print da compra do combo: resgatar lendárias', title: 'mandar print', onclick: () => enviarPrint('lendaria') }, ico('acao-print', 24, true))),
       statusRs(RS.TIPO_DESAFIO) ? linha(h('span', { class: 'rs-n' }, ico('missao-desafio-paul'), 'postar e marcar a escola'), '1 giro', ic(RS.TIPO_DESAFIO, 'postar e marcar a escola')) : null, // (o antigo Desafio do Paul: só aparece pra quem já mandou)
       linha(h('span', { class: 'rs-n' }, ico('missao-google'), 'avaliar no Google'), '1 giro', link(google.link, 'Google'), ic('google', 'avaliar a escola')),
       ...RS.REDES.map(([tipo, nome, url]) => linha(h('span', { class: 'rs-n' }, ico(`missao-${nome.toLowerCase()}`), `seguir no ${nome}`), '1 giro', link(url, nome), ic(tipo, nome))),
@@ -249,7 +254,7 @@ export function mount(host, parts = [], opts = {}) {
       linha(h('span', { class: 'rs-n' }, ico('missao-amigo'), 'amigo novo'), h('span', {}, '1 giro cada', h('small', {}, ` (${nAmigos})`)), h('button', { type: 'button', class: 'rs-ic', 'aria-label': 'copiar o link do app', title: 'copiar o link', onclick: async () => { try { await navigator.clipboard.writeText(amigo.link); toast('link copiado: cole e mande pro amigo!'); } catch { toast(amigo.link); } } }, ico('acao-copiar-link', 24, true)), h('button', { type: 'button', class: 'rs-ic', 'aria-label': 'mandar print da conversa', title: 'mandar print', onclick: () => { const t = RS.tipoLivre('amigo', ocupado); if (!t) { toast('muitos amigos! fale com a Bea.'); return; } enviarPrint(t); } }, ico('acao-print', 24, true)))));
     const sur = rm.sur.map((c) => SURPRESAS.find((x) => x.chave === c)).filter(Boolean);
     const meus = sur.length ? h('section', { class: 'rs-card' }, h('div', { class: 'rs-t' }, h('b', {}, ico('premio-surpresa', 22), ` meus prêmios surpresa (${sur.length})`)), h('div', { class: 'rs-surp' }, ...sur.map((x) => h('a', { class: 'pm-w', title: x.k, href: x.arquivo, download: '', target: '_blank', rel: 'noopener', 'aria-label': `baixar ${x.nome}` }, h('img', { src: x.mini, alt: x.nome, loading: 'lazy', draggable: 'false' }))))) : null;
-    return h('div', { class: 'fig-pack-card fig-resgate rs' }, roleta, h('section', { class: 'rs-card' }, tabela), meus, h('small', { class: 'rs-nota' }, 'o 📷 manda o print; a professora Bea confere e o giro chega aqui. precisa do código de aluno.'));
+    return h('div', { class: 'fig-pack-card fig-resgate rs' }, roleta, h('section', { class: 'rs-card' }, tabela), meus, h('small', { class: 'rs-nota' }, 'o 📷 manda o print; a professora Bea confere e o giro chega aqui. precisa do código de aluno.', natalAberto || statusRs(RS.TIPO_NATAL) ? ' evento de natal: 1 print vale 15, 30 ou 50 ★ (as estrelas não acumulam: vale o maior nível) e chegam no baú em até 12 horas.' : ''));
   }
   const LIMITE_USADOS = (rm, hoje) => (rm.dia === hoje ? Math.min(RM.LIMITE_DIA, rm.n | 0) : 0);
   /** Super Álbum: capa com o nome do aluno + página dos Cards de Eventos (Show); as lendárias do Paul têm coleção própria. */

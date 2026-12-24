@@ -337,7 +337,7 @@ export function mount(root, parts = []) {
     h('p', { class: 'nev-amigo' }, 'Compartilhe com um amigo: ele também poderá jogar o evento de graça com você!'),
     h('ul', { class: 'nev-niveis' }, ...NIVEIS.map(([nome, v]) => h('li', {}, h('span', {}, nome), h('b', {}, `${v} ★`)))),
     botao('COMPARTILHAR', 'vermelho', compartilharTira),
-    h('ol', { class: 'nev-passos-resg' }, h('li', {}, 'Envie o jornal para os seus amigos.'), h('li', {}, 'Vá em Stars › Resgatar e envie apenas 1 print para mostrar que divulgou.'), h('li', {}, 'Se for aprovado, em até 12 horas você ganha o presente.'), h('li', {}, 'Toque no botão de atualizar (lá em cima) e confira o baú! ★')),
+    h('ol', { class: 'nev-passos-resg' }, h('li', {}, 'Envie o jornal para os seus amigos.'), h('li', {}, 'Vá em Stars › Resgatar › "compartilhei o evento" e envie apenas 1 print para mostrar que divulgou.'), h('li', {}, 'Se for aprovado, em até 12 horas você ganha o presente.'), h('li', {}, 'Toque no botão de atualizar (lá em cima) e confira o baú! ★')),
     h('p', { class: 'nev-nota' }, 'As estrelas não são acumulativas: vale só o maior nível que você alcançar.'));
 
   /* ---------- fim: chamada do Passe Anual (oferta de Natal) + convite ---------- */
