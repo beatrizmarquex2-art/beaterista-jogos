@@ -88,7 +88,7 @@ export function superAlbum(o) {
       return h('button', { type: 'button', class: `sa-nt-card${tem ? '' : ' sa-bloq'}`, 'aria-label': `${c.nome}, card de natal${tem ? '' : ', em breve'}`, onclick: () => o.ver(c, !tem, 'natal') },
         h('img', { src: c.img, alt: '', loading: 'lazy', draggable: 'false' }), tem ? null : h('span', { class: 'sa-cad', 'aria-hidden': 'true' }, '🔒')); })),
     h('p', { class: 'sa-nt-rod' }, nNatal === (o.natal || []).length ? 'coleção completa! 🎄' : 'jogue o evento de natal pra liberar'));
-  const notaNatal = nota('sa-n-av', h('b', {}, '🎄 evento de natal'), h('small', {}, 'Cards de Eventos: jogue os 5 desafios (24/12 13h a 25/12 23h) e libere as 4 figurinhas.'), h('small', {}, `${nNatal}/${(o.natal || []).length} liberadas`));
+  const notaNatal = nota('sa-n-av', h('b', {}, '🎄 evento de natal'), h('small', {}, 'Cards de Eventos: jogue os 5 desafios (25/12 às 9h até 30/12) e libere as 4 figurinhas.'), h('small', {}, `${nNatal}/${(o.natal || []).length} liberadas`));
   const paginas = [[capa, notaCapa, 'capa'], [show, notaShow, 'Show'], [natalPg, notaNatal, 'Natal']];
   // as lendárias do Paul ficam na própria coleção (2º lugar do álbum)
   const trilho = h('div', { class: 'sa-trilho', role: 'list' }, ...paginas.map(([pg, nt]) => h('section', { class: 'sa-folha', role: 'listitem' }, pg, nt)));

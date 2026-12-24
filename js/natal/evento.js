@@ -1,4 +1,4 @@
-// Evento de Natal 2026 do Beaterista Play (24/12 13h a 25/12 23h, Brasília): 5 minijogos de musicalização, 4 figurinhas oficiais, álbum e story.
+// Evento de Natal 2026 do Beaterista Play (25/12 às 9h até 30/12, Brasília): 5 minijogos de musicalização, 4 figurinhas oficiais, álbum e story.
 // Tudo com elementos reais (botões, grade, cartas, sinos): toque, teclado e leitor de tela. O progresso vai pro álbum de figurinhas do aluno (state.nat) e nunca duplica recompensa.
 import { h, reducedMotion } from '../util.js';
 import { toast } from '../ui.js';
@@ -67,7 +67,7 @@ export function mount(root, parts = []) {
     const rel = h('b', { class: 'nev-rel' }, quando(N.faltaParaInicio(agora())));
     pagina('nev-noite', h('header', { class: 'nev-topo' }, logo()), h('div', { class: 'nev-cabeca' }, h('em', {}, 'ho ho ho!'), h('h1', {}, 'EVENTO DE NATAL'), h('p', {}, '5 desafios • 4 figurinhas exclusivas')),
       cenario(img(`${A}cena/paul-fala.webp`, 'Paul vestido de Papai Noel acenando e girando uma baqueta', 'nev-paul-fala')),
-      h('div', { class: 'nev-aviso' }, h('p', {}, 'O evento começa em ', h('b', {}, '24/12 às 13h'), ' e vai até ', h('b', {}, '25/12 às 23h'), ' (horário de Brasília).'), h('p', { class: 'nev-conta' }, 'faltam ', rel)),
+      h('div', { class: 'nev-aviso' }, h('p', {}, 'O evento começa em ', h('b', {}, '25/12 às 9h'), ' e vai até ', h('b', {}, '30/12'), ' (horário de Brasília).'), h('p', { class: 'nev-conta' }, 'faltam ', rel)),
       albumGrade(s, true), h('div', { class: 'nev-acoes' }, botao('VOLTAR', 'amarelo', () => { location.hash = '#/inicio'; })));
     paraTicker(); ticker = setInterval(() => { if (!vivo) return; if (N.janela(agora()) !== 'antes') { paraTicker(); abrir(); return; } rel.textContent = quando(N.faltaParaInicio(agora())); }, 1000);
   }
@@ -75,7 +75,7 @@ export function mount(root, parts = []) {
     const s = estadoAtual();
     pagina('nev-noite', h('header', { class: 'nev-topo' }, logo()), h('div', { class: 'nev-cabeca' }, h('em', {}, 'o evento terminou'), h('h1', {}, 'EVENTO DE NATAL')),
       cenario(img(`${A}cena/paul-noel.webp`, 'Paul vestido de Papai Noel fazendo o sinal de rock', 'nev-paul-solo')),
-      h('div', { class: 'nev-aviso' }, h('p', {}, N.cartasGanhas(s).length ? 'Obrigado por brincar! As figurinhas que você ganhou continuam no seu álbum.' : 'O evento foi de 24/12 às 13h até 25/12 às 23h. Obrigado por brincar com a gente!')),
+      h('div', { class: 'nev-aviso' }, h('p', {}, N.cartasGanhas(s).length ? 'Obrigado por brincar! As figurinhas que você ganhou continuam no seu álbum.' : 'O evento foi de 25/12 às 9h até 30/12. Obrigado por brincar com a gente!')),
       albumGrade(s, false), h('div', { class: 'nev-acoes' }, N.cartasGanhas(s).length ? botao('COMPARTILHAR', 'vermelho', () => compartilhar(s)) : null, botao('VOLTAR', 'amarelo', () => { location.hash = '#/inicio'; })));
   }
 

@@ -210,3 +210,13 @@
 .nev-rodape-bt { display: flex; gap: 8px; flex-wrap: wrap; } .nev-rodape-bt .nev-btn { min-height: 44px; font-size: .9rem; }
 @media (prefers-reduced-motion: reduce) { .nev *, .nev *::before, .nev *::after { animation: none !important; transition: none !important; } .nev-flocos { display: none; } }
 @media (max-width: 380px) { .nev-noite { padding: 14px 12px 22px; } .nev-corpo { padding: 12px 12px 16px; } .nev-logo { height: 36px; } }
+
+/* ---------- aviso na abertura do app ---------- */
+.nev-av { --creme: #fdf1d8; --marinho: #12203a; --verm: #b91c2e; position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; padding: 18px; background: rgb(6 10 22 / .86); backdrop-filter: blur(4px); font-family: Inter, system-ui, sans-serif; animation: nev-av-in .35s ease-out both; }
+.nev-av-in { width: min(100%, 520px); display: grid; gap: 14px; justify-items: center; }
+.nev-av-in img { width: 100%; height: auto; display: block; border-radius: 22px; box-shadow: 0 18px 50px #000b, 0 0 0 3px rgb(246 196 83 / .55); }
+.nev-av-bt { display: grid; gap: 10px; width: min(100%, 360px); }
+.nev-av .nev-btn { min-height: 54px; border: 0; font: 800 1.05rem Inter, sans-serif; letter-spacing: .02em; border-radius: 15px; cursor: pointer; width: 100%; padding: 12px 16px; box-shadow: 0 4px 0 rgb(0 0 0 / .35); color: var(--creme); background: linear-gradient(#d12a3d, #9e1727); }
+.nev-av .nev-btn.ghost { min-height: 46px; background: transparent; box-shadow: none; border: 2px solid rgb(253 241 216 / .5); font-size: .9rem; }
+@keyframes nev-av-in { from { opacity: 0; transform: translateY(10px) scale(.97); } }
+@media (prefers-reduced-motion: reduce) { .nev-av { animation: none; } }

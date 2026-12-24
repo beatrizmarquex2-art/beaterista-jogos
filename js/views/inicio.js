@@ -295,13 +295,13 @@ const desenhaPills = () => { const p = PERF.perfil(); const v = (c) => (c.k === 
     h('small', {}, 'parceiros do Beaterista Play'),
     h('div', {}, h('img', { class: 'in-parc-na', src: 'assets/marcas/nagano.png', alt: 'Nagano', decoding: 'async' }), h('img', { class: 'in-parc-pg', src: 'assets/marcas/padgorilla-branco.png', alt: 'Pad Gorilla', decoding: 'async' }), h('img', { src: 'assets/marcas/spark-branco.png', alt: 'Spark', decoding: 'async' })));
   // Paul da época (pedido da Bea): aparece só no período (Natal, Páscoa, Dia das Mães…), pode ser fechado e volta no ano seguinte
-  const naJanelaNatal = () => { const d = Date.now(); return d >= Date.parse('2026-12-24T13:00:00-03:00') && d < Date.parse('2026-12-25T23:00:00-03:00'); };
+  const naJanelaNatal = () => { const d = Date.now(); return d >= Date.parse('2026-12-25T09:00:00-03:00') && d < Date.parse('2026-12-31T00:00:00-03:00'); };
   const festa = (() => {
     const e = FO.epoca(); if (!e) return null; const marca = `${e.id}-${new Date().getFullYear()}`; const KF = 'bt-festa-fechada';
     try { if (localStorage.getItem(KF) === marca) return null; } catch { /* sem armazenamento: mostra */ }
     const card = h('section', { class: `in-festa in-festa-${e.id}${e.id === 'natal' && naJanelaNatal() ? ' in-festa-jogar' : ''}`, 'aria-label': e.rotulo, ...(e.id === 'natal' && naJanelaNatal() ? { role: 'link', tabindex: '0', onclick: (ev) => { if (!ev.target.closest('.in-festa-x')) location.hash = '#/natal'; }, onkeydown: (ev) => { if (ev.key === 'Enter') location.hash = '#/natal'; } } : {}) },
       h('img', { class: 'in-festa-paul', src: e.corpo, alt: '', decoding: 'async', onerror: () => card.remove() }),
-      h('div', { class: 'in-festa-tx' }, h('small', {}, e.rotulo), h('b', {}, e.id === 'natal' ? 'o natal está chegando! 🎄' : e.oi), h('em', {}, e.id === 'natal' ? (naJanelaNatal() ? 'o evento começou! toque e jogue' : 'teremos evento para resgatar figurinha') : 'toque na sua foto pra usar o Paul da época')),
+      h('div', { class: 'in-festa-tx' }, h('small', {}, e.rotulo), h('b', {}, e.id === 'natal' ? 'o natal está chegando! 🎄' : e.oi), h('em', {}, e.id === 'natal' ? (naJanelaNatal() ? 'o evento começou! toque e jogue' : 'começa dia 25/12 às 9h') : 'toque na sua foto pra usar o Paul da época')),
       h('button', { type: 'button', class: 'in-festa-x', 'aria-label': 'fechar', onclick: () => { try { localStorage.setItem(KF, marca); } catch { /* ok */ } card.remove(); } }, '×'));
     return card;
   })();

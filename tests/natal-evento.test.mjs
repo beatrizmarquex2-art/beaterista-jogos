@@ -8,11 +8,11 @@ import { temNatal } from '../js/figurinhas/natal-evento.js';
 const t = (dia, h, m = 0) => Date.parse(`2026-12-${dia}T${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:00-03:00`);
 const seq = (...v) => { let i = 0; return () => v[i++ % v.length]; }; // rng previsível
 
-test('janela: abre 24/12 às 13h e fecha 25/12 às 23h (Brasília), nem um minuto fora', () => {
-  assert.equal(N.janela(t(24, 12, 59)), 'antes'); assert.equal(N.janela(t(24, 13)), 'aberto');
-  assert.equal(N.janela(t(25, 22, 59)), 'aberto'); assert.equal(N.janela(t(25, 23)), 'encerrado');
-  assert.equal(N.podeJogar(t(24, 18)), true); assert.equal(N.podeJogar(t(25, 23, 30)), false);
-  assert.equal(N.faltaParaInicio(t(24, 12)), 3600 * 1000);
+test('janela: abre 25/12 às 09h e vai até o fim do dia 30/12 (Brasília), nem um minuto fora', () => {
+  assert.equal(N.janela(t(24, 18)), 'antes'); assert.equal(N.janela(t(25, 8, 59)), 'antes'); assert.equal(N.janela(t(25, 9)), 'aberto');
+  assert.equal(N.janela(t(30, 23, 59)), 'aberto'); assert.equal(N.janela(Date.parse('2026-12-31T00:00:00-03:00')), 'encerrado');
+  assert.equal(N.podeJogar(t(27, 12)), true); assert.equal(N.podeJogar(Date.parse('2026-12-31T00:30:00-03:00')), false);
+  assert.equal(N.faltaParaInicio(t(25, 8)), 3600 * 1000);
 });
 
 test('grade 11×11 e as 3 palavras batem com as letras (horizontal, vertical e diagonal)', () => {

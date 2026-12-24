@@ -1,4 +1,4 @@
-// Evento de Natal 2026 (Cards de Eventos): as 4 cards ficam à mostra no Super Álbum, trancadas, até o aluno ganhar cada uma jogando o evento (24/12 13h a 25/12 23h).
+// Evento de Natal 2026 (Cards de Eventos): as 4 cards ficam à mostra no Super Álbum, trancadas, até o aluno ganhar cada uma jogando o evento (25/12 às 9h até 30/12).
 export const NATAL_EVENTO = [
   { codigo: 'N01', nome: 'Paul Estuda no Natal', img: 'assets/figurinhas/eventos/N01.webp' },
   { codigo: 'N02', nome: 'A Surpresa Musical', img: 'assets/figurinhas/eventos/N02.webp' },
