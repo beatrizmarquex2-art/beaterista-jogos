@@ -20,6 +20,7 @@ import { confirmSheet } from '../ui.js';
 import { ganhou } from '../jogos/estrelas-jogo.js';
 import { mostrarSala, mesaNova, JOGO as JOGO_SALA } from './memoria-sala.js';
 import { camposNomes, nomeDe, deNome } from '../jogos/nomes.js';
+import { TEMA_NATAL_SALA } from '../natal/sala-tema.js';
 
 const KEY = 'setting-memoria';
 const conf = () => ({ theme: 'beatles', pairs: 8, players: 1, again: true, best: {}, ...(store.get(KEY) ? store.get(KEY).data : {}) });
@@ -105,7 +106,7 @@ export function mountMemoria(host, opts) {
   const startSala = (conn, estado) => {
     if (gone) { conn.close(); return; }
     if (sala) sala.destroy(); lob = null; live = true;
-    sala = mostrarSala({ stage, themes, locked, face, bot, back: () => { sala = null; setup(); } }, conn, estado);
+    sala = mostrarSala({ stage, themes: () => [...themes(), TEMA_NATAL_SALA], locked, face, bot, back: () => { sala = null; setup(); } }, conn, estado);
   };
 
   const play = (th, pairs, players = 1, again = true, rnd = Math.random) => {

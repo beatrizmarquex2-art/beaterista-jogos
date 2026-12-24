@@ -45,6 +45,7 @@ import { relatorio } from './jogos-relatorio.js';
 import { hasAdventure, loadAdventure } from '../campanha/registry.js';
 import { modeChooser, mountAdventure } from '../campanha/run.js';
 import * as AC from '../acesso.js';
+import { cartaoSalaNatal, salaNatalAberta } from '../natal/sala.js';
 import { LETRAS } from '../letras-nomes.js';
 import { acharJogoDaSala, definirSalaAuto, salaLembrada, JOGOS_SALA } from '../jogos/online.js';
 import { setGame, getGame } from '../jogos/base.js';
@@ -147,6 +148,11 @@ function prepararEAbrir(id, rota, code, voltar) {
   definirSalaAuto(id, code, voltar); location.hash = rota;
 }
 /** Campo do código de aluno direto na aba Jogos (só na área dos alunos, enquanto ainda não tem código). */
+/** Sem código de aluno, durante o evento de Natal, o cartão de cima vira "Código Sala de Natal" (com um link pra voltar ao campo do código de aluno). */
+function atalhoCodigoOuNatal() {
+  const base = atalhoCodigoAluno(); if (!base || !salaNatalAberta()) return base;
+  const caixa = h('div', { class: 'ns-caixa' }); caixa.append(cartaoSalaNatal(() => caixa.replaceChildren(base))); return caixa;
+}
 function atalhoCodigoAluno() {
   if (!ALUNO() || AC.liberado()) return null;
   const msg = h('p', { class: 'jg-msg', role: 'status', 'aria-live': 'polite' });
@@ -257,7 +263,7 @@ function catalog(host) {
           h('button', { type: 'button', 'aria-label': `${off ? 'Mostrar' : 'Esconder'} ${x[1]}`, onclick: () => (off ? savePrefs({ ...p, hidden: p.hidden.filter((y) => y !== k) }) : change({ ...p, hidden: [...p.hidden, k] }, `${x[1]} escondido`)) }, off ? '↺' : '✕')) : null);
     }) : [h('p', { class: 'jg-p', style: { gridColumn: '1 / -1' } }, 'Nenhum favorito ainda. Toque em “☆ marcar” e depois na ☆ de um jogo.')]));
   };
-  host.replaceChildren(banner('Jogos', 'todos os jogos num lugar só'), paulDica({ compacto: true }), h('div', { class: 'pad-x', style: 'display:grid;gap:10px' }, atalhoCodigoAluno(), atalhoVitrine(), atalhoContinuar(), atalhoSalaOuTrava(), cartaoPasse({ onde: 'jogos', compacto: true })), catWrap = h('div', { class: `jg jg-wrap jg-cat${darkOn('') ? ' jg-dark' : ''}` }, bar, grid));
+  host.replaceChildren(banner('Jogos', 'todos os jogos num lugar só'), paulDica({ compacto: true }), h('div', { class: 'pad-x', style: 'display:grid;gap:10px' }, atalhoCodigoOuNatal(), atalhoVitrine(), atalhoContinuar(), atalhoSalaOuTrava(), cartaoPasse({ onde: 'jogos', compacto: true })), catWrap = h('div', { class: `jg jg-wrap jg-cat${darkOn('') ? ' jg-dark' : ''}` }, bar, grid));
   draw();
   // (o Paul já fala pelo cartão azul do topo, que muda a cada volta; o balão solto não aparece mais em cima dele)
   // arrastar o próprio jogo (no modo editar; no dedo, segurando um instante): a nova ordem dos que estão na tela entra no lugar deles na ordem completa

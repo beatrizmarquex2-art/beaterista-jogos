@@ -1,0 +1,42 @@
+/* Sala de Natal (jogo da memória em 2 celulares): visual do evento (marinho, ouro, vermelho). Carregado só quando a sala abre. */
+.ns { min-height: calc(100dvh - 130px); --ouro: #f6c453; --ouro2: #c8902a; --marinho: #0b1530; --verm: #b3202f; min-height: 100%; padding: 14px 14px 90px; color: #fff7e8; background: radial-gradient(120% 70% at 50% 0%, #1c3169 0%, #0b1530 62%), #0b1530; }
+.ns-topo { text-align: center; padding: 10px 6px 6px; } .ns-topo em { font: italic 700 1.1rem 'Caveat', cursive; color: var(--ouro); display: block; }
+.ns-topo h1 { margin: 2px 0 4px; font: 900 clamp(1.7rem, 8vw, 2.5rem)/1 'Anton', 'Impact', sans-serif; letter-spacing: .02em; color: #fff; text-shadow: 0 3px 0 var(--verm), 0 0 18px rgb(246 196 83 / .45); }
+.ns-topo p { margin: 0; font-weight: 600; opacity: .92; } .ns-topo.peq { display: grid; grid-template-columns: 54px 1fr; align-items: center; text-align: left; gap: 2px 10px; } .ns-topo.peq h1 { font-size: 1.5rem; margin: 0; } .ns-topo.peq small { grid-column: 2; opacity: .85; } .ns-topo.peq .ns-eu { grid-row: 1 / span 2; width: 54px; height: 54px; object-fit: contain; }
+.ns-bloco { margin: 12px 0; padding: 12px; border: 2px solid var(--ouro2); border-radius: 16px; background: rgb(8 16 38 / .62); box-shadow: inset 0 0 0 3px rgb(246 196 83 / .12); }
+.ns-lab { margin: 0 0 8px; font: 800 .8rem 'Inter', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--ouro); }
+.ns-avs, .ns-pp { display: flex; gap: 10px; } .ns-av, .ns-pares { flex: 1; border: 2px solid rgb(246 196 83 / .45); border-radius: 14px; background: rgb(255 255 255 / .06); color: #fff7e8; font: 800 1rem 'Inter', sans-serif; padding: 8px; cursor: pointer; }
+.ns-av { display: grid; justify-items: center; gap: 2px; } .ns-av img { width: 64px; height: 64px; object-fit: contain; } .ns-pares { padding: 14px 6px; }
+.ns-av.on, .ns-pares.on { border-color: var(--ouro); background: linear-gradient(180deg, var(--verm), #7d121d); box-shadow: 0 0 0 3px rgb(246 196 83 / .35), 0 6px 14px rgb(0 0 0 / .4); }
+.ns-lobby { background: #f3eee4; color: #1b1818; border-color: var(--ouro); } .ns-lobby .jg-p, .ns-lobby .jg-lab { color: #1b1818; }
+.ns-voltar { display: block; text-align: center; margin-top: 10px; color: var(--ouro); font-weight: 700; }
+.ns-stage { margin-top: 8px; } .ns .ms-vez, .ns .ms-placar { color: #fff7e8; } .ns .ms-vez.mine { color: var(--ouro); } .ns .ms-vez.mine::before { background: var(--ouro); }
+.ns .mem-board { max-width: 420px; gap: 7px; margin-inline: auto; } .ns .mem-board .kx-mem { aspect-ratio: 400 / 434; }
+.ns .kx-mem-front { padding: 0; border: 0 !important; background: none !important; box-shadow: none !important; } .ns .kx-mem-front .mem-card-img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; }
+.ns .kx-mem.ok .kx-mem-front { filter: drop-shadow(0 0 7px rgb(246 196 83 / .95)); } .ns .kx-mem.no .kx-mem-front { filter: drop-shadow(0 0 7px rgb(255 90 90 / .95)); }
+.ns .ms-board .kx-mem.ms-eu .kx-mem-front { outline: 3px solid var(--ouro); outline-offset: -3px; border-radius: 10px; } .ns .ms-board .kx-mem.ms-outro .kx-mem-front { outline: 3px solid #7fb2ff; outline-offset: -3px; border-radius: 10px; }
+.ns .mem-top .kd-chip, .ns .ms-fim .kd-chip { background: rgb(255 255 255 / .1); color: #fff7e8; border: 2px solid var(--ouro2); }
+.ns .ms-rev { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 4px; justify-items: center; font-weight: 700; } .ns .ms-rev li.ok { color: var(--ouro); }
+.ns .ms-fim .kd-btn[disabled] { opacity: .7; }
+.ns-card { display: grid; grid-template-columns: 76px 1fr; gap: 10px; align-items: center; border: 2px solid var(--ouro2, #c8902a); background: linear-gradient(135deg, #14284b, #0b1530) !important; color: #fff7e8; }
+.ns-card-paul { width: 76px; height: 76px; object-fit: contain; } .ns-card-t { display: block; font: 900 1.2rem 'Anton', 'Impact', sans-serif; letter-spacing: .03em; color: #f6c453; } .ns-card small { opacity: .9; }
+.ns-card .jg-entrar { margin-top: 8px; } .ns-card-links { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 8px; font-size: .85rem; } .ns-card-links a, .ns-link { color: #f6c453; font-weight: 700; background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
+.ns-veu { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; padding: 12px; background: rgb(4 8 20 / .95); backdrop-filter: blur(6px); overflow-y: auto; }
+.ns-passe { width: min(100%, 440px); display: grid; gap: 10px; } .ns-passe-arte { width: 100%; border-radius: 18px; border: 3px solid #f6c453; box-shadow: 0 10px 30px rgb(0 0 0 / .6); }
+.ns-passe-acoes { display: grid; gap: 8px; } .ns-passe-acoes .nev-btn { display: block; text-align: center; text-decoration: none; }
+.ns-fechar { background: none; border: 0; color: #cdd6ee; text-decoration: underline; font: 600 .9rem 'Inter', sans-serif; padding: 8px; cursor: pointer; }
+
+.ns-stage { color: #fff7e8; } .ns-stage .mem-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 6px 0; } .ns-stage .mem-top b { font: 900 1.2rem 'Anton', 'Impact', sans-serif; color: var(--ouro); letter-spacing: .04em; }
+.ns .jg-link-badge { margin: 2px 0 6px; text-align: center; font-size: .8rem; opacity: .85; } .ns .jg-link-badge.off { color: #ffb4b4; }
+.ns .ms-vez { margin: 4px 0 2px; text-align: center; font: 900 1.9rem/1.1 'Anton', 'Impact', sans-serif; text-transform: uppercase; letter-spacing: .02em; } .ns .ms-placar { text-align: center; font-weight: 700; margin: 0 0 8px; } .ns .ms-aviso { text-align: center; min-height: 18px; margin: 8px 0 0; color: #cdd6ee; }
+.ns .ms-board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; max-width: 420px; margin: 8px auto 0; perspective: 900px; }
+.ns .ms-board .kx-mem { aspect-ratio: 400 / 434; padding: 0; border: 0; background: none; min-width: 0; }
+.ns .ms-board .kx-mem-back { border: 0 !important; border-radius: 10px; background: var(--bi) center / cover no-repeat !important; box-shadow: 0 3px 0 rgb(0 0 0 / .35); }
+.ns .ms-fim { margin-top: 12px; } .ns .ms-fim .kx-act { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; } .ns .ms-fim .kd-btn { background: linear-gradient(180deg, #d3283a, #8e1623); color: #fff; border: 2px solid var(--ouro); border-radius: 12px; padding: 12px 18px; font: 800 1rem 'Inter', sans-serif; text-transform: uppercase; }
+.ns .ms-fim .kd-chip { border-radius: 12px; padding: 10px 14px; font: 700 .9rem 'Inter', sans-serif; }
+.ns .ms-bloq { color: #fff7e8; border-color: var(--ouro2); }
+
+.ns-passe-acoes .nev-btn { position: static; margin: 0; width: 100%; min-height: 52px; padding: 14px 12px; border-radius: 14px; font: 800 .98rem 'Inter', sans-serif; letter-spacing: .02em; text-transform: uppercase; cursor: pointer; }
+.ns-passe-acoes .nev-btn.vermelho { color: #fff; background: linear-gradient(180deg, #d3283a, #8e1623); border: 2px solid #f6c453; } .ns-passe-acoes .nev-btn.amarelo { color: #2a1700; background: linear-gradient(180deg, #ffd873, #e9a92b); border: 2px solid #fff1c2; }
+.ns-card { border-radius: 18px; } .ns-card small { display: block; color: #cdd6ee; margin: 2px 0 0; line-height: 1.3; } .ns-card .jg-code-in { background: #fffaf0; color: #14284b; }
+.ns-topo.peq small { color: #cdd6ee; font-weight: 600; }

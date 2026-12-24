@@ -3,6 +3,7 @@
 import { h } from '../util.js';
 import { CONFIG } from '../config.js';
 import { ligarSaida } from './online-saida.js';
+import * as AC from '../acesso.js';
 import { meu as meuPerfil, preparar as prepararPerfil, limpa as limpaPerfil } from './perfil-sala.js';
 
 const head = { apikey: CONFIG.SUPABASE_ANON_KEY, Authorization: `Bearer ${CONFIG.SUPABASE_ANON_KEY}`, 'Content-Type': 'application/json' };
@@ -12,6 +13,10 @@ export async function rpc(fn, body) {
   return r.json();
 }
 const POLL_MS = 1200;
+/* Sem passe (área dos alunos sem código liberado) só entra em sala de Natal; qualquer outra sala é só pra quem tem passe. Vale pra criar, entrar e voltar. */
+const semPasse = () => { try { return document.documentElement.classList.contains('aluno-on') && !AC.liberado(); } catch { return false; } };
+export const salaLivre = (jogo, estado) => jogo === 'memoria' && !!estado && typeof estado === 'object' && estado.tema === 'natal';
+const MSG_PASSE = 'essa sala é só pra quem tem passe. a sala de Natal é livre pra todo mundo: peça o código dela.';
 
 /* ---- nome de quem joga (campo "adicionar nome" da tela de entrada): viaja junto com o estado da sala, em `estado.nomes = [nome do 0, nome do 1]` ---- */
 const NOME_KEY = 'beaterista-nome-sala';
@@ -178,6 +183,10 @@ export function lobby({ jogo, makeState, onStart: aoComecar, n: opN = null }) {
     c = String(c || '').trim().toUpperCase(); if (c.length !== 5) return err('o código tem 5 letras ou números');
     if (entrando || live) return; entrando = true; err('entrando…');
     try {
+      if (semPasse()) { // lê a sala SEM entrar nela: quem criou só vê o convidado se ele puder jogar
+        let lida = null; try { lida = await rpc('sala_ler', { p_code: c, p_ver: 0 }); } catch { /* sem internet: cai no erro abaixo */ }
+        const lin0 = lida && lida[0]; if (lin0 && !salaLivre(jogo, lin0.estado)) { entrando = false; return err(MSG_PASSE); }
+      }
       if (opN) { // sala de 3 ou 4? entra pelo lugar certo e espera todo mundo
         let sondagem = null; try { sondagem = await rpc('sala_ler_n', { p_code: c, p_ver: 0 }); } catch { /* sem a função nova: segue como sala de 2 */ }
         const lin = sondagem && sondagem[0];
@@ -193,7 +202,7 @@ export function lobby({ jogo, makeState, onStart: aoComecar, n: opN = null }) {
   /** Lista de quem já entrou (e quantos faltam). */
   const listaNomes = (nomes, max, eu) => h('ul', { class: 'jg-nomes', 'aria-live': 'polite' }, ...Array.from({ length: max }, (_, i) => h('li', { class: nomes[i] ? 'ok' : 'vazio' }, nomes[i] ? `${nomes[i]}${i === eu ? ' (você)' : ''}` : 'esperando…')));
   async function entrarN(c) {
-    const nome = meuNome();
+    const nome = meuNome(); if (semPasse()) { entrando = false; return err(MSG_PASSE); }
     try {
       const rows = await rpc('sala_entrar_n', { p_code: c, p_jogo: jogo, p_nome: nome });
       const r = rows && rows[0]; if (!r) { entrando = false; return err('não achei essa sala. confira o código com quem criou'); }
@@ -214,7 +223,7 @@ export function lobby({ jogo, makeState, onStart: aoComecar, n: opN = null }) {
     } catch (e) { entrando = false; err(/cheia/.test((e && e.corpo) || '') ? 'essa sala já está cheia' : 'sem internet ou o serviço não respondeu. tente de novo'); }
   }
   async function criarN() {
-    const nome = meuNome(); const max = quantos; err('criando a sala…');
+    const nome = meuNome(); const max = quantos; if (semPasse()) return err(MSG_PASSE); err('criando a sala…');
     try {
       const code = await rpc('sala_criar_n', { p_jogo: jogo, p_estado: { espera: true, n: max }, p_max: max, p_nome: nome });
       lembrarSala(jogo, code, 0);
@@ -241,6 +250,7 @@ export function lobby({ jogo, makeState, onStart: aoComecar, n: opN = null }) {
       const r = await reenter(ult.code, ult.me);
       if (!r) { esquecerSala(jogo); err('essa sala não existe mais. crie uma nova ou entre com outro código'); return home(); }
       if (r.estado && r.estado.espera) { r.conn.close(); esquecerSala(jogo); err('essa partida ainda não tinha começado. crie uma sala nova ou entre de novo com o código'); return home(); }
+      if (semPasse() && !salaLivre(jogo, r.estado)) { r.conn.close(); esquecerSala(jogo); return err(MSG_PASSE); }
       conn = r.conn; live = true; onStart(conn, r.estado);
     } catch { err('sem internet agora. tente de novo'); }
   }
@@ -268,6 +278,7 @@ export function lobby({ jogo, makeState, onStart: aoComecar, n: opN = null }) {
     err('criando a sala…');
     try {
       let state = makeState(); if (objeto(state) && meuNomeSala()) state = { ...state, nomes: [meuNomeSala(), ''] }; { const eu = meuPerfil(); if (objeto(state) && eu) state = { ...state, perfis: [eu, null] }; }
+      if (semPasse() && !salaLivre(jogo, state)) return err(MSG_PASSE);
       const code = await rpc('sala_criar', { p_jogo: jogo, p_estado: state });
       const c = connection(code, 0, 1, () => { if (conn === c) { live = true; onStart(c, state); } }); c.veja(state);
       conn = c; lembrarSala(jogo, code, 0);

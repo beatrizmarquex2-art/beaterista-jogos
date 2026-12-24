@@ -596,7 +596,7 @@ function shell(name) {
     else if (r.name === 'erros') c = errosView(view);
     else if (r.name === 'inicio' && INICIO_ON) { c = inicio.mount(view, { nome: getName() }); view.append(h('button', { type: 'button', class: 'tut-rever', 'aria-label': 'Tutorial do Play: rever o tutorial', onclick: () => TUT.abrir({ temInicio: INICIO_ON }) }, h('img', { src: 'assets/tabs/tutorial.webp', alt: '', draggable: 'false' })), versaoApp()); } // a versão do app e o botão "atualizar agora" moraram no Perfil; agora ficam no fim do Início
     else if (r.name === 'lojinha') c = lojinhaView(view, r.parts);
-    else if (r.name === 'natal') { const el = h('div', {}); view.append(el); let limpa = null; let gone3 = false; import('./natal/evento.js').then((m) => { if (!gone3) limpa = m.mount(el, r.parts); }); c = () => { gone3 = true; try { limpa && limpa(); } catch { /* ok */ } }; } // Evento de Natal 2026 (24/12 13h a 25/12 23h)
+    else if (r.name === 'natal') { const el = h('div', {}); view.append(el); let limpa = null; let gone3 = false; import((r.parts && r.parts[0] === 'sala') ? './natal/sala.js' : './natal/evento.js').then((m) => { if (!gone3) limpa = m.mount(el, r.parts); }); c = () => { gone3 = true; try { limpa && limpa(); } catch { /* ok */ } }; } // Evento de Natal 2026 (24/12 13h a 25/12 23h)
     else if (r.name === 'participa') { const el = h('div', {}); view.append(el); let limpa = null; let gone2 = false; import('./participacao/central.js').then((m) => { if (!gone2) limpa = m.mount(el, r.parts); }); c = () => { gone2 = true; try { limpa && limpa(); } catch { /* ok */ } }; }
     else if (r.name === 'ritmo') c = ritmo.mount(view, { student: true, name: getName, parts: r.parts });
     else { location.hash = `#/${HOME}`; return; }

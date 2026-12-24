@@ -93,7 +93,13 @@ export function mostrarSala(c, conn, estado) {
       else if (!jaTem && L.jogadoresDe(e) === 2 && w === me) ganhou(`memoria:${e.tema}`, 1); // ganhou a partida em 2 celulares logados: 1 ★ (10 por dia por tema)
       if (!jaTem) import('../figurinhas/bonus.js').then((B) => B.online('memoria', w === me ? 'win' : w === -1 ? 'tie' : 'loss')).catch(() => {}); // 5 vitórias seguidas online = bônus escondido
       if (!jaTem) { FB.great(refs.board, { msg: w === me ? FB.line('great') : '' }); c.bot.set(w === -1 || w === me ? 'cheer' : 'happy', w === me ? 'você venceu!' : w === -1 ? 'empate!' : 'boa partida!'); }
-      fim.replaceChildren(h('div', { class: 'row kx-act' }, h('button', { class: 'kd-btn', type: 'button', onclick: revanche }, 'revanche'), h('button', { class: 'kd-chip', type: 'button', onclick: sair }, 'sair da sala')));
+      if (!jaTem && c.aoFim) { try { c.aoFim({ e, me, venci: w === me, empate: w === -1, placar: sc, nome }); } catch { /* o gancho não pode travar a mesa */ } }
+      if (c.confirmaRevanche) { // sala de Natal: a partida nova só começa quando TODOS confirmam (um dá o check e espera o outro)
+        const n = L.jogadoresDe(e); const rv = Array.from({ length: n }, (_, i) => !!(e.rev || [])[i]); const euOk = rv[me];
+        const quem = h('ul', { class: 'ms-rev', 'aria-live': 'polite' }, ...rv.map((ok, i) => (fora.includes(i) ? null : h('li', { class: ok ? 'ok' : '' }, h('span', { 'aria-hidden': 'true' }, ok ? '✓' : '·'), ` ${i === me ? 'você' : nome(i)}${ok ? ' quer jogar de novo' : ' ainda não confirmou'}`))));
+        fim.replaceChildren(quem, h('div', { class: 'row kx-act' }, h('button', { class: 'kd-btn', type: 'button', disabled: euOk || null, onclick: confirmaRev }, euOk ? 'esperando o outro confirmar…' : 'jogar novamente'),
+          c.compartilhar ? h('button', { class: 'kd-chip', type: 'button', onclick: () => c.compartilhar({ e, me, placar: sc, nome }) }, 'compartilhar placar') : null, h('button', { class: 'kd-chip', type: 'button', onclick: sair }, 'sair da sala')));
+      } else fim.replaceChildren(h('div', { class: 'row kx-act' }, h('button', { class: 'kd-btn', type: 'button', onclick: revanche }, 'revanche'), h('button', { class: 'kd-chip', type: 'button', onclick: sair }, 'sair da sala')));
     } else {
       fim.replaceChildren(); delete fim.dataset.k;
       const minha = e.vez === me;
@@ -129,11 +135,20 @@ export function mostrarSala(c, conn, estado) {
   function revanche() {
     if (!e.fim) return; const t = th(); enviar(L.revanche(e, t ? t.items.map((x) => x.id) : null));
   }
+  /** confirmação da revanche (sala de Natal): cada um marca o seu lugar em `e.rev`; quando todos que ficaram marcaram, o menor lugar presente monta a mesa nova */
+  function checaRev() {
+    if (gone || !c.confirmaRevanche || !e.fim) return; const fora = L.foraDe(e); const n = L.jogadoresDe(e); const rv = e.rev || [];
+    const todos = Array.from({ length: n }, (_, i) => i).every((i) => fora.includes(i) || rv[i]); if (!todos) return;
+    const primeiro = Array.from({ length: n }, (_, i) => i).find((i) => !fora.includes(i)); if (primeiro === me) revanche();
+  }
+  function confirmaRev() {
+    if (!e.fim) return; const n = L.jogadoresDe(e); const rv = Array.from({ length: n }, (_, i) => !!(e.rev || [])[i]); rv[me] = true; enviar({ ...e, rev: rv }); checaRev();
+  }
 
   /** a maioria decidiu continuar sem alguém: um só celular (o menor lugar que ficou) aplica no estado e manda; os outros recebem */
   function aplicaSaida() { if (gone || !conn.saiu || !L.valido(e) || e.fim) return; const novos = conn.saiu().filter((s) => !L.foraDe(e).includes(s) && s < L.jogadoresDe(e)); if (novos.length && conn.souSindico()) enviar(L.tirar(e, novos)); }
   conn.on.saiu = () => aplicaSaida();
-  conn.on.state = (st) => { if (gone) return; e = st; pintar(); agenda(); aplicaSaida(); }; conn.on.nomes = () => { if (!gone && e) pintar(); };
+  conn.on.state = (st) => { if (gone) return; e = st; pintar(); agenda(); aplicaSaida(); checaRev(); }; conn.on.nomes = () => { if (!gone && e) pintar(); };
   conn.on.link = (v) => badge.set(v);
   pintar(); agenda();
   c.bot.set('think', e && e.vez === me ? 'sua vez!' : `vez ${e && e.nomes && e.nomes[e.vez] ? `de ${nome(e.vez)}` : 'do outro'}`);
