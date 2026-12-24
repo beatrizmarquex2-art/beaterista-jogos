@@ -250,3 +250,20 @@ body:has(.nev-papel) .nev-nevasca { opacity: .5; }
 .nev-av .nev-btn.ghost { min-height: 46px; background: transparent; box-shadow: none; border: 2px solid rgb(253 241 216 / .5); font-size: .9rem; }
 @keyframes nev-av-in { from { opacity: 0; transform: translateY(10px) scale(.97); } }
 @media (prefers-reduced-motion: reduce) { .nev-av { animation: none; } }
+
+/* ---------- brinde (passos) e chamada do passe ---------- */
+.nev-amigo { font-weight: 700; color: var(--creme); line-height: 1.3; }
+.nev-passos-resg { margin: 4px 0 0; padding: 0; list-style: none; counter-reset: p; display: grid; gap: 6px; text-align: left; width: 100%; }
+.nev-passos-resg li { counter-increment: p; position: relative; padding-left: 34px; font: 600 .92rem/1.3 Inter, sans-serif; color: var(--creme); }
+.nev-passos-resg li::before { content: counter(p); position: absolute; left: 0; top: -1px; width: 25px; height: 25px; display: grid; place-items: center; border-radius: 50%; background: var(--ouro); color: var(--marinho); font: 800 .85rem Inter, sans-serif; }
+.nev-passe { margin-top: 18px; padding: 18px 16px; display: grid; gap: 12px; justify-items: center; text-align: center; border-radius: 20px; background: linear-gradient(160deg, #1b2f57, #0f1c35); border: 3px solid var(--ouro2); box-shadow: 0 10px 28px #0007, inset 0 0 0 2px rgb(246 196 83 / .18); }
+.nev-passe-t { font: 400 clamp(1.35rem, 6.4vw, 1.7rem)/1.08 'Bebas Neue', Impact, sans-serif; letter-spacing: .02em; color: var(--ouro); }
+.nev-passe-p { margin: 0; font: 600 1rem/1.35 Inter, sans-serif; color: var(--creme); } .nev-passe-p strong { color: var(--ouro); font-size: 1.15em; }
+.nev-passe .nev-btn { width: 100%; display: grid; place-items: center; text-decoration: none; text-align: center; line-height: 1.15; }
+
+/* ---------- presente de natal: cupom ---------- */
+.nev-cupom { margin-top: 18px; display: grid; gap: 10px; justify-items: center; text-align: center; }
+.nev-cupom img { width: 100%; height: auto; display: block; border-radius: 18px; box-shadow: 0 10px 28px #0008, 0 0 0 3px rgb(246 196 83 / .5); }
+.nev-cupom p { margin: 0; font: 700 1rem/1.35 Inter, sans-serif; color: var(--creme); } .nev-cupom strong { color: var(--ouro); }
+.nev-cupom-cod b { display: inline-block; padding: 3px 12px; border: 2px dashed var(--ouro); border-radius: 10px; color: var(--ouro); letter-spacing: .08em; }
+.nev-cupom .nev-btn { width: 100%; display: grid; place-items: center; text-decoration: none; text-align: center; }

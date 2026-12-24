@@ -10,6 +10,9 @@ import { sfx } from '../play-sfx.js';
 import * as N from './logic.js';
 import * as T from './dados.js';
 import { clima } from './clima.js';
+import { URL_CARTAO, SITE, jaTemPasse, pixAtivo } from '../oferta.js';
+import { precoPixAgora, precoCartaoAgora, brl, emOferta } from '../oferta-precos.js';
+import { ligarCompra } from '../escolha-pagamento.js';
 
 const A = 'assets/natal-evento/';
 const img = (src, alt = '', cls = '') => h('img', { src, alt, class: cls, draggable: 'false', decoding: 'async' });
@@ -308,7 +311,7 @@ export function mount(root, parts = []) {
   const prepararTira = () => { if (!tiraArq) fetch(TIRA).then((r) => r.blob()).then((b) => { tiraArq = new File([b], 'jornal-do-paul-natal.jpg', { type: 'image/jpeg' }); }).catch(() => {}); };
   const janelinha = (...filhos) => { const f = h('div', { class: 'nev-janela', role: 'dialog', 'aria-modal': 'true' }, h('div', { class: 'nev-janela-in' }, ...filhos)); frame.append(f); const b = f.querySelector('button'); if (b) b.focus({ preventScroll: true }); return f; };
   const LEGENDA = 'Jornal Robôterista - Beaterista Play - @play.beaterista';
-  const TEXTO = `${LEGENDA}\nO Natal tem ritmo! Joga comigo: https://jogos.beaterista.com.br`;
+  const TEXTO = `${LEGENDA}\nO Natal tem ritmo! Joga comigo de graça: https://jogos.beaterista.com.br`;
   /** Abre a folha de compartilhar do celular com a imagem (de lá a pessoa escolhe Status ou um amigo). */
   async function enviarTira() {
     prepararTira();
@@ -330,10 +333,42 @@ export function mount(root, parts = []) {
         botao('FECHAR', 'ghost', () => j.remove())));
   }
   async function compartilharTira() { if (!(await enviarTira())) mostrarTira(); }
-  const cartaoBrinde = () => h('div', { class: 'nev-brinde' }, h('em', {}, 'compartilhe para ganhar estrelas'), h('button', { type: 'button', class: 'nev-tira', onclick: mostrarTira, 'aria-label': 'ver o jornalzinho inteiro' }, img(TIRA, 'Jornal do Robôterista Paul, episódio Natal')),
+  const cartaoBrinde = () => h('div', { class: 'nev-brinde' }, h('em', {}, 'compartilhe e ganhe estrelas'), h('button', { type: 'button', class: 'nev-tira', onclick: mostrarTira, 'aria-label': 'ver o jornalzinho inteiro' }, img(TIRA, 'Jornal do Robôterista Paul, episódio Natal')),
+    h('p', { class: 'nev-amigo' }, 'Compartilhe com um amigo: ele também poderá jogar o evento de graça com você!'),
     h('ul', { class: 'nev-niveis' }, ...NIVEIS.map(([nome, v]) => h('li', {}, h('span', {}, nome), h('b', {}, `${v} ★`)))),
     botao('COMPARTILHAR', 'vermelho', compartilharTira),
-    h('p', {}, 'Depois deixe seu print em Stars › Resgatar. Se aprovado, você recebe no baú ★'));
+    h('ol', { class: 'nev-passos-resg' }, h('li', {}, 'Envie o jornal para os seus amigos.'), h('li', {}, 'Vá em Stars › Resgatar e envie o print.'), h('li', {}, 'Se for aprovado, em até 12 horas você ganha o presente.'), h('li', {}, 'Toque no botão de atualizar (lá em cima) e confira o baú! ★')));
+
+  /* ---------- fim: chamada do Passe Anual (oferta de Natal) + convite ---------- */
+  async function convidarAmigo() {
+    const texto = `Joga comigo o Evento de Natal do Beaterista Play: é de graça! ${SITE}`;
+    try { if (navigator.share) { await navigator.share({ title: 'Evento de Natal · Beaterista Play', text: texto }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+    try { await navigator.clipboard.writeText(texto); toast('link copiado! cole na conversa com o seu amigo.'); } catch { toast(`copie e envie: ${SITE}`); }
+  }
+  function chamadaPasse() {
+    const tem = jaTemPasse(); const oferta = emOferta(agora()); const pix = pixAtivo();
+    const preco = brl(pix ? precoPixAgora(agora()) : precoCartaoAgora(agora()));
+    const comprar = tem ? null : ligarCompra(h('a', { class: 'nev-btn vermelho nev-comprar', href: URL_CARTAO, target: '_blank', rel: 'noopener noreferrer', 'data-compra': pix ? 'escolha' : 'cartao' }, 'ADQUIRIR PASSE'), 'natal');
+    return h('section', { class: 'nev-passe', 'aria-label': 'Passe Anual do Beaterista Play' },
+      tem ? null : h('b', { class: 'nev-passe-t' }, oferta ? 'Já aproveitou o valor com desconto do Beaterista Play até dia 31?' : 'Conheça o Passe Anual do Beaterista Play'),
+      tem ? null : h('p', { class: 'nev-passe-p' }, h('strong', {}, preco), pix ? ', pagamento único, acesso por ' : ' no cartão, acesso por ', h('strong', {}, 'UM ANO INTEIRO'), '!'),
+      comprar, botao('Já sou do Beaterista Team e quero convidar um amigo', 'amarelo', convidarAmigo));
+  }
+
+  /* ---------- fim: Presente de Natal (cupom das apostilas) ---------- */
+  const CUPOM = 'BEATERISTAPLAY';
+  async function copiarCupom(b) {
+    try { await navigator.clipboard.writeText(CUPOM); b.textContent = 'CUPOM COPIADO!'; aviso('Cupom copiado.'); tempo(() => { b.textContent = 'COPIAR CUPOM'; }, 2200); }
+    catch { toast(`anote o cupom: ${CUPOM}`); }
+  }
+  function cartaoCupom() {
+    const bt = botao('COPIAR CUPOM', 'vermelho', () => copiarCupom(bt));
+    return h('section', { class: 'nev-cupom', 'aria-label': 'Presente de Natal: cupom de desconto nas apostilas' },
+      img(`${A}avisos/presente-cupom.webp`, `Presente de Natal, presente do Beaterista Team. Cupom de desconto: ${CUPOM}. Insira seu cupom e adquira já, com brinde grátis e acesso imediato.`),
+      h('p', {}, 'Cupom Beaterista Play: ', h('strong', {}, '20% de desconto'), ' nas 5 apostilas Robôterista Ensina!'),
+      h('p', { class: 'nev-cupom-cod' }, 'Cupom: ', h('b', {}, CUPOM)), bt,
+      h('a', { class: 'nev-btn amarelo', href: '#/lojinha' }, 'VER AS APOSTILAS'));
+  }
 
   function conclusao() {
     const s = estadoAtual(); prepararTira();
@@ -342,7 +377,7 @@ export function mount(root, parts = []) {
       h('div', { class: 'nev-gigante' }, h('div', { class: 'nev-halo', 'aria-hidden': 'true' }), img(T.ARVORE.acesa, 'Árvore de Natal gigante acesa', 'nev-gig-arv'),
         ...lampadas.map(([x, y], i) => h('i', { class: 'nev-pisca', style: `left:${x}%;top:${y}%;animation-delay:${(i * 0.37) % 2}s`, 'aria-hidden': 'true' })),
         img(`${A}cena/paul-com-presente.webp`, 'Paul segurando um presente', 'nev-gig-paul')),
-      h('p', { class: 'nev-aviso mensagem' }, T.MSG_FINAL), cartaoBrinde(), h('div', { class: 'nev-acoes' }, botao('VER ÁLBUM', 'amarelo', () => telaAlbum(conclusao)), botao('POSTAR MEU ÁLBUM', 'vermelho', () => compartilhar(estadoAtual()))), h('p', { class: 'nev-contagem' }, `${N.contagemAlbum(s)} FIGURINHAS CONQUISTADAS`));
+      h('p', { class: 'nev-aviso mensagem' }, T.MSG_FINAL), cartaoBrinde(), chamadaPasse(), cartaoCupom(), h('div', { class: 'nev-acoes' }, botao('VER ÁLBUM', 'amarelo', () => telaAlbum(conclusao)), botao('POSTAR MEU ÁLBUM', 'vermelho', () => compartilhar(estadoAtual()))), h('p', { class: 'nev-contagem' }, `${N.contagemAlbum(s)} FIGURINHAS CONQUISTADAS`));
     if (!reducedMotion()) sfx.conquista();
   }
   function entrada() {
