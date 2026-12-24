@@ -10,6 +10,15 @@ const CARTAZ = {
   aberto: { img: `${A}ja-comecou.webp`, alt: 'Evento de Natal já começou! Jogue para resgatar 4 figurinhas exclusivas, 50 estrelas e o Jornal Robôterista de Natal.', ok: 'JOGAR AGORA' },
 };
 
+/** Telas que não podem ficar por baixo do aviso: boas-vindas de quem chegou agora e o tutorial. */
+const ocupado = () => !!document.querySelector('.bv-ir, .tut-balao, .nev-av');
+/** Chamado na abertura do app: espera a boas-vindas e o tutorial acabarem (até ~2 min) e só então mostra o aviso. */
+export function avisoNatalQuandoPuder() {
+  let tent = 0;
+  const tenta = () => { if (++tent > 80) return; if (ocupado()) { setTimeout(tenta, 1500); return; } avisoNatal(); };
+  setTimeout(tenta, 1800);
+}
+
 export function avisoNatal({ forcar = false } = {}) {
   const j = N.janela(agora()); if (j === 'encerrado') return null;
   const chave = `bt-natal-aviso-${j}`;
@@ -21,13 +30,14 @@ export function avisoNatal({ forcar = false } = {}) {
   if (!document.querySelector('link[data-natal]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'css/natal.css'; l.dataset.natal = '1'; document.head.append(l); }
   const c = CARTAZ[j]; const anterior = document.activeElement;
   const marca = () => { try { localStorage.setItem(chave, '1'); } catch { /* ok */ } };
-  const fechar = () => { marca(); fundo.remove(); document.removeEventListener('keydown', tecla); if (anterior && anterior.focus) try { anterior.focus({ preventScroll: true }); } catch { /* ok */ } };
+  const fechar = () => { marca(); fundo.remove(); document.removeEventListener('keydown', tecla); window.removeEventListener('hashchange', mudou); if (anterior && anterior.focus) try { anterior.focus({ preventScroll: true }); } catch { /* ok */ } };
+  const mudou = () => { if (/#\/natal/.test(location.hash)) fechar(); }; // se a pessoa abriu o evento por outro caminho, o aviso sai
   const tecla = (e) => { if (e.key === 'Escape') fechar(); };
   const principal = h('button', { type: 'button', class: 'nev-btn vermelho', onclick: () => { fechar(); if (j === 'aberto') location.hash = '#/natal'; } }, c.ok);
   const fundo = h('div', { class: 'nev-av bmr', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Aviso do Evento de Natal' },
     h('div', { class: 'nev-av-in' }, h('img', { src: c.img, alt: c.alt, decoding: 'async' }),
       h('div', { class: 'nev-av-bt' }, principal, j === 'aberto' ? h('button', { type: 'button', class: 'nev-btn ghost', onclick: fechar }, 'DEPOIS') : null)));
   fundo.addEventListener('click', (e) => { if (e.target === fundo) fechar(); });
-  document.addEventListener('keydown', tecla); document.body.append(fundo); principal.focus({ preventScroll: true });
+  document.addEventListener('keydown', tecla); window.addEventListener('hashchange', mudou); document.body.append(fundo); principal.focus({ preventScroll: true });
   return fechar;
 }

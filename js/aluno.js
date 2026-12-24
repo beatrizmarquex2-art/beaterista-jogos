@@ -544,7 +544,7 @@ function shell(name) {
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch { /* sem pedido de armazenamento fixo */ } // pede pro navegador não apagar o nome e o código salvos
   app.replaceChildren(h('div', { class: 'topwrap' }, head), view, nav);
   ladosPc(); versaoPc(); TUT.primeiraVez({ temInicio: INICIO_ON });
-  setTimeout(() => { import('./natal/aviso.js').then((m) => m.avisoNatal()).catch(() => { /* sem aviso: segue */ }); }, 1800); // aviso do evento de natal (uma vez por fase, some quando termina)
+  import('./natal/aviso.js').then((m) => m.avisoNatalQuandoPuder()).catch(() => { /* sem aviso: segue */ }); // aviso do evento de natal (uma vez por fase, some quando termina)
 
   // "voltar para ___": quem sai de uma área sem querer (toca na barra de baixo, num atalho...) vê no topo o caminho de volta pro lugar onde estava
   let atual = null; let voltarA = null; let voltouNaFaixa = false;

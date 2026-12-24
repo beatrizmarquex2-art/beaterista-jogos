@@ -9,6 +9,7 @@ import { audio, destino, isMuted } from '../audio.js';
 import { sfx } from '../play-sfx.js';
 import * as N from './logic.js';
 import * as T from './dados.js';
+import { clima } from './clima.js';
 
 const A = 'assets/natal-evento/';
 const img = (src, alt = '', cls = '') => h('img', { src, alt, class: cls, draggable: 'false', decoding: 'async' });
@@ -46,6 +47,7 @@ export function mount(root, parts = []) {
   const live = h('p', { class: 'nev-live', role: 'status', 'aria-live': 'polite' });
   const frame = h('section', { class: 'nev bmr', 'aria-label': 'Evento de Natal do Beaterista Play' });
   root.replaceChildren(frame);
+  const ceu = clima(); limpar.push(ceu.fim);
   let ticker = null; const paraTicker = () => { if (ticker) { clearInterval(ticker); ticker = null; } };
   limpar.push(paraTicker);
   const aviso = (t) => { live.textContent = ''; setTimeout(() => { live.textContent = t; }, 30); };
@@ -57,7 +59,7 @@ export function mount(root, parts = []) {
   }));
   const logo = () => img(`${A}logo-triplo.webp`, 'Escola de Música Beaterista, Beaterista Play e beaterista.com.br', 'nev-logo');
   const barra = (s, atual) => h('header', { class: 'nev-barra' }, logo(), h('div', { class: 'nev-barra-d' }, h('b', {}, 'EVENTO DE NATAL'), stepper(s, atual)));
-  const pagina = (cls, ...filhos) => { frame.className = `nev bmr ${cls}`; frame.replaceChildren(...filhos.filter(Boolean), live); window.scrollTo(0, 0); };
+  const pagina = (cls, ...filhos) => { frame.className = `nev bmr ${cls}`; frame.replaceChildren(ceu.bt, ...filhos.filter(Boolean), live); ceu.calar(false); window.scrollTo(0, 0); };
   const flutuantes = () => h('div', { class: 'nev-flocos', 'aria-hidden': 'true' }, ...Array.from({ length: 14 }, (_, i) => h('i', { style: `left:${(i * 37) % 100}%;animation-delay:${(i * 0.7) % 6}s;animation-duration:${7 + (i % 5)}s` })));
   const cenario = (...itens) => h('div', { class: 'nev-cena' }, h('div', { class: 'nev-neve', 'aria-hidden': 'true' }), ...itens);
 
@@ -287,6 +289,7 @@ export function mount(root, parts = []) {
     };
     const ouvir = () => { T.SINOS_SEQ.forEach((n, k) => tempo(() => { const j = T.SINOS.findIndex((x) => x.nota === n); tocarSino(T.SINOS[j]); const bt = botoes.children[j]; bt.classList.remove('bate'); void bt.offsetWidth; bt.classList.add('bate'); }, k * 420)); };
     moldura(fase, [palco, h('div', { class: 'nev-linha' }, h('span', { class: 'nev-chip' }, cont), ordem), botoes, msg], h('div', { class: 'nev-rodape-bt' }, botao('OUVIR A MELODIA', 'ghost', ouvir), botao('VER ÁLBUM', 'vermelho', () => telaAlbum(() => jogar('sinos')))), rd);
+    ceu.calar(true);
   }
 
   const JOGOS = { caca: cacaPalavras, figuras, boneco, memoria, sinos };
@@ -298,11 +301,48 @@ export function mount(root, parts = []) {
   }
 
   /* ---------- entrada e conclusão ---------- */
+  /* ---------- brinde: jornalzinho do Paul + pacote de estrelas (uma vez só) ---------- */
+  const TIRA = `${A}brinde/jornalzinho-natal.jpg`;
+  const NIVEIS = [['1 amigo', 15], ['3 amigos', 30], ['5 amigos ou status/story', 50]];
+  let tiraArq = null; // baixado antes do toque: o iPhone só abre o compartilhar logo depois do toque
+  const prepararTira = () => { if (!tiraArq) fetch(TIRA).then((r) => r.blob()).then((b) => { tiraArq = new File([b], 'jornal-do-paul-natal.jpg', { type: 'image/jpeg' }); }).catch(() => {}); };
+  const janelinha = (...filhos) => { const f = h('div', { class: 'nev-janela', role: 'dialog', 'aria-modal': 'true' }, h('div', { class: 'nev-janela-in' }, ...filhos)); frame.append(f); const b = f.querySelector('button'); if (b) b.focus({ preventScroll: true }); return f; };
+  const LEGENDA = 'Jornal Robôterista - Beaterista Play - @play.beaterista';
+  const TEXTO = `${LEGENDA}\nO Natal tem ritmo! Joga comigo: https://jogos.beaterista.com.br`;
+  /** Abre a folha de compartilhar do celular com a imagem (de lá a pessoa escolhe Status ou um amigo). */
+  async function enviarTira() {
+    prepararTira();
+    try {
+      if (!tiraArq) { const r = await fetch(TIRA); tiraArq = new File([await r.blob()], 'jornal-do-paul-natal.jpg', { type: 'image/jpeg' }); }
+      if (navigator.canShare && navigator.canShare({ files: [tiraArq] })) { await navigator.share({ files: [tiraArq], title: LEGENDA, text: TEXTO }); return true; }
+    } catch (e) { if (e && e.name === 'AbortError') return true; }
+    return false;
+  }
+  function mostrarTira() {
+    prepararTira();
+    const dica = h('p', { class: 'nev-tira-dica' }, 'No celular abre a lista de apps: escolha o WhatsApp e depois Status ou o seu amigo.');
+    const semShare = () => { dica.textContent = 'Seu aparelho não abriu o compartilhar. Toque em SALVAR IMAGEM (ou segure o dedo na imagem) e envie pelo WhatsApp.'; };
+    const j = janelinha(h('p', { class: 'nev-tira-leg' }, LEGENDA), img(TIRA, 'Jornal do Robôterista Paul, episódio Natal: O Natal tem ritmo', 'nev-tira-g'), dica,
+      h('div', { class: 'nev-tira-bt' },
+        botao('POSTAR NO STATUS', 'vermelho', async () => { if (!(await enviarTira())) semShare(); }),
+        botao('ENVIAR PRA UM AMIGO', 'vermelho', async () => { if (!(await enviarTira())) semShare(); }),
+        botao('SALVAR IMAGEM', 'amarelo', () => { const a = h('a', { href: TIRA, download: 'jornal-do-paul-natal.jpg' }); document.body.append(a); a.click(); a.remove(); }),
+        botao('FECHAR', 'ghost', () => j.remove())));
+  }
+  async function compartilharTira() { if (!(await enviarTira())) mostrarTira(); }
+  const cartaoBrinde = () => h('div', { class: 'nev-brinde' }, h('em', {}, 'compartilhe para ganhar estrelas'), h('button', { type: 'button', class: 'nev-tira', onclick: mostrarTira, 'aria-label': 'ver o jornalzinho inteiro' }, img(TIRA, 'Jornal do Robôterista Paul, episódio Natal')),
+    h('ul', { class: 'nev-niveis' }, ...NIVEIS.map(([nome, v]) => h('li', {}, h('span', {}, nome), h('b', {}, `${v} ★`)))),
+    botao('COMPARTILHAR', 'vermelho', compartilharTira),
+    h('p', {}, 'Depois deixe seu print em Stars › Resgatar. Se aprovado, você recebe no baú ★'));
+
   function conclusao() {
-    const s = estadoAtual();
-    pagina('nev-noite nev-fim', flutuantes(), h('header', { class: 'nev-topo' }, logo()), h('div', { class: 'nev-cabeca' }, h('em', {}, 'evento de natal completo'), h('h1', {}, 'PARABÉNS!')),
-      cenario(img(`${A}cena/paul-com-presente.webp`, 'Paul segurando um presente', 'nev-paul-solo'), h('div', { class: 'nev-arvore mini acesa', style: `aspect-ratio:${T.ARVORE.w}/${T.ARVORE.h}` }, img(T.ARVORE.apagada, '', 'nev-arv-base'), img(T.ARVORE.acesa, 'Árvore de Natal acesa', 'nev-arv-acesa'))),
-      h('p', { class: 'nev-aviso mensagem' }, T.MSG_FINAL), h('div', { class: 'nev-acoes' }, botao('VER ÁLBUM', 'amarelo', () => telaAlbum(conclusao)), botao('COMPARTILHAR', 'vermelho', () => compartilhar(estadoAtual()))), h('p', { class: 'nev-contagem' }, `${N.contagemAlbum(s)} FIGURINHAS CONQUISTADAS`));
+    const s = estadoAtual(); prepararTira();
+    const lampadas = [[50, 8], [44, 37], [53, 35], [61, 34], [38, 50], [47, 54], [59, 56], [68, 55], [26, 71], [36, 72], [48, 70], [59, 67]];
+    pagina('nev-noite nev-fim', flutuantes(), h('header', { class: 'nev-topo' }, logo()), h('div', { class: 'nev-cabeca' }, h('em', {}, 'evento de natal completo'), h('h1', {}, 'FELIZ NATAL!')),
+      h('div', { class: 'nev-gigante' }, h('div', { class: 'nev-halo', 'aria-hidden': 'true' }), img(T.ARVORE.acesa, 'Árvore de Natal gigante acesa', 'nev-gig-arv'),
+        ...lampadas.map(([x, y], i) => h('i', { class: 'nev-pisca', style: `left:${x}%;top:${y}%;animation-delay:${(i * 0.37) % 2}s`, 'aria-hidden': 'true' })),
+        img(`${A}cena/paul-com-presente.webp`, 'Paul segurando um presente', 'nev-gig-paul')),
+      h('p', { class: 'nev-aviso mensagem' }, T.MSG_FINAL), cartaoBrinde(), h('div', { class: 'nev-acoes' }, botao('VER ÁLBUM', 'amarelo', () => telaAlbum(conclusao)), botao('POSTAR MEU ÁLBUM', 'vermelho', () => compartilhar(estadoAtual()))), h('p', { class: 'nev-contagem' }, `${N.contagemAlbum(s)} FIGURINHAS CONQUISTADAS`));
     if (!reducedMotion()) sfx.conquista();
   }
   function entrada() {
