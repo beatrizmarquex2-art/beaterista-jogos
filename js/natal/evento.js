@@ -357,6 +357,7 @@ export function mount(root, parts = []) {
 
   /* ---------- fim: Presente de Natal (cupom das apostilas) ---------- */
   const CUPOM = 'BEATERISTAPLAY';
+  const URL_APOSTILAS = 'https://pay.hotmart.com/K108463375K?off=9rbfj1af&checkoutMode=10&coupon=BEATERISTAPLAY'; // checkout da Hotmart já com o cupom aplicado
   async function copiarCupom(b) {
     try { await navigator.clipboard.writeText(CUPOM); b.textContent = 'CUPOM COPIADO!'; aviso('Cupom copiado.'); tempo(() => { b.textContent = 'COPIAR CUPOM'; }, 2200); }
     catch { toast(`anote o cupom: ${CUPOM}`); }
@@ -367,7 +368,7 @@ export function mount(root, parts = []) {
       img(`${A}avisos/presente-cupom.webp`, `Presente de Natal, presente do Beaterista Team. Cupom de desconto: ${CUPOM}. Insira seu cupom e adquira já, com brinde grátis e acesso imediato.`),
       h('p', {}, 'Cupom Beaterista Play: ', h('strong', {}, '20% de desconto'), ' nas 5 apostilas Robôterista Ensina!'),
       h('p', { class: 'nev-cupom-cod' }, 'Cupom: ', h('b', {}, CUPOM)), bt,
-      h('a', { class: 'nev-btn amarelo', href: '#/lojinha' }, 'VER AS APOSTILAS'));
+      h('a', { class: 'nev-btn amarelo', href: URL_APOSTILAS, target: '_blank', rel: 'noopener noreferrer' }, 'COMPRAR COM 20% DE DESCONTO'));
   }
 
   function conclusao() {
