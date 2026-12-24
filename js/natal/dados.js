@@ -78,3 +78,42 @@ export const FASES = [
 
 export const MSG_FINAL = 'Parabéns! Você concluiu o evento! Compartilhe e mostre para os amigos suas novas figurinhas!';
 export const PERFIS = ['@beaterista.play', '@beaterista.escolademusica', '@beaterista_'];
+
+
+/* ================= FASE 2 de cada jogo (pedido da Bea) ================= */
+const lin2 = (l, c0, n) => Array.from({ length: n }, (_, i) => [l, c0 + i]);
+const col2 = (c, l0, n) => Array.from({ length: n }, (_, i) => [l0 + i, c]);
+/** Caça-palavras 2: PRESENTE, ESTRELA, CORAL, HARMONIA e LUZ (cada uma aparece uma única vez na grade). */
+export const GRADE2 = ['ETCIDQPQVNG', 'DQPRESENTEA', 'ENOUAZPIHTD', 'SLAAAVSANXL', 'TGOCARHPQSU', 'RHMHOXHPJAZ', 'EOSVDRFVJDL', 'LZRORXAGJJT', 'AQRNTBQLHNO', 'XFMSZXMCPXR', 'DHARMONIAFR'].map((l) => [...l]);
+export const PALAVRAS2 = [
+  { texto: 'PRESENTE', normal: 'PRESENTE', cells: lin2(1, 2, 8), cor: '#e8505b' },
+  { texto: 'ESTRELA', normal: 'ESTRELA', cells: col2(0, 2, 7), cor: '#e6a817' },
+  { texto: 'CORAL', normal: 'CORAL', cells: Array.from({ length: 5 }, (_, i) => [4 + i, 3 + i]), cor: '#3fb56a' },
+  { texto: 'HARMONIA', normal: 'HARMONIA', cells: lin2(10, 1, 8), cor: '#8f5fd0' },
+  { texto: 'LUZ', normal: 'LUZ', cells: col2(10, 3, 3), cor: '#4aa3e8' },
+];
+
+/** Figuras 2: quanto tempo vale cada figura (semínima = 1 tempo, mínima = 2, semicolcheia = 1/4). */
+export const FIGURAS_TEMPO = [
+  { id: 'minima', pergunta: 'Qual figura vale 2 tempos?' },
+  { id: 'seminima', pergunta: 'Qual figura vale 1 tempo?' },
+  { id: 'semicolcheia', pergunta: 'Qual figura vale 1/4 de tempo?' },
+];
+
+/** Boneco: cada nível é uma escala com lacunas. `faltam` = índice → nota certa. As bolas vêm misturadas, com 2 notas a mais pra pensar. */
+const nivelBoneco = (seq, idxFaltam, extras) => ({ seq, faltam: Object.fromEntries(idxFaltam.map((i) => [i, seq[i]])), opcoes: [...idxFaltam.map((i) => seq[i]), ...extras] });
+export const BONECO_NIVEIS = [
+  { seq: BONECO_SEQ.map((n, i) => n ?? BONECO_FALTAM[i]), faltam: BONECO_FALTAM, opcoes: BONECO_OPCOES }, // nível 1 (o original)
+  nivelBoneco(['DÓ', 'RÉ', 'MI', 'FÁ', 'SOL', 'LÁ', 'SI', 'DÓ'], [1, 3, 5, 6], ['DÓ', 'MI']), // subindo, faltando 4
+  nivelBoneco(['DÓ', 'SI', 'LÁ', 'SOL', 'FÁ', 'MI', 'RÉ', 'DÓ'], [4, 5, 6], ['SI', 'DÓ']), // descendo, faltando FÁ, MI e RÉ
+];
+
+/** Sinos 2: a melodia aparece quase inteira; a pessoa toca só as notas que faltam (posições na SINOS_SEQ, base zero). */
+export const SINOS_LACUNAS = [
+  [4, 5, 6], // os 3 últimos MI da primeira frase
+  [11, 12, 13], // os 3 FÁ
+  [22], // o SOL final
+];
+
+/** Memória 2: pares das 4 figurinhas oficiais. */
+export const MEMORIA_PARES2 = CARTAS.map((c) => ({ id: c.codigo, nome: c.nome, img: c.img }));

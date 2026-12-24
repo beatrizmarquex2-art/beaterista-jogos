@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as N from '../js/natal/logic.js';
-import { GRADE, PALAVRAS, CARTAS, FASES, SINOS, SINOS_SEQ, MEMORIA_PARES } from '../js/natal/dados.js';
+import { GRADE, PALAVRAS, GRADE2, PALAVRAS2, FIGURAS_TEMPO, BONECO_NIVEIS, SINOS_LACUNAS, MEMORIA_PARES2, CARTAS, FASES, SINOS, SINOS_SEQ, MEMORIA_PARES } from '../js/natal/dados.js';
 import * as L from '../js/figurinhas/album-logic.js';
 import { temNatal } from '../js/figurinhas/natal-evento.js';
 
@@ -39,7 +39,7 @@ test('figuras: 3 perguntas, alternativas embaralhadas e a certa sempre presente'
 });
 
 test('boneco: só MI no índice 2 e LÁ no índice 5; nota errada não entra; completa com as duas', () => {
-  let b = N.criarBoneco(); assert.deepEqual(b.seq, ['DÓ', 'RÉ', null, 'FÁ', 'SOL', null, 'SI', 'DÓ']); assert.deepEqual([...b.opcoes].sort(), ['DÓ', 'FÁ', 'LÁ', 'MI']);
+  let b = N.criarBoneco(); assert.deepEqual(b.slots, ['DÓ', 'RÉ', null, 'FÁ', 'SOL', null, 'SI', 'DÓ']); assert.deepEqual([...b.opcoes].sort(), ['DÓ', 'FÁ', 'LÁ', 'MI']);
   assert.deepEqual(N.lacunasAbertas(b), [2, 5]);
   let r = N.colocarNota(b, 2, 'LÁ'); assert.equal(r.ok, false); assert.deepEqual(N.lacunasAbertas(r.b), [2, 5]);
   r = N.colocarNota(b, 0, 'MI'); assert.equal(r.ok, false); // não é lacuna
@@ -109,4 +109,54 @@ test('álbum: sincronizar com a nuvem junta o evento (união) e nunca apaga; sam
 test('Super Álbum: a carta do evento aparece destrancada só pra quem ganhou', () => {
   const s = N.concluirFase(L.emptyState(), 'caca').state;
   assert.equal(temNatal(s, { codigo: 'N01' }), true); assert.equal(temNatal(s, { codigo: 'N04' }), false); assert.equal(temNatal(L.emptyState(), { codigo: 'N01' }), false);
+});
+
+/* ---------- fase 2 de cada jogo ---------- */
+const ocorrencias = (grade, palavra) => { let n = 0; const R = grade.length; for (let r = 0; r < R; r++) for (let c = 0; c < R; c++) for (const [dr, dc] of [[0, 1], [1, 0], [1, 1], [-1, 1], [0, -1], [-1, 0], [-1, -1], [1, -1]]) { let ok = true; for (let i = 0; i < palavra.length && ok; i++) { const rr = r + dr * i, cc = c + dc * i; ok = rr >= 0 && cc >= 0 && rr < R && cc < R && grade[rr][cc] === palavra[i]; } if (ok) n++; } return n; };
+
+test('caça-palavras 2: 5 palavras, cada uma uma única vez, nas células certas', () => {
+  assert.deepEqual(PALAVRAS2.map((p) => p.texto), ['PRESENTE', 'ESTRELA', 'CORAL', 'HARMONIA', 'LUZ']);
+  assert.equal(GRADE2.length, 11); assert.ok(GRADE2.every((l) => l.length === 11));
+  for (const p of PALAVRAS2) { assert.equal(p.cells.map(([l, c]) => GRADE2[l][c]).join(''), p.normal); assert.equal(ocorrencias(GRADE2, p.normal), 1, p.texto); }
+  const achadas = []; for (const [i, p] of PALAVRAS2.entries()) { assert.equal(N.palavraDaSelecao(p.cells, achadas, PALAVRAS2), i); assert.equal(N.palavraDaSelecao([...p.cells].reverse(), achadas, PALAVRAS2), i); achadas.push(i); }
+  assert.equal(N.palavraDaSelecao(PALAVRAS[0].cells, [], PALAVRAS2), -1); // palavras do nível 1 não valem no 2
+});
+
+test('figuras 2: quanto tempo vale cada uma', () => {
+  assert.deepEqual(FIGURAS_TEMPO.map((q) => q.id).sort(), ['minima', 'semicolcheia', 'seminima']);
+  const qs = N.criarFigurasTempo(); assert.equal(qs.length, 3);
+  for (const q of qs) { assert.equal(q.opcoes.length, 3); assert.equal(N.respostaFigura(q, q.id), true); assert.equal(N.respostaFigura(q, q.opcoes.find((o) => o !== q.id)), false); }
+  assert.match(FIGURAS_TEMPO.find((q) => q.id === 'minima').pergunta, /2 tempos/); assert.match(FIGURAS_TEMPO.find((q) => q.id === 'semicolcheia').pergunta, /1\/4/);
+});
+
+test('boneco: 3 rodadas (2 lacunas, 4 lacunas subindo, 3 lacunas descendo) com bolas misturadas', () => {
+  assert.equal(BONECO_NIVEIS.length, 3); assert.deepEqual(BONECO_NIVEIS.map((n) => Object.keys(n.faltam).length), [2, 4, 3]);
+  assert.deepEqual(BONECO_NIVEIS[1].seq, ['DÓ', 'RÉ', 'MI', 'FÁ', 'SOL', 'LÁ', 'SI', 'DÓ']);
+  assert.deepEqual(BONECO_NIVEIS[2].seq, ['DÓ', 'SI', 'LÁ', 'SOL', 'FÁ', 'MI', 'RÉ', 'DÓ']);
+  assert.deepEqual(Object.values(BONECO_NIVEIS[2].faltam), ['FÁ', 'MI', 'RÉ']);
+  for (let nv = 0; nv < 3; nv++) {
+    let b = N.criarBoneco(Math.random, nv); const n = Object.keys(b.faltam).length; assert.equal(N.lacunasAbertas(b).length, n); assert.equal(N.estagioBoneco(b), 0);
+    const idx0 = +Object.keys(b.faltam)[0]; const errada = b.opcoes.find((o) => o !== b.faltam[idx0]); assert.equal(N.colocarNota(b, idx0, errada).ok, false);
+    let k = 0; for (const [i, nota] of Object.entries(b.faltam)) { const r = N.colocarNota(b, +i, nota); assert.equal(r.ok, true); b = r.b; k++; assert.equal(N.estagioBoneco(b), k === n ? 2 : 1); }
+    assert.equal(N.bonecoCompleto(b), true); assert.deepEqual(b.slots, BONECO_NIVEIS[nv].seq);
+  }
+});
+
+test('sinos 2: só as notas que faltam (3 MI, 3 FÁ, SOL final), na ordem, com luzes em etapas', () => {
+  assert.deepEqual(SINOS_LACUNAS.map((l) => l.map((i) => SINOS_SEQ[i])), [['MI', 'MI', 'MI'], ['FÁ', 'FÁ', 'FÁ'], ['SOL']]);
+  const idx = (n) => SINOS.findIndex((s) => s.nota === n);
+  for (let nv = 0; nv < 3; nv++) {
+    let g = N.criarLacunas(nv); assert.equal(N.nLuzesLacunas(g), 0);
+    const certa = SINOS_SEQ[g.falta[0]]; const errada = SINOS.find((s) => s.nota !== certa).nota; let r = N.tocarLacuna(g, idx(errada)); assert.equal(r.ok, false); assert.equal(r.dica, certa);
+    for (const pos of g.falta) { r = N.tocarLacuna(g, idx(SINOS_SEQ[pos])); assert.equal(r.ok, true); g = r.g; }
+    assert.equal(r.fim, true); assert.equal(N.nLuzesLacunas(g), 5);
+  }
+});
+
+test('memória 2: pares das 4 figurinhas oficiais; fecha com o total certo', () => {
+  assert.deepEqual(MEMORIA_PARES2.map((p) => p.nome), CARTAS.map((c) => c.nome));
+  let m = N.criarMemoria(Math.random, MEMORIA_PARES2); assert.equal(m.cartas.length, 8); assert.equal(m.total, 4);
+  const por = {}; m.cartas.forEach((c, i) => (por[c.par] ||= []).push(i));
+  for (const [k, [a, b]] of Object.values(por).entries()) { let r = N.virarCarta(m, a); m = r.m; r = N.virarCarta(m, b); m = r.m; assert.equal(r.r, k === 3 ? 'fim' : 'par'); }
+  assert.equal(N.memoriaCompleta(m), true);
 });

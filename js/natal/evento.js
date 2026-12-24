@@ -134,19 +134,23 @@ export function mount(root, parts = []) {
   const seguinte = (id) => () => { const i = T.FASES.findIndex((f) => f.id === id); if (i === T.FASES.length - 1) conclusao(); else jogar(T.FASES[i + 1].id); };
 
   /* ---------- moldura comum das fases (papel creme) ---------- */
-  function moldura(fase, corpo, rodape) {
+  const TOTAL = { caca: 2, figuras: 2, boneco: 3, memoria: 2, sinos: 4 };
+  const SUB2 = { caca: 'Rodada 2: encontre 5 palavras de Natal.', figuras: 'Rodada 2: quanto tempo vale cada figura?', boneco: 'Complete a escala. Agora tem mais lacunas e as notas vêm misturadas.', memoria: 'Rodada 2: ache os pares das 4 figurinhas.', sinos: 'Toque só as notas que faltam na melodia.' };
+  /** Fim de uma rodada: abre a próxima; na última, fecha a fase (e só então vem a figurinha). */
+  const rodada = (id, r, fn) => () => { if (r < TOTAL[id]) { sfx.conquista(); fn(r + 1); aviso(`Rodada ${r + 1} de ${TOTAL[id]}`); const sc = frame.querySelector('.nev-script'); if (sc) { sc.classList.add('nova-rodada'); } } else fechar(id, seguinte(id)); };
+  function moldura(fase, corpo, rodape, r = 1) {
     const s = estadoAtual(); const i = T.FASES.findIndex((f) => f.id === fase.id);
-    pagina('nev-papel', barra(s, fase.id), h('div', { class: 'nev-corpo' }, h('em', { class: 'nev-script' }, `desafio ${i + 1} de ${T.FASES.length}`), h('h2', { class: 'nev-fita' }, h('span', {}, fase.titulo.toUpperCase())), h('p', { class: 'nev-sub' }, fase.sub), corpo,
+    pagina('nev-papel', barra(s, fase.id), h('div', { class: 'nev-corpo' }, h('em', { class: 'nev-script' }, `desafio ${i + 1} de ${T.FASES.length} · rodada ${r} de ${TOTAL[fase.id]}`), h('h2', { class: 'nev-fita' }, h('span', {}, fase.titulo.toUpperCase())), h('p', { class: 'nev-sub' }, r > 1 ? SUB2[fase.id] : fase.sub), corpo,
       h('div', { class: 'nev-rodape' }, rodape || h('span', {}), botao('SAIR', 'ghost', abrir))));
   }
 
   /* ---------- 1. caça-palavras ---------- */
-  function cacaPalavras() {
-    const fase = T.FASES[0]; const achadas = []; let ini = null, fim = null, arrastando = false, toqueIni = null; let foco = [0, 0];
+  function cacaPalavras(rd = 1) {
+    const fase = T.FASES[0]; const G = rd === 2 ? T.GRADE2 : T.GRADE; const P = rd === 2 ? T.PALAVRAS2 : T.PALAVRAS; const achadas = []; let ini = null, fim = null, arrastando = false, toqueIni = null; let foco = [0, 0];
     const cels = []; const status = h('p', { class: 'nev-status' }, 'Toque na primeira letra e na última, ou arraste por cima da palavra.');
-    const lista = h('ul', { class: 'nev-palavras' }, ...T.PALAVRAS.map((p, i) => h('li', { 'data-i': i, style: `--cor:${p.cor}` }, h('span', { class: 'nev-ck', 'aria-hidden': 'true' }), p.texto)));
+    const lista = h('ul', { class: 'nev-palavras' }, ...P.map((p, i) => h('li', { 'data-i': i, style: `--cor:${p.cor}` }, h('span', { class: 'nev-ck', 'aria-hidden': 'true' }), p.texto)));
     const grade = h('div', { class: 'nev-grade', role: 'grid', 'aria-label': 'Caça-palavras 11 por 11. Setas movem, Enter marca o início e o fim.' });
-    T.GRADE.forEach((lin, l) => { const tr = h('div', { class: 'nev-lin', role: 'row' }); lin.forEach((letra, c) => {
+    G.forEach((lin, l) => { const tr = h('div', { class: 'nev-lin', role: 'row' }); lin.forEach((letra, c) => {
       const b = h('button', { type: 'button', class: 'nev-cel', role: 'gridcell', tabindex: l === 0 && c === 0 ? '0' : '-1', 'data-l': l, 'data-c': c, 'aria-label': `linha ${l + 1}, coluna ${c + 1}, letra ${letra}` }, letra); cels[l * 11 + c] = b; tr.append(b); }); grade.append(tr); });
     const el = (l, c) => cels[l * 11 + c];
     const pinta = () => {
@@ -154,17 +158,17 @@ export function mount(root, parts = []) {
       const cur = ini && fim ? (N.celulasEntre(ini[0], ini[1], fim[0], fim[1]) || [ini]) : ini ? [ini] : [];
       cur.forEach(([l, c]) => el(l, c).classList.add('sel')); if (ini) el(ini[0], ini[1]).classList.add('ini');
     };
-    const marcarAchada = (i) => { const p = T.PALAVRAS[i]; p.cells.forEach(([l, c]) => { const b = el(l, c); b.classList.add('achada'); b.style.setProperty('--cor', p.cor); b.dataset.p = i; }); lista.querySelector(`[data-i="${i}"]`).classList.add('ok'); };
+    const marcarAchada = (i) => { const p = P[i]; p.cells.forEach(([l, c]) => { const b = el(l, c); b.classList.add('achada'); b.style.setProperty('--cor', p.cor); b.dataset.p = i; }); lista.querySelector(`[data-i="${i}"]`).classList.add('ok'); };
     const tentar = (a, b) => {
-      const cs = N.celulasEntre(a[0], a[1], b[0], b[1]); const i = cs ? N.palavraDaSelecao(cs, achadas) : -1;
+      const cs = N.celulasEntre(a[0], a[1], b[0], b[1]); const i = cs ? N.palavraDaSelecao(cs, achadas, P) : -1;
       ini = fim = toqueIni = null;
-      if (i >= 0) { achadas.push(i); marcarAchada(i); sfx.acerto(); status.textContent = `Achou ${T.PALAVRAS[i].texto}!`; aviso(`Achou ${T.PALAVRAS[i].texto}. ${achadas.length} de 3.`);
-        if (achadas.length === T.PALAVRAS.length) { status.textContent = 'Você achou as 3 músicas!'; sfx.vitoria(); tempo(() => fechar('caca', seguinte('caca')), 1100); } }
+      if (i >= 0) { achadas.push(i); marcarAchada(i); sfx.acerto(); status.textContent = `Achou ${P[i].texto}!`; aviso(`Achou ${P[i].texto}. ${achadas.length} de ${P.length}.`);
+        if (achadas.length === P.length) { status.textContent = rd === 2 ? 'Você achou as 5 palavras!' : 'Você achou as 3 músicas!'; sfx.vitoria(); tempo(rodada('caca', rd, cacaPalavras), 1100); } }
       else { if (cs && cs.length > 1) { status.textContent = 'Quase! Tente outra linha, sem pressa.'; aviso('Essa não é uma das músicas. Tente de novo.'); cs.forEach(([l, c]) => { const b = el(l, c); b.classList.add('erro'); setTimeout(() => b.classList.remove('erro'), 450); }); sfx.erro(); } }
       pinta();
     };
     const celDe = (e) => { const t = document.elementFromPoint(e.clientX, e.clientY); const b = t && t.closest && t.closest('.nev-cel'); return b && grade.contains(b) ? [+b.dataset.l, +b.dataset.c] : null; };
-    grade.addEventListener('pointerdown', (e) => { const p = celDe(e); if (!p || achadas.length === 3) return; e.preventDefault(); arrastando = true; moveu = false; if (toqueIni) { tentar(toqueIni, p); arrastando = false; return; } ini = fim = p; pinta(); try { grade.setPointerCapture(e.pointerId); } catch { /* ok */ } });
+    grade.addEventListener('pointerdown', (e) => { const p = celDe(e); if (!p || achadas.length === P.length) return; e.preventDefault(); arrastando = true; moveu = false; if (toqueIni) { tentar(toqueIni, p); arrastando = false; return; } ini = fim = p; pinta(); try { grade.setPointerCapture(e.pointerId); } catch { /* ok */ } });
     let moveu = false;
     grade.addEventListener('pointermove', (e) => { if (!arrastando) return; const p = celDe(e); if (p && (!fim || p[0] !== fim[0] || p[1] !== fim[1])) { fim = p; if (ini && (p[0] !== ini[0] || p[1] !== ini[1])) moveu = true; pinta(); } });
     const solta = (e) => { if (!arrastando) return; arrastando = false; const p = celDe(e) || fim; if (moveu && ini && p) tentar(ini, p); else if (ini) { toqueIni = ini; fim = null; status.textContent = 'Agora toque na última letra da palavra.'; pinta(); } };
@@ -172,38 +176,49 @@ export function mount(root, parts = []) {
     grade.addEventListener('keydown', (e) => {
       const d = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[e.key];
       if (d) { e.preventDefault(); foco = [Math.max(0, Math.min(10, foco[0] + d[0])), Math.max(0, Math.min(10, foco[1] + d[1]))]; cels.forEach((b) => { b.tabIndex = -1; }); const b = el(foco[0], foco[1]); b.tabIndex = 0; b.focus(); if (toqueIni) { ini = toqueIni; fim = foco; pinta(); } }
-      else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (achadas.length === 3) return; if (!toqueIni) { toqueIni = [...foco]; ini = toqueIni; fim = null; status.textContent = 'Início marcado. Use as setas até a última letra e aperte Enter.'; aviso('Início marcado.'); pinta(); } else tentar(toqueIni, [...foco]); }
+      else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (achadas.length === P.length) return; if (!toqueIni) { toqueIni = [...foco]; ini = toqueIni; fim = null; status.textContent = 'Início marcado. Use as setas até a última letra e aperte Enter.'; aviso('Início marcado.'); pinta(); } else tentar(toqueIni, [...foco]); }
       else if (e.key === 'Escape') { ini = fim = toqueIni = null; status.textContent = 'Seleção cancelada.'; pinta(); }
     });
     grade.addEventListener('focusin', (e) => { const b = e.target.closest && e.target.closest('.nev-cel'); if (b) foco = [+b.dataset.l, +b.dataset.c]; });
-    moldura(fase, [grade, lista, status]);
+    moldura(fase, [grade, lista, status], null, rd);
   }
 
   /* ---------- 2. qual é essa nota? ---------- */
-  function figuras() {
-    const fase = T.FASES[1]; const qs = N.criarFiguras(); let i = 0; let travado = false;
-    const caixa = h('div', { class: 'nev-quiz' });
+  function figuras(rd = 1) {
+    const fase = T.FASES[1]; const qs = rd === 2 ? N.criarFigurasTempo() : N.criarFiguras(); let i = 0; let travado = false;
+    const caixa = h('div', { class: 'nev-quiz' }); const fig = (id) => T.FIGURAS.find((x) => x.id === id);
+    const proxima = () => { i++; if (i < qs.length) mostra(); else { sfx.vitoria(); rodada('figuras', rd, figuras)(); } };
     const mostra = () => {
-      const q = qs[i]; travado = false; const msg = h('p', { class: 'nev-status' }, 'Escolha a figura que combina com a imagem.');
+      const q = qs[i]; travado = false;
+      if (rd === 2) {
+        const msg = h('p', { class: 'nev-status' }, 'Toque na figura certa.');
+        caixa.replaceChildren(h('p', { class: 'nev-prog' }, `pergunta ${i + 1} de ${qs.length}`), h('p', { class: 'nev-pergunta' }, q.pergunta),
+          h('div', { class: 'nev-opcoes fig', role: 'group', 'aria-label': 'as três figuras musicais' }, ...q.opcoes.map((id) => h('button', { type: 'button', class: 'nev-op fig', 'aria-label': `figura ${fig(id).resposta}`, onclick: (e) => {
+            if (travado) return; const b = e.currentTarget;
+            if (N.respostaFigura(q, id)) { travado = true; b.classList.add('certa'); sfx.acerto(); msg.textContent = `Isso! A ${fig(id).resposta} ${q.id === 'minima' ? 'vale 2 tempos' : q.id === 'seminima' ? 'vale 1 tempo' : 'vale 1/4 de tempo'}.`; aviso(msg.textContent); tempo(proxima, 1500); }
+            else { b.classList.add('errada'); b.disabled = true; sfx.erro(); msg.textContent = 'Quase! Olhe de novo e tente outra.'; aviso('Quase! Tente outra figura.'); } } }, img(fig(id).img, fig(id).alt)))), msg);
+        return;
+      }
+      const msg = h('p', { class: 'nev-status' }, 'Escolha a figura que combina com a imagem.');
       caixa.replaceChildren(h('p', { class: 'nev-prog' }, `figura ${i + 1} de ${qs.length}`), h('div', { class: 'nev-figura' }, img(q.img, q.alt)), h('div', { class: 'nev-opcoes' }, ...q.opcoes.map((o) => h('button', { type: 'button', class: 'nev-op', onclick: (e) => {
         if (travado) return; const b = e.currentTarget;
-        if (N.respostaFigura(q, o)) { travado = true; b.classList.add('certa'); sfx.acerto(); msg.textContent = `Isso! É ${o}.`; aviso(`Certo, é ${o}.`); tempo(() => { i++; if (i < qs.length) mostra(); else { sfx.vitoria(); fechar('figuras', seguinte('figuras')); } }, 900); }
+        if (N.respostaFigura(q, o)) { travado = true; b.classList.add('certa'); sfx.acerto(); msg.textContent = `Isso! É ${o}.`; aviso(`Certo, é ${o}.`); tempo(proxima, 900); }
         else { b.classList.add('errada'); b.disabled = true; sfx.erro(); msg.textContent = 'Quase! Olhe de novo e tente outra.'; aviso('Quase! Tente outra opção.'); } } }, o))), msg);
     };
-    mostra(); moldura(fase, caixa);
+    mostra(); moldura(fase, caixa, null, rd);
   }
 
   /* ---------- 3. boneco de neve ---------- */
-  function boneco() {
-    const fase = T.FASES[2]; let b = N.criarBoneco(); let sel = null; const msg = h('p', { class: 'nev-status' }, 'Arraste a bola até a lacuna, ou toque na bola e depois na lacuna.');
+  function boneco(rd = 1) {
+    const fase = T.FASES[2]; let b = N.criarBoneco(Math.random, rd - 1); let sel = null; const msg = h('p', { class: 'nev-status' }, 'Arraste a bola até a lacuna, ou toque na bola e depois na lacuna.');
     const fila = h('div', { class: 'nev-notas', role: 'list' }); const opcoes = h('div', { class: 'nev-bolas', role: 'list', 'aria-label': 'bolas de neve com notas' });
     const dim = img(`${A}cena/boneco-de-neve.webp`, '', 'nev-neve-base'); const cor = img(`${A}cena/boneco-de-neve.webp`, 'Boneco de neve com gorro e cachecol', 'nev-neve-cor');
     const palco = h('div', { class: 'nev-boneco-palco' }, dim, cor);
-    const atualizaPalco = () => { palco.dataset.est = String(N.lacunasPreenchidas(b)); };
+    const atualizaPalco = () => { palco.dataset.est = String(N.estagioBoneco(b)); };
     const bolaImg = (n) => img(`${A}bolas/${T.BOLA_IMG[n]}.webp`, '');
     const desenha = () => {
       fila.replaceChildren(...b.slots.map((n, idx) => { const aberta = n == null; const s = h('button', { type: 'button', role: 'listitem', class: `nev-slot-nota${aberta ? ' vazio' : ''}`, 'data-idx': idx, 'aria-label': aberta ? `lacuna ${idx + 1} de 8, vazia` : `posição ${idx + 1} de 8, nota ${n}`, disabled: aberta ? null : true, onclick: () => colocar(idx) }, aberta ? img(`${A}bolas/vazia.webp`, '') : bolaImg(n)); return s; }));
-      opcoes.replaceChildren(...b.opcoes.map((n) => { const usada = Object.entries(T.BONECO_FALTAM).some(([i, v]) => v === n && b.slots[i] != null); const o = h('button', { type: 'button', role: 'listitem', class: `nev-bola${sel === n ? ' sel' : ''}${usada ? ' usada' : ''}`, 'data-nota': n, 'aria-pressed': String(sel === n), 'aria-label': `bola de neve ${n}`, disabled: usada ? true : null }, bolaImg(n)); o.addEventListener('click', () => { if (arrasto.moveu) return; sel = sel === n ? null : n; sfx.selecao(); desenha(); }); return o; }));
+      opcoes.replaceChildren(...b.opcoes.map((n) => { const usada = Object.entries(b.faltam).some(([i, v]) => v === n && b.slots[i] != null); const o = h('button', { type: 'button', role: 'listitem', class: `nev-bola${sel === n ? ' sel' : ''}${usada ? ' usada' : ''}`, 'data-nota': n, 'aria-pressed': String(sel === n), 'aria-label': `bola de neve ${n}`, disabled: usada ? true : null }, bolaImg(n)); o.addEventListener('click', () => { if (arrasto.moveu) return; sel = sel === n ? null : n; sfx.selecao(); desenha(); }); return o; }));
       atualizaPalco();
     };
     const colocar = (idx, nota = sel) => {
@@ -211,8 +226,8 @@ export function mount(root, parts = []) {
       const r = N.colocarNota(b, idx, nota);
       if (!r.ok) { sfx.erro(); msg.textContent = `Hum, ${nota} não encaixa aí. Ouça a melodia: o que combina?`; aviso('Essa nota não encaixa. Tente outra.'); sel = null; desenha(); return; }
       b = r.b; sel = null; sfx.acerto(); desenha();
-      if (N.bonecoCompleto(b)) { msg.textContent = 'Muito bem! O boneco ficou completo!'; aviso('Boneco completo!'); palco.classList.add('completo'); sfx.vitoria(); tempo(() => fechar('boneco', seguinte('boneco')), 1500); }
-      else { msg.textContent = 'Boa! Falta mais uma nota.'; aviso('Uma lacuna preenchida. Falta mais uma.'); }
+      if (N.bonecoCompleto(b)) { msg.textContent = 'Muito bem! O boneco ficou completo!'; aviso('Boneco completo!'); palco.classList.add('completo'); sfx.vitoria(); tempo(rodada('boneco', rd, boneco), 1500); }
+      else { const resta = N.lacunasAbertas(b).length; msg.textContent = `Boa! ${resta === 1 ? 'Falta mais uma nota.' : `Faltam ${resta} notas.`}`; aviso(`Lacuna preenchida. ${resta === 1 ? 'Falta uma.' : `Faltam ${resta}.`}`); }
     };
     /* arrastar a bola até a lacuna */
     const arrasto = { moveu: false }; let fantasma = null, nota = null, x0 = 0, y0 = 0;
@@ -220,28 +235,29 @@ export function mount(root, parts = []) {
     ouvir(window, 'pointermove', (e) => { if (!nota) return; if (!fantasma && Math.hypot(e.clientX - x0, e.clientY - y0) > 8) { arrasto.moveu = true; fantasma = h('div', { class: 'nev-fantasma', 'aria-hidden': 'true' }, bolaImg(nota)); document.body.append(fantasma); } if (fantasma) { fantasma.style.transform = `translate(${e.clientX - 36}px, ${e.clientY - 36}px)`; } });
     ouvir(window, 'pointerup', (e) => { if (!nota) return; const n = nota; nota = null; if (fantasma) { fantasma.remove(); fantasma = null; const t = document.elementFromPoint(e.clientX, e.clientY); const s = t && t.closest && t.closest('.nev-slot-nota'); if (s && !s.disabled) colocar(+s.dataset.idx, n); setTimeout(() => { arrasto.moveu = false; }, 0); } });
     limpar.push(() => { if (fantasma) fantasma.remove(); });
-    desenha(); moldura(fase, [palco, h('p', { class: 'nev-prog' }, 'melodia: DÓ — RÉ — ? — FÁ — SOL — ? — SI — DÓ'), fila, opcoes, msg]);
+    desenha(); moldura(fase, [palco, h('p', { class: 'nev-prog' }, `melodia: ${b.seq.map((n, i) => (i in b.faltam ? '?' : n)).join(' — ')}`), fila, opcoes, msg], null, rd);
   }
 
   /* ---------- 4. jogo da memória ---------- */
-  function memoria() {
-    const fase = T.FASES[3]; let m = N.criarMemoria(); const nomeDe = (id) => (T.MEMORIA_PARES.find((p) => p.id === id) || {}).nome;
-    const msg = h('p', { class: 'nev-status' }, 'Vire duas cartas por vez e encontre os pares.'); const mesa = h('div', { class: 'nev-mesa', role: 'group', 'aria-label': 'oito cartas viradas para baixo' });
+  function memoria(rd = 1) {
+    const fase = T.FASES[3]; let m = N.criarMemoria(Math.random, rd === 2 ? T.MEMORIA_PARES2 : T.MEMORIA_PARES); const nomeDe = (id) => (m.pares.find((p) => p.id === id) || {}).nome;
+    const msg = h('p', { class: 'nev-status' }, 'Vire duas cartas por vez e encontre os pares.'); const mesa = h('div', { class: `nev-mesa${rd === 2 ? ' figs' : ''}`, role: 'group', 'aria-label': 'oito cartas viradas para baixo' });
     const desenha = () => mesa.replaceChildren(...m.cartas.map((c, i) => { const aberta = m.viradas.includes(i) || m.achados.includes(c.par); const par = m.achados.includes(c.par);
       return h('button', { type: 'button', class: `nev-mc${aberta ? ' virada' : ''}${par ? ' par' : ''}`, 'aria-label': aberta ? `carta ${i + 1}: ${nomeDe(c.par)}${par ? ', par encontrado' : ''}` : `carta ${i + 1}, virada para baixo`, 'aria-disabled': par ? 'true' : null, onclick: () => vira(i) },
-        h('span', { class: 'nev-mc-int' }, h('span', { class: 'nev-mc-v' }, img(T.MEMORIA_VERSO, '')), h('span', { class: 'nev-mc-f' }, img(T.MEMORIA_PARES.find((p) => p.id === c.par).img, '')))); }));
+        h('span', { class: 'nev-mc-int' }, h('span', { class: 'nev-mc-v' }, img(T.MEMORIA_VERSO, '')), h('span', { class: 'nev-mc-f' }, img(m.pares.find((p) => p.id === c.par).img, '')))); }));
     const vira = (i) => {
       const r = N.virarCarta(m, i); if (r.r === 'ignorado') return; m = r.m; sfx.clique(); desenha();
       if (r.r === 'erro') { msg.textContent = 'Quase! Essas não combinam.'; aviso('Não combinam.'); tempo(() => { m = N.esconderErradas(m); desenha(); msg.textContent = 'Tente de novo.'; }, reducedMotion() ? 700 : 1000); }
       else if (r.r === 'par') { sfx.acerto(); msg.textContent = `Par encontrado: ${nomeDe(r.par)}!`; aviso(`Par encontrado: ${nomeDe(r.par)}. ${m.achados.length} de 4.`); }
-      else if (r.r === 'fim') { sfx.vitoria(); msg.textContent = 'Você achou os 4 pares! O desafio final está liberado.'; aviso('Todos os pares encontrados. Desafio final liberado.'); tempo(() => fechar('memoria', seguinte('memoria')), 1300); }
+      else if (r.r === 'fim') { sfx.vitoria(); msg.textContent = rd === 2 ? 'Você achou os 4 pares! O desafio final está liberado.' : 'Você achou os 4 pares!'; aviso('Todos os pares encontrados.'); tempo(rodada('memoria', rd, memoria), 1300); }
     };
-    desenha(); moldura(fase, [mesa, msg]);
+    desenha(); moldura(fase, [mesa, msg], null, rd);
   }
 
   /* ---------- 5. acenda a árvore ---------- */
-  function sinos() {
-    const fase = T.FASES[4]; let prog = 0; const msg = h('p', { class: 'nev-status' }, 'Toque os sinos na ordem da melodia para acender as luzes.');
+  function sinos(rd = 1) {
+    const fase = T.FASES[4]; let prog = 0; let lac = rd > 1 ? N.criarLacunas(rd - 2) : null;
+    const msg = h('p', { class: 'nev-status' }, lac ? 'Toque só as notas que estão com "?".' : 'Toque os sinos na ordem da melodia para acender as luzes.');
     T.SINOS.forEach((s) => baixar(s.som));
     const arvore = h('div', { class: 'nev-arvore', style: `aspect-ratio:${T.ARVORE.w}/${T.ARVORE.h}` }, img(T.ARVORE.apagada, 'Árvore de Natal', 'nev-arv-base'), ...T.SINOS.map((s, i) => img(s.luz, '', `nev-luz l${i}`)), img(T.ARVORE.acesa, '', 'nev-arv-acesa'));
     const paul = img(`${A}cena/paul-noel.webp`, 'Paul de gorro de Natal, ao lado da árvore', 'nev-paul-cena'); const presente = img(`${A}cena/presente-fechado.webp`, 'Presente fechado no chão', 'nev-presente');
@@ -249,16 +265,28 @@ export function mount(root, parts = []) {
     const cont = h('b', { class: 'nev-luzes' }, '0/5 luzes');
     const botoes = h('div', { class: 'nev-sinos', role: 'group', 'aria-label': 'cinco sinos: dó, ré, mi, fá e sol' }, ...T.SINOS.map((s, i) => h('button', { type: 'button', class: 'nev-sino', 'aria-label': `sino ${s.nota}, ${s.nome}`, style: `--c:${s.cor}`, onclick: () => bate(i) }, img(s.img, ''), h('span', { class: 'nev-sino-n' }, s.nota))));
     const ordem = h('ol', { class: 'nev-ordem', 'aria-label': `melodia de ${T.SINOS_SEQ.length} notas` }, ...T.SINOS_SEQ.map((n) => h('li', {}, n)));
-    const marcaOrdem = () => [...ordem.children].forEach((li, k) => { li.className = k < prog ? 'ok' : k === prog ? 'cur' : ''; });
+    const marcaOrdem = () => [...ordem.children].forEach((li, k) => {
+      if (lac) { const g = lac.falta.indexOf(k); if (g < 0) { li.className = 'ok'; li.textContent = T.SINOS_SEQ[k]; } else if (g < lac.pos) { li.className = 'ok'; li.textContent = T.SINOS_SEQ[k]; } else { li.className = g === lac.pos ? 'cur falta' : 'falta'; li.textContent = '?'; } }
+      else li.className = k < prog ? 'ok' : k === prog ? 'cur' : '';
+    });
     marcaOrdem();
+    const acende = (n) => { cont.textContent = `${n}/5 luzes`; for (let k = 0; k < n; k++) arvore.querySelector(`.l${k}`).classList.add('on'); };
+    const ganhou = () => { arvore.classList.add('acesa'); botoes.querySelectorAll('button').forEach((x) => { x.disabled = true; }); paul.src = `${A}cena/paul-com-presente.webp`; paul.alt = 'Paul segurando o presente'; presente.classList.add('some'); tempo(() => sfx.vitoria(), 500); tempo(rodada('sinos', rd, sinos), 2200); };
+    const dica = (nota) => { msg.textContent = `Quase! A nota certa agora é ${nota}.`; aviso(`Fora de ordem. A próxima é ${nota}.`); const d = botoes.children[T.SINOS.findIndex((x) => x.nota === nota)]; d.classList.remove('dica'); void d.offsetWidth; d.classList.add('dica'); };
     const bate = (i) => {
       const s = T.SINOS[i]; tocarSino(s); const bt = botoes.children[i]; bt.classList.remove('bate'); void bt.offsetWidth; bt.classList.add('bate');
+      if (lac) {
+        const r = N.tocarLacuna(lac, i);
+        if (r.ok) { lac = r.g; acende(N.nLuzesLacunas(lac)); marcaOrdem(); sfx.acerto(); msg.textContent = r.fim ? `${s.nota}! A árvore acendeu!` : `${s.nota}! Agora a próxima que falta.`; aviso(`${s.nota} certo.`); if (r.fim) ganhou(); }
+        else if (r.dica) dica(r.dica);
+        return;
+      }
       const r = N.tocarSino(prog, i);
-      if (r.ok) { prog = r.prog; const nl = N.nLuzes(prog); for (let k = 0; k < nl; k++) arvore.querySelector(`.l${k}`).classList.add('on'); cont.textContent = `${nl}/5 luzes`; marcaOrdem(); msg.textContent = `${s.nota}! ${prog < T.SINOS_SEQ.length ? `Agora ${T.SINOS_SEQ[prog]}.` : 'A árvore acendeu!'}`; aviso(`${s.nota} certo. ${prog} de ${T.SINOS_SEQ.length} notas.`);
-        if (r.fim) { arvore.classList.add('acesa'); botoes.querySelectorAll('button').forEach((x) => { x.disabled = true; }); paul.src = `${A}cena/paul-com-presente.webp`; paul.alt = 'Paul segurando o presente'; presente.classList.add('some'); tempo(() => sfx.vitoria(), 500); tempo(() => fechar('sinos', seguinte('sinos')), 2200); } }
-      else if (r.dica) { msg.textContent = `Quase! A próxima nota é ${r.dica}.`; aviso(`Fora de ordem. A próxima é ${r.dica}.`); const d = botoes.children[T.SINOS.findIndex((x) => x.nota === r.dica)]; d.classList.remove('dica'); void d.offsetWidth; d.classList.add('dica'); }
+      if (r.ok) { prog = r.prog; acende(N.nLuzes(prog)); marcaOrdem(); msg.textContent = `${s.nota}! ${prog < T.SINOS_SEQ.length ? `Agora ${T.SINOS_SEQ[prog]}.` : 'A árvore acendeu!'}`; aviso(`${s.nota} certo. ${prog} de ${T.SINOS_SEQ.length} notas.`); if (r.fim) ganhou(); }
+      else if (r.dica) dica(r.dica);
     };
-    moldura(fase, [palco, h('div', { class: 'nev-linha' }, h('span', { class: 'nev-chip' }, cont), ordem), botoes, msg], botao('VER ÁLBUM', 'vermelho', () => telaAlbum(() => jogar('sinos'))));
+    const ouvir = () => { T.SINOS_SEQ.forEach((n, k) => tempo(() => { const j = T.SINOS.findIndex((x) => x.nota === n); tocarSino(T.SINOS[j]); const bt = botoes.children[j]; bt.classList.remove('bate'); void bt.offsetWidth; bt.classList.add('bate'); }, k * 420)); };
+    moldura(fase, [palco, h('div', { class: 'nev-linha' }, h('span', { class: 'nev-chip' }, cont), ordem), botoes, msg], h('div', { class: 'nev-rodape-bt' }, botao('OUVIR A MELODIA', 'ghost', ouvir), botao('VER ÁLBUM', 'vermelho', () => telaAlbum(() => jogar('sinos')))), rd);
   }
 
   const JOGOS = { caca: cacaPalavras, figuras, boneco, memoria, sinos };

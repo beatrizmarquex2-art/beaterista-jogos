@@ -196,5 +196,17 @@
 @keyframes nev-neva { to { transform: translateY(40px); } }
 @keyframes nev-gira { to { rotate: 360deg; } }
 @media (min-width: 700px) { .nev { max-width: 600px; margin-top: 8px; } }
+
+/* ---------- rodadas 2 ---------- */
+.nev-script.nova-rodada { animation: nev-entra .7s cubic-bezier(.2, 1.2, .3, 1) both; color: var(--verm); text-shadow: 0 0 14px rgb(246 196 83 / .9); }
+.nev-pergunta { margin: 4px 0 12px; text-align: center; font: 400 clamp(1.7rem, 8vw, 2.2rem)/1.05 'Bebas Neue', Impact, sans-serif; color: var(--verm2); }
+.nev-opcoes.fig { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.nev-op.fig { aspect-ratio: 1; min-height: 0; padding: 8px; display: grid; place-items: center; text-decoration: none; }
+.nev-op.fig img { width: 86%; height: 86%; object-fit: contain; }
+.nev-op.fig.errada { opacity: .35; filter: grayscale(.6); }
+.nev-mesa.figs .nev-mc-f { background: #0f1c35; border: 2px solid var(--ouro2); } .nev-mesa.figs .nev-mc-f img { object-fit: contain; padding: 3px; }
+.nev-ordem li.falta { background: #fff1c7; border-style: dashed; border-color: var(--verm); color: var(--verm2); }
+.nev-ordem li.cur.falta { background: #ffc94d; border-style: solid; border-color: var(--marinho); color: var(--marinho); }
+.nev-rodape-bt { display: flex; gap: 8px; flex-wrap: wrap; } .nev-rodape-bt .nev-btn { min-height: 44px; font-size: .9rem; }
 @media (prefers-reduced-motion: reduce) { .nev *, .nev *::before, .nev *::after { animation: none !important; transition: none !important; } .nev-flocos { display: none; } }
 @media (max-width: 380px) { .nev-noite { padding: 14px 12px 22px; } .nev-corpo { padding: 12px 12px 16px; } .nev-logo { height: 36px; } }
