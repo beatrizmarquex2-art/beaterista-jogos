@@ -121,7 +121,7 @@ export function mount(root, parts = []) {
     sfx.pacote(); tempo(() => sfx.conquista(), 500);
     pagina('nev-noite nev-rev', flutuantes(), h('div', { class: 'nev-cabeca' }, h('em', {}, 'figurinha nova!'), h('h1', {}, carta.nome.toUpperCase())),
       h('div', { class: 'nev-carta-grande' }, img(carta.img, `Figurinha oficial: ${carta.nome}`, 'nev-carta g')),
-      h('p', { class: 'nev-aviso curto' }, 'Ela já está no seu álbum.'), h('div', { class: 'nev-acoes' }, botao('CONTINUAR', 'vermelho', depois, { autofocus: true })));
+      h('p', { class: 'nev-aviso curto' }, 'Guardada no seu álbum!'), h('div', { class: 'nev-acoes' }, botao('CONTINUAR', 'vermelho', depois, { autofocus: true })));
     aviso(`Você ganhou a figurinha ${carta.nome}`);
     const b = frame.querySelector('.nev-btn'); if (b) b.focus({ preventScroll: true });
   }

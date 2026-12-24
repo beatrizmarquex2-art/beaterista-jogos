@@ -161,5 +161,40 @@
 @keyframes nev-dica { 50% { box-shadow: 0 0 0 5px var(--ouro), 0 4px 0 var(--c); } }
 @keyframes nev-entra { from { opacity: 0; transform: translateY(40px) scale(.7) rotate(-6deg); } }
 @keyframes nev-cai { to { transform: translateY(110vh) translateX(30px); } }
+
+/* ---------- acabamento premium ---------- */
+.nev-noite::before { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(60% 38% at 50% 78%, rgb(246 196 83 / .16), transparent 70%), radial-gradient(90% 30% at 50% 0%, rgb(255 255 255 / .07), transparent 70%), radial-gradient(120% 90% at 50% 50%, transparent 55%, rgb(0 0 0 / .38)); }
+.nev-noite::after { content: ''; position: absolute; inset: -40px 0 0; z-index: 0; pointer-events: none; opacity: .55;
+  background: radial-gradient(3px 3px at 12% 20%, #fff, transparent), radial-gradient(2px 2px at 78% 12%, #fff, transparent), radial-gradient(2.5px 2.5px at 40% 45%, #fff8, transparent), radial-gradient(3px 3px at 90% 60%, #fff, transparent), radial-gradient(2px 2px at 8% 72%, #fff8, transparent), radial-gradient(2.5px 2.5px at 62% 85%, #fff, transparent);
+  animation: nev-neva 14s linear infinite; }
+.nev-noite > * { position: relative; z-index: 1; }
+.nev-cena { box-shadow: inset 0 0 0 2px rgb(246 196 83 / .3), inset 0 -40px 60px -30px rgb(246 196 83 / .18), 0 10px 26px rgb(0 0 0 / .4); }
+.nev-btn { background-image: linear-gradient(rgb(255 255 255 / .22), transparent 55%); position: relative; overflow: hidden; }
+.nev-btn.vermelho { background-color: var(--verm); background-image: linear-gradient(#d12a3d, #9e1727); }
+.nev-btn.amarelo { background-image: linear-gradient(#ffe08a, #ffc03c); }
+.nev-btn.ghost { background-image: none; }
+@media (hover: hover) { .nev-btn:not([disabled]):hover { filter: brightness(1.08); transform: translateY(-1px); } .nev-cel:hover, .nev-op:hover, .nev-bola:hover { filter: brightness(1.06); } .nev-sino:not([disabled]):hover { transform: translateY(-2px); } }
+.nev-cel:active, .nev-op:active, .nev-bola:active, .nev-sino:active { transform: scale(.95); }
+.nev-sino { transition: transform .12s, box-shadow .2s; }
+.nev-corpo { position: relative; }
+.nev-papel .nev-barra { box-shadow: 0 6px 16px rgb(0 0 0 / .25); position: relative; z-index: 2; }
+.nev-aviso { box-shadow: 0 3px 0 rgb(212 168 73 / .55), 0 10px 22px rgb(18 32 58 / .18); }
+.nev-op, .nev-chip, .nev-palavras li { box-shadow: 0 3px 0 rgb(18 32 58 / .3), 0 8px 16px rgb(18 32 58 / .12); }
+.nev-chip { background-image: linear-gradient(#ffe08a, #ffc03c); }
+.nev-op.certa { animation: nev-pula .5s; }
+/* revelação: raios dourados girando atrás da figurinha */
+.nev-rev .nev-carta-grande { position: relative; isolation: isolate; }
+.nev-rev .nev-carta-grande::before { content: ''; position: absolute; z-index: -1; left: 50%; top: 50%; width: 190%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; pointer-events: none;
+  background: repeating-conic-gradient(from 0deg, rgb(246 196 83 / .3) 0 7deg, transparent 7deg 22deg); -webkit-mask: radial-gradient(circle, #000 18%, transparent 62%); mask: radial-gradient(circle, #000 18%, transparent 62%); animation: nev-gira 28s linear infinite; }
+.nev-flocos i { box-shadow: 0 0 8px 1px rgb(246 196 83 / .8); }
+.nev-flocos i:nth-child(3n) { background: #fff; box-shadow: 0 0 8px 1px #fff8; } .nev-flocos i:nth-child(4n) { background: #ff6b7d; box-shadow: 0 0 8px 1px #ff6b7d99; }
+.nev-slot.tem .nev-carta { animation: nev-entra .8s cubic-bezier(.2, 1.2, .3, 1) both; }
+.nev-passo { transition: background .4s; } .nev-passo.cur { box-shadow: 0 0 8px rgb(246 196 83 / .8); }
+.nev-fim .nev-cabeca h1 { text-shadow: 0 0 28px rgb(246 196 83 / .45), 0 3px 0 rgb(0 0 0 / .3); }
+.nev-cabeca h1 { text-shadow: 0 2px 0 rgb(0 0 0 / .35); }
+@keyframes nev-neva { to { transform: translateY(40px); } }
+@keyframes nev-gira { to { rotate: 360deg; } }
+@media (min-width: 700px) { .nev { max-width: 600px; margin-top: 8px; } }
 @media (prefers-reduced-motion: reduce) { .nev *, .nev *::before, .nev *::after { animation: none !important; transition: none !important; } .nev-flocos { display: none; } }
 @media (max-width: 380px) { .nev-noite { padding: 14px 12px 22px; } .nev-corpo { padding: 12px 12px 16px; } .nev-logo { height: 36px; } }
