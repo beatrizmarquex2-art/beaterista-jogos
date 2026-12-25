@@ -246,8 +246,17 @@ export function mergeStates(a, b) {
   const lendCol = { ...(A.lendCol || {}), ...(B.lendCol || {}) }; if (Object.keys(lendCol).length) out.lendCol = lendCol;
   const lendFesta = { ...(A.lendFesta || {}), ...(B.lendFesta || {}) }; if (Object.keys(lendFesta).length) out.lendFesta = lendFesta; // lendárias já coladas no álbum lendário (união)
   const seed = [A.seed, B.seed].filter(Boolean).sort()[0]; if (seed) out.seed = seed;
+  const rm = mergeRm(A.rm, B.rm); if (rm) out.rm = rm; // Roleta maluca: antes esta parte se perdia no merge (giros e prêmios sumiam)
   const nat = mergeNat(A.nat, B.nat); if (nat) out.nat = nat; // Evento de Natal 2026: fases feitas e figurinhas ganhas (união, nunca apaga)
   return out;
+}
+/** Junta o estado da roleta maluca de dois aparelhos: nunca perde resgates já contados nem prêmios surpresa (união); o saldo vem do lado com mais giros dados (empate: mais resgates). */
+export function mergeRm(x, y) {
+  const ok = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v : null); const a = ok(x), b = ok(y); if (!a && !b) return undefined; if (!a || !b) return { ...(a || b) };
+  const ids = (v) => (Array.isArray(v.ids) ? v.ids : []); const sur = (v) => (Array.isArray(v.sur) ? v.sur : []);
+  const base = ((b.g | 0) > (a.g | 0) || ((b.g | 0) === (a.g | 0) && ids(b).length > ids(a).length)) ? b : a; const outro = base === a ? b : a;
+  const pdMelhor = [a.pd, b.pd].filter((p) => p && typeof p === 'object').sort((p, q) => (String(q.dia) > String(p.dia) ? 1 : -1))[0];
+  return { ...outro, ...base, ids: [...new Set([...ids(a), ...ids(b)])], sur: [...new Set([...sur(a), ...sur(b)])], g: Math.max(a.g | 0, b.g | 0), b: Math.max(a.b | 0, b.b | 0), ...(pdMelhor ? { pd: pdMelhor } : {}) };
 }
 /** Junta o progresso do Evento de Natal de dois aparelhos (união das fases e das figurinhas). */
 function mergeNat(x, y) {

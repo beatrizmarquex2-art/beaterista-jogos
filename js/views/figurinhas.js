@@ -221,7 +221,7 @@ export function mount(host, parts = [], opts = {}) {
         else if (premio.tipo === 'giros') caixa.append(h('p', {}, `você ganhou +${premio.giros} giros pra usar (até 3 por dia)`));
         else caixa.append(h('p', {}, premio.tipo === 'epico' ? 'o giro épico está no seu baú: abra na roleta' : 'a figurinha exclusiva chegou no seu baú'));
         const resta = RM.restantesHoje(RM.rmDe(state), todayKey()); const tem = RM.giros(RM.rmDe(state), todayKey());
-        caixa.append(h('div', { class: 'rm-bt' }, tem > 0 && resta > 0 ? h('button', { type: 'button', class: 'rs-btn', onclick: () => { close(); setTimeout(abrirRoleta, 250); } }, `girar de novo (${resta} hoje)`) : null, h('button', { type: 'button', class: 'rs-btn ghost', onclick: close }, 'fechar')));
+        caixa.append(h('div', { class: 'rm-bt' }, RM.podeGirar(RM.rmDe(state), todayKey()) ? h('button', { type: 'button', class: 'rs-btn', onclick: () => { close(); setTimeout(abrirRoleta, 250); } }, resta > 0 && RM.girosDia(RM.rmDe(state), todayKey()) > 0 ? `girar de novo (${resta} hoje)` : `girar de novo (${tem} de bônus)`) : null, h('button', { type: 'button', class: 'rs-btn ghost', onclick: close }, 'fechar')));
       };
       requestAnimationFrame(() => requestAnimationFrame(() => { roda.style.transform = `rotate(${-(360 * 5 + idx * ang + ang / 2)}deg)`; }));
       setTimeout(fim, wantsLess(state) ? 200 : 3600);
@@ -233,7 +233,7 @@ export function mount(host, parts = [], opts = {}) {
     const faltaPrint = !RM.podeMandarPrint(rm, hoje);
     const roleta = h('section', { class: 'rs-card rs-maluca' },
       h('div', { class: 'rs-t' }, h('b', {}, ico('roleta-maluca', 30), ' Roleta maluca'), h('em', {}, `${RM.giros(rm, hoje)} giro${RM.giros(rm, hoje) === 1 ? '' : 's'} · hoje ${LIMITE_USADOS(rm, hoje)}/3`)),
-      h('small', {}, `cada missão aprovada = 1 giro, que vale só no dia. pode cair: giro épico · 30 ★ · prêmio surpresa · figurinha exclusiva · +3 giros. máximo ${RM.PRINTS_DIA} prints por dia${faltaPrint ? ' (hoje já foram 3: volte amanhã)' : ` (hoje ${RM.printsHoje(rm, hoje)}/${RM.PRINTS_DIA})`}`),
+      h('small', {}, `cada missão aprovada = 1 giro, que vale só no dia (os giros de bônus do +3 não vencem). pode cair: giro épico · 30 ★ · prêmio surpresa · figurinha exclusiva · +3 giros. máximo ${RM.PRINTS_DIA} prints por dia${faltaPrint ? ' (hoje já foram 3: volte amanhã)' : ` (hoje ${RM.printsHoje(rm, hoje)}/${RM.PRINTS_DIA})`}`),
       h('button', { type: 'button', class: 'rs-btn', disabled: pode ? null : true, onclick: abrirRoleta }, pode ? 'girar' : RM.giros(rm, hoje) > 0 && !resta ? 'volte amanhã' : 'sem giros'));
     const ic = (tipo, rotulo) => (statusRs(tipo) ? h('span', { class: 'rs-st' }, statusRs(tipo) === 'aprovado' ? '✓' : '⏳') : h('button', { type: 'button', class: 'rs-ic', 'aria-label': `mandar print: ${rotulo}`, title: 'mandar print', onclick: () => enviarPrint(tipo) }, ico('acao-print', 24, true)));
     const link = (url, rotulo) => h('a', { class: 'rs-ic', href: url, target: '_blank', rel: 'noopener noreferrer', 'aria-label': `abrir ${rotulo}`, title: 'abrir' }, ico('acao-abrir', 24, true));
