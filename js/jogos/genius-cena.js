@@ -13,6 +13,18 @@ export const ZONAS_BATERIA = [
 export const ZONAS_TECLADO = Array.from({ length: 8 }, (_, i) => [['p', [[125 + i * 109.4, 1015], [125 + (i + 1) * 109.4, 1015], [55 + (i + 1) * 126.9, 1320], [55 + i * 126.9, 1320]]]]);
 const COR_TECLA = ['#ff5b6b', '#ffa23a', '#ffd93a', '#4fd8ff', '#3fd5ff', '#6a7bff', '#b05cff', '#ff5ccf'];
 const NS = 'http://www.w3.org/2000/svg';
+/** Em que altura a imagem é cortada quando a cena é mais baixa que ela (0 = mostra o topo, 1 = mostra o pé). A bateria sobe um pouco o corte pra os pratos ficarem longe do placar. */
+const PY = { bateria: 0.34, piano: 0.5 };
+/** Geometria da cena: escala da imagem (cobre a área), deslocamento e a janela visível (em coordenadas 1125×2000). */
+export function geo(cena, inst) {
+  const W = cena.clientWidth; const H = cena.clientHeight; const sc = Math.max(W / 1125, H / 2000); const py = PY[inst] ?? 0.5;
+  const ox = (W - 1125 * sc) / 2; const oy = (H - 2000 * sc) * py; return { W, H, sc, ox, oy, vb: [-ox / sc, -oy / sc, W / sc, H / sc], py };
+}
+/** Alinha imagem e zonas de toque com o mesmo corte (chamar quando a cena muda de tamanho). */
+export function ajustaVista(cena, inst) {
+  if (!cena || !cena.clientWidth) return; const g = geo(cena, inst); const svg = cena.querySelector('.gn-zonas'); const img = cena.querySelector('img');
+  if (svg) { svg.setAttribute('preserveAspectRatio', 'none'); svg.setAttribute('viewBox', g.vb.map((n) => Math.round(n * 10) / 10).join(' ')); } if (img) img.style.objectPosition = `50% ${g.py * 100}%`;
+}
 export const CENA = { bateria: { img: 'assets/jogos/eco/bateria-vertical.webp', zonas: ZONAS_BATERIA, alt: 'Bateria vista de quem toca, num palco com holofotes' }, piano: { img: 'assets/jogos/eco/teclado-vertical.webp', zonas: ZONAS_TECLADO, alt: 'Teclado colorido visto de quem toca, num palco com holofotes' } };
 
 /** Monta a cena. `ligar(el, i)` registra o toque de cada pad (devolve o elemento que representa o pad). Devolve { cena, els }. */
@@ -34,7 +46,7 @@ export function montaCena(inst, ligar, nomes) {
 
 /** Luz na peça tocada: clarão + anéis (bateria) ou brilho colorido na tecla (teclado). `forte` = quando é o Paul mostrando a sequência. */
 export function luz(cena, inst, i, forte) {
-  const c = CENA[inst]; if (!cena || !c) return; const W = cena.clientWidth; const H = cena.clientHeight; const sc = Math.max(W / 1125, H / 2000); const ox = (W - 1125 * sc) / 2; const oy = (H - 2000 * sc) / 2; const partes = c.zonas[i]; if (!partes || !sc) return;
+  const c = CENA[inst]; if (!cena || !c) return; const { sc, ox, oy } = geo(cena, inst); const partes = c.zonas[i]; if (!partes || !sc) return;
   const solta = (el) => { cena.append(el); setTimeout(() => el.remove(), 1000); return el; };
   partes.forEach((p) => {
     if (p[0] === 'e') {

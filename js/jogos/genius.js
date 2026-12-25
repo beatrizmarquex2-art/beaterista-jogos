@@ -11,7 +11,7 @@ import { ico } from './fluido-ui.js';
 import * as L from './genius-logic.js';
 import { soRobo } from '../amostra.js';
 import { pedir } from '../tocar-plano.js';
-import { montaCena, luz, painel, somPalco } from './genius-cena.js';
+import { montaCena, ajustaVista, luz, painel, somPalco } from './genius-cena.js';
 import * as RK from '../ranking.js';
 import { quadro, nomePublico } from '../ranking-dados.js';
 
@@ -76,7 +76,7 @@ export function mount(host) {
     const ligar = (el, i) => { el.addEventListener('pointerdown', (e) => { e.preventDefault(); toque(i); }); el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toque(i); } }); els[i] = el; return el; };
     if (pn) { pn.parar(); pn = null; } cenaEl = null; root.classList.toggle('gn-scene', comCena());
     if (comCena()) { // bateria e teclado: cena vertical (imagem + zonas de toque), painel neon com ranking e LED em cima
-      const m = montaCena(inst, ligar, pads.map((p) => p.nome)); els = m.els; cenaEl = m.cena; pn = painel(); pn.set({ rodada: Math.max(rodada, 0), rec: recs[inst] || 0 }); m.cena.append(pn.el); const wrap = h('div', { class: 'gn-cena-wrap' }, m.cena); stage.append(h('div', { class: 'gn-palco' }, wrap)); ajustaCena(wrap, m.cena); carregaRanking();
+      const m = montaCena(inst, ligar, pads.map((p) => p.nome)); els = m.els; cenaEl = m.cena; pn = painel(); pn.set({ rodada: Math.max(rodada, 0), rec: recs[inst] || 0 }); m.cena.append(pn.el); const wrap = h('div', { class: 'gn-cena-wrap' }, m.cena); stage.append(h('div', { class: 'gn-palco' }, wrap)); ajustaCena(wrap, m.cena, inst); carregaRanking();
     } else if (inst === 'xilofone') {
       stage.append(h('div', { class: 'gn-xilo' }, ...pads.map((p, i) => ligar(h('button', { type: 'button', class: 'gn-bar', style: `--c:${p.cor};--h:${100 - i * 5.5}%`, 'aria-label': p.nome }, h('span', {}, p.nome)), i))));
     } else if (inst === 'piano') {
@@ -92,9 +92,9 @@ export function mount(host) {
     travaPads(!vez);
   }
   /** A cena é 1125×2000 (em pé): ocupa a maior largura que cabe na altura que sobrou, sem esticar. */
-  function ajustaCena(wrap, cena) {
+  function ajustaCena(wrap, cena, inst) {
     const fit = () => { if (!cena.isConnected) return; const r = wrap.getBoundingClientRect(); if (!r.width || !r.height) return; // a cena ocupa a largura toda (sem faixas azuis dos lados); se sobrar pouca altura, a imagem é cortada em cima e embaixo ('slice') mas nunca mostra menos de ~62% dela
-      const w = Math.min(r.width, r.height / 1.1); const hh = Math.min(r.height, (w * 2000) / 1125); cena.style.width = `${w}px`; cena.style.height = `${hh}px`; cena.style.setProperty('--u', `${Math.min(w / 340, 0.76)}px`); }; // --u: o placar encolhe junto com a cena (340 px = tamanho do desenho)
+      const w = Math.min(r.width, r.height / 1.1); const hh = Math.min(r.height, (w * 2000) / 1125); cena.style.width = `${w}px`; cena.style.height = `${hh}px`; ajustaVista(cena, inst); cena.style.setProperty('--u', `${Math.min(w / 340, 0.76)}px`); }; // --u: o placar encolhe junto com a cena (340 px = tamanho do desenho)
     if (window.ResizeObserver) new ResizeObserver(fit).observe(wrap); window.addEventListener('resize', fit); later(fit, 30); later(fit, 300);
   }
   async function carregaRanking() {
