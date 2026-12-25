@@ -2858,3 +2858,15 @@ body:has(.jg-pausa) .fl-btn,body:has(.jg-pausa) .fl-painel,body:has(.jg-pausa) .
 .jg-genius .gn-led-info .rec { text-align: right; } .jg-genius .gn-led-info .rec big { font-size: 26px; background: linear-gradient(180deg, #e4f9ff, #7fdcff 70%, #3a9fd0); -webkit-background-clip: text; background-clip: text; }
 @media (prefers-reduced-motion: reduce) { .jg-genius .gn-pump, .jg-genius .gn-fx { animation: none; } }
 .jg-genius .gn-msg { white-space: normal; font-size: 13px; text-align: center; padding: 0 6px; }
+
+/* Eco: placar (ranking + LED) proporcional ao tamanho da cena (--u vem de genius.js) pra ficar só no alto da imagem e não cobrir prato nem tambor */
+.jg-genius .gn-topo { gap: calc(4 * var(--u, 1px)); top: 1.5%; left: 3%; right: 3%; }
+.jg-genius .gn-neon { padding: calc(5 * var(--u, 1px)) calc(9 * var(--u, 1px)); border-radius: calc(11 * var(--u, 1px)); }
+.jg-genius .gn-neon h2 { font-size: max(7px, calc(9 * var(--u, 1px))); margin-bottom: calc(3 * var(--u, 1px)); }
+.jg-genius .gn-lin { font-size: max(9px, calc(12 * var(--u, 1px))); padding: calc(2 * var(--u, 1px)) 0; gap: calc(7 * var(--u, 1px)); }
+.jg-genius .gn-lin b { font-size: max(9px, calc(13 * var(--u, 1px))); width: calc(14 * var(--u, 1px)); }
+.jg-genius .gn-lin i { font-size: max(8px, calc(11 * var(--u, 1px))); }
+.jg-genius .gn-led { height: max(28px, calc(64 * var(--u, 1px))); border-radius: calc(11 * var(--u, 1px)); }
+.jg-genius .gn-led-info small { font-size: max(6px, calc(8 * var(--u, 1px))); margin-bottom: calc(2 * var(--u, 1px)); }
+.jg-genius .gn-led-info big { font-size: max(15px, calc(30 * var(--u, 1px))); }
+.jg-genius .gn-led-info .rec big { font-size: max(13px, calc(26 * var(--u, 1px))); }
