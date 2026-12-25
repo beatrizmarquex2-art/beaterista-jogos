@@ -55,6 +55,7 @@ import * as albumAlunos from './views/album-alunos.js';
 import * as cartinha from './views/cartinha.js';
 import * as codigos from './views/codigos.js';
 import * as resgates from './views/resgates.js';
+import * as amizade from './views/amizade.js';
 import * as jogosAlunos from './views/jogos-alunos.js';
 import { remember } from './recent.js';
 import * as repertorio from './views/repertorio.js';
@@ -87,7 +88,7 @@ let started = false;
 
 const NAV = [...NAV_DEFAULT]; // as 4 abas de baixo (a Bea pode trocar: navbar.js)
 const RITMO = ['beatlab', 'toque', 'partitura', 'groovebox'];
-const VISUAL_C = new Set(['codigos', 'beaterista', 'acessos', 'resgates', 'planos', 'album-alunos', 'ata', 'ajustes', 'checklist', 'arquivos', 'notas', 'ideias', 'setlist', 'anotacoes']); // telas com o visual C (css/app.css, no fim)
+const VISUAL_C = new Set(['codigos', 'beaterista', 'acessos', 'resgates', 'amizade', 'planos', 'album-alunos', 'ata', 'ajustes', 'checklist', 'arquivos', 'notas', 'ideias', 'setlist', 'anotacoes']); // telas com o visual C (css/app.css, no fim)
 /** A aba de baixo "acesa" pra tela atual: Criar ritmos vale também pro Beat Lab, Bateria de Toque etc. */
 const navOn = (href, r) => {
   if (href === '#/hub/ritmo') return (r.name === 'hub' && r.arg === 'ritmo') || RITMO.includes(r.name);
@@ -327,6 +328,7 @@ function shell() {
       case 'cartinha': c = cartinha.mount(view); break;
       case 'codigos': c = codigos.mount(view); break;
       case 'resgates': c = resgates.mount(view); break;
+      case 'amizade': c = amizade.mount(view); break;
       case 'jogos-alunos': c = jogosAlunos.mount(view); break;
       case 'kids': c = kids.mount(view, r.parts); break;
       case 'repertorio': c = repertorio.mount(view); break;

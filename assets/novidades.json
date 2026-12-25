@@ -1,5 +1,18 @@
 [
   {
+    "id": "apostilas-cupom-20",
+    "tag": "presente de natal",
+    "titulo": "20% de desconto nas apostilas de 2027",
+    "texto": "cupom BEATERISTAPLAY nas apostilas oficiais Robôterista Ensina, já aplicado pelo link",
+    "botao": "garantir minhas apostilas",
+    "href": "https://pay.hotmart.com/K108463375K?off=9rbfj1af&checkoutMode=10&coupon=BEATERISTAPLAY",
+    "externo": true,
+    "cor": "vinho",
+    "arte": "assets/novidades/apostilas-cupom-20.webp",
+    "alt": "Garanta também suas apostilas de 2027! 20% de desconto nas apostilas oficiais Robôterista Ensina com o cupom BEATERISTAPLAY. Cupom aplicado automaticamente pelo link.",
+    "desde": "2026-12-25"
+  },
+  {
     "id": "boas-festas",
     "tag": "boas festas",
     "titulo": "Beaterista Team deseja boas festas!",
