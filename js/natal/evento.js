@@ -13,6 +13,7 @@ import { clima } from './clima.js';
 import { URL_CARTAO, SITE, jaTemPasse, pixAtivo } from '../oferta.js';
 import { precoPixAgora, precoCartaoAgora, brl, emOferta } from '../oferta-precos.js';
 import { ligarCompra } from '../escolha-pagamento.js';
+import { cartaoAmizade } from './amizade.js';
 
 const A = 'assets/natal-evento/';
 const img = (src, alt = '', cls = '') => h('img', { src, alt, class: cls, draggable: 'false', decoding: 'async' });
@@ -379,7 +380,7 @@ export function mount(root, parts = []) {
       h('div', { class: 'nev-gigante' }, h('div', { class: 'nev-halo', 'aria-hidden': 'true' }), img(T.ARVORE.acesa, 'Árvore de Natal gigante acesa', 'nev-gig-arv'),
         ...lampadas.map(([x, y], i) => h('i', { class: 'nev-pisca', style: `left:${x}%;top:${y}%;animation-delay:${(i * 0.37) % 2}s`, 'aria-hidden': 'true' })),
         img(`${A}cena/paul-com-presente.webp`, 'Paul segurando um presente', 'nev-gig-paul')),
-      h('p', { class: 'nev-aviso mensagem' }, T.MSG_FINAL), cartaoBrinde(), chamadaPasse(), cartaoCupom(), h('div', { class: 'nev-acoes' }, botao('VER ÁLBUM', 'amarelo', () => telaAlbum(conclusao)), botao('POSTAR MEU ÁLBUM', 'vermelho', () => compartilhar(estadoAtual()))), h('p', { class: 'nev-contagem' }, `${N.contagemAlbum(s)} FIGURINHAS CONQUISTADAS`));
+      h('p', { class: 'nev-aviso mensagem' }, T.MSG_FINAL), cartaoBrinde(), chamadaPasse(), cartaoAmizade(), cartaoCupom(), h('div', { class: 'nev-acoes' }, botao('VER ÁLBUM', 'amarelo', () => telaAlbum(conclusao)), botao('POSTAR MEU ÁLBUM', 'vermelho', () => compartilhar(estadoAtual()))), h('p', { class: 'nev-contagem' }, `${N.contagemAlbum(s)} FIGURINHAS CONQUISTADAS`));
     if (!reducedMotion()) sfx.conquista();
   }
   function entrada() {

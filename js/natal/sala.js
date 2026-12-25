@@ -7,6 +7,7 @@ import { montarFalas } from '../jogos/falas-sala.js';
 import { mostrarSala, mesaNova } from '../kids/memoria-sala.js';
 import { TEMA_NATAL_SALA, PARES_SALA } from './sala-tema.js';
 import * as N from './logic.js';
+import { cartaoAmizade } from './amizade.js';
 import { URL_CARTAO, jaTemPasse } from '../oferta.js';
 import { ligarCompra } from '../escolha-pagamento.js';
 
@@ -92,6 +93,7 @@ export function mount(host) {
       h('div', { class: 'ns-bloco' }, h('p', { class: 'ns-lab' }, 'quem joga com você?'), h('div', { class: 'ns-avs', role: 'radiogroup', 'aria-label': 'escolha o Paul ou a Billie' }, ...AVATARES.map(([id, nm, src]) => botAv(id, nm, src)))),
       h('div', { class: 'ns-bloco' }, h('p', { class: 'ns-lab' }, 'quantos pares? (vale pra quem cria a sala)'), h('div', { class: 'ns-pp', role: 'radiogroup', 'aria-label': 'quantidade de pares' }, ...PARES_SALA.map(botPares))),
       h('div', { class: 'ns-bloco ns-lobby' }, lob.el),
+      cartaoAmizade(),
       h('a', { class: 'ns-voltar', href: '#/jogos' }, 'voltar pra Jogos'));
   }
   function iniciar(conn, estado) {
