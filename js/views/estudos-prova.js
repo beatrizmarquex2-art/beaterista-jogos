@@ -16,6 +16,11 @@ function estilo() {
   document.head.append(s);
 }
 /** cfg: { chave, titulo, rodadas: [{ enun: string|Node, ouvir?: fn, opcoes: [{ rot: string|()=>Node, ok: bool }] }] } */
+const K_PROVAS = 'bt-estudos-provas';
+/** Guarda a melhor nota de cada prova: { chave: estrelas*10 + máximo } (número, pra juntar os aparelhos pelo maior). O ranking de estudos conta só as de nota máxima. */
+export function registraProva(chave, est, max) {
+  try { const o = JSON.parse(localStorage.getItem(K_PROVAS) || '{}') || {}; const a = o[chave]; const v = est * 10 + max; if (!(a >= v)) { o[chave] = v; localStorage.setItem(K_PROVAS, JSON.stringify(o)); window.dispatchEvent(new Event('bt-rank-sujo')); } } catch { /* sem armazenamento */ }
+}
 export function abrirProva(cfg, aoFim) {
   estilo(); const ov = h('div', { class: 'pv-ov', role: 'dialog', 'aria-modal': 'true', 'aria-label': cfg.titulo }); let i = 0; let acertos = 0;
   const fecha = () => ov.remove();
@@ -33,6 +38,7 @@ export function abrirProva(cfg, aoFim) {
     const MAX = cfg.max || 3; const est = estrelasProva(acertos, cfg.rodadas.length, MAX);
     ov.replaceChildren(h('div', { class: 'pv-box' }, h('h2', {}, est === MAX ? 'mandou bem demais! 🎉' : est ? 'boa, quase lá!' : 'ainda não foi, mas ouve de novo e tenta'), h('div', { class: 'pv-st', 'aria-label': `${est} de ${MAX} estrelas` }, '★'.repeat(est) + '☆'.repeat(MAX - est)),
       h('p', {}, `${acertos} de ${cfg.rodadas.length} certas · essa pergunta paga até ${MAX} ★ na vida`), h('button', { type: 'button', class: 'btn primary', onclick: fecha }, 'fechar'), h('button', { type: 'button', class: 'btn ghost', onclick: () => { i = 0; acertos = 0; tela(); } }, 'tentar de novo')));
+    registraProva(cfg.chave, est, MAX); // ranking de estudos: só conta prova aprovada (mérito, não clique)
     if (est) { try { const E = await import('../jogos/estrelas-jogo.js'); await E.ganhou('estudos', est, cfg.chave); } catch { /* sem estrela */ } }
     if (aoFim) aoFim(est);
   };

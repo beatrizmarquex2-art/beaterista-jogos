@@ -1,4 +1,4 @@
-// Eco do Paul, cena "em pé" (bateria e teclado vistos de quem toca): imagem vertical + zonas de toque invisíveis, luz na peça tocada,
+// Eco, cena "em pé" (bateria e teclado vistos de quem toca): imagem vertical + zonas de toque invisíveis, luz na peça tocada,
 // painel neon com o ranking e LED que pisca, e o som "palco" da bateria. Só desenho e som: as regras continuam em genius-logic.js.
 // Tudo em HTML/CSS comum (sem filtro nem mistura de cor em SVG): o Safari do iPhone não desenha isso direito.
 import { h } from '../util.js';

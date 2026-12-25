@@ -9,7 +9,7 @@ import * as FAV from './inicio-fav.js';
 import * as PERF from './inicio-perfil.js';
 import * as FOTO from './foto-perfil-nuvem.js';
 
-const OUTROS = ['beaterista-teoria-feitas', 'beaterista-estudos-vistos', 'beaterista-estudos-meta', 'beaterista-caminhos-feitos', 'beaterista-aluno-ritmo', 'beaterista-toca-aventura', 'beaterista-fuga-melhor'];
+const OUTROS = ['beaterista-teoria-feitas', 'bt-estudos-provas', 'beaterista-estudos-vistos', 'beaterista-estudos-meta', 'beaterista-caminhos-feitos', 'beaterista-aluno-ritmo', 'beaterista-toca-aventura', 'beaterista-fuga-melhor'];
 const DEVICE = /calib|latenc|atraso|offset|delay|aparelho/i; // medidas deste aparelho: nunca viajam
 const ST = 'beaterista-progresso-nuvem'; // { hash do último envio }
 const call = (fn, body) => fetch(`${CONFIG.SUPABASE_URL}/rest/v1/rpc/${fn}`, { method: 'POST', keepalive: true, headers: { apikey: CONFIG.SUPABASE_ANON_KEY, Authorization: `Bearer ${CONFIG.SUPABASE_ANON_KEY}`, 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))));

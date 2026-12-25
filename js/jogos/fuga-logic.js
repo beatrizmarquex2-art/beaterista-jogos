@@ -83,5 +83,5 @@ export const estMundo = (est, mundo) => Array.from({ length: FASES }, (_, i) => 
 /** A fase abre quando a anterior tem pelo menos 1 ★ (a 1ª sempre abre). */
 export const faseAberta = (est, mundo, n) => n <= 1 || estOf(est, mundo, n - 1) >= 1;
 /** O mundo abre quando todas as fases do anterior têm pelo menos 1 ★ (o 1º sempre abre). */
-export function mundoLiberado(est, mundo) { const i = MUNDOS.findIndex((m) => m.id === mundo); return i <= 0 || Array.from({ length: FASES }, (_, k) => estOf(est, MUNDOS[i - 1].id, k + 1)).every((x) => x >= 1); }
+export function mundoLiberado(est, mundo) { const i = MUNDOS.findIndex((m) => m.id === mundo); return i <= 0 || Array.from({ length: FASES }, (_, k) => estOf(est, MUNDOS[i - 1].id, k + 1)).every((x) => x >= 3); } // regra da Bea (dez/2026): o próximo mundo só abre com 3 ★ em TODAS as fases do anterior
 export const proximaFase = (n) => (n < FASES ? n + 1 : 0);

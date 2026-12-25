@@ -62,7 +62,7 @@ function start(id) {
   } catch { stop(false); }
 }
 /** Liga ou desliga conforme a tela e o som. Chamado ao trocar de tela, no primeiro toque e quando o som do topo muda. */
-/** Um jogo pode escolher a faixa na mão (Paul Rush: uma música por mundo). `null` devolve a escolha pelo endereço. */
+/** Um jogo pode escolher a faixa na mão (Rush: uma música por mundo). `null` devolve a escolha pelo endereço. */
 let forcada = null;
 export function trocarFaixa(id) { forcada = id && TRACKS[id] ? id : null; sync(); }
 export function sync() {

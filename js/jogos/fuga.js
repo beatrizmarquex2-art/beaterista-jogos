@@ -50,7 +50,7 @@ export function mount(host) {
   // TRILHAS: o mesmo mapa jogado de novo com outro assunto. O progresso de cada trilha fica no mesmo bloco, com prefixo (trilha 1 = chaves de sempre, sem prefixo).
   const todas = () => getGame('fuga').est || {}; let trilha = Math.max(1, Math.floor(Number(getGame('fuga').trilha) || 1)); let TR = trilhaCfg(trilha);
   const est = () => estDaTrilha(todas(), trilha); const salva = (patch, mais) => setGame('fuga', { est: { ...todas(), ...paraTrilha(patch, trilha) }, ...(mais || {}) });
-  // regra dos alunos: o próximo mundo só abre com 1 ★ em todas as fases do anterior (e a próxima trilha, com a anterior completa). No app da Bea fica tudo aberto.
+  // regra dos alunos: o próximo mundo só abre com 3 ★ em todas as fases do anterior (e a próxima trilha, com a anterior completa). No app da Bea fica tudo aberto.
   const REGRA = document.documentElement.classList.contains('aluno-on'); const aberto = (id) => !REGRA || mundoLiberado(est(), id); const trilhaAberta = (n) => !REGRA || trilhaLiberada(todas(), n);
   const mudaTrilha = (n) => { trilha = n; TR = trilhaCfg(n); setGame('fuga', { trilha: n }); };
   if (!trilhaAberta(trilha)) mudaTrilha(1);
@@ -74,7 +74,7 @@ export function mount(host) {
     const box = h('div', { class: M.mapa === 'lab' ? 'fm bmr' : 'tm-map' });
     const levels = Array.from({ length: FASES }, (_, i) => ({ id: idFase(M.id, i + 1), index: i + 1, label: String(i + 1), tag: '', boss: i === FASES - 1 }));
     const tabs = h('div', { class: 'tm-tabs', role: 'radiogroup', 'aria-label': 'Mundo' }, ...MUNDOS.map((m, i) => { const ok = aberto(m.id);
-      return h('button', { type: 'button', role: 'radio', 'aria-checked': String(m.id === mundo), class: `${m.id === mundo ? 'on' : ''}${ok ? '' : ' lock'}`, 'data-mundo': m.id, onclick: () => { if (!ok) { toast(`mundo trancado: abra todas as portas do mundo anterior (1 ★ em cada)`, { ms: 3400 }); return; } mundo = m.id; setGame('fuga', { mundo }); mapa(); } }, `${ok ? '' : '🔒 '}${i + 1} · ${m.curto}`); }));
+      return h('button', { type: 'button', role: 'radio', 'aria-checked': String(m.id === mundo), class: `${m.id === mundo ? 'on' : ''}${ok ? '' : ' lock'}`, 'data-mundo': m.id, onclick: () => { if (!ok) { toast(`mundo trancado: abra todas as portas do mundo anterior (3 ★ em cada fase)`, { ms: 3400 }); return; } mundo = m.id; setGame('fuga', { mundo }); mapa(); } }, `${ok ? '' : '🔒 '}${i + 1} · ${m.curto}`); }));
     const ultima = Math.max(0, ...((getGame('fuga').trilhasFeitas) || [])); const ate = Math.min(12, Math.max(5, ultima + 2));
     const nomeT = (n) => { const t = trilhaInfo(n); return n < 5 ? `${n} · ${t.nome}` : `${n} · ∞ ${t.volta}`; };
     const trilhas = h('div', { class: 'tm-tabs fg-trilhas', role: 'radiogroup', 'aria-label': 'Trilha' }, ...Array.from({ length: ate }, (_, i) => i + 1).map((n) => { const ok = trilhaAberta(n);

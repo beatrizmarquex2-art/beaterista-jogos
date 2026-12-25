@@ -8,9 +8,9 @@ export const CATEGORIAS = [
   { id: 'longe', titulo: 'Chegou mais longe', sub: 'fases vencidas nos jogos de mapa', emoji: '🚀', unidade: ['fase', 'fases'], mensal: false },
   { id: 'estrelas', titulo: 'Mais estrelas', sub: 'estrelas ganhas nos jogos e nas fases', emoji: '', unidade: ['estrela', 'estrelas'], mensal: true },
   { id: 'figurinhas', titulo: 'Mais figurinhas', sub: 'quem tem mais figurinhas no álbum', emoji: '🃏', unidade: ['figurinha', 'figurinhas'], mensal: false },
-  { id: 'estudos', titulo: 'Quem mais estudou', sub: 'aulas, dicas e caminhos de estudo feitos', emoji: '📚', unidade: ['estudo', 'estudos'], mensal: false },
+  { id: 'estudos', titulo: 'Quem mais estudou', sub: 'quizzes com nota máxima: aulas, dicionário, acordes, ritmos e dicas', emoji: '📚', unidade: ['estudo', 'estudos'], mensal: false },
   { id: 'eco', titulo: 'Eco', sub: 'mais notas decoradas de uma vez', emoji: '🥁', unidade: ['nota', 'notas'], mensal: false },
-  { id: 'paulrush', titulo: 'Paul Rush', sub: 'maior pontuação numa corrida', emoji: '🏃', unidade: ['ponto', 'pontos'], mensal: false },
+  { id: 'paulrush', titulo: 'Rush', sub: 'maior pontuação numa corrida', emoji: '🏃', unidade: ['ponto', 'pontos'], mensal: false },
   { id: 'dias', titulo: 'Dias em sequência', sub: 'quem entrou mais dias seguidos', emoji: '', unidade: ['dia', 'dias'], mensal: false },
 ];
 export const categoriaPorId = (id) => CATEGORIAS.find((c) => c.id === id) || CATEGORIAS[0];
@@ -42,13 +42,24 @@ export function progressoDeJogos(games, fasesPorMundo = 12) {
     for (const [k, v] of Object.entries(est)) { const m = /^(.+):(\d+)$/.exec(k); if (!m || !(Number(v) >= 1)) continue; const n = Number(m[2]); if (n < 1 || n > fasesPorMundo) continue; (por[m[1]] ||= new Set()).add(n); }
     for (const s of Object.values(por)) { fases += s.size; if (s.size >= fasesPorMundo) mundos++; }
   }
-  const pr = games && games.paulrush && Array.isArray(games.paulrush.concluidas) ? new Set(games.paulrush.concluidas.map(Number).filter((n) => n >= 1 && n <= 12)) : null; // Paul Rush: só vale 1 mundo quando as 12 fases estão feitas (pedido da Bea; ele já dá muita estrela)
+  const pr = games && games.paulrush && Array.isArray(games.paulrush.concluidas) ? new Set(games.paulrush.concluidas.map(Number).filter((n) => n >= 1 && n <= 12)) : null; // Rush: só vale 1 mundo quando as 12 fases estão feitas (pedido da Bea; ele já dá muita estrela)
   if (pr) { fases += pr.size; if (pr.size >= 12) mundos++; }
   return { fases, mundos };
 }
 /** Nome de cada jogo nos números do ranking (o "1º lugar fechou mundos em…"). */
-export const NOME_JOGO = { fuga: 'Fuga', figurix: 'Figurix', toca: 'Toca Aqui', detetive: 'Detetive Note', paulrush: 'Paul Rush', paulta: 'pauLta' };
-export const NOME_ESTUDO = { teoria: 'teoria', vistos: 'aulinhas e dicas', caminhos: 'caminhos' };
+export const NOME_JOGO = { fuga: 'Fuga', figurix: 'Figurix', toca: 'Toca Aqui', detetive: 'Detetive Note', paulrush: 'Rush', paulta: 'pauLta' };
+export const NOME_ESTUDO = { teoria: 'aulas com quiz', dic: 'dicionário', acorde: 'acordes', ritmo: 'ritmos', dica: 'dicas do Paul', curio: 'curiosidades' };
+/** Estudo vale por mérito: só prova com NOTA MÁXIMA (3 de 3 ★; as de 1 pergunta, a certa; pedido da Bea). `v` = estrelas*10 + máximo (ex.: 33 = 3 de 3; 11 = 1 de 1). Abrir/ler não conta. */
+export const provaPassou = (v) => { const n = Number(v); if (!(n > 0)) return false; const est = Math.floor(n / 10); const max = n % 10; return max > 0 && est >= max; };
+/** Aulas com quiz (teoria): `feitas` = { tema:fase: acertos 0-3 }; só vale com 3 acertos. */
+export const aulasAprovadas = (feitas) => Object.values(feitas && typeof feitas === 'object' ? feitas : {}).filter((n) => Number(n) >= 3).length;
+/** Estudos por mérito, por tipo: { teoria, dic, acorde, ritmo, dica, curio } (só os maiores que 0). `provas` = { 'dic|bloco1': 33, … }. */
+export function estudosMerito(feitas, provas) {
+  const out = {}; const t = aulasAprovadas(feitas); if (t > 0) out.teoria = t;
+  for (const [k, v] of Object.entries(provas && typeof provas === 'object' ? provas : {})) { if (!provaPassou(v)) continue; const tipo = String(k).split('|')[0]; if (NOME_ESTUDO[tipo] && tipo !== 'teoria') out[tipo] = (out[tipo] || 0) + 1; }
+  return out;
+}
+export const totalMerito = (feitas, provas) => Object.values(estudosMerito(feitas, provas)).reduce((a, b) => a + b, 0);
 /** Mundos terminados em cada jogo: { fuga: 1, figurix: 2, … } (só os que têm ao menos 1). O pauLta entra por fora (`extra` = { paulta: n }). */
 export function mundosPorJogo(games, extra = {}) {
   const out = {};
@@ -77,6 +88,7 @@ export function sequenciaDeDias(dias, hoje = new Date()) {
 /** Ponto de partida do mês: guarda as contagens de quando o mês começou a ser visto; "este mês" = agora − essa contagem (nunca negativo). `atual` = { figurinhas, estudos, estrelas }. */
 export function baseDoMes(base, mes, atual) {
   const chaves = Object.keys(atual); const b = base && base.mes === mes ? { ...atual, ...base } : { mes, ...atual };
+  for (const k of chaves) if ((Number(atual[k]) || 0) < (Number(b[k]) || 0)) b[k] = Number(atual[k]) || 0; // contagem caiu (regra nova de estudos): recomeça dali
   const feito = {}; for (const k of chaves) feito[k] = Math.max(0, (Number(atual[k]) || 0) - (Number(b[k]) || 0));
   return { base: b, mes: feito };
 }

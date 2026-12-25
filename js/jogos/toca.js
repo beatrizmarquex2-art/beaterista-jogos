@@ -32,8 +32,11 @@ export function mount(host) {
     const mapBox = h('div', { class: 'tm-map' });
     const levels = Array.from({ length: 12 }, (_, i) => ({ id: `toca:${tier}:${i + 1}`, index: i + 1, label: String(i + 1), tag: '', boss: i === 11 }));
     const have = PATH.reduce((s, x, i) => s + (x.tier === tier ? starsAt(pr, i) : 0), 0);
+    // regra da Bea (alunos): o mundo seguinte só abre com 3 ★ em todas as fases do anterior (no app da Bea fica tudo aberto)
+    const REGRA3 = document.documentElement.classList.contains('aluno-on');
+    const mundoAberto = (t) => { const i = TIERS.indexOf(t); return !REGRA3 || i <= 0 || Array.from({ length: 12 }, (_, k) => starsAt(pr, idxOf(TIERS[i - 1].id, k + 1))).every((x) => x >= 3); };
     const tabs = h('div', { class: 'tm-tabs', role: 'radiogroup', 'aria-label': 'Modo' }, ...TIERS.map((t) => h('button', { type: 'button', role: 'radio', 'aria-checked': String(tier === t.id), class: tier === t.id ? 'on' : '',
-      onclick: () => { tier = t.id; setGame('toca', { ...getGame('toca'), tier }); drawMapa(); } }, `${TIERS.indexOf(t) + 1} · ${MUNDOS[t.id].curto}`)));
+      onclick: () => { if (!mundoAberto(t)) { toast('mundo trancado: faça 3 ★ em todas as fases do mundo anterior'); return; } tier = t.id; setGame('toca', { ...getGame('toca'), tier }); drawMapa(); } }, `${TIERS.indexOf(t) + 1} · ${MUNDOS[t.id].curto}`, mundoAberto(t) ? '' : ' 🔒')));
     const bar = h('div', { class: 'tm-bar' }, tabs);
     root.replaceChildren(h('p', { class: 'tm-dica' }, `${MUNDOS[tier].nome} · toque as figuras da pauta no tempo: na tela, com as duas mãos, ou no microfone (vale mais estrelas).`),
       botaoTreino(() => jogar(null), `${TIERS.find((t) => t.id === tier).name} · compassos novos sem parar, sem estrelas`), mapBox);

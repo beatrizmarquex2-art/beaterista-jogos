@@ -53,6 +53,14 @@ test('detalhe do 1º lugar: mundos por jogo (pauLta entra por fora), estudos por
   assert.deepEqual(mundosPorJogo(null, { paulta: 0 }), {});
   assert.deepEqual(estudosPorTipo({ teoria: ['a', 'b'], vistos: { x: 1, y: 1, z: 1 }, caminhos: null }), { teoria: 2, vistos: 3 });
   assert.equal(legendaDetalhe({ figurix: 2, paulta: 3, fuga: 1 }, NOME_JOGO), 'pauLta 3 · Figurix 2 · Fuga 1');
-  assert.equal(legendaDetalhe({ teoria: 12, caminhos: 4, lixo: 9, vistos: 0 }, NOME_ESTUDO), 'teoria 12 · caminhos 4');
+  assert.equal(legendaDetalhe({ teoria: 12, dic: 4, lixo: 9, dica: 0 }, NOME_ESTUDO), 'aulas com quiz 12 · dicionário 4');
   assert.equal(legendaDetalhe(null, NOME_JOGO), '');
+});
+
+test('estudos por mérito: só prova com nota máxima (3 de 3) e aula com 3 acertos contam; abrir não conta', async () => {
+  const { provaPassou, aulasAprovadas, estudosMerito, totalMerito } = await import('../js/ranking-dados.js');
+  assert.equal(provaPassou(33), true); assert.equal(provaPassou(23), false); assert.equal(provaPassou(13), false); assert.equal(provaPassou(11), true); assert.equal(provaPassou(1), false); assert.equal(provaPassou(undefined), false);
+  assert.equal(aulasAprovadas({ tempo: 3, 'leitura:1': 2, bateria: 3 }), 2);
+  assert.deepEqual(estudosMerito({ tempo: 3 }, { 'dic|bloco1': 33, 'dic|bloco2': 13, 'acorde|violao|C': 33, 'dica|4': 11, 'xx|1': 33 }), { teoria: 1, dic: 1, acorde: 1, dica: 1 });
+  assert.equal(totalMerito(null, null), 0);
 });

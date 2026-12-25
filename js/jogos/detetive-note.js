@@ -61,6 +61,9 @@ export function mount(host) {
   let fase = 1; let secreto = null; let slots = []; let rodada = 0; let primeira = 0; let errou = false; let gone = false; let jogando = false; let marcas = null; let ouvidas = 0;
   let treino = false; let tNivel = Math.min(FASES, Math.max(1, Number(saved.tNivel) || 1)); let acertosT = 0; // modo treino: sem estrelas, sem figurinha, sem salvar progresso
   const estOf = (m, n) => ((getGame('detetive').est || {})[`${m}:${n}`] || 0);
+  // regra da Bea (alunos): o mundo seguinte só abre com 3 ★ em todas as fases do anterior (no app da Bea fica tudo aberto)
+  const REGRA3 = document.documentElement.classList.contains('aluno-on');
+  const mundoAberto = (m) => { const i = MODOS.indexOf(m); return !REGRA3 || i <= 0 || Array.from({ length: FASES }, (_, k) => estOf(MODOS[i - 1], k + 1)).every((x) => x >= 3); };
   const guardaEst = (m, n, v) => { const g = getGame('detetive'); setGame('detetive', { ...g, est: { ...(g.est || {}), [`${m}:${n}`]: v } }); };
   const limpa = () => { if (off) { try { off(); } catch { /* ok */ } off = null; } S.reset(); Au.reset(); };
 
@@ -70,7 +73,7 @@ export function mount(host) {
     const box = h('div', { class: 'tm-map' });
     const levels = Array.from({ length: FASES }, (_, i) => ({ id: `det:${modo}:${i + 1}`, index: i + 1, label: String(i + 1), tag: '', boss: i === FASES - 1 }));
     const have = levels.reduce((s, l) => s + estOf(modo, l.index), 0);
-    const tabs = h('div', { class: 'tm-tabs', role: 'radiogroup', 'aria-label': 'Modo' }, ...MODOS.map((m) => h('button', { type: 'button', role: 'radio', 'aria-checked': String(modo === m), class: modo === m ? 'on' : '', onclick: () => { modo = m; setGame('detetive', { ...getGame('detetive'), modo }); mapa(); } }, NOME(m))));
+    const tabs = h('div', { class: 'tm-tabs', role: 'radiogroup', 'aria-label': 'Modo' }, ...MODOS.map((m) => h('button', { type: 'button', role: 'radio', 'aria-checked': String(modo === m), class: modo === m ? 'on' : '', onclick: () => { if (!mundoAberto(m)) { import('../ui.js').then((U) => U.toast('mundo trancado: faça 3 ★ em todas as fases do mundo anterior')); return; } modo = m; setGame('detetive', { ...getGame('detetive'), modo }); mapa(); } }, NOME(m), mundoAberto(m) ? '' : ' 🔒')));
     root.replaceChildren(h('p', { class: 'tm-dica' }, `${MUNDOS_DET[modo].nome} · escute o ritmo e monte ele com as cartas, na ordem certa.`), botaoTreino(telaT, `${MUNDOS_DET[modo].nome} · ritmos novos sem parar, sem estrelas`), box);
     off = mountProgressionMap(box, {
       gameId: `detetive-${modo}`, levels, profileId: 'detetive', unitName: 'Fase', tier: 0, stars: { have, max: FASES * 3 }, theme: temaDoMundo(MUNDOS_DET[modo].tema, MUNDOS_DET[modo].nome, MUNDOS_DET[modo].regioes),

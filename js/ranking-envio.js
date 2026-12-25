@@ -8,7 +8,7 @@ import * as P from './kids/progress.js';
 import * as ESTRELAS from './figurinhas/estrelas.js';
 import * as PL from './paulta/save.js';
 import * as PLS from './paulta/score.js';
-import { nomePublico, mesDe, quadro, progressoDeJogos, contaEstudos, mundosPorJogo, estudosPorTipo, baseDoMes, sequenciaDeDias, CATEGORIAS } from './ranking-dados.js';
+import { estudosMerito, totalMerito, nomePublico, mesDe, quadro, progressoDeJogos, contaEstudos, mundosPorJogo, estudosPorTipo, baseDoMes, sequenciaDeDias, CATEGORIAS } from './ranking-dados.js';
 
 const K_NOME = 'beaterista-aluno-nome'; const K_ON = 'bt-rank-aparecer'; const K_BASE = 'bt-rank-base';
 const ls = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
@@ -24,7 +24,7 @@ export const nomeDoAluno = () => nomePublico(ls(K_NOME) || window.__alunoNome ||
 export function coletar(agora = new Date()) {
   const jogos = jogosParaNuvem().games || {}; const pj = progressoDeJogos(jogos);
   let figurinhas = 0; try { const st = D.albumDados(); figurinhas = new Set([...Object.keys(st.pasted || {}), ...Object.keys(st.inv || {}).filter((c) => st.inv[c] > 0)]).size; } catch { /* sem álbum */ }
-  const estudos = contaEstudos(['beaterista-teoria-feitas', 'beaterista-estudos-vistos', 'beaterista-caminhos-feitos'].map(json));
+  const estudos = totalMerito(json('beaterista-teoria-feitas'), json('bt-estudos-provas')); // só prova com nota máxima conta (não abrir/ler)
   const recs = (jogos.genius && jogos.genius.recs) || {}; const eco = Math.max(0, ...Object.values(recs).map(Number).filter(Number.isFinite));
   let estrelas = 0; try { const me = P.active(); if (me) estrelas = ESTRELAS.estrelasTotais(me.id) || 0; } catch { /* sem perfil */ }
   const prRec = (jogos.paulrush && jogos.paulrush.recordes) || {}; const paulrush = Math.max(0, ...Object.values(prRec).map(Number).filter(Number.isFinite)); // melhor pontuação numa corrida (fases ou maratona)
@@ -33,7 +33,7 @@ export function coletar(agora = new Date()) {
   // pauLta: cada mundo de 12/15 fases todo concluído vale 1 mundo (antes só Fuga, Figurix, Toca e Detetive entravam: o Fernando fechou 3 mundos do pauLta e aparecia com 1)
   let plMundos = 0; let plFases = 0;
   try { const me = P.active(); if (me) { const pp = PL.getP(me.id); plMundos = ['drumF', 'drumI', 'drumD', 'sol', 'fa', 'duel'].filter((w) => PLS.worldDone(pp, w)).length; plFases = PLS.doneCount(pp); } } catch { /* sem pauLta */ }
-  const detalhe = { mundos: mundosPorJogo(jogos, { paulta: plMundos }), estudos: estudosPorTipo({ teoria: json('beaterista-teoria-feitas'), vistos: json('beaterista-estudos-vistos'), caminhos: json('beaterista-caminhos-feitos') }) }; // quais jogos/estudos formam o número (aparece junto do 1º lugar)
+  const detalhe = { mundos: mundosPorJogo(jogos, { paulta: plMundos }), estudos: estudosMerito(json('beaterista-teoria-feitas'), json('bt-estudos-provas')) }; // quais jogos/estudos formam o número (aparece junto do 1º lugar)
   return { mundos: pj.mundos + plMundos, longe: pj.fases + plFases, figurinhas, estudos, estrelas, dias, eco, paulrush, detalhe, mes: m.mes };
 }
 /** Valor do aluno em cada quadro (pra mostrar "você: 7"). */

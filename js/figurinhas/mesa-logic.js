@@ -2,7 +2,7 @@
 export const LIMITE_DIA = 60; // por jogo, por dia (a Bea subiu de 30 pra 60: dá pra zerar um jogo no mesmo dia)
 export const LIMITE_MEMORIA = 10; // jogo da memória: 10 ★ por dia POR TEMA (chave `memoria:<tema>`), pedido da Bea
 /** Limite por dia de jogos com regra própria (a Fuga do Estúdio paga 9 ★ por fuga: 36 ★ = 4 fugas por dia). */
-export const LIMITES = { fuga: 36, paulrush: 100 }; // Paul Rush: até 20 ★ por partida, 100 ★ por dia
+export const LIMITES = { fuga: 36, paulrush: 40 }; // Rush: até 20 ★ por partida, 100 ★ por dia
 /** Limite diário de ★ de um jogo de mesa: 60 em geral; 36 na Fuga; na memória, 10 por tema. */
 export const limiteDe = (jogo) => LIMITES[jogo] || (String(jogo).startsWith('memoria:') ? LIMITE_MEMORIA : LIMITE_DIA);
 /** Faltando tanto pro limite, o app avisa com carinho (6 nos jogos de 60, 2 nos de 10). */

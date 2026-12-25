@@ -63,7 +63,7 @@ const GAMES = [
   ['detetive', 'Detetive Note', '@detetive_note.webp', detetive, 'escute e monte o ritmo · comida, parque, corpo, animal'],
   ['figurix', 'Figurix', '@figurix.webp', figurix, 'figuras rítmicas em 12 fases'],
   ['rudimentos', 'Rudimentix', '@rudimentix.webp', rudimentos, 'toque os padrões das mãos: E e D · 11 fases'],
-  ['paulrush', 'Paul Rush', '@paul_rush.webp', paulrush, 'corra em 3 pistas, desvie e escolha a resposta musical certa · 12 fases'],
+  ['paulrush', 'Rush', '@paul_rush.webp', paulrush, 'corra em 3 pistas, desvie e escolha a resposta musical certa · 12 fases'],
   ['genius', 'Eco', '@eco_do_paul.webp', genius, 'o Paul toca, você repete · cada rodada ganha 1 nota · piano e bateria'],
   ['treino', 'Treino livre', '@treino_livre.webp', treino, 'jogue à vontade os jogos da Fuga · cada rodada completa vale 1 ★'],
   ['copia', 'Copia Aí', 'copia.svg', copia, 'o Paul toca, você copia · a melodia cresce'],

@@ -1,12 +1,12 @@
-// Paul Rush: endless runner 2D de 3 pistas com desafios musicais. Regras puras (sem tela), testadas em tests/paulrush-logic.test.mjs.
+// Rush: endless runner 2D de 3 pistas com desafios musicais. Regras puras (sem tela), testadas em tests/paulrush-logic.test.mjs.
 // 12 fases em 4 mundos. A tela (paulrush.js) só desenha e lê os toques; tudo que decide (percurso, perguntas, pontos, estrelas, giros) mora aqui.
 import { FIGS, FIG_BY, beatsLabel } from '../kids/figs.js';
 
 export const PISTAS = 3;
 export const ESTRELAS_PERCURSO = 8; // espalhadas pela pista
-export const ESTRELAS_PROGRESSO = 12; // pelo quanto da fase foi percorrido
-export const ESTRELAS_MAX_PARTIDA = ESTRELAS_PERCURSO + ESTRELAS_PROGRESSO; // 20
-export const LIMITE_ESTRELAS_DIA = 100; // vale no mesmo contador dos jogos de mesa (LIMITES em mesa-logic.js)
+export const ESTRELAS_PROGRESSO = 4; // pelo quanto da fase foi percorrido
+export const ESTRELAS_MAX_PARTIDA = ESTRELAS_PERCURSO + ESTRELAS_PROGRESSO; // 12 (era 20: Rush dava estrela demais, pedido da Bea 18/dez)
+export const LIMITE_ESTRELAS_DIA = 40; // vale no mesmo contador dos jogos de mesa (LIMITES em mesa-logic.js)
 export const GIROS_DIA = 5;
 export const VIDAS = { vidas: 3, uma: 1 }; // modos: 3 vidas ou uma só
 export const PODERES = ['ima', 'escudo', 'lenta', 'dobro'];
@@ -156,7 +156,7 @@ export const multCombo = (combo) => Math.min(5, 1 + Math.floor((combo || 0) / 3)
 /** Soma pontos com combo e o poder "dobro". */
 export const ganha = (base, combo, dobro) => Math.round(base * multCombo(combo) * (dobro ? 2 : 1));
 /** Estrelas da partida: coletadas na pista (≤ 8) + progresso (≤ 12). Nunca passa de 20. */
-export const ESTRELAS_BONUS_FASE = 3; // fase PASSADA: +3 ★ além das da corrida (pedido da Bea, dez/2026)
+export const ESTRELAS_BONUS_FASE = 2; // fase PASSADA: +3 ★ além das da corrida (pedido da Bea, dez/2026)
 export function estrelasDaPartida(coletadas, progresso, completo = false) {
   const c = Math.max(0, Math.min(ESTRELAS_PERCURSO, Math.round(coletadas) || 0)); const p = Math.round(ESTRELAS_PROGRESSO * Math.max(0, Math.min(1, progresso || 0)));
   const bonus = completo ? ESTRELAS_BONUS_FASE : 0;
@@ -181,9 +181,9 @@ export const giroFinal = (concluidas) => { const c = Array.isArray(concluidas) ?
 export { FIGS };
 
 /* ---------- MARATONA (modo infinito): as 12 fases emendadas sem parar e, depois do 12, os mundos de novo com a velocidade subindo ---------- */
-export const MARATONA = { estrelasMax: 60, metrosGiro: 600, trechoBase: 4, escalaTrecho: 0.6 }; // escalaTrecho: cada trecho tem 60% da fase (o mundo muda a cada ~2 min em vez de ~3; pedido da Bea, 15/dez)
-/** Estrelas pela pontuação: cresce devagar (raiz quadrada) e para em 60 por partida. 1000 pts = 4 ★ · 5000 = 10 ★ · 20000 = 20 ★ · 45000 = 30 ★ · 180000 = 60 ★. O limite de ★ por dia continua valendo. */
-export const estrelasMaratona = (pontos) => Math.min(MARATONA.estrelasMax, Math.floor(Math.sqrt(Math.max(0, Number(pontos) || 0) / 50)));
+export const MARATONA = { estrelasMax: 15, metrosGiro: 600, trechoBase: 4, escalaTrecho: 0.6 }; // escalaTrecho: cada trecho tem 60% da fase (o mundo muda a cada ~2 min em vez de ~3; pedido da Bea, 15/dez)
+/** Estrelas pela pontuação: cresce bem devagar (raiz quadrada) e para em 15 por maratona. 1600 pts = 2 ★ · 10000 = 5 ★ · 40000 = 10 ★ · 90000 = 15 ★. O limite de ★ por dia continua valendo. */
+export const estrelasMaratona = (pontos) => Math.min(MARATONA.estrelasMax, Math.floor(Math.sqrt(Math.max(0, Number(pontos) || 0) / 400)));
 /** Trecho s (0, 1, 2…): nos 12 primeiros é a fase s+1; depois sorteia entre as fases 4 a 12 e a velocidade continua subindo até x4 (`xDaMaratona`). `f.vel` = velocidade média do trecho. */
 export function trecho(s) {
   s = Math.max(0, Math.floor(s) || 0); const n = s < NFASES ? s + 1 : MARATONA.trechoBase + (s % (NFASES - MARATONA.trechoBase + 1)); const f = fase(n);

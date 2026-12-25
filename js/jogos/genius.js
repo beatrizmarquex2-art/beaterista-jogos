@@ -1,4 +1,4 @@
-// Eco (Genius infinito, antes "Eco do Paul"): o Paul toca uma sequência, você repete; a cada rodada ela ganha 1 nota e fica mais rápida. Errou, acabou: "você decorou N notas".
+// Eco (Genius infinito, antes "Eco"): o Paul toca uma sequência, você repete; a cada rodada ela ganha 1 nota e fica mais rápida. Errou, acabou: "você decorou N notas".
 // 4 instrumentos (xilofone, piano, bateria com as peças do kit acústico do app, violão); recorde de cada um. Estrelas pelas notas decoradas (3=1★, 7=2★, 10=3★, 15=6★, 20=9★), só com código de aluno.
 // Tela "fluida" (se redistribui sozinha pra caber em qualquer aparelho, como o quebra-cabeça e o cara a cara). Lógica em genius-logic.js.
 import { h } from '../util.js';
