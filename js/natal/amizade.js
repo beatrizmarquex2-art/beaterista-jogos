@@ -1,5 +1,5 @@
-// Brinde Amizade (Natal 2026): o amigo joga o evento e a sala de Natal de graça; se ele comprar o Passe com desconto, os dois mandam o comprovante
-// no WhatsApp da escola com o código de cada um e ganham +50 ★ cada, 1 giro épico e até 5 figurinhas. A Bea libera à mão (aba "Brinde Amizade" do app dela).
+// Brinde Amizade (Natal 2026): o amigo joga o evento e a sala de Natal de graça. Só quem JÁ TEM o Passe e indica um amigo ganha, e só quando o amigo indicado
+// compra o Passe: aí manda o comprovante do amigo no WhatsApp da escola com o código de cada um e os dois ganham +50 ★ cada, 1 giro épico e até 5 figurinhas. A Bea libera à mão (aba "Brinde Amizade" do app dela).
 import { h } from '../util.js';
 import { toast } from '../ui.js';
 import { saved as codigoSalvo } from '../codigo.js';
@@ -16,11 +16,11 @@ export function carregaCss() {
 /** Link do WhatsApp da escola já com a mensagem pronta (o aluno só completa o código do amigo e anexa o comprovante). */
 export function linkWhats() {
   let meu = ''; try { meu = codigoSalvo() || ''; } catch { /* sem código */ }
-  const texto = `Oi! Comprei o Passe do Beaterista Play com desconto (Brinde Amizade).\nMeu código: ${meu}\nCódigo do meu amigo: \n(vou anexar o comprovante aqui)`;
+  const texto = `Oi! Eu já tenho o Passe e meu amigo indicado comprou o Passe do Beaterista Play (Brinde Amizade).\nMeu código: ${meu}\nCódigo do meu amigo: \n(vou anexar o comprovante aqui)`;
   return `https://wa.me/${WHATS}?text=${encodeURIComponent(texto)}`;
 }
 async function compartilharArte() {
-  const texto = `Brinde Amizade do Beaterista Play: o evento de Natal é de graça pro seu amigo e vocês ainda ganham brinde! ${SITE}`;
+  const texto = `Brinde Amizade do Beaterista Play: o evento de Natal é de graça pra você jogar comigo! Se você comprar o Passe por indicação de quem já tem, nós dois ganhamos brinde. ${SITE}`;
   try {
     const r = await fetch(ARTE); const blob = await r.blob(); const f = new File([blob], 'brinde-amizade.webp', { type: blob.type || 'image/webp' });
     if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: 'Brinde Amizade · Beaterista Play', text: texto }); return; }
@@ -32,9 +32,9 @@ async function compartilharArte() {
 export function cartaoAmizade() {
   carregaCss();
   return h('section', { class: 'ns-amiz bmr', 'aria-label': 'Brinde Amizade' },
-    h('img', { class: 'ns-amiz-arte', src: ARTE, alt: 'Brinde Amizade: o evento de Natal é grátis pro seu amigo, jogo da memória online, e se ele comprar o Passe com desconto os dois ganham +50 estrelas cada, 1 giro épico e até 5 figurinhas. Comprovante no WhatsApp da escola (18) 99180-4150.', loading: 'lazy', decoding: 'async', draggable: 'false' }),
+    h('img', { class: 'ns-amiz-arte', src: ARTE, alt: 'Brinde Amizade: o evento de Natal é grátis pro seu amigo e ele joga a memória online com você. Se você já tem o Passe, indica um amigo e ele compra o Passe, os dois ganham +50 estrelas cada, 1 giro épico e até 5 figurinhas. Comprovante no WhatsApp da escola (18) 99180-4150.', loading: 'lazy', decoding: 'async', draggable: 'false' }),
     h('div', { class: 'ns-amiz-acoes' },
       h('a', { class: 'nev-btn verde', href: linkWhats(), target: '_blank', rel: 'noopener noreferrer' }, 'ENVIAR COMPROVANTE NO WHATSAPP'),
       h('button', { type: 'button', class: 'nev-btn amarelo', onclick: compartilharArte }, 'COMPARTILHAR COM UM AMIGO')),
-    h('small', { class: 'ns-amiz-nota' }, `Mande o comprovante, o seu código e o código do amigo para o WhatsApp da escola, ${WHATS_VISIVEL}. A Bea confere e libera o brinde pros dois.`));
+    h('small', { class: 'ns-amiz-nota' }, `O brinde é pra quem já tem o Passe e indicou um amigo que comprou o Passe. Mande o comprovante do amigo, o seu código e o dele para o WhatsApp da escola, ${WHATS_VISIVEL}. A Bea confere e libera pros dois.`));
 }

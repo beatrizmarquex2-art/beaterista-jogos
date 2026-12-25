@@ -14,8 +14,8 @@ const MSG = 'Brinde Amizade confirmado! 🎁 Vocês dois ganharam +50 estrelas c
 export function mount(host) {
   const lista = h('div', { style: 'display:grid;gap:12px' }); const resumo = h('p', { class: 'muted' }); let gone = false;
   const campo = (rot, ph, extra = {}) => h('label', { class: 'fld' }, h('span', {}, rot), h('input', { type: 'text', placeholder: ph, autocomplete: 'off', maxlength: 40, ...extra }));
-  const fAluno = campo('código do aluno', 'ex.: ANA123', { autocapitalize: 'characters' }); const fNomeA = campo('nome do aluno (opcional)', 'ex.: Ana');
-  const fAmigo = campo('código do amigo', 'ex.: BIA456', { autocapitalize: 'characters' }); const fNomeB = campo('nome do amigo (opcional)', 'ex.: Bia');
+  const fAluno = campo('código do aluno (quem indicou)', 'ex.: ANA123', { autocapitalize: 'characters' }); const fNomeA = campo('nome do aluno (opcional)', 'ex.: Ana');
+  const fAmigo = campo('código do amigo (comprou o passe)', 'ex.: BIA456', { autocapitalize: 'characters' }); const fNomeB = campo('nome do amigo (opcional)', 'ex.: Bia');
   const CAIXA = 'display:flex;align-items:center;gap:10px;margin:6px 0'; const BOX = 'width:26px;height:26px;flex:none;margin:0';
   const conf = h('input', { type: 'checkbox', style: BOX });
   const itens = () => store.list(KIND).map((r) => ({ id: r.id, ...r.data })).sort((a, b) => (b.criado || 0) - (a.criado || 0));
@@ -37,7 +37,7 @@ export function mount(host) {
     return h('section', { class: 'card pad', style: pronto ? 'opacity:.78' : '' },
       h('b', {}, `${quem(r.aluno, r.nomeA)}  +  ${quem(r.amigo, r.nomeB)}`),
       h('p', { class: 'muted' }, `pedido de ${dia(r.criado)} · ${pronto ? 'tudo liberado ✓' : 'esperando liberar'}`),
-      toggle('comprovante conferido (passe dos dois com desconto)', 'conferido'),
+      toggle('comprovante conferido (amigo comprou o passe e o aluno já tinha o dele)', 'conferido'),
       h('p', { class: 'muted', style: 'margin:6px 0 2px' }, 'cada um recebe: +50 ★ · 1 giro épico · até 5 figurinhas'),
       toggle(`já liberei pro aluno (${r.aluno})`, 'libAluno'), toggle(`já liberei pro amigo (${r.amigo})`, 'libAmigo'),
       h('div', { class: 'row', style: 'flex-wrap:wrap;gap:8px;margin-top:8px' },
@@ -49,9 +49,9 @@ export function mount(host) {
     resumo.textContent = `${todos.length} pedido${todos.length === 1 ? '' : 's'} · ${lib} liberado${lib === 1 ? '' : 's'} · ${todos.length - lib} esperando`;
     lista.replaceChildren(...(todos.length ? todos.map(cartao) : [h('p', { class: 'muted' }, 'nenhum pedido ainda. quando um aluno mandar o comprovante no WhatsApp (18) 99180-4150, registre aqui.')]));
   }
-  host.append(banner('Brinde Amizade', 'amigo comprou o passe com desconto? libere o brinde dos dois'),
+  host.append(banner('Brinde Amizade', 'aluno com passe indicou e o amigo comprou? libere o brinde dos dois'),
     h('div', { class: 'pad-x', style: 'display:grid;gap:12px' },
-      h('section', { class: 'card pad' }, h('b', {}, 'como funciona'), h('p', { class: 'muted' }, 'o aluno e o amigo mandam o comprovante, o código de cada um e o nome no WhatsApp da escola. registre o pedido, marque quando conferir e quando liberar pra cada um. as estrelas, o giro épico e as figurinhas ainda são liberadas por você no painel do aluno: esta lista só evita liberar duas vezes.')),
+      h('section', { class: 'card pad' }, h('b', {}, 'como funciona'), h('p', { class: 'muted' }, 'só vale quando o aluno JÁ TEM o passe, indicou o amigo e o amigo comprou o passe. o aluno manda o comprovante do amigo, o código de cada um e o nome no WhatsApp da escola. registre o pedido, marque quando conferir e quando liberar pra cada um. as estrelas, o giro épico e as figurinhas ainda são liberadas por você no painel do aluno: esta lista só evita liberar duas vezes.')),
       h('section', { class: 'card pad', style: 'display:grid;gap:8px' }, h('b', {}, 'novo pedido'), fAluno, fNomeA, fAmigo, fNomeB, h('label', { style: CAIXA }, conf, 'comprovante conferido'), h('button', { class: 'btn primary', type: 'button', onclick: registrar }, 'registrar pedido')),
       resumo, lista));
   desenha(); const un = store.subscribe(() => desenha());
