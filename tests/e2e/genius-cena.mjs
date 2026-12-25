@@ -13,7 +13,7 @@ for (const inst of ['bateria', 'piano']) {
   await page.locator(`.gn-tab[data-i="${inst}"]`).click({ force: true }); await sleep(500);
   check(`${inst}: cena em pé aparece`, (await page.locator('.gn-cena img').count()) === 1);
   const box = await page.locator('.gn-cena').boundingBox();
-  check(`${inst}: proporção 9:16 (sem esticar)`, Math.abs(box.width / box.height - 1125 / 2000) < 0.01, JSON.stringify(box));
+  const wrapB = await page.locator('.gn-cena-wrap').boundingBox(); check(`${inst}: a cena enche a largura (sem faixas dos lados) e a imagem não estica`, box.width >= wrapB.width - 2 && (await page.locator('.gn-cena img').evaluate((i) => getComputedStyle(i).objectFit)) === 'cover', JSON.stringify([box, wrapB]));
   check(`${inst}: painel com ranking e LED`, (await page.locator('.gn-neon').count()) === 1 && (await page.locator('.gn-led canvas').count()) === 1);
   const n = await page.locator('.gn-zona').count(); check(`${inst}: 8 pads`, n === 8, String(n));
   await page.locator('button.qz-main').click({ force: true });
@@ -29,7 +29,7 @@ for (const inst of ['bateria', 'piano']) {
   await sleep(500);
   const h2 = await page.evaluate(() => { const c = document.querySelector('.gn-led canvas'); const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let s = 0; for (let i = 0; i < d.length; i += 97) s = (s * 31 + d[i] + d[i + 1]) % 1000003; return [c.width, s]; });
   check(`${inst}: LED tem tamanho e se mexe`, h1[0] > 0 && h1[1] !== h2[1], JSON.stringify([h1, h2]));
-  await page.screenshot({ path: `/tmp/claude-0/s/253708485141/scratchpad/gn-${inst}.png` });
+  await page.screenshot({ path: `/tmp/claude-0/s/568600272632/scratchpad/gn-${inst}.png` });
   const rec = page.locator('button[aria-label="recomeçar"]'); await rec.click({ force: true }); await sleep(300);
 }
 check('só piano e bateria nas abas (xilofone e violão saíram)', (await page.locator('.gn-tab').count()) === 2);

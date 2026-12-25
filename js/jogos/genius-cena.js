@@ -17,7 +17,7 @@ export const CENA = { bateria: { img: 'assets/jogos/eco/bateria-vertical.webp', 
 
 /** Monta a cena. `ligar(el, i)` registra o toque de cada pad (devolve o elemento que representa o pad). Devolve { cena, els }. */
 export function montaCena(inst, ligar, nomes) {
-  const c = CENA[inst]; const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '0 0 1125 2000'); svg.setAttribute('class', 'gn-zonas');
+  const c = CENA[inst]; const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '0 0 1125 2000'); svg.setAttribute('preserveAspectRatio', 'xMidYMid slice'); svg.setAttribute('class', 'gn-zonas');
   const els = [];
   c.zonas.forEach((partes, i) => {
     const g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'gn-zona'); g.setAttribute('role', 'button'); g.setAttribute('tabindex', '0'); g.setAttribute('aria-label', nomes[i]); g.dataset.i = String(i);
@@ -34,14 +34,14 @@ export function montaCena(inst, ligar, nomes) {
 
 /** Luz na peça tocada: clarão + anéis (bateria) ou brilho colorido na tecla (teclado). `forte` = quando é o Paul mostrando a sequência. */
 export function luz(cena, inst, i, forte) {
-  const c = CENA[inst]; if (!cena || !c) return; const sc = cena.clientWidth / 1125; const partes = c.zonas[i]; if (!partes || !sc) return;
+  const c = CENA[inst]; if (!cena || !c) return; const W = cena.clientWidth; const H = cena.clientHeight; const sc = Math.max(W / 1125, H / 2000); const ox = (W - 1125 * sc) / 2; const oy = (H - 2000 * sc) / 2; const partes = c.zonas[i]; if (!partes || !sc) return;
   const solta = (el) => { cena.append(el); setTimeout(() => el.remove(), 1000); return el; };
   partes.forEach((p) => {
     if (p[0] === 'e') {
-      const k = forte ? 1.25 : 1; const box = { left: `${(p[1] - p[3] * k) * sc}px`, top: `${(p[2] - p[4] * k) * sc}px`, width: `${p[3] * 2 * k * sc}px`, height: `${p[4] * 2 * k * sc}px` };
+      const k = forte ? 1.25 : 1; const box = { left: `${(p[1] - p[3] * k) * sc + ox}px`, top: `${(p[2] - p[4] * k) * sc + oy}px`, width: `${p[3] * 2 * k * sc}px`, height: `${p[4] * 2 * k * sc}px` };
       solta(h('div', { class: `gn-fx gn-fx-luz${forte ? ' f' : ''}`, style: box })); solta(h('div', { class: `gn-fx gn-fx-anel${forte ? ' f' : ''}`, style: box })); if (forte) solta(h('div', { class: 'gn-fx gn-fx-anel f f2', style: box }));
     } else {
-      const xs = p[1].map((q) => q[0] * sc); const ys = p[1].map((q) => q[1] * sc); const x0 = Math.min(...xs); const y0 = Math.min(...ys); const w = Math.max(...xs) - x0; const hh = Math.max(...ys) - y0;
+      const xs = p[1].map((q) => q[0] * sc + ox); const ys = p[1].map((q) => q[1] * sc + oy); const x0 = Math.min(...xs); const y0 = Math.min(...ys); const w = Math.max(...xs) - x0; const hh = Math.max(...ys) - y0;
       const clip = `polygon(${p[1].map((q) => `${((q[0] * sc - x0) / w) * 100}% ${((q[1] * sc - y0) / hh) * 100}%`).join(',')})`;
       const el = solta(h('div', { class: `gn-fx gn-fx-tecla${forte ? ' f' : ''}`, style: `left:${x0}px;top:${y0}px;width:${w}px;height:${hh}px;background:${forte ? '#fff1c4' : COR_TECLA[i]}` })); el.style.clipPath = clip; el.style.webkitClipPath = clip;
     }

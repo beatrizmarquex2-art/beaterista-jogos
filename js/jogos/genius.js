@@ -93,7 +93,8 @@ export function mount(host) {
   }
   /** A cena é 1125×2000 (em pé): ocupa a maior largura que cabe na altura que sobrou, sem esticar. */
   function ajustaCena(wrap, cena) {
-    const fit = () => { if (!cena.isConnected) return; const r = wrap.getBoundingClientRect(); const w = Math.max(0, Math.min(r.width, (r.height * 1125) / 2000)); if (w) { cena.style.width = `${w}px`; cena.style.height = `${(w * 2000) / 1125}px`; cena.style.setProperty('--u', `${w / 340}px`); } }; // --u: o placar encolhe junto com a cena (340 px = tamanho do desenho), pra nunca cobrir os pratos e tambores
+    const fit = () => { if (!cena.isConnected) return; const r = wrap.getBoundingClientRect(); if (!r.width || !r.height) return; // a cena ocupa a largura toda (sem faixas azuis dos lados); se sobrar pouca altura, a imagem é cortada em cima e embaixo ('slice') mas nunca mostra menos de ~62% dela
+      const w = Math.min(r.width, r.height / 1.1); const hh = Math.min(r.height, (w * 2000) / 1125); cena.style.width = `${w}px`; cena.style.height = `${hh}px`; cena.style.setProperty('--u', `${Math.min(w / 340, 0.76)}px`); }; // --u: o placar encolhe junto com a cena (340 px = tamanho do desenho)
     if (window.ResizeObserver) new ResizeObserver(fit).observe(wrap); window.addEventListener('resize', fit); later(fit, 30); later(fit, 300);
   }
   async function carregaRanking() {

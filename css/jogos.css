@@ -2870,3 +2870,11 @@ body:has(.jg-pausa) .fl-btn,body:has(.jg-pausa) .fl-painel,body:has(.jg-pausa) .
 .jg-genius .gn-led-info small { font-size: max(6px, calc(8 * var(--u, 1px))); margin-bottom: calc(2 * var(--u, 1px)); }
 .jg-genius .gn-led-info big { font-size: max(15px, calc(30 * var(--u, 1px))); }
 .jg-genius .gn-led-info .rec big { font-size: max(13px, calc(26 * var(--u, 1px))); }
+
+/* Eco: a cena enche a largura (sem faixas azuis), a imagem preenche cortando só o excesso; placar de vidro mais bonito */
+.jg-genius .gn-cena-wrap { align-items: center; }
+.jg-genius .gn-cena { border-radius: 0; box-shadow: 0 0 0 1px rgb(255 255 255 / .06), 0 14px 40px rgb(0 0 0 / .45); }
+.jg-genius .gn-cena img { object-fit: cover; object-position: 50% 50%; }
+.jg-genius .gn-neon { background: linear-gradient(160deg, rgb(8 12 40 / .86), rgb(28 8 52 / .82)); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); border-color: rgb(255 140 214 / .6); }
+.jg-genius .gn-lin:first-of-type b { color: #ffd479; text-shadow: 0 0 8px rgb(255 190 80 / .8); }
+.jg-genius .gn-led { background: linear-gradient(160deg, #04061a, #150628); border-color: rgb(120 110 255 / .55); }
