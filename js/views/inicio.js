@@ -295,7 +295,7 @@ const desenhaPills = () => { const p = PERF.perfil(); const v = (c) => (c.k === 
     h('small', {}, 'parceiros do Beaterista Play'),
     h('div', {}, h('img', { class: 'in-parc-na', src: 'assets/marcas/nagano.png', alt: 'Nagano', decoding: 'async' }), h('img', { class: 'in-parc-pg', src: 'assets/marcas/padgorilla-branco.png', alt: 'Pad Gorilla', decoding: 'async' }), h('img', { src: 'assets/marcas/spark-branco.png', alt: 'Spark', decoding: 'async' })));
   // Paul da época (pedido da Bea): aparece só no período (Natal, Páscoa, Dia das Mães…), pode ser fechado e volta no ano seguinte
-  const naJanelaNatal = () => { const d = Date.now(); return d >= Date.parse('2026-12-25T09:00:00-03:00') && d < Date.parse('2026-12-31T00:00:00-03:00'); };
+  const naJanelaNatal = () => { const d = Date.now(); return d >= Date.parse('2026-12-25T09:00:00-03:00') && d < Date.parse('2027-01-01T00:00:00-03:00'); };
   const festa = (() => {
     const e = FO.epoca(); if (!e) return null; const marca = `${e.id}-${new Date().getFullYear()}`; const KF = 'bt-festa-fechada';
     try { if (localStorage.getItem(KF) === marca) return null; } catch { /* sem armazenamento: mostra */ }

@@ -1,9 +1,9 @@
 // Evento de Natal 2026 · regras puras (sem DOM): janela de datas, progresso, recompensas sem duplicar e a lógica de cada minijogo. Testado em tests/natal-evento.test.mjs.
 import { PALAVRAS, FIGURAS, NOMES_FIGURAS, FIGURAS_TEMPO, BONECO_NIVEIS, MEMORIA_PARES, SINOS, SINOS_SEQ, SINOS_LACUNAS, CARTAS, FASES } from './dados.js';
 
-/** Janela do evento (horário de Brasília): de 25/12 às 09h até o fim do dia 30/12. */
+/** Janela do evento (horário de Brasília): de 25/12 às 09h até o fim do dia 31/12 (a Bea estendeu em 25/12: pra não sumir logo). */
 export const INICIO = Date.parse('2026-12-25T09:00:00-03:00');
-export const FIM = Date.parse('2026-12-31T00:00:00-03:00');
+export const FIM = Date.parse('2027-01-01T00:00:00-03:00');
 /** 'antes' | 'aberto' | 'encerrado' */
 export const janela = (agora = Date.now()) => (Number(agora) < INICIO ? 'antes' : Number(agora) < FIM ? 'aberto' : 'encerrado');
 export const faltaParaInicio = (agora = Date.now()) => Math.max(0, INICIO - Number(agora));

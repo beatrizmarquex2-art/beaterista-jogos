@@ -1,6 +1,6 @@
-// Tema de Natal do app (só de 1 a 26/dez, usa o calendário de sazonal-boot.js): luzes no topo, neve caindo e uma musiquinha (Jingle Bells, domínio público,
+// Tema de Natal do app (só de 1 a 31/dez, usa o calendário de sazonal-boot.js): luzes no topo, neve caindo e uma musiquinha (Jingle Bells, domínio público,
 // sintetizada no aparelho) na 1ª vez que a pessoa toca na tela. Neve e luzes só nas telas calmas (início, álbum, perfil, lojinha), nunca dentro dos jogos.
-// Respeita "reduzir movimento", o som do alto-falante do topo e some sozinho no dia 27. ?sazonal=off desliga tudo.
+// Respeita "reduzir movimento", o som do alto-falante do topo e some sozinho no dia 1/jan. ?sazonal=off desliga tudo.
 import { audio, destino, isMuted } from './audio.js';
 
 const natalAgora = () => { try { const e = window.BtSazonal && window.BtSazonal.estacaoDe(new Date()); return !!(e && e.id === 'natal'); } catch { return false; } };

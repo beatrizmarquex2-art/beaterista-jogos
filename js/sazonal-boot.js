@@ -23,7 +23,7 @@
     { id: 'pais', rotulo: 'Dia dos Pais', oi: 'feliz Dia dos Pais! 🎁', carrega: false, de: function (a) { return domingoN(a, 8, 2) - 6 * DIA; }, ate: function (a) { return domingoN(a, 8, 2); } },
     { id: 'criancas', rotulo: 'Dia das Crianças', oi: 'feliz Dia das Crianças! 🎈', carrega: false, de: function (a) { return utc(a, 10, 5); }, ate: function (a) { return utc(a, 10, 12); } },
     { id: 'halloween', rotulo: 'Halloween', oi: 'feliz Halloween! 🎃', carrega: true, de: function (a) { return utc(a, 10, 24); }, ate: function (a) { return utc(a, 10, 31); } },
-    { id: 'natal', rotulo: 'Natal', oi: 'feliz Natal! 🎄', oiAntes: 'o Natal está chegando! 🎄', antesAte: 24, carrega: true, de: function (a) { return utc(a, 12, 1); }, ate: function (a) { return utc(a, 12, 26); } },
+    { id: 'natal', rotulo: 'Natal', oi: 'feliz Natal! 🎄', oiAntes: 'o Natal está chegando! 🎄', antesAte: 24, carrega: true, de: function (a) { return utc(a, 12, 1); }, ate: function (a) { return utc(a, 12, 31); } }, // vai até 31/12 (a Bea estendeu em 25/12); a 1ª que bate vence, então o Ano Novo só entra em 1/1
     { id: 'anonovo', rotulo: 'Ano Novo', oi: 'feliz Ano Novo! 🎆', carrega: true, de: function (a) { return utc(a, 12, 27); }, ate: function (a) { return utc(a + 1, 1, 2); } },
     { id: 'anonovo', rotulo: 'Ano Novo', oi: 'feliz Ano Novo! 🎆', carrega: true, de: function (a) { return utc(a - 1, 12, 27); }, ate: function (a) { return utc(a, 1, 2); } },
   ];

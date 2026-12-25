@@ -100,7 +100,7 @@ import { iconePaul } from './icone-paul.js';
 import { SITE, CHAMADAS, MARCA, pixAtivo } from './oferta.js';
 import { ligarCompra, abrirEscolha } from './escolha-pagamento.js';
 import { iniciar as iconesDosEmojis } from './icones-emoji.js';
-import { iniciar as natalTema } from './natal-tema.js'; // luzes, neve e musiquinha de Natal (só até 26/dez)
+import { iniciar as natalTema } from './natal-tema.js'; // luzes, neve e musiquinha de Natal (só até 31/dez)
 import './play-fx.js'; // animações dos ícones do pacote visual (assets/play)
 
 /** Carrega a tela só quando a pessoa abre (a 1ª visita não baixa todos os jogos de uma vez). Devolve algo com `mount` igual ao módulo; o `mount` devolve a função de sair. */

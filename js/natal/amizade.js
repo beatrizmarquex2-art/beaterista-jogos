@@ -32,7 +32,7 @@ async function compartilharArte() {
 export function cartaoAmizade() {
   carregaCss();
   return h('section', { class: 'ns-amiz bmr', 'aria-label': 'Brinde Amizade' },
-    h('img', { class: 'ns-amiz-arte', src: ARTE, alt: 'Evento de Natal grátis, de 25/12 às 9h até 30/12: 5 desafios musicais, 4 figurinhas exclusivas e jogo da memória online com amigos, com 4, 8 ou 12 pares. Brinde da Amizade: quem já tem acesso indica o Passe Beaterista Play e, se o amigo comprar, enviem o comprovante e os códigos de ambos pelo WhatsApp da escola (18) 99180-4150. Os dois ganham 50 estrelas e 1 giro épico cada, com chance de até 5 figurinhas.', loading: 'lazy', decoding: 'async', draggable: 'false' }),
+    h('img', { class: 'ns-amiz-arte', src: ARTE, alt: 'Evento de Natal grátis, de 25/12 às 9h até 31/12: 5 desafios musicais, 4 figurinhas exclusivas e jogo da memória online com amigos, com 4, 8 ou 12 pares. Brinde da Amizade: quem já tem acesso indica o Passe Beaterista Play e, se o amigo comprar, enviem o comprovante e os códigos de ambos pelo WhatsApp da escola (18) 99180-4150. Os dois ganham 50 estrelas e 1 giro épico cada, com chance de até 5 figurinhas.', loading: 'lazy', decoding: 'async', draggable: 'false' }),
     h('div', { class: 'ns-amiz-acoes' },
       h('a', { class: 'nev-btn verde', href: linkWhats(), target: '_blank', rel: 'noopener noreferrer' }, 'ENVIAR COMPROVANTE NO WHATSAPP'),
       h('button', { type: 'button', class: 'nev-btn amarelo', onclick: compartilharArte }, 'COMPARTILHAR COM UM AMIGO')),

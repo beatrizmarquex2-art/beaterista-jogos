@@ -1,4 +1,4 @@
-// Sala de Natal (evento): o Jogo da Memória Natalino em 2 celulares, de graça pra qualquer um dentro do Play (sem passe), de 25/12 às 9h até 30/12.
+// Sala de Natal (evento): o Jogo da Memória Natalino em 2 celulares, de graça pra qualquer um dentro do Play (sem passe), de 25/12 às 9h até 31/12.
 // Reusa a sala por código e a mesa da memória (4, 8 ou 12 pares, 12 cartas novas). Sem passe só entra em sala de Natal: ver `salaLivre` em jogos/online.js.
 import { h } from '../util.js';
 import { toast } from '../ui.js';
@@ -37,7 +37,7 @@ export function cartaoSalaNatal(aoVoltarCodigoAluno) {
   function ir() { const c = inp.value.trim().toUpperCase(); if (c.length !== 5) { msg.textContent = 'o código tem 5 letras ou números'; return; } definirSalaAuto('memoria', c, false); location.hash = '#/natal/sala'; }
   return h('section', { class: 'card pad ns-card bmr', 'aria-label': 'Sala de Natal' },
     h('img', { class: 'ns-card-paul', src: 'assets/jogos/fx/paul-acerto.webp', alt: '', 'aria-hidden': 'true', draggable: 'false' }),
-    h('div', { class: 'ns-card-corpo' }, h('b', { class: 'ns-card-t' }, 'Código Sala de Natal'), h('small', {}, 'jogo da memória natalino com um amigo, de graça, até 30/12'),
+    h('div', { class: 'ns-card-corpo' }, h('b', { class: 'ns-card-t' }, 'Código Sala de Natal'), h('small', {}, 'jogo da memória natalino com um amigo, de graça, até 31/12'),
       h('div', { class: 'jg-actions row jg-entrar' }, inp, h('button', { class: 'btn primary', type: 'button', onclick: ir }, 'entrar')),
       h('div', { class: 'ns-card-links' }, h('a', { href: '#/natal/sala' }, 'criar sala de Natal'), aoVoltarCodigoAluno ? h('button', { type: 'button', class: 'ns-link', onclick: aoVoltarCodigoAluno }, 'tenho código de aluno') : null), msg));
 }
@@ -89,7 +89,7 @@ export function mount(host) {
     const botPares = (n) => h('button', { type: 'button', role: 'radio', class: `ns-pares${pares === n ? ' on' : ''}`, 'aria-checked': String(pares === n), onclick: () => { pares = n; gravar(PARES_KEY, String(n)); lobbyTela(); } }, `${n} pares`);
     lob = lobby({ jogo: 'memoria', makeState: () => mesaNova(TEMA_NATAL_SALA, pares, true), onStart: iniciar });
     raiz.replaceChildren(
-      h('div', { class: 'ns-topo' }, h('em', {}, 'ho ho ho!'), h('h1', {}, 'SALA DE NATAL'), h('p', {}, 'Jogo da Memória Natalino com um amigo. De graça, até 30/12 às 23:59.')),
+      h('div', { class: 'ns-topo' }, h('em', {}, 'ho ho ho!'), h('h1', {}, 'SALA DE NATAL'), h('p', {}, 'Jogo da Memória Natalino com um amigo. De graça, até 31/12 às 23:59.')),
       h('div', { class: 'ns-bloco' }, h('p', { class: 'ns-lab' }, 'quem joga com você?'), h('div', { class: 'ns-avs', role: 'radiogroup', 'aria-label': 'escolha o Paul ou a Billie' }, ...AVATARES.map(([id, nm, src]) => botAv(id, nm, src)))),
       h('div', { class: 'ns-bloco' }, h('p', { class: 'ns-lab' }, 'quantos pares? (vale pra quem cria a sala)'), h('div', { class: 'ns-pp', role: 'radiogroup', 'aria-label': 'quantidade de pares' }, ...PARES_SALA.map(botPares))),
       h('div', { class: 'ns-bloco ns-lobby' }, lob.el),
