@@ -1,0 +1,1160 @@
+[
+ {
+  "codigo": "F141",
+  "artista_banda": "Beyoncé",
+  "colecao": "Geral",
+  "raridade": "Comum",
+  "modelo": "C01",
+  "sha256": "08dddb2a1a313ec16011f36528f6608f03713e9b2e3ab830fd1f3a913252227a",
+  "largura_px": 1200,
+  "altura_px": 1711,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "banda ou cantor: comum (regra de nov/2026)",
+  "foto": "assets/figurinhas/fotos/F141.jpeg",
+  "modelo2": "M1",
+  "rostos": [
+   [
+    0.417,
+    0.263,
+    0.321,
+    0.281
+   ]
+  ],
+  "foco": [
+   0.05,
+   0.02,
+   0.95,
+   0.6
+  ],
+  "secao": "Artistas"
+ },
+ {
+  "codigo": "F142",
+  "artista_banda": "Luan Santana",
+  "colecao": "Geral",
+  "raridade": "Comum",
+  "modelo": "C01",
+  "sha256": "04776aab0eb2822939ee60747c4b66e187c183f60bb10c546a4d651496877096",
+  "largura_px": 1200,
+  "altura_px": 2133,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "banda ou cantor: comum (regra de nov/2026)",
+  "foto": "assets/figurinhas/fotos/F142.jpeg",
+  "modelo2": "M2",
+  "rostos": [
+   [
+    0.45,
+    0.197,
+    0.163,
+    0.103
+   ]
+  ],
+  "foco": [
+   0.25,
+   0.18,
+   0.75,
+   0.6
+  ],
+  "secao": "Artistas"
+ },
+ {
+  "codigo": "F143",
+  "artista_banda": "Katy Perry",
+  "colecao": "Geral",
+  "raridade": "Comum",
+  "modelo": "C01",
+  "sha256": "dc765e28438b78ef29fb0bd8888ed21ac8cbb96b1b4e73cfe801aaf2abf68055",
+  "largura_px": 832,
+  "altura_px": 1248,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "banda ou cantor: comum (regra de nov/2026)",
+  "foto": "assets/figurinhas/fotos/F143.jpeg",
+  "modelo2": "M3",
+  "rostos": [
+   [
+    0.465,
+    0.193,
+    0.091,
+    0.086
+   ]
+  ],
+  "foco": [
+   0.4,
+   0.2,
+   0.6,
+   0.4
+  ],
+  "secao": "Artistas"
+ },
+ {
+  "codigo": "F144",
+  "artista_banda": "Shakira",
+  "colecao": "Geral",
+  "raridade": "Comum",
+  "modelo": "C01",
+  "sha256": "5debd9408ca87e73db74abba525f5efaa11c49c7ad80cdcb23f8dba3031292d4",
+  "largura_px": 750,
+  "altura_px": 933,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "banda ou cantor: comum (regra de nov/2026)",
+  "foto": "assets/figurinhas/fotos/F144.jpeg",
+  "modelo2": "M4",
+  "rostos": [
+   [
+    0.427,
+    0.198,
+    0.18,
+    0.161
+   ]
+  ],
+  "foco": [
+   0.1,
+   0.09,
+   0.85,
+   0.65
+  ],
+  "secao": "Artistas"
+ },
+ {
+  "codigo": "F145",
+  "artista_banda": "Demi Lovato",
+  "colecao": "Geral",
+  "raridade": "Comum",
+  "modelo": "C01",
+  "sha256": "b506eb6ab63b2c60aaa955df5a23c4e60327edadb8c768e567e39d7991de1eab",
+  "largura_px": 1200,
+  "altura_px": 1800,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "banda ou cantor: comum (regra de nov/2026)",
+  "foto": "assets/figurinhas/fotos/F145.jpeg",
+  "modelo2": "M1",
+  "rostos": [
+   [
+    0.428,
+    0.257,
+    0.137,
+    0.12
+   ]
+  ],
+  "foco": [
+   0.22,
+   0.14,
+   0.8,
+   0.5
+  ],
+  "secao": "Artistas"
+ },
+ {
+  "codigo": "F146",
+  "artista_banda": "Pink",
+  "colecao": "Geral",
+  "raridade": "Comum",
+  "modelo": "C01",
+  "sha256": "dff019da036ad3fbd3aaa5488696d63075c708b835d6c97c3d881eae8d7291f6",
+  "largura_px": 500,
+  "altura_px": 636,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "banda ou cantor: comum (regra de nov/2026)",
+  "foto": "assets/figurinhas/fotos/F146.jpeg",
+  "modelo2": "M2",
+  "rostos": [
+   [
+    0.41,
+    0.167,
+    0.08,
+    0.083
+   ]
+  ],
+  "foco": [
+   0.25,
+   0.1,
+   0.75,
+   0.65
+  ],
+  "secao": "Artistas"
+ },
+ {
+  "codigo": "F147",
+  "artista_banda": "Miley Cyrus",
+  "colecao": "Geral",
+  "raridade": "Comum",
+  "modelo": "C01",
+  "sha256": "0c0b9cb3c6bcf56f04c298724f6ad72024547850e248c2d954f20680b20ae884",
+  "largura_px": 1080,
+  "altura_px": 1917,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "banda ou cantor: comum (regra de nov/2026)",
+  "foto": "assets/figurinhas/fotos/F147.jpeg",
+  "modelo2": "M3",
+  "rostos": [
+   [
+    0.306,
+    0.172,
+    0.204,
+    0.12
+   ]
+  ],
+  "foco": [
+   0.2,
+   0.14,
+   0.75,
+   0.48
+  ],
+  "secao": "Artistas"
+ },
+ {
+  "codigo": "F148",
+  "artista_banda": "Adele",
+  "colecao": "Geral",
+  "raridade": "Comum",
+  "modelo": "C01",
+  "sha256": "f4d3105728686b0e0ec071fa178ddd197bc75cdf0e103658b20a51d1b0c23800",
+  "largura_px": 750,
+  "altura_px": 1086,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "banda ou cantor: comum (regra de nov/2026)",
+  "foto": "assets/figurinhas/fotos/F148.jpeg",
+  "modelo2": "M4",
+  "rostos": [
+   [
+    0.413,
+    0.203,
+    0.133,
+    0.11
+   ]
+  ],
+  "foco": [
+   0.4,
+   0.2,
+   0.6,
+   0.4
+  ],
+  "secao": "Artistas"
+ },
+ {
+  "codigo": "F149",
+  "artista_banda": "Anitta",
+  "colecao": "Geral",
+  "raridade": "Comum",
+  "modelo": "C01",
+  "sha256": "077cdcfb220f3e36f14956c82c4d2b28492a4d225e60291a996940fb84652f24",
+  "largura_px": 1113,
+  "altura_px": 1732,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "banda ou cantor: comum (regra de nov/2026)",
+  "foto": "assets/figurinhas/fotos/F149.jpeg",
+  "modelo2": "M1",
+  "rostos": [
+   [
+    0.409,
+    0.208,
+    0.175,
+    0.15
+   ]
+  ],
+  "foco": [
+   0.25,
+   0.13,
+   0.8,
+   0.65
+  ],
+  "secao": "Artistas"
+ },
+ {
+  "codigo": "F150",
+  "artista_banda": "Lana Del Rey",
+  "colecao": "Geral",
+  "raridade": "Comum",
+  "modelo": "C01",
+  "sha256": "801f4f7a711ec8137c23b109f6c551784124a13a9f368f488514c9de17da04cd",
+  "largura_px": 1200,
+  "altura_px": 2132,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "banda ou cantor: comum (regra de nov/2026)",
+  "foto": "assets/figurinhas/fotos/F150.jpeg",
+  "modelo2": "M2",
+  "rostos": [
+   [
+    0.287,
+    0.291,
+    0.267,
+    0.174
+   ]
+  ],
+  "foco": [
+   0.2,
+   0.24,
+   0.8,
+   0.68
+  ],
+  "secao": "Artistas"
+ },
+ {
+  "codigo": "F151",
+  "artista_banda": "Marina Sena",
+  "colecao": "Geral",
+  "raridade": "Comum",
+  "modelo": "C01",
+  "sha256": "3a9d91257b5f0e0b475f2b786aea649e7682d7f1917597ab3fe099580a2f15ae",
+  "largura_px": 736,
+  "altura_px": 1103,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "banda ou cantor: comum (regra de nov/2026)",
+  "foto": "assets/figurinhas/fotos/F151.jpeg",
+  "modelo2": "M3",
+  "rostos": [
+   [
+    0.442,
+    0.263,
+    0.163,
+    0.145
+   ]
+  ],
+  "foco": [
+   0.05,
+   0.07,
+   0.98,
+   0.68
+  ],
+  "secao": "Artistas"
+ },
+ {
+  "codigo": "F152",
+  "artista_banda": "CPM 22",
+  "colecao": "Geral",
+  "raridade": "Comum",
+  "modelo": "C01",
+  "sha256": "3d957231ec83073dc716326b47475307869b30173b403d6daefef6fb6942d3c9",
+  "largura_px": 454,
+  "altura_px": 600,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "banda ou cantor: comum (regra de nov/2026)",
+  "foto": "assets/figurinhas/fotos/F152.jpeg",
+  "modelo2": "M4",
+  "rostos": [
+   [
+    0.143,
+    0.35,
+    0.121,
+    0.108
+   ],
+   [
+    0.357,
+    0.317,
+    0.117,
+    0.117
+   ],
+   [
+    0.612,
+    0.353,
+    0.104,
+    0.105
+   ],
+   [
+    0.775,
+    0.317,
+    0.106,
+    0.108
+   ],
+   [
+    0.352,
+    0.575,
+    0.115,
+    0.117
+   ]
+  ],
+  "foco": [
+   0.07,
+   0.3,
+   0.95,
+   0.95
+  ],
+  "secao": "Bandas"
+ },
+ {
+  "codigo": "F154",
+  "artista_banda": "Ana Castela",
+  "colecao": "Geral",
+  "raridade": "Comum",
+  "modelo": "C01",
+  "sha256": "f41b9684370e7a777d4c040062d4b5e2e4ee021ed8bd2d04b0591d5286d779f8",
+  "largura_px": 1080,
+  "altura_px": 1920,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "banda ou cantor: comum (regra de nov/2026)",
+  "foto": "assets/figurinhas/fotos/F154.jpeg",
+  "modelo2": "M2",
+  "rostos": [
+   [
+    0.356,
+    0.208,
+    0.218,
+    0.13
+   ]
+  ],
+  "foco": [
+   0.18,
+   0.12,
+   0.85,
+   0.62
+  ],
+  "secao": "Artistas"
+ },
+ {
+  "codigo": "F155",
+  "artista_banda": "Ivete Sangalo",
+  "colecao": "Geral",
+  "raridade": "Comum",
+  "modelo": "C01",
+  "sha256": "53d6b257b0d0091dfba147189f2e2a3e58796d1440ad33bcc3e9d42586f32e5c",
+  "largura_px": 852,
+  "altura_px": 852,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "banda ou cantor: comum (regra de nov/2026)",
+  "foto": "assets/figurinhas/fotos/F155.jpeg",
+  "modelo2": "M3",
+  "rostos": [
+   [
+    0.387,
+    0.147,
+    0.129,
+    0.176
+   ]
+  ],
+  "foco": [
+   0.2,
+   0.1,
+   0.85,
+   0.7
+  ],
+  "secao": "Artistas"
+ },
+ {
+  "codigo": "F156",
+  "artista_banda": "Fresno",
+  "colecao": "Geral",
+  "raridade": "Comum",
+  "modelo": "C01",
+  "sha256": "e60250da6c4e0e895a05199fc9373acc2650ccfc34b95a47d40d84e8f65abffc",
+  "largura_px": 1200,
+  "altura_px": 1500,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "banda ou cantor: comum (regra de nov/2026)",
+  "foto": "assets/figurinhas/fotos/F156.jpeg",
+  "modelo2": "M4",
+  "rostos": [
+   [
+    0.125,
+    0.26,
+    0.15,
+    0.14
+   ],
+   [
+    0.421,
+    0.233,
+    0.138,
+    0.13
+   ],
+   [
+    0.667,
+    0.22,
+    0.138,
+    0.14
+   ]
+  ],
+  "foco": [
+   0.05,
+   0.18,
+   0.95,
+   0.8
+  ],
+  "secao": "Bandas"
+ },
+ {
+  "codigo": "F157",
+  "artista_banda": "Lagum",
+  "colecao": "Geral",
+  "raridade": "Comum",
+  "modelo": "C01",
+  "sha256": "4dc55f1dc7d2ff5d8f76002859047a50ceba4b8914a2a9e81c62969c9a9c4fe0",
+  "largura_px": 819,
+  "altura_px": 1024,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "banda ou cantor: comum (regra de nov/2026)",
+  "foto": "assets/figurinhas/fotos/F157.jpeg",
+  "modelo2": "M1",
+  "rostos": [
+   [
+    0.104,
+    0.166,
+    0.147,
+    0.127
+   ],
+   [
+    0.275,
+    0.283,
+    0.128,
+    0.127
+   ],
+   [
+    0.348,
+    0.498,
+    0.165,
+    0.137
+   ],
+   [
+    0.47,
+    0.352,
+    0.177,
+    0.156
+   ],
+   [
+    0.733,
+    0.205,
+    0.14,
+    0.122
+   ]
+  ],
+  "foco": [
+   0.015,
+   0.072,
+   0.962,
+   0.916
+  ],
+  "secao": "Bandas"
+ },
+ {
+  "codigo": "F158",
+  "artista_banda": "Anavitória",
+  "colecao": "Geral",
+  "raridade": "Comum",
+  "modelo": "C01",
+  "sha256": "2cb55de5760babd6871db2c7dae07945ba14d7108cb01c8aaee8899a1f64f336",
+  "largura_px": 984,
+  "altura_px": 1487,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "banda ou cantor: comum (regra de nov/2026)",
+  "foto": "assets/figurinhas/fotos/F158.jpeg",
+  "modelo2": "M2",
+  "rostos": [
+   [
+    0.229,
+    0.336,
+    0.142,
+    0.108
+   ],
+   [
+    0.528,
+    0.377,
+    0.142,
+    0.108
+   ]
+  ],
+  "foco": [
+   0.158,
+   0.272,
+   0.742,
+   0.678
+  ],
+  "secao": "Bandas"
+ },
+ {
+  "codigo": "F159",
+  "artista_banda": "BTS",
+  "colecao": "Geral",
+  "raridade": "Comum",
+  "modelo": "C01",
+  "sha256": "31609e090abcb638e517b893e9f8afa20b0aec9da308267be975045c4b0d80cd",
+  "largura_px": 1024,
+  "altura_px": 1536,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "banda ou cantor: comum (regra de nov/2026)",
+  "foto": "assets/figurinhas/fotos/F159.jpeg",
+  "modelo2": "M3",
+  "rostos": [
+   [
+    0.112,
+    0.283,
+    0.088,
+    0.062
+   ],
+   [
+    0.242,
+    0.311,
+    0.065,
+    0.057
+   ],
+   [
+    0.352,
+    0.303,
+    0.078,
+    0.062
+   ],
+   [
+    0.459,
+    0.329,
+    0.068,
+    0.052
+   ],
+   [
+    0.562,
+    0.309,
+    0.078,
+    0.052
+   ],
+   [
+    0.684,
+    0.319,
+    0.073,
+    0.059
+   ],
+   [
+    0.796,
+    0.293,
+    0.093,
+    0.072
+   ]
+  ],
+  "foco": [
+   0.066,
+   0.24,
+   0.935,
+   0.51
+  ],
+  "secao": "Bandas"
+ },
+ {
+  "codigo": "F160",
+  "artista_banda": "Måneskin",
+  "colecao": "Geral",
+  "raridade": "Comum",
+  "modelo": "C01",
+  "sha256": "14bd68767287050dd621f74bf73bc3706d57a5c7cb345c2aef3be016123016b0",
+  "largura_px": 1030,
+  "altura_px": 1259,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "banda ou cantor: comum (regra de nov/2026)",
+  "foto": "assets/figurinhas/fotos/F160.jpeg",
+  "modelo2": "M1",
+  "rostos": [
+   [
+    0.044,
+    0.254,
+    0.218,
+    0.175
+   ],
+   [
+    0.476,
+    0.127,
+    0.223,
+    0.214
+   ],
+   [
+    0.597,
+    0.429,
+    0.248,
+    0.246
+   ],
+   [
+    0.34,
+    0.659,
+    0.233,
+    0.175
+   ]
+  ],
+  "foco": [
+   0,
+   0,
+   0.968,
+   1
+  ],
+  "secao": "Bandas"
+ },
+ {
+  "codigo": "F161",
+  "artista_banda": "One Direction",
+  "colecao": "Geral",
+  "raridade": "Comum",
+  "modelo": "C01",
+  "sha256": "96407cf84c66a12c06b836419aeed27cf417db5d3337eb8cd5e2317a72e67c7e",
+  "largura_px": 500,
+  "altura_px": 750,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "banda ou cantor: comum (regra de nov/2026)",
+  "foto": "assets/figurinhas/fotos/F161.jpeg",
+  "modelo2": "M1",
+  "rostos": [
+   [
+    0.25,
+    0.1,
+    0.21,
+    0.167
+   ],
+   [
+    0.62,
+    0.233,
+    0.22,
+    0.167
+   ],
+   [
+    0.41,
+    0.333,
+    0.22,
+    0.173
+   ],
+   [
+    0.12,
+    0.44,
+    0.22,
+    0.167
+   ],
+   [
+    0.33,
+    0.56,
+    0.22,
+    0.167
+   ]
+  ],
+  "foco": [
+   0.01,
+   0,
+   0.95,
+   1
+  ],
+  "secao": "Bandas"
+ },
+ {
+  "codigo": "F162",
+  "artista_banda": "Foo Fighters",
+  "colecao": "Geral",
+  "raridade": "Comum",
+  "modelo": "C01",
+  "sha256": "b892f4739b69ac4bf16d7608b111cfb837ac08e003fc16e2c1767bed29684e32",
+  "largura_px": 499,
+  "altura_px": 750,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "banda ou cantor: comum (regra de nov/2026)",
+  "foto": "assets/figurinhas/fotos/F162.jpeg",
+  "modelo2": "M2",
+  "rostos": [
+   [
+    0.076,
+    0.493,
+    0.1,
+    0.08
+   ],
+   [
+    0.18,
+    0.46,
+    0.1,
+    0.093
+   ],
+   [
+    0.321,
+    0.427,
+    0.09,
+    0.093
+   ],
+   [
+    0.431,
+    0.393,
+    0.13,
+    0.107
+   ],
+   [
+    0.691,
+    0.34,
+    0.126,
+    0.107
+   ]
+  ],
+  "foco": [
+   0.011,
+   0.276,
+   0.883,
+   0.765
+  ],
+  "secao": "Bandas"
+ },
+ {
+  "codigo": "F163",
+  "artista_banda": "Maroon 5",
+  "colecao": "Geral",
+  "raridade": "Comum",
+  "modelo": "C01",
+  "sha256": "492e00ab5ed5b6dd7f317b7b9eb1078663f18e1b7c4093fd26bd8f762cb2878b",
+  "largura_px": 500,
+  "altura_px": 610,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "banda ou cantor: comum (regra de nov/2026)",
+  "foto": "assets/figurinhas/fotos/F163.jpeg",
+  "modelo2": "M3",
+  "rostos": [
+   [
+    0.32,
+    0.262,
+    0.11,
+    0.107
+   ],
+   [
+    0.63,
+    0.23,
+    0.1,
+    0.107
+   ],
+   [
+    0.2,
+    0.459,
+    0.13,
+    0.131
+   ],
+   [
+    0.42,
+    0.467,
+    0.14,
+    0.123
+   ],
+   [
+    0.71,
+    0.467,
+    0.11,
+    0.123
+   ]
+  ],
+  "foco": [
+   0.13,
+   0.151,
+   0.89,
+   0.826
+  ],
+  "secao": "Bandas"
+ },
+ {
+  "codigo": "F164",
+  "artista_banda": "Weezer",
+  "colecao": "Geral",
+  "raridade": "Comum",
+  "modelo": "C01",
+  "sha256": "52f6f39a4add8e931f8b2f4056d8c35789db77315558b7c7395f53317a35a766",
+  "largura_px": 770,
+  "altura_px": 958,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "banda ou cantor: comum (regra de nov/2026)",
+  "foto": "assets/figurinhas/fotos/F164.jpeg",
+  "modelo2": "M4",
+  "rostos": [
+   [
+    0.104,
+    0.282,
+    0.104,
+    0.084
+   ],
+   [
+    0.247,
+    0.297,
+    0.104,
+    0.089
+   ],
+   [
+    0.429,
+    0.261,
+    0.097,
+    0.084
+   ],
+   [
+    0.558,
+    0.313,
+    0.117,
+    0.094
+   ]
+  ],
+  "foco": [
+   0.045,
+   0.205,
+   0.734,
+   0.576
+  ],
+  "secao": "Bandas"
+ },
+ {
+  "codigo": "F165",
+  "artista_banda": "Twenty One Pilots",
+  "colecao": "Geral",
+  "raridade": "Comum",
+  "modelo": "C01",
+  "sha256": "f9ed6a5744909d077cc3353c58742cf481206fc81a7d040a7ef2078d7f105553",
+  "largura_px": 750,
+  "altura_px": 750,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "banda ou cantor: comum (regra de nov/2026)",
+  "foto": "assets/figurinhas/fotos/F165.jpeg",
+  "modelo2": "M1",
+  "rostos": [
+   [
+    0.273,
+    0.167,
+    0.127,
+    0.153
+   ],
+   [
+    0.52,
+    0.193,
+    0.147,
+    0.167
+   ]
+  ],
+  "foco": [
+   0.2,
+   0.067,
+   0.74,
+   0.66
+  ],
+  "secao": "Bandas"
+ },
+ {
+  "codigo": "F166",
+  "artista_banda": "U2",
+  "colecao": "Geral",
+  "raridade": "Comum",
+  "modelo": "C01",
+  "sha256": "5ba12334666c15de70e2826856403438e1960f959bfe98d9940312e41d316b54",
+  "largura_px": 1200,
+  "altura_px": 1200,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "banda ou cantor: comum (regra de nov/2026)",
+  "foto": "assets/figurinhas/fotos/F166.jpeg",
+  "modelo2": "M2",
+  "rostos": [
+   [
+    0.142,
+    0.3,
+    0.108,
+    0.117
+   ],
+   [
+    0.392,
+    0.283,
+    0.117,
+    0.15
+   ],
+   [
+    0.592,
+    0.3,
+    0.1,
+    0.108
+   ],
+   [
+    0.75,
+    0.308,
+    0.117,
+    0.125
+   ]
+  ],
+  "foco": [
+   0.083,
+   0.193,
+   0.925,
+   0.703
+  ],
+  "secao": "Bandas"
+ },
+ {
+  "codigo": "F167",
+  "artista_banda": "Simple Plan",
+  "colecao": "Geral",
+  "raridade": "Comum",
+  "modelo": "C01",
+  "sha256": "92c115cc3a5ab8bdea70be24a6224cae3689ad36aa98a12cf7671ad540b5f06a",
+  "largura_px": 1080,
+  "altura_px": 1080,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "banda ou cantor: comum (regra de nov/2026)",
+  "foto": "assets/figurinhas/fotos/F167.jpeg",
+  "modelo2": "M3",
+  "rostos": [
+   [
+    0.139,
+    0.306,
+    0.116,
+    0.139
+   ],
+   [
+    0.398,
+    0.287,
+    0.083,
+    0.102
+   ],
+   [
+    0.435,
+    0.398,
+    0.097,
+    0.12
+   ],
+   [
+    0.602,
+    0.472,
+    0.093,
+    0.102
+   ],
+   [
+    0.681,
+    0.352,
+    0.097,
+    0.102
+   ]
+  ],
+  "foco": [
+   0.081,
+   0.204,
+   0.836,
+   0.824
+  ],
+  "secao": "Bandas"
+ },
+ {
+  "codigo": "F168",
+  "artista_banda": "Rihanna",
+  "colecao": "Geral",
+  "raridade": "Comum",
+  "modelo": "C01",
+  "sha256": "14fbba76374d9e24ee9b6d603843ba1bc009dcf94f8ddd6ee616347401a2d333",
+  "largura_px": 736,
+  "altura_px": 1104,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "banda ou cantor: comum (regra de nov/2026)",
+  "foto": "assets/figurinhas/fotos/F168.jpeg",
+  "modelo2": "M1",
+  "rostos": [
+   [
+    0.577,
+    0.303,
+    0.163,
+    0.127
+   ]
+  ],
+  "foco": [
+   0.3,
+   0.24,
+   0.9,
+   0.65
+  ],
+  "secao": "Artistas"
+ },
+ {
+  "codigo": "F169",
+  "artista_banda": "Lady Gaga",
+  "colecao": "Geral",
+  "raridade": "Comum",
+  "modelo": "C01",
+  "sha256": "396e0ca432ae4797403110235dbf7583054f34d99e481439cf0c52e8378465b3",
+  "largura_px": 1199,
+  "altura_px": 1536,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "banda ou cantor: comum (regra de nov/2026)",
+  "foto": "assets/figurinhas/fotos/F169.jpeg",
+  "modelo2": "M2",
+  "rostos": [
+   [
+    0.45,
+    0.169,
+    0.234,
+    0.195
+   ]
+  ],
+  "foco": [
+   0.3,
+   0.12,
+   0.8,
+   0.55
+  ],
+  "secao": "Artistas"
+ },
+ {
+  "codigo": "F170",
+  "artista_banda": "Jão",
+  "colecao": "Geral",
+  "raridade": "Comum",
+  "modelo": "C01",
+  "sha256": "3b08fcafa0b01c72e568120065a812e7ca79af0476f1a80708bcc4556896db10",
+  "largura_px": 720,
+  "altura_px": 952,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "banda ou cantor: comum (regra de nov/2026)",
+  "foto": "assets/figurinhas/fotos/F170.jpeg",
+  "modelo2": "M3",
+  "rostos": [
+   [
+    0.368,
+    0.273,
+    0.333,
+    0.294
+   ]
+  ],
+  "foco": [
+   0.2,
+   0.2,
+   0.85,
+   0.75
+  ],
+  "secao": "Artistas"
+ },
+ {
+  "codigo": "F172",
+  "artista_banda": "Mariah Carey",
+  "colecao": "Geral",
+  "raridade": "Comum",
+  "modelo": "C01",
+  "sha256": "ccaa7ef84c393bdb45cfc50f87ad6d7ef8cd6d1948e37d54516391abc52d7cce",
+  "largura_px": 1200,
+  "altura_px": 1799,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "banda ou cantor: comum (regra de nov/2026)",
+  "foto": "assets/figurinhas/fotos/F172.jpeg",
+  "modelo2": "M1",
+  "rostos": [
+   [
+    0.375,
+    0.161,
+    0.208,
+    0.145
+   ]
+  ],
+  "foco": [
+   0.25,
+   0.14,
+   0.75,
+   0.45
+  ],
+  "secao": "Artistas"
+ }
+]

@@ -1,5 +1,5 @@
-// Figurinha no estilo dos 8 modelos novos (M1..M8): a arte do modelo é uma imagem; a foto original entra INTEIRA dentro da janela
-// (maior tamanho que cabe na forma, sem cortar) e o nome vai no rótulo. Coordenadas: 360 x 475.
+// Figurinha no estilo dos 8 modelos novos (M1..M8): a arte do modelo é uma imagem; a foto original PREENCHE a janela
+// (sem faixas dos lados; a posição é escolhida pra guardar os rostos) e o nome vai no rótulo. Coordenadas: 360 x 475.
 import { seloTeamSVG } from './selo-team.js';
 import { nomeRaridade, ehBeatles } from './album-logic.js';
 import { MODELOS2 } from './modelos2-data.js';
@@ -72,8 +72,19 @@ export function planoFoto(e, id) {
   const axis = (v, size, lo, hi) => (size >= hi - lo ? clamp(v, hi - size, lo) : lo + (hi - lo - size) / 2);
   const place = (sc) => { const W = pw * sc, H = ph * sc; return { W, H, x: axis((x0 + x1) / 2 - ((F.x0 + F.x1) / 2) * W, W, x0, x1), y: axis((y0 + y1) / 2 - ((F.y0 + F.y1) / 2) * H, H, y0, y1) }; };
   const ok = (p) => [[F.x0, F.y0], [F.x1, F.y0], [F.x1, F.y1], [F.x0, F.y1]].every(([u, v]) => inPoly(L.poly, p.x + u * p.W, p.y + v * p.H));
-  let sc = cover, p = place(sc);
-  for (let i = 1; i <= 60 && !ok(p); i++) { sc = cover * Math.pow((contain * 0.5) / cover, i / 60); p = place(sc); }
+  const sc = cover; let p = place(sc);
+  // a foto SEMPRE preenche a janela (sem faixa borrada dos lados); o que se ajusta é a posição, pra guardar o máximo de rosto
+  if (!ok(p)) {
+    const faces = (e.rostos || []).map(([x, y, w, h]) => [x, Math.max(0, y - h * 0.3), x + w, Math.min(1, y + h * 1.05)]);
+    const dentro = (q) => faces.reduce((n, [a, b, c, d]) => n + [[a, b], [c, b], [c, d], [a, d], [(a + c) / 2, b], [(a + c) / 2, d]].filter(([u, v]) => inPoly(L.poly, q.x + u * q.W, q.y + v * q.H)).length, 0);
+    let best = p, score = dentro(p), dist = 0;
+    for (let i = 0; i <= 40; i++) for (let j = 0; j <= 40; j++) {
+      const q = { W: p.W, H: p.H, x: x1 - p.W + ((x0 - x1 + p.W) * i) / 40, y: y1 - p.H + ((y0 - y1 + p.H) * j) / 40 };
+      const s = dentro(q), d = Math.hypot(q.x - p.x, q.y - p.y);
+      if (s > score || (s === score && d < dist)) { best = q; score = s; dist = d; }
+    }
+    p = best;
+  }
   const bg = place(cover * 1.18);
   const r = { fundo: { x: n1(bg.x), y: n1(bg.y), w: n1(bg.W), h: n1(bg.H) }, x: n1(p.x), y: n1(p.y), w: n1(p.W), h: n1(p.H), escala: sc, cobre: sc >= cover - 1e-9, poly: L.poly, cx: L.cx, cy: L.cy, ang: L.ang, foco: F };
   if (e.codigo) planCache.set(key, r); return r;
