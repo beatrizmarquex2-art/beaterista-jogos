@@ -582,7 +582,11 @@
    0.862,
    0.916
   ],
-  "secao": "Bandas"
+  "secao": "Bandas",
+  "ajuste": [
+   -0.1,
+   0
+  ]
  },
  {
   "codigo": "F025",

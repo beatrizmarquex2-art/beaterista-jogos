@@ -384,6 +384,36 @@
   "secao": "Bandas"
  },
  {
+  "codigo": "F153",
+  "artista_banda": "Luísa Sonza",
+  "colecao": "Geral",
+  "raridade": "Comum",
+  "modelo": "C01",
+  "sha256": "84f2d253d7ff6ea46001025ce2ec8c735863b46d853348c645b450ecdd4b60d0",
+  "largura_px": 815,
+  "altura_px": 1040,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "banda ou cantor: comum (regra de nov/2026)",
+  "foto": "assets/figurinhas/fotos/F153.jpeg",
+  "modelo2": "M1",
+  "rostos": [
+   [
+    0.398,
+    0.154,
+    0.206,
+    0.186
+   ]
+  ],
+  "foco": [
+   0.15,
+   0.05,
+   0.85,
+   0.65
+  ],
+  "secao": "Artistas"
+ },
+ {
   "codigo": "F154",
   "artista_banda": "Ana Castela",
   "colecao": "Geral",
@@ -1128,6 +1158,64 @@
   "secao": "Artistas"
  },
  {
+  "codigo": "F171",
+  "artista_banda": "Backstreet Boys",
+  "colecao": "Geral",
+  "raridade": "Comum",
+  "modelo": "C01",
+  "sha256": "4b98536af431e99fc9af9a9777c71fe65724501c2d537c26759e3c693cb4eb83",
+  "largura_px": 1046,
+  "altura_px": 1503,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "banda ou cantor: comum (regra de nov/2026)",
+  "foto": "assets/figurinhas/fotos/F171.jpeg",
+  "modelo2": "M1",
+  "rostos": [
+   [
+    0.392,
+    0.08,
+    0.287,
+    0.22
+   ],
+   [
+    0.722,
+    0.2,
+    0.253,
+    0.2
+   ],
+   [
+    0.186,
+    0.326,
+    0.244,
+    0.193
+   ],
+   [
+    0.454,
+    0.413,
+    0.282,
+    0.24
+   ],
+   [
+    0.239,
+    0.625,
+    0.296,
+    0.22
+   ]
+  ],
+  "foco": [
+   0.05,
+   0.03,
+   0.98,
+   0.9
+  ],
+  "secao": "Bandas",
+  "ajuste": [
+   0,
+   -0.07
+  ]
+ },
+ {
   "codigo": "F172",
   "artista_banda": "Mariah Carey",
   "colecao": "Geral",
@@ -1154,6 +1242,126 @@
    0.14,
    0.75,
    0.45
+  ],
+  "secao": "Artistas"
+ },
+ {
+  "codigo": "F173",
+  "artista_banda": "Joelma",
+  "colecao": "Geral",
+  "raridade": "Comum",
+  "modelo": "C01",
+  "sha256": "fec305debd79801af317df9b7dc86d9f8fafc1d91437c85643fa9a99c07ccae7",
+  "largura_px": 660,
+  "altura_px": 850,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "banda ou cantor: comum (regra de nov/2026)",
+  "foto": "assets/figurinhas/fotos/F173.jpeg",
+  "modelo2": "M1",
+  "rostos": [
+   [
+    0.227,
+    0.141,
+    0.273,
+    0.241
+   ]
+  ],
+  "foco": [
+   0.1,
+   0.05,
+   0.75,
+   0.6
+  ],
+  "secao": "Artistas"
+ },
+ {
+  "codigo": "F174",
+  "artista_banda": "David Bowie",
+  "colecao": "Geral",
+  "raridade": "Comum",
+  "modelo": "C01",
+  "sha256": "56635e602e245dbe685dd985df9c223b79587d4541e80444be963fc9092bb839",
+  "largura_px": 1080,
+  "altura_px": 1350,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "banda ou cantor: comum (regra de nov/2026)",
+  "foto": "assets/figurinhas/fotos/F174.jpeg",
+  "modelo2": "M2",
+  "rostos": [
+   [
+    0.296,
+    0.207,
+    0.435,
+    0.437
+   ]
+  ],
+  "foco": [
+   0.2,
+   0.1,
+   0.8,
+   0.7
+  ],
+  "secao": "Artistas"
+ },
+ {
+  "codigo": "F175",
+  "artista_banda": "Ariana Grande",
+  "colecao": "Geral",
+  "raridade": "Comum",
+  "modelo": "C01",
+  "sha256": "71362367644e9ca9a9af7d70ddf6150b620c3d87d3a9a7e9a0fae2dd30b196ab",
+  "largura_px": 736,
+  "altura_px": 1104,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "banda ou cantor: comum (regra de nov/2026)",
+  "foto": "assets/figurinhas/fotos/F175.jpeg",
+  "modelo2": "M4",
+  "rostos": [
+   [
+    0.217,
+    0.272,
+    0.448,
+    0.326
+   ]
+  ],
+  "foco": [
+   0.15,
+   0.2,
+   0.75,
+   0.65
+  ],
+  "secao": "Artistas"
+ },
+ {
+  "codigo": "F176",
+  "artista_banda": "Olivia Rodrigo",
+  "colecao": "Geral",
+  "raridade": "Comum",
+  "modelo": "C01",
+  "sha256": "0387e662439b04155dfedffa976daf073481396bc59a33ca1a936faf8daca858",
+  "largura_px": 530,
+  "altura_px": 600,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "banda ou cantor: comum (regra de nov/2026)",
+  "foto": "assets/figurinhas/fotos/F176.jpeg",
+  "modelo2": "M1",
+  "rostos": [
+   [
+    0.292,
+    0.058,
+    0.368,
+    0.45
+   ]
+  ],
+  "foco": [
+   0.2,
+   0.02,
+   0.8,
+   0.65
   ],
   "secao": "Artistas"
  }

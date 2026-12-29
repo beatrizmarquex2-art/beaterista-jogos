@@ -85,6 +85,7 @@ export function planoFoto(e, id) {
     }
     p = best;
   }
+  if (e.ajuste) p = { ...p, x: clamp(p.x + e.ajuste[0] * bw, x1 - p.W, x0), y: clamp(p.y + e.ajuste[1] * bh, y1 - p.H, y0) }; // acerto fino pedido pela Bea (fração da janela), sem nunca abrir faixa
   const bg = place(cover * 1.18);
   const r = { fundo: { x: n1(bg.x), y: n1(bg.y), w: n1(bg.W), h: n1(bg.H) }, x: n1(p.x), y: n1(p.y), w: n1(p.W), h: n1(p.H), escala: sc, cobre: sc >= cover - 1e-9, poly: L.poly, cx: L.cx, cy: L.cy, ang: L.ang, foco: F };
   if (e.codigo) planCache.set(key, r); return r;
