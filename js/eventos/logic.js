@@ -13,11 +13,12 @@ export const CARTAS = [
 export const anoNovo = (s) => (s && s.ev && s.ev.anonovo) || {};
 export const temCarta = (s, codigo) => (anoNovo(s).cards || []).includes(codigo);
 export const completo = (s) => CARTAS.every((c) => temCarta(s, c.codigo));
-export const podeAvisar = (agora = Date.now()) => agora >= AVISO_DE && agora < AVISO_ATE;
+export const PRONTO = false; // o evento de Ano Novo ainda está sendo criado pela Bea: enquanto false, só "em breve" (sem aviso e sem entregar cartas)
+export const podeAvisar = (agora = Date.now(), pronto = PRONTO) => pronto && agora >= AVISO_DE && agora < AVISO_ATE;
 
 /** Registra a visita e entrega o que foi merecido. `estrelas` = total atual. Devolve o mesmo `state` se nada mudou. */
-export function atualizar(state, { agora = Date.now(), estrelas = 0, pago = false } = {}) {
-  if (!pago || agora < AVISO_DE) return state;
+export function atualizar(state, { agora = Date.now(), estrelas = 0, pago = false, pronto = PRONTO } = {}) {
+  if (!pronto || !pago || agora < AVISO_DE) return state;
   const a = anoNovo(state);
   const base = typeof a.base === 'number' ? a.base : estrelas; // só contam as estrelas ganhas depois que o evento começou
   const vespera = !!a.vespera || agora < ANO; const virada = !!a.virada || (agora >= ANO && agora < AVISO_ATE);

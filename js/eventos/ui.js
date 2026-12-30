@@ -62,7 +62,7 @@ export function painel() {
   const desenha = (s) => {
     const t = agora(); const comecou = t >= E.AVISO_DE;
     raiz.replaceChildren(
-      h('section', { class: 'ev-card' },
+      !E.PRONTO ? breve('Ano Novo') : h('section', { class: 'ev-card' },
         h('div', { class: 'ev-topo' }, h('div', {}, h('small', {}, comecou ? 'no ar' : 'começa dia 31'), h('h2', {}, 'A virada do Paul'), h('p', {}, '4 cartas de ano novo')), h('img', { src: 'assets/sazonal/paul-anonovo.webp', alt: '' })),
         leque(s),
         ...E.CARTAS.map((c) => h('div', { class: 'ev-missao' }, h('span', {}, h('b', {}, c.nome), h('small', {}, c.como)), h('em', {}, E.temCarta(s, c.codigo) ? 'feito' : ''))),
