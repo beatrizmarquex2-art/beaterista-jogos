@@ -1,5 +1,6 @@
 // Lógica do álbum de figurinhas (sem tela): pacotes, sorteio, colar, contagem. Tudo determinístico e idempotente:
 // o mesmo pacote (mesmo id) sempre dá as mesmas figurinhas e nunca é entregue nem aberto duas vezes.
+import { mergeEv } from '../eventos/logic.js';
 import { rng, hashSeed } from './ornaments.js';
 
 export const PACK_SIZE = 3; // pacote comum e prêmio de jogo: 3 figurinhas (a roleta dá de 1 a 3)
@@ -247,6 +248,7 @@ export function mergeStates(a, b) {
   const lendFesta = { ...(A.lendFesta || {}), ...(B.lendFesta || {}) }; if (Object.keys(lendFesta).length) out.lendFesta = lendFesta; // lendárias já coladas no álbum lendário (união)
   const seed = [A.seed, B.seed].filter(Boolean).sort()[0]; if (seed) out.seed = seed;
   const rm = mergeRm(A.rm, B.rm); if (rm) out.rm = rm; // Roleta maluca: antes esta parte se perdia no merge (giros e prêmios sumiam)
+  const ev = mergeEv(A.ev, B.ev); if (ev) out.ev = ev; // eventos (Ano Novo em diante): união, nunca apaga
   const nat = mergeNat(A.nat, B.nat); if (nat) out.nat = nat; // Evento de Natal 2026: fases feitas e figurinhas ganhas (união, nunca apaga)
   return out;
 }

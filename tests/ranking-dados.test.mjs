@@ -64,3 +64,13 @@ test('estudos por mérito: só prova com nota máxima (3 de 3) e aula com 3 acer
   assert.deepEqual(estudosMerito({ tempo: 3 }, { 'dic|bloco1': 33, 'dic|bloco2': 13, 'acorde|violao|C': 33, 'dica|4': 11, 'xx|1': 33 }), { teoria: 1, dic: 1, acorde: 1, dica: 1 });
   assert.equal(totalMerito(null, null), 0);
 });
+
+test('próximo degrau: passar quem está acima, topo e entrar no top 10', async () => {
+  const { degrau } = await import('../js/ranking-dados.js');
+  const l = [{ name: 'Ana', score: 10 }, { name: 'Bia', score: 7, eu: true }];
+  assert.deepEqual(degrau(l, 7), { tipo: 'passar', falta: 4, nome: 'Ana' });
+  assert.deepEqual(degrau([{ name: 'Bia', score: 9, eu: true }, { name: 'Ana', score: 5 }]), { tipo: 'topo', vantagem: 4 });
+  const dez = Array.from({ length: 10 }, (_, i) => ({ name: `A${i}`, score: 20 - i }));
+  assert.deepEqual(degrau(dez, 8), { tipo: 'entrar', falta: 4 });
+  assert.equal(degrau(dez, 0), null); assert.equal(degrau([], 3), null);
+});

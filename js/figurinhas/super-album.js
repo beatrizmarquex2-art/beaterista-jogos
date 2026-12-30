@@ -1,5 +1,6 @@
 // SUPER ÁLBUM BEATERISTA: o livro de capa premium, com o NOME do aluno. Capa, página das exclusivas do Show (filmes 2026) e página das lendárias do Paul.
 // Puro de regra: quem decide o que o aluno tem é o chamador (figurinhas.js); aqui só desenha. Posições em % da arte, então a página escala em qualquer tela.
+import * as EVL from '../eventos/logic.js';
 import { h } from '../util.js';
 
 const A = 'assets/album/';
@@ -40,7 +41,7 @@ export function superAlbum(o) {
   const nShow = o.showOk ? o.show.length : 0;
 
   /* ---- capa ---- */
-  const capa = h('article', { class: 'sa-pg sa-capa', style: `--r:${LEND_W}/${LEND_H}`, 'aria-label': `capa do Super Álbum Beaterista de ${nome}` },
+  const capa = h('article', { class: 'sa-pg sa-capa', style: `--r:${LEND_W}/${LEND_H}`, 'aria-label': `capa do álbum Eventos BeatPlay de ${nome}` },
     h('img', { class: 'sa-bg', src: `${A}capa.webp`, alt: '', draggable: 'false' }),
     h('div', { class: 'sa-placa' }, h('b', {}, 'ALUNO'), h('span', { style: `font-size:${(1.7 * nomeTam(nome)).toFixed(3)}em` }, nome)));
 
@@ -68,8 +69,8 @@ export function superAlbum(o) {
 
   /* ---- legendas embaixo de cada página (recado + ação) ---- */
   const nota = (cls, ...f) => h('div', { class: `sa-nota ${cls}` }, ...f);
-  const notaCapa = nota('sa-n-capa', h('b', {}, `Super Álbum de ${nome}`), h('div', { class: 'sa-chips' },
-    h('span', { class: 'sa-chip' }, `🎬 Show Beaterista ${nShow}/${o.show.length}`), h('span', { class: 'sa-chip' }, '🎄 evento de natal em breve')), h('small', {}, 'deslize pra virar a página →'));
+  const notaCapa = nota('sa-n-capa', h('b', {}, `Eventos BeatPlay de ${nome}`), h('div', { class: 'sa-chips' },
+    h('span', { class: 'sa-chip' }, `🎬 Show Beaterista ${nShow}/${o.show.length}`), h('span', { class: 'sa-chip' }, Date.now() < Date.parse('2026-12-25T09:00:00-03:00') ? '🎄 evento de natal em breve' : Date.now() < Date.parse('2027-01-01T00:00:00-03:00') ? '🎄 evento de natal no ar' : '🎆 eventos do Paul')), h('small', {}, 'deslize pra virar a página →'));
   const notaShow = o.showOk ? nota('sa-n-ok', h('b', {}, `🎉 você já tem as ${o.show.length} do Show Beaterista!`), h('small', {}, 'exclusivas de quem é aluno, ganhas no Show de filmes 2026.'))
     : o.codigo ? nota('sa-n-av', h('b', {}, '🎁 um baú do Show Beaterista está esperando você'), h('button', { type: 'button', class: 'btn primary wide', onclick: o.abrirBau }, 'abrir o baú'))
       : nota('sa-n-av', h('b', {}, '🔒 entre com o seu código de aluno'), h('small', {}, 'as 4 figurinhas do Show são presente pra quem é aluno.'));
@@ -89,7 +90,16 @@ export function superAlbum(o) {
         h('img', { src: c.img, alt: '', loading: 'lazy', draggable: 'false' }), tem ? null : h('span', { class: 'sa-cad', 'aria-hidden': 'true' }, '🔒')); })),
     h('p', { class: 'sa-nt-rod' }, nNatal === (o.natal || []).length ? 'coleção completa! 🎄' : 'jogue o evento de natal pra liberar'));
   const notaNatal = nota('sa-n-av', h('b', {}, '🎄 evento de natal'), h('small', {}, 'Cards de Eventos: jogue os 5 desafios (25/12 às 9h até 31/12) e libere as 4 figurinhas.'), h('small', {}, `${nNatal}/${(o.natal || []).length} liberadas`));
-  const paginas = [[capa, notaCapa, 'capa'], [show, notaShow, 'Show'], [natalPg, notaNatal, 'Natal']];
+  /* ---- Ano Novo (arte da Bea, 4 espaços) e os próximos eventos ---- */
+  const nAno = EVL.CARTAS.filter((c) => o.temEvento && o.temEvento(c)).length;
+  const anoPg = h('article', { class: 'sa-pg sa-anopg', 'aria-label': 'Cards de Eventos: Ano Novo' },
+    h('img', { class: 'sa-ano-bg', src: 'assets/eventos/pagina-anonovo.webp', alt: '', draggable: 'false' }),
+    ...EVL.CARTAS.map((c, i) => (o.temEvento && o.temEvento(c) ? h('img', { class: `sa-ano-slot s${i}`, src: c.img, alt: c.nome, draggable: 'false' }) : null)));
+  const notaAno = nota('sa-n-av', h('b', {}, '🎆 evento de ano novo'), h('small', {}, EVL.PRONTO ? `a partir de 31/12, na aba Eventos do Início. ${nAno}/4 liberadas` : 'em breve'));
+  const breve = (nome, sel) => [h('article', { class: 'sa-pg sa-natalpg sa-brevepg', 'aria-label': `${nome}, em breve` },
+    h('div', { class: 'sa-nt-topo' }, h('b', {}, 'CARDS DE EVENTOS'), h('span', {}, `${sel} ${nome.toUpperCase()}`)), h('p', { class: 'sa-breve' }, 'em breve')),
+  nota('sa-n-av', h('b', {}, `${sel} ${nome}`), h('small', {}, 'em breve no seu álbum')), nome];
+  const paginas = [[capa, notaCapa, 'capa'], [show, notaShow, 'Show'], [natalPg, notaNatal, 'Natal'], [anoPg, notaAno, 'Ano Novo'], breve('Férias', '🌴'), breve('Volta às aulas', '🎒')];
   // as lendárias do Paul ficam na própria coleção (2º lugar do álbum)
   const trilho = h('div', { class: 'sa-trilho', role: 'list' }, ...paginas.map(([pg, nt]) => h('section', { class: 'sa-folha', role: 'listitem' }, pg, nt)));
   const pontos = h('div', { class: 'sa-pontos', role: 'tablist', 'aria-label': 'páginas do álbum' }, ...paginas.map(([, , nm], i) => h('button', { type: 'button', role: 'tab', 'aria-label': `página ${nm}`, onclick: () => ir(i) })));

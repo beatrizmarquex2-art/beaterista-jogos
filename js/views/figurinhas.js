@@ -31,7 +31,7 @@ const ROTULO = { 'Na mão': 'minhas figurinhas', Beaterista: 'exclusivas' }; // 
 const ABA_ANTIGA = { Minhas: 'Na mão' };
 /** O Álbum abre numa LISTA compacta de coleções, cada uma com o seu nível (pedido da Bea, nov/2026). `tab` = qual livro/tela abre ao tocar. */
 const COLECOES = [
-  { tab: 'Super Álbum', nome: 'Super Álbum Beaterista', nivel: 'Cards de Eventos · com o seu nome', cor: '#7d1020', fg: '#ffd23f', ic: '👑' },
+  { tab: 'Super Álbum', nome: 'Eventos BeatPlay', nivel: 'Cards de Eventos · com o seu nome', cor: '#7d1020', fg: '#ffd23f', ic: '👑' },
   { tab: 'Lendárias', nome: 'SUPER PAUL', nivel: 'Lendária', cor: '#0b0b10', fg: '#ffd23f', ic: '⚡' },
   { tab: 'Beatlemania', nome: 'Beatlemania', nivel: 'Clássico', cor: '#17224a', fg: '#ffd23f', ic: '🪲' },
   { tab: 'Bandas', nome: 'Bandas', nivel: 'Comum', cor: '#c4182c', fg: '#fff6e0', ic: '🎸' },
@@ -260,7 +260,7 @@ export function mount(host, parts = [], opts = {}) {
   /** Super Álbum: capa com o nome do aluno + página dos Cards de Eventos (Show); as lendárias do Paul têm coleção própria. */
   function superView() {
     const cod = !!CODE.saved(); const showOk = SHW.temShow(cod) && SHW.aberto();
-    const sa = superAlbum({ nome: opts.nome, lendarias: LEND.LENDARIAS, temLendaria: (c) => LEND.temLendaria(state, c.codigo), show: SHW.SHOW_LENDARIAS, natal: NAT.NATAL_EVENTO, temNatal: (c) => NAT.temNatal(state, c), showOk, codigo: cod,
+    const sa = superAlbum({ nome: opts.nome, lendarias: LEND.LENDARIAS, temLendaria: (c) => LEND.temLendaria(state, c.codigo), show: SHW.SHOW_LENDARIAS, natal: NAT.NATAL_EVENTO, temNatal: (c) => NAT.temNatal(state, c), temEvento: (c) => !!(state.ev && state.ev.anonovo && (state.ev.anonovo.cards || []).includes(c.codigo)), showOk, codigo: cod,
       abrirBau, ver: (c, bloq, tipo) => (tipo === 'natal' ? (NAT.temNatal(state, c) ? verNatal(c) : toast('🎄 complete os desafios do evento de natal pra liberar esta figurinha!')) : tipo === 'paul' ? verLendaria(c) : verShow(c, !bloq)), enviarPrint: () => enviarPrint('lendaria') });
     return h('section', { class: 'fig-col' }, sa.el);
   }

@@ -291,3 +291,36 @@ html[data-natal] .in-festa-natal { margin-top: 40px; } /* desce o recado pra gui
 .in-festa-x { width: 26px; height: 26px; font-size: 17px; }
 html[data-natal] .in-parc { margin-top: 40px; } /* desce a faixa pra guirlanda de luzes não cobrir o texto */
 html[data-natal] .in-festa-natal { margin-top: 0; }
+
+/* ---------- eventos do Paul (virada dourada) ---------- */
+.ev-abas { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 99px; background: rgba(255,255,255,.08); position: sticky; top: 8px; z-index: 5; backdrop-filter: blur(10px); }
+.ev-abas button { height: 40px; border: 0; border-radius: 99px; background: none; color: #fff; font: 800 14px "Hanken Grotesk", sans-serif; cursor: pointer; }
+.ev-abas button[aria-selected="true"] { background: linear-gradient(135deg, #fbe3a3, #e0a232); color: #2a1a05; }
+.inicio.em-eventos > :not(.ev-abas):not(.ev-painel) { display: none !important; }
+.ev-painel { display: grid; gap: 14px; }
+.ev-card { border-radius: 22px; padding: 16px; background: radial-gradient(130% 70% at 50% 0, #3b2a6b, #141238 55%, #0b0c24); border: 1px solid rgba(255,211,110,.35); color: #fff; }
+.ev-topo { display: flex; justify-content: space-between; gap: 10px; align-items: center; }
+.ev-topo img { height: 130px; width: auto; filter: drop-shadow(0 0 18px rgba(255,207,90,.6)); }
+.ev-card small, .ev-caixa small { font: 800 11px "Hanken Grotesk", sans-serif; letter-spacing: .2em; text-transform: uppercase; color: #ffd36e; }
+.ev-card h2, .ev-caixa h2 { margin: 4px 0; font: italic 700 27px/1.1 "Bodoni Moda", serif; color: #ffe7ab; }
+.ev-card p, .ev-caixa p { margin: 0; font-size: 13px; opacity: .85; }
+.ev-leque { display: flex; justify-content: center; gap: 6px; margin: 14px 0; }
+.ev-leque img { width: 23%; max-width: 90px; height: auto; filter: drop-shadow(0 0 8px rgba(255,207,90,.45)); }
+.ev-breve { display: flex; justify-content: space-between; align-items: center; opacity: .75; }
+.ev-breve b { font: italic 700 22px "Bodoni Moda", serif; color: #ffe7ab; }
+.ev-breve em { font: 800 11px "Hanken Grotesk", sans-serif; letter-spacing: .18em; text-transform: uppercase; color: #ffd36e; }
+.ev-ok { text-align: center; font-weight: 800; }
+.ev-ouro { display: flex; align-items: center; justify-content: center; width: 100%; height: 50px; border: 0; border-radius: 16px; background: linear-gradient(135deg, #fbe3a3, #e0a232); color: #2a1a05; font: 400 18px "Anton", sans-serif; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; cursor: pointer; }
+.ev-vidro { width: 100%; height: 44px; margin-top: 8px; border-radius: 14px; border: 1px solid rgba(255,211,110,.55); background: rgba(255,255,255,.06); color: #ffe7ab; font: 700 14px "Hanken Grotesk", sans-serif; cursor: pointer; }
+.ev-link { display: block; margin: 10px auto 0; border: 0; background: none; color: rgba(255,255,255,.65); text-decoration: underline; font: 500 12px "Hanken Grotesk", sans-serif; cursor: pointer; }
+.ev-aviso { position: fixed; inset: 0; z-index: 9000; display: grid; place-items: center; padding: 18px; background: rgba(5,5,18,.82); overflow: auto; }
+.ev-caixa { width: min(360px, 100%); text-align: center; padding: 18px 18px 14px; border-radius: 26px; color: #fff; background: radial-gradient(130% 60% at 50% 0, #3b2a6b, #141238 55%, #08091f); border: 2px solid #e0a232; box-shadow: 0 0 40px rgba(255,207,90,.35); }
+.ev-caixa .ev-paul { height: 150px; width: auto; filter: drop-shadow(0 0 20px rgba(255,207,90,.6)); }
+.ev-trancada { filter: brightness(.45) saturate(.6) !important; }
+.ev-missao { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 0 0 8px; padding: 10px 14px; border-radius: 14px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); }
+.ev-missao b { display: block; font-size: 14px; } .ev-missao small { letter-spacing: 0; text-transform: none; font-weight: 500; font-size: 12px; color: rgba(255,255,255,.72); }
+.ev-missao em { font: 400 15px "Anton", sans-serif; font-style: normal; color: #ffd36e; }
+.ev-natal { text-decoration: none; opacity: 1; }
+.ev-abas, .ev-abas button { border-radius: 99px !important; } .ev-card { border-radius: 22px !important; } .ev-caixa { border-radius: 26px !important; }
+.ev-ouro, .ev-vidro { border-radius: 16px !important; } .ev-missao { border-radius: 14px !important; }
+.ev-caixa .ev-paul { display: block; margin: 0 auto 6px; }

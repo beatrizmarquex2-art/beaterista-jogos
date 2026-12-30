@@ -4,7 +4,7 @@ import { sheet } from '../ui.js';
 import * as CODE from '../codigo.js';
 import { SHOW_LENDARIAS, aberto, marcarAberto, deveAvisar, faltaMs } from './show-lendarias.js';
 
-const emTelaPrincipal = () => /^#\/?(jogos|inicio|estudos|tocar|album|lojinha|perfil|palco)?\/?$/.test(location.hash || '') && !document.querySelector('.sheet-back, .pf, .sf-fundo, .login, .al-entry'); // .sf-fundo = aviso do Show de filmes; espera ele fechar
+const emTelaPrincipal = () => /^#\/?(jogos|inicio|estudos|tocar|album|lojinha|perfil|palco)?\/?$/.test(location.hash || '') && !document.querySelector('.sheet-back, .pf, .sf-fundo, .login, .al-entry, .ev-aviso'); // .sf-fundo = aviso do Show de filmes; espera ele fechar
 
 /** Abre a janela do baú (fechado → revela as 4 lendárias). Usada no aviso ao entrar e no botão da aba Lendárias. */
 export function mostrar() {
