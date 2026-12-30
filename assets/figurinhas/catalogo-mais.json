@@ -1364,5 +1364,1191 @@
    0.65
   ],
   "secao": "Artistas"
+ },
+ {
+  "codigo": "F177",
+  "artista_banda": "Kendrick Lamar",
+  "colecao": "Geral",
+  "raridade": "Comum",
+  "modelo": "C01",
+  "sha256": "1b256895999085c8b4a412bcf056a379f5acd566de071dfa30223377d0e72bd0",
+  "largura_px": 1088,
+  "altura_px": 1390,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "banda ou cantor: comum (regra de nov/2026)",
+  "foto": "assets/figurinhas/fotos/F177.jpeg",
+  "modelo2": "M1",
+  "rostos": [
+   [
+    0.368,
+    0.165,
+    0.368,
+    0.345
+   ]
+  ],
+  "foco": [
+   0.25,
+   0.05,
+   0.8,
+   0.65
+  ],
+  "secao": "Artistas"
+ },
+ {
+  "codigo": "F178",
+  "artista_banda": "Tyler, The Creator",
+  "colecao": "Geral",
+  "raridade": "Comum",
+  "modelo": "C01",
+  "sha256": "b899c83bb779b35f8244bdfce232977db1cd364820882b480c4ac1e03e3c72cd",
+  "largura_px": 1200,
+  "altura_px": 1200,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "banda ou cantor: comum (regra de nov/2026)",
+  "foto": "assets/figurinhas/fotos/F178.jpeg",
+  "modelo2": "M4",
+  "rostos": [
+   [
+    0.242,
+    0.3,
+    0.492,
+    0.525
+   ]
+  ],
+  "foco": [
+   0.2,
+   0.05,
+   0.8,
+   0.8
+  ],
+  "secao": "Artistas"
+ },
+ {
+  "codigo": "F179",
+  "artista_banda": "Pharrell Williams",
+  "colecao": "Geral",
+  "raridade": "Comum",
+  "modelo": "C01",
+  "sha256": "6da353687a06b6cfaa14f11a89d8e1eb0c33633c35cba2836e592a64dd7120a7",
+  "largura_px": 1124,
+  "altura_px": 1366,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "banda ou cantor: comum (regra de nov/2026)",
+  "foto": "assets/figurinhas/fotos/F179.jpeg",
+  "modelo2": "M2",
+  "rostos": [
+   [
+    0.48,
+    0.234,
+    0.391,
+    0.344
+   ]
+  ],
+  "foco": [
+   0.25,
+   0.05,
+   0.95,
+   0.6
+  ],
+  "secao": "Artistas"
+ },
+ {
+  "codigo": "F180",
+  "artista_banda": "Emicida",
+  "colecao": "Geral",
+  "raridade": "Comum",
+  "modelo": "C01",
+  "sha256": "f06775c99f887789e598810612d033af9ce0d50c7036281774f368930761d422",
+  "largura_px": 630,
+  "altura_px": 700,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "banda ou cantor: comum (regra de nov/2026)",
+  "foto": "assets/figurinhas/fotos/F180.jpeg",
+  "modelo2": "M1",
+  "rostos": [
+   [
+    0.325,
+    0.057,
+    0.492,
+    0.371
+   ]
+  ],
+  "foco": [
+   0.275,
+   0.057,
+   0.867,
+   0.528
+  ],
+  "secao": "Artistas"
+ },
+ {
+  "codigo": "F181",
+  "artista_banda": "Liniker",
+  "colecao": "Geral",
+  "raridade": "Comum",
+  "modelo": "C01",
+  "sha256": "909567cd8ef099166cc6974a9151f0b7a9383032f8e69ba68645b422799afbe0",
+  "largura_px": 1080,
+  "altura_px": 1350,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "banda ou cantor: comum (regra de nov/2026)",
+  "foto": "assets/figurinhas/fotos/F181.jpeg",
+  "modelo2": "M4",
+  "rostos": [
+   [
+    0.162,
+    0.015,
+    0.639,
+    0.548
+   ]
+  ],
+  "foco": [
+   0.112,
+   0.015,
+   0.851,
+   0.663
+  ],
+  "secao": "Artistas"
+ },
+ {
+  "codigo": "F182",
+  "artista_banda": "Nando Reis",
+  "colecao": "Geral",
+  "raridade": "Comum",
+  "modelo": "C01",
+  "sha256": "55cd70d2ea45ebba5f0d551cb0e150a146fc5e61ba493c4615d61a6ba2a2ed5e",
+  "largura_px": 620,
+  "altura_px": 740,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "banda ou cantor: comum (regra de nov/2026)",
+  "foto": "assets/figurinhas/fotos/F182.jpeg",
+  "modelo2": "M2",
+  "rostos": [
+   [
+    0.323,
+    0.068,
+    0.339,
+    0.324
+   ]
+  ],
+  "foco": [
+   0.273,
+   0.068,
+   0.712,
+   0.492
+  ],
+  "secao": "Artistas"
+ },
+ {
+  "codigo": "F183",
+  "artista_banda": "Tim Bernardes",
+  "colecao": "Geral",
+  "raridade": "Comum",
+  "modelo": "C01",
+  "sha256": "9422b459e0586b23dbcc23cec88f0f65662aed4250e2f3e7097e00a9de7c0dab",
+  "largura_px": 760,
+  "altura_px": 800,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "banda ou cantor: comum (regra de nov/2026)",
+  "foto": "assets/figurinhas/fotos/F183.jpeg",
+  "modelo2": "M1",
+  "rostos": [
+   [
+    0.289,
+    0.094,
+    0.428,
+    0.406
+   ]
+  ],
+  "foco": [
+   0.239,
+   0.094,
+   0.767,
+   0.6
+  ],
+  "secao": "Artistas"
+ },
+ {
+  "codigo": "F184",
+  "artista_banda": "Alceu Valença",
+  "colecao": "Geral",
+  "raridade": "Comum",
+  "modelo": "C01",
+  "sha256": "90b4114b4f979436fbcd2346ee3c56e8418d74367e52d4dfab7985e3d6cd09f1",
+  "largura_px": 600,
+  "altura_px": 660,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "banda ou cantor: comum (regra de nov/2026)",
+  "foto": "assets/figurinhas/fotos/F184.jpeg",
+  "modelo2": "M4",
+  "rostos": [
+   [
+    0.158,
+    0.061,
+    0.733,
+    0.591
+   ]
+  ],
+  "foco": [
+   0.108,
+   0.061,
+   0.941,
+   0.752
+  ],
+  "secao": "Artistas"
+ },
+ {
+  "codigo": "F185",
+  "artista_banda": "Ringo Starr — The Beatles",
+  "colecao": "Beatles",
+  "raridade": "Comum",
+  "modelo": "C01",
+  "sha256": "ea24aceff8cc6317b8cc3ddda7077244acb62df5641b6e3a014c1c787a27483f",
+  "largura_px": 600,
+  "altura_px": 760,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "Comum por exclusão da lista de raras e exclusivas",
+  "foto": "assets/figurinhas/fotos/F185.jpeg",
+  "modelo2": "M1",
+  "rostos": [
+   [
+    0.45,
+    0.447,
+    0.25,
+    0.224
+   ]
+  ],
+  "foco": [
+   0.37,
+   0.447,
+   0.78,
+   0.871
+  ],
+  "secao": "Beatlemania",
+  "ajuste": [
+   0,
+   0.2
+  ],
+  "capitulo": "Ringo"
+ },
+ {
+  "codigo": "F186",
+  "artista_banda": "Ringo Starr — The Beatles",
+  "colecao": "Beatles",
+  "raridade": "Comum",
+  "modelo": "C01",
+  "sha256": "b61a704a130dc84daf852caf3236648fe0d154e807e6f2efd8d17a4a32b805a2",
+  "largura_px": 412,
+  "altura_px": 500,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "Comum por exclusão da lista de raras e exclusivas",
+  "foto": "assets/figurinhas/fotos/F186.jpeg",
+  "modelo2": "M2",
+  "rostos": [
+   [
+    0.328,
+    0.12,
+    0.218,
+    0.2
+   ]
+  ],
+  "foco": [
+   0.248,
+   0.12,
+   0.626,
+   0.52
+  ],
+  "secao": "Beatlemania",
+  "capitulo": "Ringo"
+ },
+ {
+  "codigo": "F187",
+  "artista_banda": "Ringo Starr — The Beatles",
+  "colecao": "Beatles",
+  "raridade": "Comum",
+  "modelo": "C01",
+  "sha256": "69599dde3dc8d129f97b3d246f848447206bdabb0c6c53c770f3967bca7d96a9",
+  "largura_px": 735,
+  "altura_px": 880,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "Comum por exclusão da lista de raras e exclusivas",
+  "foto": "assets/figurinhas/fotos/F187.jpeg",
+  "modelo2": "M3",
+  "rostos": [
+   [
+    0.163,
+    0.159,
+    0.381,
+    0.352
+   ]
+  ],
+  "foco": [
+   0.083,
+   0.159,
+   0.624,
+   0.711
+  ],
+  "secao": "Beatlemania",
+  "capitulo": "Ringo"
+ },
+ {
+  "codigo": "F188",
+  "artista_banda": "Ringo Starr — The Beatles",
+  "colecao": "Beatles",
+  "raridade": "Comum",
+  "modelo": "C01",
+  "sha256": "8d57580cdef57cf1505354f6249ba13b783b97ae49173acd730dc26ad7fb6962",
+  "largura_px": 750,
+  "altura_px": 900,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "Comum por exclusão da lista de raras e exclusivas",
+  "foto": "assets/figurinhas/fotos/F188.jpeg",
+  "modelo2": "M4",
+  "rostos": [
+   [
+    0.34,
+    0.106,
+    0.26,
+    0.267
+   ]
+  ],
+  "foco": [
+   0.26,
+   0.106,
+   0.68,
+   0.573
+  ],
+  "secao": "Beatlemania",
+  "capitulo": "Ringo"
+ },
+ {
+  "codigo": "F189",
+  "artista_banda": "George Harrison — The Beatles",
+  "colecao": "Beatles",
+  "raridade": "Comum",
+  "modelo": "C01",
+  "sha256": "644aeac177918c13ea4508fe30044820887c721d88873d05356c1bf798dbab98",
+  "largura_px": 1199,
+  "altura_px": 1360,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "Comum por exclusão da lista de raras e exclusivas",
+  "foto": "assets/figurinhas/fotos/F189.jpeg",
+  "modelo2": "M4",
+  "rostos": [
+   [
+    0.267,
+    0.118,
+    0.183,
+    0.221
+   ]
+  ],
+  "foco": [
+   0.187,
+   0.118,
+   0.53,
+   0.539
+  ],
+  "secao": "Beatlemania",
+  "capitulo": "George"
+ },
+ {
+  "codigo": "F190",
+  "artista_banda": "George Harrison — The Beatles",
+  "colecao": "Beatles",
+  "raridade": "Comum",
+  "modelo": "C01",
+  "sha256": "a6d989a7b55c04ee4180ae0a38eb9cb2713dde06ce9f15ce954ccacc9967a6b1",
+  "largura_px": 736,
+  "altura_px": 736,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "Comum por exclusão da lista de raras e exclusivas",
+  "foto": "assets/figurinhas/fotos/F190.jpeg",
+  "modelo2": "M1",
+  "rostos": [
+   [
+    0.204,
+    0.217,
+    0.217,
+    0.312
+   ]
+  ],
+  "foco": [
+   0.124,
+   0.217,
+   0.501,
+   0.729
+  ],
+  "secao": "Beatlemania",
+  "capitulo": "George"
+ },
+ {
+  "codigo": "F191",
+  "artista_banda": "George Harrison — The Beatles",
+  "colecao": "Beatles",
+  "raridade": "Comum",
+  "modelo": "C01",
+  "sha256": "0f9a53d25531d40397c26291b7f34db8fc8f66b616b7aff84aa91c2f1b26f480",
+  "largura_px": 969,
+  "altura_px": 1150,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "Comum por exclusão da lista de raras e exclusivas",
+  "foto": "assets/figurinhas/fotos/F191.jpeg",
+  "modelo2": "M2",
+  "rostos": [
+   [
+    0.279,
+    0.139,
+    0.268,
+    0.252
+   ]
+  ],
+  "foco": [
+   0.199,
+   0.139,
+   0.627,
+   0.591
+  ],
+  "secao": "Beatlemania",
+  "capitulo": "George"
+ },
+ {
+  "codigo": "F192",
+  "artista_banda": "George Harrison — The Beatles",
+  "colecao": "Beatles",
+  "raridade": "Comum",
+  "modelo": "C01",
+  "sha256": "9badbdc82bb5109c25671bdc517b43cbe85e901d368591f765cdcb2f852996a4",
+  "largura_px": 477,
+  "altura_px": 640,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "Comum por exclusão da lista de raras e exclusivas",
+  "foto": "assets/figurinhas/fotos/F192.jpeg",
+  "modelo2": "M1",
+  "rostos": [
+   [
+    0.262,
+    0.094,
+    0.419,
+    0.281
+   ]
+  ],
+  "foco": [
+   0.182,
+   0.094,
+   0.761,
+   0.575
+  ],
+  "secao": "Beatlemania",
+  "capitulo": "George"
+ },
+ {
+  "codigo": "F193",
+  "artista_banda": "Paul McCartney — The Beatles",
+  "colecao": "Beatles",
+  "raridade": "Comum",
+  "modelo": "C01",
+  "sha256": "1f0811c1b696c577da2911e2addce7b473706483d15f44ad4a396d6929c4c61f",
+  "largura_px": 1200,
+  "altura_px": 1140,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "Comum por exclusão da lista de raras e exclusivas",
+  "foto": "assets/figurinhas/fotos/F193.jpeg",
+  "modelo2": "M2",
+  "rostos": [
+   [
+    0.475,
+    0.079,
+    0.242,
+    0.307
+   ]
+  ],
+  "foco": [
+   0.395,
+   0.079,
+   0.797,
+   0.586
+  ],
+  "secao": "Beatlemania",
+  "capitulo": "Paul"
+ },
+ {
+  "codigo": "F194",
+  "artista_banda": "Paul McCartney — The Beatles",
+  "colecao": "Beatles",
+  "raridade": "Comum",
+  "modelo": "C01",
+  "sha256": "daec88644f02720457d58d1b677ff3fd99da0bbfae2f31bff3f9d6c8d3e68234",
+  "largura_px": 720,
+  "altura_px": 852,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "Comum por exclusão da lista de raras e exclusivas",
+  "foto": "assets/figurinhas/fotos/F194.jpeg",
+  "modelo2": "M1",
+  "rostos": [
+   [
+    0.542,
+    0.117,
+    0.389,
+    0.376
+   ]
+  ],
+  "foco": [
+   0.462,
+   0.117,
+   1,
+   0.693
+  ],
+  "secao": "Beatlemania",
+  "capitulo": "Paul"
+ },
+ {
+  "codigo": "F195",
+  "artista_banda": "Paul McCartney — The Beatles",
+  "colecao": "Beatles",
+  "raridade": "Comum",
+  "modelo": "C01",
+  "sha256": "b4239d986cc9f63115515b65a2470de6e491d1abdb22aacac976b2e29f22d424",
+  "largura_px": 440,
+  "altura_px": 575,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "Comum por exclusão da lista de raras e exclusivas",
+  "foto": "assets/figurinhas/fotos/F195.jpeg",
+  "modelo2": "M4",
+  "rostos": [
+   [
+    0.42,
+    0.261,
+    0.273,
+    0.252
+   ]
+  ],
+  "foco": [
+   0.34,
+   0.261,
+   0.773,
+   0.713
+  ],
+  "secao": "Beatlemania",
+  "capitulo": "Paul"
+ },
+ {
+  "codigo": "F196",
+  "artista_banda": "Paul McCartney — The Beatles",
+  "colecao": "Beatles",
+  "raridade": "Comum",
+  "modelo": "C01",
+  "sha256": "21d08037422b22edf9d7112c010d39cf46dc196a57e38748ec4637fdd2a21709",
+  "largura_px": 640,
+  "altura_px": 546,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "Comum por exclusão da lista de raras e exclusivas",
+  "foto": "assets/figurinhas/fotos/F196.jpeg",
+  "modelo2": "M1",
+  "rostos": [
+   [
+    0.461,
+    0.11,
+    0.305,
+    0.44
+   ]
+  ],
+  "foco": [
+   0.381,
+   0.11,
+   0.846,
+   0.75
+  ],
+  "secao": "Beatlemania",
+  "ajuste": [
+   0.14,
+   0
+  ],
+  "capitulo": "Paul"
+ },
+ {
+  "codigo": "F197",
+  "artista_banda": "John Lennon — The Beatles",
+  "colecao": "Beatles",
+  "raridade": "Comum",
+  "modelo": "C01",
+  "sha256": "271c5b61e0af01e62ca212a699e0b94f6edfdf3cc2f4617d3bd22cb841cd7628",
+  "largura_px": 500,
+  "altura_px": 620,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "Comum por exclusão da lista de raras e exclusivas",
+  "foto": "assets/figurinhas/fotos/F197.jpeg",
+  "modelo2": "M2",
+  "rostos": [
+   [
+    0.22,
+    0.065,
+    0.25,
+    0.226
+   ]
+  ],
+  "foco": [
+   0.14,
+   0.065,
+   0.55,
+   0.491
+  ],
+  "secao": "Beatlemania",
+  "capitulo": "John"
+ },
+ {
+  "codigo": "F198",
+  "artista_banda": "John Lennon — The Beatles",
+  "colecao": "Beatles",
+  "raridade": "Comum",
+  "modelo": "C01",
+  "sha256": "2218b534d1d132cade742efd82e9ca788808e0924fcb8667a315872b9bed93af",
+  "largura_px": 880,
+  "altura_px": 800,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "Comum por exclusão da lista de raras e exclusivas",
+  "foto": "assets/figurinhas/fotos/F198.jpeg",
+  "modelo2": "M1",
+  "rostos": [
+   [
+    0.318,
+    0.05,
+    0.239,
+    0.3
+   ]
+  ],
+  "foco": [
+   0.238,
+   0.05,
+   0.637,
+   0.55
+  ],
+  "secao": "Beatlemania",
+  "ajuste": [
+   -0.14,
+   0
+  ],
+  "capitulo": "John"
+ },
+ {
+  "codigo": "F199",
+  "artista_banda": "RBD",
+  "colecao": "Geral",
+  "raridade": "Comum",
+  "modelo": "C01",
+  "sha256": "9f26b321cfb12bde2ad52819211d8a49fb3e961b322080428d49f2df666f66f9",
+  "largura_px": 736,
+  "altura_px": 770,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "banda ou cantor: comum (regra de nov/2026)",
+  "foto": "assets/figurinhas/fotos/F199.jpeg",
+  "modelo2": "M1",
+  "rostos": [
+   [
+    0.088,
+    0.26,
+    0.109,
+    0.13
+   ],
+   [
+    0.414,
+    0.078,
+    0.095,
+    0.13
+   ],
+   [
+    0.723,
+    0.052,
+    0.099,
+    0.13
+   ],
+   [
+    0.231,
+    0.558,
+    0.102,
+    0.13
+   ],
+   [
+    0.448,
+    0.779,
+    0.129,
+    0.156
+   ],
+   [
+    0.781,
+    0.487,
+    0.122,
+    0.136
+   ]
+  ],
+  "foco": [
+   0.05,
+   0.03,
+   0.95,
+   0.95
+  ],
+  "secao": "Bandas"
+ },
+ {
+  "codigo": "F200",
+  "artista_banda": "Mia Colucci (Anahí)",
+  "colecao": "Geral",
+  "raridade": "Comum",
+  "modelo": "C01",
+  "sha256": "6a7bc67e57b41165a0c7d3b5a82833eb43f9fbd1c4df8a1b281a064153a3fc41",
+  "largura_px": 736,
+  "altura_px": 860,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "banda ou cantor: comum (regra de nov/2026)",
+  "foto": "assets/figurinhas/fotos/F200.jpeg",
+  "modelo2": "M2",
+  "rostos": [
+   [
+    0.34,
+    0.105,
+    0.19,
+    0.244
+   ]
+  ],
+  "foco": [
+   0.25,
+   0.05,
+   0.65,
+   0.5
+  ],
+  "secao": "Artistas"
+ },
+ {
+  "codigo": "F201",
+  "artista_banda": "Pearl Jam",
+  "colecao": "Geral",
+  "raridade": "Comum",
+  "modelo": "C01",
+  "sha256": "dcc7aa1b8cc186b59d4d78f76570bb9323c4586ef7560b999b65a7dfdd5e9354",
+  "largura_px": 344,
+  "altura_px": 330,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "banda ou cantor: comum (regra de nov/2026)",
+  "foto": "assets/figurinhas/fotos/F201.jpeg",
+  "modelo2": "M1",
+  "rostos": [
+   [
+    0.131,
+    0.136,
+    0.131,
+    0.197
+   ],
+   [
+    0.247,
+    0.152,
+    0.102,
+    0.182
+   ],
+   [
+    0.372,
+    0.152,
+    0.122,
+    0.197
+   ],
+   [
+    0.567,
+    0.121,
+    0.116,
+    0.197
+   ],
+   [
+    0.741,
+    0.106,
+    0.116,
+    0.197
+   ]
+  ],
+  "foco": [
+   0.091,
+   0.066,
+   0.897,
+   0.499
+  ],
+  "secao": "Bandas"
+ },
+ {
+  "codigo": "F202",
+  "artista_banda": "The Killers",
+  "colecao": "Geral",
+  "raridade": "Comum",
+  "modelo": "C01",
+  "sha256": "62c3c56e4de90c8b602f2cbf401b9de8b1f0ec3e66b0df8acca5a1755e88d273",
+  "largura_px": 779,
+  "altura_px": 750,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "banda ou cantor: comum (regra de nov/2026)",
+  "foto": "assets/figurinhas/fotos/F202.jpeg",
+  "modelo2": "M2",
+  "rostos": [
+   [
+    0.193,
+    0.12,
+    0.128,
+    0.187
+   ],
+   [
+    0.385,
+    0.147,
+    0.167,
+    0.227
+   ],
+   [
+    0.629,
+    0.107,
+    0.116,
+    0.187
+   ],
+   [
+    0.783,
+    0.133,
+    0.103,
+    0.147
+   ]
+  ],
+  "foco": [
+   0.153,
+   0.067,
+   0.926,
+   0.524
+  ],
+  "secao": "Bandas"
+ },
+ {
+  "codigo": "F203",
+  "artista_banda": "Tame Impala",
+  "colecao": "Geral",
+  "raridade": "Comum",
+  "modelo": "C01",
+  "sha256": "1fd25a283fd0abe0029a0f425c69bd2b265c7bf6e4ed278e67f293e4d43fae43",
+  "largura_px": 236,
+  "altura_px": 280,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "banda ou cantor: comum (regra de nov/2026)",
+  "foto": "assets/figurinhas/fotos/F203.jpeg",
+  "modelo2": "M4",
+  "rostos": [
+   [
+    0.339,
+    0.161,
+    0.254,
+    0.286
+   ]
+  ],
+  "foco": [
+   0.299,
+   0.121,
+   0.633,
+   0.597
+  ],
+  "secao": "Bandas"
+ },
+ {
+  "codigo": "F204",
+  "artista_banda": "Justin Timberlake",
+  "colecao": "Geral",
+  "raridade": "Comum",
+  "modelo": "C01",
+  "sha256": "612856d504d54c26fcd836ecc48377e81ba60b347c6e91294471b79f0e249124",
+  "largura_px": 780,
+  "altura_px": 880,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "banda ou cantor: comum (regra de nov/2026)",
+  "foto": "assets/figurinhas/fotos/F204.jpeg",
+  "modelo2": "M1",
+  "rostos": [
+   [
+    0.359,
+    0.114,
+    0.333,
+    0.386
+   ]
+  ],
+  "foco": [
+   0.319,
+   0.074,
+   0.732,
+   0.65
+  ],
+  "secao": "Artistas"
+ },
+ {
+  "codigo": "F205",
+  "artista_banda": "Whitney Houston",
+  "colecao": "Geral",
+  "raridade": "Comum",
+  "modelo": "C01",
+  "sha256": "f6d5c4ec4d2df5e973cf11d817a924a5d0aed5c975628a3282002a036ca99e7b",
+  "largura_px": 900,
+  "altura_px": 1040,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "banda ou cantor: comum (regra de nov/2026)",
+  "foto": "assets/figurinhas/fotos/F205.jpeg",
+  "modelo2": "M2",
+  "rostos": [
+   [
+    0.4,
+    0.26,
+    0.389,
+    0.423
+   ]
+  ],
+  "foco": [
+   0.36,
+   0.22,
+   0.829,
+   0.833
+  ],
+  "secao": "Artistas"
+ },
+ {
+  "codigo": "F206",
+  "artista_banda": "Sam Smith",
+  "colecao": "Geral",
+  "raridade": "Comum",
+  "modelo": "C01",
+  "sha256": "bf3ce6acd20d92ad596e1202c9f040be308b550cb25c0e78114d3b9deed40942",
+  "largura_px": 740,
+  "altura_px": 830,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "banda ou cantor: comum (regra de nov/2026)",
+  "foto": "assets/figurinhas/fotos/F206.jpeg",
+  "modelo2": "M4",
+  "rostos": [
+   [
+    0.277,
+    0.084,
+    0.412,
+    0.506
+   ]
+  ],
+  "foco": [
+   0.237,
+   0.044,
+   0.729,
+   0.74
+  ],
+  "secao": "Artistas"
+ },
+ {
+  "codigo": "F207",
+  "artista_banda": "Charlie Puth",
+  "colecao": "Geral",
+  "raridade": "Comum",
+  "modelo": "C01",
+  "sha256": "a5ea31d6f461609694660e1ae6fa959dc2183e10a6b282e359672df29405fd5c",
+  "largura_px": 640,
+  "altura_px": 740,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "banda ou cantor: comum (regra de nov/2026)",
+  "foto": "assets/figurinhas/fotos/F207.jpeg",
+  "modelo2": "M1",
+  "rostos": [
+   [
+    0.32,
+    0.095,
+    0.352,
+    0.392
+   ]
+  ],
+  "foco": [
+   0.28,
+   0.055,
+   0.712,
+   0.637
+  ],
+  "secao": "Artistas"
+ },
+ {
+  "codigo": "F208",
+  "artista_banda": "Bob Dylan",
+  "colecao": "Geral",
+  "raridade": "Comum",
+  "modelo": "C01",
+  "sha256": "1a28312c73c1c49982ac32db4210c40437d14be3f5828e3d4916544568bf8ea0",
+  "largura_px": 455,
+  "altura_px": 560,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "banda ou cantor: comum (regra de nov/2026)",
+  "foto": "assets/figurinhas/fotos/F208.jpeg",
+  "modelo2": "M2",
+  "rostos": [
+   [
+    0.374,
+    0.161,
+    0.352,
+    0.268
+   ]
+  ],
+  "foco": [
+   0.334,
+   0.121,
+   0.766,
+   0.579
+  ],
+  "secao": "Artistas"
+ },
+ {
+  "codigo": "F209",
+  "artista_banda": "Mac Miller",
+  "colecao": "Geral",
+  "raridade": "Comum",
+  "modelo": "C01",
+  "sha256": "97c3dff78d2525023747ca052afae63aa462d8fcad138c05c562248bd63ee0b2",
+  "largura_px": 1116,
+  "altura_px": 1100,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "banda ou cantor: comum (regra de nov/2026)",
+  "foto": "assets/figurinhas/fotos/F209.jpeg",
+  "modelo2": "M1",
+  "rostos": [
+   [
+    0.206,
+    0.164,
+    0.341,
+    0.409
+   ]
+  ],
+  "foco": [
+   0.166,
+   0.124,
+   0.587,
+   0.723
+  ],
+  "secao": "Artistas"
+ },
+ {
+  "codigo": "F210",
+  "artista_banda": "Jimmy Page",
+  "colecao": "Geral",
+  "raridade": "Rara",
+  "modelo": "R02",
+  "sha256": "46e944cfb4ac84fbf19d41ef9c505b92aea9a4efc81fa4c76a95ff1b182a811d",
+  "largura_px": 1130,
+  "altura_px": 1150,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "músico/artista escolhido pela Bea: rara (regra de nov/2026)",
+  "foto": "assets/figurinhas/fotos/F210.jpeg",
+  "modelo2": "M5",
+  "rostos": [
+   [
+    0.27,
+    0.087,
+    0.159,
+    0.2
+   ]
+  ],
+  "foco": [
+   0.1,
+   0.03,
+   0.95,
+   0.95
+  ],
+  "secao": "Artistas",
+  "ajuste": [
+   -0.2,
+   0
+  ]
+ },
+ {
+  "codigo": "F211",
+  "artista_banda": "Eddie Van Halen",
+  "colecao": "Geral",
+  "raridade": "Rara",
+  "modelo": "R02",
+  "sha256": "82707059e4052f5aead87fa966a9de99de664adfad38b548973294dd284aa1a6",
+  "largura_px": 702,
+  "altura_px": 730,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "músico/artista escolhido pela Bea: rara (regra de nov/2026)",
+  "foto": "assets/figurinhas/fotos/F211.jpeg",
+  "modelo2": "M6",
+  "rostos": [
+   [
+    0.285,
+    0.233,
+    0.199,
+    0.219
+   ]
+  ],
+  "foco": [
+   0.245,
+   0.193,
+   0.524,
+   0.602
+  ],
+  "secao": "Artistas"
+ },
+ {
+  "codigo": "F212",
+  "artista_banda": "Buddy Rich",
+  "colecao": "Geral",
+  "raridade": "Rara",
+  "modelo": "R02",
+  "sha256": "d3c8abf8c47c952221a5e021d8700f275c31f1fa9c174f417f69d11990c7f48b",
+  "largura_px": 1160,
+  "altura_px": 1180,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "músico/artista escolhido pela Bea: rara (regra de nov/2026)",
+  "foto": "assets/figurinhas/fotos/F212.jpeg",
+  "modelo2": "M6",
+  "rostos": [
+   [
+    0.448,
+    0.144,
+    0.224,
+    0.28
+   ]
+  ],
+  "foco": [
+   0.408,
+   0.104,
+   0.712,
+   0.574
+  ],
+  "secao": "Artistas",
+  "ajuste": [
+   0,
+   0.04
+  ]
  }
 ]

@@ -163,7 +163,11 @@
    1.0,
    0.95
   ],
-  "secao": "Beaterista"
+  "secao": "Beaterista",
+  "ajuste": [
+   0,
+   -0.21
+  ]
  },
  {
   "codigo": "F139",

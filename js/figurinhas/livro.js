@@ -6,6 +6,7 @@ import { cardSVG } from './card.js';
 import * as L from './album-logic.js';
 
 const PER = 4;
+export const CAPITULOS = ['John', 'Paul', 'George', 'Ringo']; // Beatlemania: depois da banda, uma parte só de cada um
 export const TAPES = ['#e9b824', '#c4182c', '#17224a', '#e7d9ae', '#f1b9b0', '#7fb7a4'];
 export const rot = (code, k = 1) => ((O.hashSeed(code + k) % 700) / 100 - 3.5).toFixed(2); // -3.5 .. +3.5 graus, sempre o mesmo pra mesma figurinha
 const DOODLES = [
@@ -22,8 +23,10 @@ const SPOTS = [[22, 500], [338, 498], [180, 512], [14, 262], [348, 270], [330, 5
 export function pagesOf(catalog, colecao) {
   const cards = catalog.filter((c) => c.secao === colecao).sort((a, b) => a.artista_banda.localeCompare(b.artista_banda, 'pt') || a.codigo.localeCompare(b.codigo));
   const pages = [{ tipo: 'capa' }, ...(INTRO[colecao] ? [{ tipo: 'intro' }] : []), { tipo: 'indice' }];
-  for (let i = 0; i < cards.length; i += PER) pages.push({ tipo: 'pagina', cards: cards.slice(i, i + PER) });
-  return { pages, cards };
+  // a banda primeiro; cada capítulo começa em página nova
+  const partes = ['', ...CAPITULOS].map((cap) => ({ cap, lista: cards.filter((c) => (c.capitulo || '') === cap) }));
+  for (const { cap, lista } of partes) for (let i = 0; i < lista.length; i += PER) pages.push({ tipo: 'pagina', cards: lista.slice(i, i + PER), ...(cap ? { capitulo: cap } : {}) });
+  return { pages, cards: partes.flatMap((x) => x.lista) };
 }
 
 export function deco(seed) {
@@ -163,7 +166,7 @@ export function createBook({ catalog, colecao, state, onPaste, onDetail, reduzir
       node.querySelectorAll('button[data-a]').forEach((b) => b.addEventListener('click', () => go(pageOfArtist(b.dataset.a))));
       return;
     }
-    node.replaceChildren(h('header', { class: 'lv-head' }, h('b', {}, (COVER[colecao] ? COVER[colecao].titulo : colecao).toLowerCase()), h('span', {}, `pág ${i - OFF + 1} de ${NPAG}`)), h('div', { class: 'lv-slots' }, p.cards.map((e, k) => slot(e, i, k))));
+    node.replaceChildren(h('header', { class: 'lv-head' }, h('b', {}, (COVER[colecao] ? COVER[colecao].titulo : colecao).toLowerCase() + (p.capitulo ? ` · ${p.capitulo.toLowerCase()}` : '')), h('span', {}, `pág ${i - OFF + 1} de ${NPAG}`)), h('div', { class: 'lv-slots' }, p.cards.map((e, k) => slot(e, i, k))));
     drawn.add(i);
     node.insertAdjacentHTML('beforeend', deco(`${colecao}${i}`));
   }

@@ -57,7 +57,11 @@
    0.799,
    0.907
   ],
-  "secao": "Beaterista"
+  "secao": "Beaterista",
+  "ajuste": [
+   0,
+   0.11
+  ]
  },
  {
   "codigo": "F005",
@@ -2377,7 +2381,11 @@
    0.921,
    0.776
   ],
-  "secao": "Beatlemania"
+  "secao": "Beatlemania",
+  "ajuste": [
+   0,
+   -0.3
+  ]
  },
  {
   "codigo": "F072",
@@ -2407,7 +2415,8 @@
    0.8,
    0.62
   ],
-  "secao": "Beatlemania"
+  "secao": "Beatlemania",
+  "capitulo": "John"
  },
  {
   "codigo": "F073",
@@ -2443,7 +2452,11 @@
    0.811,
    0.911
   ],
-  "secao": "Beatlemania"
+  "secao": "Beatlemania",
+  "ajuste": [
+   0,
+   -0.12
+  ]
  },
  {
   "codigo": "F074",
@@ -3006,7 +3019,11 @@
    0.909,
    0.906
   ],
-  "secao": "Beatlemania"
+  "secao": "Beatlemania",
+  "ajuste": [
+   0,
+   -0.2
+  ]
  },
  {
   "codigo": "F088",
@@ -3101,7 +3118,8 @@
    0.871,
    0.879
   ],
-  "secao": "Beatlemania"
+  "secao": "Beatlemania",
+  "capitulo": "John"
  },
  {
   "codigo": "F091",
@@ -4233,7 +4251,11 @@
    0.946,
    0.799
   ],
-  "secao": "Beaterista"
+  "secao": "Beaterista",
+  "ajuste": [
+   0.1,
+   0
+  ]
  },
  {
   "codigo": "F130",
