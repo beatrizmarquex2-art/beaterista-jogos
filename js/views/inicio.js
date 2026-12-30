@@ -109,13 +109,15 @@ function abrirComoGanhar(faltam) {
   });
 }
 
-/** Os 3 selos do passe: quantas estrelas, figurinhas e molduras a pessoa já tem; cada linha leva pra onde se ganha mais. */
-async function abrirColecao() {
+const chama = () => h('i', { class: 'in-chama', 'aria-hidden': 'true' });
+
+/** Os 3 selos do passe: quantas estrelas, figurinhas e dias seguidos a pessoa já tem; cada linha leva pra onde se ganha mais. */
+function abrirColecao() {
   let estrelas = 0; try { const a = P.active(); estrelas = a ? ESTRELAS.estrelasTotais(a.id) : 0; } catch { estrelas = 0; }
   let figs = 0; try { const s = { ...L.emptyState(), ...D.albumDados() }; figs = new Set([...Object.keys(s.pasted), ...Object.keys(s.inv).filter((c) => s.inv[c])]).size; } catch { figs = 0; }
-  let mold = 0; try { const M = await import('../molduras.js'); mold = M.MOLDURAS.filter((m) => M.tem(m.id)).length; } catch { mold = 0; }
+  const dias = sequencia();
   sheet('minha coleção', (close) => h('div', { class: 'sheet-body' }, h('div', { class: 'in-col' }, ...[
-    ['★', estrelas, 'estrelas', '#/jogos', 'ganhar mais'], ['♪', figs, 'figurinhas', '#/album', 'ver o álbum'], ['●', mold, 'molduras', '#/perfil', 'ver no perfil'],
+    ['★', estrelas, 'estrelas', '#/jogos', 'ganhar mais'], ['♪', figs, 'figurinhas', '#/album', 'ver o álbum'], [chama(), dias, dias === 1 ? 'dia seguido' : 'dias seguidos', '#/album/Pacotes', 'girar hoje'],
   ].map(([ic, n, t, href, acao]) => h('a', { class: 'in-col-it', href, onclick: close }, h('i', {}, ic), h('b', {}, String(n)), h('span', {}, t), h('small', {}, `${acao} ›`))))));
 }
 
@@ -223,7 +225,7 @@ const desenhaPills = () => { const p = PERF.perfil(); const v = (c) => (c.k === 
     slots,
     fotoPasse, legFoto,
     cod ? h('p', { class: 'in-cod' }, `CÓDIGO ${cod}`) : null,
-    h('div', { class: 'in-selos' }, ...[['★', 'estrelas'], ['♪', 'figurinhas'], ['●', 'molduras']].map(([ic, nome]) => h('button', { type: 'button', 'aria-label': `ver minhas ${nome}`, onclick: () => abrirColecao() }, ic))));
+    h('div', { class: 'in-selos' }, ...[['★', 'estrelas'], ['♪', 'figurinhas'], ['', 'dias seguidos']].map(([ic, nome]) => h('button', { type: 'button', 'aria-label': `ver ${nome}`, onclick: () => abrirColecao() }, ic || chama()))));
 
   // compartilhar o passe (post e story): imagem gerada no aparelho, com a foto que a pessoa escolheu no Perfil (ou o Paul)
   const compartilharPasse = async (formato, bt, baixar = false) => {
