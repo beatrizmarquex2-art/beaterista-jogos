@@ -1,5 +1,6 @@
 // Aba INÍCIO (prévia, aparece só com ?inicio=1): o "passe do aluno" com 3 bandas/cantores favoritos (das figurinhas que o aluno já ganhou),
 // dias seguidos, estrelas, faltam pra roleta, a faixa amarela "continuar de onde parou" a roleta grátis diária e "ganhar mais estrelas" (abre uma folha).
+import { banner, bannerNoAr } from '../eventos/banner.js';
 import * as EV from '../eventos/ui.js';
 import { DIREITOS } from '../termo-de-uso.js';
 import { h, todayKey } from '../util.js';
@@ -291,10 +292,6 @@ const desenhaPills = () => { const p = PERF.perfil(); const v = (c) => (c.k === 
   const avisoAtu = h('section', { class: 'in-atu', role: 'status', 'aria-live': 'polite', hidden: true }, h('span', { 'aria-hidden': 'true' }, '✨'), h('p', {}, h('b', {}, 'tem coisa nova no app!'), h('small', {}, 'toque pra atualizar e ver as novidades')), botAtu);
   const mostraAtu = () => { avisoAtu.hidden = false; };
   try { if (document.querySelector('.atualiza-bar, .top-atu.tem-novo')) mostraAtu(); const tinha = !!navigator.serviceWorker.controller; navigator.serviceWorker.addEventListener('controllerchange', () => { if (tinha) mostraAtu(); }); } catch { /* sem service worker */ }
-  // faixa azul de parceiros (pedido da Bea: Nagano, Pad Gorilla e Spark)
-  const parceiros = h('section', { class: 'in-parc', 'aria-label': 'parceiros do Beaterista Play' },
-    h('small', {}, 'parceiros do Beaterista Play'),
-    h('div', {}, h('img', { class: 'in-parc-na', src: 'assets/marcas/nagano.png', alt: 'Nagano', decoding: 'async' }), h('img', { class: 'in-parc-pg', src: 'assets/marcas/padgorilla-branco.png', alt: 'Pad Gorilla', decoding: 'async' }), h('img', { src: 'assets/marcas/spark-branco.png', alt: 'Spark', decoding: 'async' })));
   // Paul da época (pedido da Bea): aparece só no período (Natal, Páscoa, Dia das Mães…), pode ser fechado e volta no ano seguinte
   const naJanelaNatal = () => { const d = Date.now(); return d >= Date.parse('2026-12-25T09:00:00-03:00') && d < Date.parse('2027-01-01T00:00:00-03:00'); };
   const festa = (() => {
@@ -309,7 +306,8 @@ const desenhaPills = () => { const p = PERF.perfil(); const v = (c) => (c.k === 
   const raiz = h('div', { class: 'inicio' });
   const abas = h('div', { class: 'ev-abas', role: 'tablist' }, ...['meu início', 'eventos'].map((t, i) => h('button', { type: 'button', role: 'tab', 'aria-selected': String(!i), onclick: () => aba(i) }, t)));
   const aba = (i) => { [...abas.children].forEach((b, n) => b.setAttribute('aria-selected', String(n === i))); raiz.querySelector('.ev-painel')?.remove(); raiz.classList.toggle('em-eventos', !!i); if (i) raiz.append(EV.painel()); };
-  raiz.append(...[abas, avisoAtu, exAluno, parceiros, festa, passe, dividir, presenteCard(), tres, rankingCard, continuar, cartaoPasse({ onde: 'inicio' }), roleta, novidades, atalhos, h('p', { class: 'in-dir' }, DIREITOS)].filter(Boolean));
+  const faixa = bannerNoAr() ? banner(() => aba(1)) : null; // no evento, o banner animado entra no lugar do card de época
+  raiz.append(...[abas, faixa, avisoAtu, exAluno, faixa ? null : festa, passe, dividir, presenteCard(), tres, rankingCard, continuar, cartaoPasse({ onde: 'inicio' }), roleta, novidades, atalhos, h('p', { class: 'in-dir' }, DIREITOS)].filter(Boolean));
   host.append(raiz);
   EV.conferir().catch(() => {}); EV.aviso(() => aba(1));
   return () => { document.querySelector('.ev-aviso')?.remove(); window.removeEventListener('bt-foto-perfil', carregaFoto); if (urlFoto) URL.revokeObjectURL(urlFoto); };
