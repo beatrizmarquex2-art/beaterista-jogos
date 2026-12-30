@@ -2878,3 +2878,35 @@ body:has(.jg-pausa) .fl-btn,body:has(.jg-pausa) .fl-painel,body:has(.jg-pausa) .
 .jg-genius .gn-neon { background: linear-gradient(160deg, rgb(8 12 40 / .86), rgb(28 8 52 / .82)); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); border-color: rgb(255 140 214 / .6); }
 .jg-genius .gn-lin:first-of-type b { color: #ffd479; text-shadow: 0 0 8px rgb(255 190 80 / .8); }
 .jg-genius .gn-led { background: linear-gradient(160deg, #04061a, #150628); border-color: rgb(120 110 255 / .55); }
+
+/* ranking: perfil ao tocar num nome (moldura e pódio) */
+.rk-lugar[role=button], .rk-lista li[role=button] { cursor: pointer; } .rk-lugar[role=button]:active, .rk-lista li[role=button]:active { transform: scale(.97); }
+.rk-perfil { display: grid; justify-items: center; gap: 10px; text-align: center; }
+.rk-av { position: relative; width: 168px; height: 168px; display: grid; place-items: center; }
+.rk-av span { width: 104px; height: 104px; border-radius: 50% !important; display: grid; place-items: center; font: 400 48px/1 'Anton', sans-serif; background: #c4182c; color: #fbf6ea; border: 4px solid #17121c; box-shadow: 0 0 0 3px #e9b824; }
+.rk-av.com span { box-shadow: none; } .rk-av img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.rk-mnome { margin: 0; font-weight: 800; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; }
+.rk-degs { display: grid; grid-template-columns: 1fr 1.1fr 1fr; align-items: end; gap: 8px; width: 100%; max-width: 320px; }
+.rk-deg { display: grid; justify-items: center; align-content: center; border: 2px solid #17121c; border-radius: 14px 14px 4px 4px !important; color: #17121c; box-shadow: 3px 3px 0 #17121c; }
+.rk-deg b { font: 400 40px/1 'Anton', sans-serif; } .rk-deg i { font: 800 11px/1.4 'Hanken Grotesk', sans-serif; font-style: normal; letter-spacing: .14em; text-transform: uppercase; }
+.rk-deg.d1 { height: 118px; background: linear-gradient(180deg, #ffe58a, #f7b733); } .rk-deg.d2 { height: 98px; background: linear-gradient(180deg, #eef1f6, #b9c2d3); } .rk-deg.d3 { height: 82px; background: linear-gradient(180deg, #f0b27a, #c07c3f); }
+.rk-desde { margin: 0; font-size: 12px; }
+
+/* ranking: hall da fama */
+.rk [hidden] { display: none !important; }
+.rk-vistas { display: flex; justify-content: center; gap: 6px; padding: 4px; border-radius: 999px; background: var(--rk-card); margin: 0 auto; }
+.rk-vistas button { min-height: 40px; padding: 0 20px; border: 0; border-radius: 999px !important; background: transparent; color: var(--rk-fg); font: 800 14px/1 var(--rk-n); cursor: pointer; } .rk-vistas button.on { background: var(--rk-ac); color: #142036; }
+.rk-hall { display: grid; gap: 12px; }
+.rk-bloco { border: 2px solid rgb(233 184 36 / .35); border-radius: 20px; background: var(--rk-card); padding: 12px 8px; }
+.rk-bloco h3 { margin: 0 0 8px; text-align: center; font: 400 21px/1.1 var(--rk-t); color: var(--rk-ac); }
+.rk-fama { display: grid; grid-template-columns: 1fr 1.2fr 1fr; align-items: end; gap: 4px; text-align: center; } .rk-fama > div { display: grid; justify-items: center; min-width: 0; }
+.rk-fav { position: relative; width: 100%; max-width: 100px; aspect-ratio: 1; } .p1 .rk-fav { max-width: 128px; } .rk-fav img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.rk-fav em { position: absolute; inset: 20% 19% 18%; border-radius: 50%; display: grid; place-items: center; background: #b3162c; color: #fff; font: 400 30px/1 var(--rk-t); font-style: normal; }
+.rk-fama b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; } .rk-fama .eu b, .rk-selos .eu b { color: var(--rk-ac); } .rk-fama small { font-size: 12px; color: var(--rk-fg); opacity: .9; }
+.rk-selos { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.rk-selos li { display: grid; grid-template-columns: 76px 1fr auto; gap: 10px; align-items: center; padding: 4px 12px 4px 4px; border-radius: 16px; background: rgb(255 255 255 / .06); }
+.rk-selos img { width: 64px; height: 64px; justify-self: center; } .rk-selos .p1 img { width: 76px; height: 76px; } .rk-selos b { font-size: 17px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .rk-selos strong { font: 400 26px/1 var(--rk-t); color: var(--rk-ac); }
+.rk-nota { margin: 0; text-align: center; font-size: 12px; opacity: .8; }
+.rk-trono { text-align: center; margin: 0; font-weight: 800; }
+img[src*="ranking/moldura-"].top-mold, img[src*="ranking/moldura-"].pf-mold { scale: 1.16; }
+.rk-aviso { display: grid; gap: 10px; justify-items: center; } .rk-aviso img { width: 100%; max-width: 380px; height: auto; border-radius: 16px; }

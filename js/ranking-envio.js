@@ -56,6 +56,7 @@ export function agendar(ms = 4000) {
 let premioT = 0;
 export async function buscarPremios(forcar = false) {
   if (!temCodigo() || (!forcar && Date.now() - premioT < 600000)) return 0; premioT = Date.now();
+  RK.molduraSemana().then(async (m) => { if (m != null) (await import('./molduras.js')).definirSemana(m); }).catch(() => {});
   const ganhos = (await RK.premiosMeus()).filter((r) => /^\d{8}$/.test(String(r.semana)) && CATEGORIAS.some((c) => c.id === r.board)); if (!ganhos.length) return 0;
   try {
     const FR = await import('./figurinhas/rewards.js'); const st = FR.stateOf(); const novos = ganhos.filter((r) => { const id = `epico:rk${r.semana}${r.board}`; return !(st.granted || []).includes(id) && !(st.opened || {})[id]; });

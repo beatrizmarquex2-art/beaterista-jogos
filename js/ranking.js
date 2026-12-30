@@ -77,3 +77,14 @@ export async function premiosMeus() {
   const code = CODE.saved(); if (!code) return [];
   try { const r = await rpc('ranking_premios_meus', { p_code: code }); return Array.isArray(r) ? r : []; } catch { return []; }
 }
+
+/** Mesma lista do quadro, com o pódio (quantas vezes top 1, 2 e 3) e a moldura de cada pessoa. */
+export async function topPodio(board) { const code = CODE.saved(); if (!code) return []; try { return await rpc('ranking_top_podio', { p_code: code, p_board: board }); } catch { return []; } }
+/** Guarda qual moldura a pessoa está usando, pra turma ver no ranking. */
+export async function salvarMoldura(id) { const code = CODE.saved(); if (!code) return false; try { const r = await rpc('moldura_salvar', { p_code: code, p_moldura: id || '' }); return !!(r && r.ok); } catch { return false; } }
+/** Hall da fama: top 3 de estrelas, figurinhas e mundos, da semana e de sempre. */
+export async function hall() { const code = CODE.saved(); if (!code) return []; try { return await rpc('ranking_hall', { p_code: code }); } catch { return []; } }
+/** Há quantas semanas o atual 1º está no topo (eco e rush). */
+export async function reinado(cat) { const code = CODE.saved(); if (!code) return null; try { return (await rpc('ranking_reinado', { p_code: code, p_board: cat }))[0] || null; } catch { return null; } }
+/** Moldura que a pessoa ganhou no pódio da semana ('ouro', 'prata', 'bronze' ou ''). null = não deu pra saber. */
+export async function molduraSemana() { const code = CODE.saved(); if (!code) return null; try { const r = await rpc('moldura_da_semana', { p_code: code }); return typeof r === 'string' ? r : null; } catch { return null; } }

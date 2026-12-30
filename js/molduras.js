@@ -4,17 +4,26 @@ import { getGame, setGame } from './jogos/base.js';
 export const MOLDURAS = [
   { id: 'lab', nome: 'Estúdio do Paul', img: 'assets/aluno/molduras/lab.webp', como: 'abra a porta bônus (a SAÍDA) do mapa Estúdio do Paul, na Fuga do Estúdio' },
 ];
-const KEY = 'beaterista-moldura';
-const avisa = () => { try { window.dispatchEvent(new CustomEvent('moldura-mudou')); } catch { /* sem janela */ } };
+/** Molduras do pódio: valem só na semana em que a pessoa subiu (o servidor diz qual). */
+export const DA_SEMANA = ['ouro', 'prata', 'bronze'].map((id, i) => ({ id, nome: `${i + 1}º da semana`, img: `assets/ranking/moldura-${id}.webp` }));
+export const info = (id) => [...MOLDURAS, ...DA_SEMANA].find((m) => m.id === id);
+const KEY = 'beaterista-moldura'; const KEY_SEM = 'beaterista-moldura-semana';
+const daSemana = () => { try { const v = localStorage.getItem(KEY_SEM); return DA_SEMANA.some((m) => m.id === v) ? v : ''; } catch { return ''; } };
+export function definirSemana(id) { if ((id || '') === daSemana()) return; try { localStorage.setItem(KEY_SEM, id || ''); } catch { return; } avisa(); }
+let enviada = null; // a turma vê no ranking: manda pro servidor só quando muda
+const contar = () => { const a = escolhida(); if (a === enviada) return; enviada = a; import('./ranking.js').then((RK) => RK.salvarMoldura(a)).then((ok) => { if (!ok) enviada = null; }).catch(() => { enviada = null; }); };
+const avisa = () => { contar(); try { window.dispatchEvent(new CustomEvent('moldura-mudou')); } catch { /* sem janela */ } };
 export const tem = (id) => !!((getGame('fuga').molduras || {})[id]);
 export const dar = (id) => { if (tem(id)) return false; setGame('fuga', { molduras: { ...(getGame('fuga').molduras || {}), [id]: true } }); avisa(); return true; };
 const lerEscolha = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
 /** Qual moldura aparece agora: a que a pessoa escolheu (se ainda tem), "nenhuma" se desligou, senão a 1ª que ganhou. */
-export const ativa = () => { const e = lerEscolha(); if (e === 'nenhuma') return ''; if (e && tem(e)) return e; const m = MOLDURAS.find((x) => tem(x.id)); return m ? m.id : ''; };
+export const escolhida = () => { const e = lerEscolha(); if (e === 'nenhuma') return ''; if (e && tem(e)) return e; const m = MOLDURAS.find((x) => tem(x.id)); return m ? m.id : ''; };
+/** A do pódio da semana passa na frente da escolhida. */
+export const ativa = () => daSemana() || escolhida();
 export const escolher = (id) => { try { localStorage.setItem(KEY, id || 'nenhuma'); } catch { /* sem armazenamento */ } avisa(); };
-export const srcDe = (id) => (MOLDURAS.find((m) => m.id === id) || {}).img || '';
+export const srcDe = (id) => (info(id) || {}).img || '';
 /** Faz o elemento <img> de moldura acompanhar a escolha (liga e desliga sozinho). Devolve a função que para de ouvir. */
 export function ligarImg(img) {
   const p = () => { const a = ativa(); img.hidden = !a; if (a) img.src = srcDe(a); };
-  p(); window.addEventListener('moldura-mudou', p); return () => window.removeEventListener('moldura-mudou', p);
+  p(); contar(); window.addEventListener('moldura-mudou', p); return () => window.removeEventListener('moldura-mudou', p);
 }

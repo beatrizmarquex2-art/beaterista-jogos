@@ -108,6 +108,7 @@ function abrirComoGanhar(faltam) {
 }
 
 export function mount(host, { nome = '' } = {}) {
+  setTimeout(() => import('../aviso-podio.js').then((A) => A.talvez()).catch(() => {}), 1500);
   let pid = null; try { const a = P.active(); pid = a && a.id; } catch { /* sem perfil ainda */ }
   let estrelas = 0; try { estrelas = pid ? ESTRELAS.estrelasTotais(pid) : 0; } catch { estrelas = 0; }
   let faltam = null; try { faltam = ESTRELAS.faltamParaRoleta(estrelas); } catch { faltam = null; }
