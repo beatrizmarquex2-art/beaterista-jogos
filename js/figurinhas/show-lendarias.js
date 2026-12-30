@@ -4,7 +4,7 @@
 export const LIBERA_EM = Date.parse('2026-12-07T19:30:00-03:00');
 export const SHOW_LENDARIAS = [
   { codigo: 'S01', nome: 'Alice no País das Maravilhas', img: 'assets/figurinhas/lendarias/S01.webp' },
-  { codigo: 'S02', nome: 'Toy Story', img: 'assets/figurinhas/lendarias/S02.webp' },
+  { codigo: 'S02', nome: 'Toy Story', img: 'assets/figurinhas/lendarias/S02-v2.webp' },
   { codigo: 'S03', nome: 'Star Wars', img: 'assets/figurinhas/lendarias/S03.webp' },
   { codigo: 'S04', nome: 'Homem de Ferro', img: 'assets/figurinhas/lendarias/S04.webp' },
 ];
