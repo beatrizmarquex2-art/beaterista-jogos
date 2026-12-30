@@ -31,7 +31,7 @@ const ROTULO = { 'Na mão': 'minhas figurinhas', Beaterista: 'exclusivas' }; // 
 const ABA_ANTIGA = { Minhas: 'Na mão' };
 /** O Álbum abre numa LISTA compacta de coleções, cada uma com o seu nível (pedido da Bea, nov/2026). `tab` = qual livro/tela abre ao tocar. */
 const COLECOES = [
-  { tab: 'Super Álbum', nome: 'Eventos BeatPlay', nivel: 'Cards de Eventos · com o seu nome', cor: '#7d1020', fg: '#ffd23f', ic: '👑' },
+  { tab: 'Super Álbum', nome: 'Eventos Premium', nivel: 'Cards de Eventos · com o seu nome', cor: '#7d1020', fg: '#ffd23f', ic: '👑' },
   { tab: 'Lendárias', nome: 'SUPER PAUL', nivel: 'Lendária', cor: '#0b0b10', fg: '#ffd23f', ic: '⚡' },
   { tab: 'Beatlemania', nome: 'Beatlemania', nivel: 'Clássico', cor: '#17224a', fg: '#ffd23f', ic: '🪲' },
   { tab: 'Bandas', nome: 'Bandas', nivel: 'Comum', cor: '#c4182c', fg: '#fff6e0', ic: '🎸' },

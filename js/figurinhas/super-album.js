@@ -41,8 +41,8 @@ export function superAlbum(o) {
   const nShow = o.showOk ? o.show.length : 0;
 
   /* ---- capa ---- */
-  const capa = h('article', { class: 'sa-pg sa-capa', style: `--r:${LEND_W}/${LEND_H}`, 'aria-label': `capa do álbum Eventos BeatPlay de ${nome}` },
-    h('img', { class: 'sa-bg', src: `${A}capa.webp`, alt: '', draggable: 'false' }),
+  const capa = h('article', { class: 'sa-pg sa-capa', style: `--r:${LEND_W}/${LEND_H}`, 'aria-label': `capa do álbum Eventos Premium Beaterista Play de ${nome}` },
+    h('img', { class: 'sa-bg', src: `${A}capa-eventos.webp`, alt: '', draggable: 'false' }),
     h('div', { class: 'sa-placa' }, h('b', {}, 'ALUNO'), h('span', { style: `font-size:${(1.7 * nomeTam(nome)).toFixed(3)}em` }, nome)));
 
   /* ---- página do Show (filmes 2026) ---- */
@@ -69,7 +69,7 @@ export function superAlbum(o) {
 
   /* ---- legendas embaixo de cada página (recado + ação) ---- */
   const nota = (cls, ...f) => h('div', { class: `sa-nota ${cls}` }, ...f);
-  const notaCapa = nota('sa-n-capa', h('b', {}, `Eventos BeatPlay de ${nome}`), h('div', { class: 'sa-chips' },
+  const notaCapa = nota('sa-n-capa', h('b', {}, `Eventos Premium – Beaterista Play`), h('div', { class: 'sa-chips' },
     h('span', { class: 'sa-chip' }, `🎬 Show Beaterista ${nShow}/${o.show.length}`), h('span', { class: 'sa-chip' }, Date.now() < Date.parse('2026-12-25T09:00:00-03:00') ? '🎄 evento de natal em breve' : Date.now() < Date.parse('2027-01-01T00:00:00-03:00') ? '🎄 evento de natal no ar' : '🎆 eventos do Paul')), h('small', {}, 'deslize pra virar a página →'));
   const notaShow = o.showOk ? nota('sa-n-ok', h('b', {}, `🎉 você já tem as ${o.show.length} do Show Beaterista!`), h('small', {}, 'exclusivas de quem é aluno, ganhas no Show de filmes 2026.'))
     : o.codigo ? nota('sa-n-av', h('b', {}, '🎁 um baú do Show Beaterista está esperando você'), h('button', { type: 'button', class: 'btn primary wide', onclick: o.abrirBau }, 'abrir o baú'))
