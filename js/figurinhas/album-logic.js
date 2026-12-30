@@ -8,7 +8,7 @@ export const TOTAL_FIGURINHAS = 238; // 125 do catálogo original + 25 do Paul (
 export const ESTRELAS_POR_ROLETA = 15; // a cada 15 estrelas (somando todos os jogos) libera uma roleta
 /** Roleta: 1 a 3 figurinhas; raramente (4%) uma exclusiva da Beaterista; às vezes Beatlemania e rara. */
 export const ROLETA_PESOS = [['Comum', 62], ['Raras', 16], ['Beatlemania', 18], ['Beaterista', 4]];
-export const ROLETA_QTD = [[1, 30], [2, 45], [3, 25]]; // pedido da Bea, 30/dez/2026 // a roleta dá de 1 a 3 figurinhas (peso de cada quantidade)
+export const ROLETA_QTD = [[1, 30], [2, 50], [3, 20]]; // pedido da Bea, 30/dez/2026 // a roleta dá de 1 a 3 figurinhas (peso de cada quantidade)
 /** Prêmio de terminar um jogo inteiro: 3 figurinhas tops (exclusivas da Beaterista e raras). */
 /** Pacotes da pauLta: id `pl:<cartas>:<chance de Beaterista %>:...`. Qualquer outro pacote comum tem PACK_SIZE cartas. */
 export const plPack = (id) => { const m = /^pl:(\d+):(\d+):/.exec(String(id)); return m ? { n: Number(m[1]), bea: Number(m[2]) } : null; };
