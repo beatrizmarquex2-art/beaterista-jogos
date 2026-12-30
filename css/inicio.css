@@ -407,3 +407,22 @@ html[data-page="inicio"] body, html:has(#view[data-page="inicio"]) body { backgr
 .jg-btn { width: 100%; padding: 13px; border: 0; border-radius: 99px !important; background: #b3121b; color: #fff; font: 400 18px "Anton", sans-serif; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .jg-confete { display: none; } }
 .cp .lg-quadro + svg, .cp .lg-quadro ~ .cp-aviso, .cp-dentro > div > .cp-aviso { margin-top: 18px; color: #fff4d9; font-size: 14px; }
+
+/* Qual é a clave? */
+.cl-quadro { position: relative; padding: 16px 12px 12px; border-radius: 22px !important; background: #fbead4; box-shadow: 0 0 0 4px #a3141c, 0 0 0 7px #fbead4, 0 14px 24px rgba(0,0,0,.4); text-align: center; }
+.cl-card { display: grid; place-items: center; width: 150px; min-height: 150px; margin: 0 auto 14px; padding: 8px; border-radius: 8px !important; background: #fdf1da; box-shadow: 0 5px 12px rgba(80,30,10,.28); rotate: -1.5deg; animation: ev-entra .4s cubic-bezier(.2,1.5,.4,1) both; }
+.cl-card b { font: 400 18px/1.35 "Permanent Marker", cursive; color: #1a0f0c; }
+.cl-s { display: block; margin: 0 auto; object-fit: contain; }
+.cl-card .cl-s { height: 128px; }
+.cl-ops { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+.cl-op { padding: 10px 2px 8px; border: 3px solid #a3141c; border-radius: 18px !important; background: #fdf3df; box-shadow: 0 3px 0 #8c0f17; cursor: pointer; color: #1a0f0c; }
+.cl-op .cl-s { width: 44px; height: 58px; margin: 0 auto 6px; }
+.cl-op > span:last-child { display: block; font: 400 13px/1.15 "Permanent Marker", cursive; text-transform: uppercase; }
+.cl-op.ok { border-color: #2f7d32; background: #d9f2c4; animation: cp-pula .45s; }
+.cl-op.erro { opacity: .45; animation: lg-treme .4s; }
+.cl-quadro .cp-aviso { min-height: 34px; margin: 12px 4px 0; font-size: 13.5px; color: #1a0f0c; }
+.cl-prox { grid-column: 1 / -1; margin-top: 4px; }
+.cl-quadro .cp-aviso:empty { display: none; }
+.cl-passos { display: flex; justify-content: center; align-items: center; gap: 18px; width: max-content; margin: 18px auto 0; padding: 9px 16px; border-radius: 99px !important; background: #fbead4; }
+.cl-passos i { width: 17px; height: 17px; border-radius: 50% !important; border: 3px solid #a3141c; }
+.cl-passos i.on { background: #ffc93c; }
