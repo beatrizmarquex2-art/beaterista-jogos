@@ -125,12 +125,27 @@ const TAB_OF = { natal: 'inicio', premium: 'jogos', nagano: 'tocar', perfil: 'al
 const tabOf = (r) => ((r.name === 'kids' && r.parts[0] === 'figuras' && r.parts[1] === 'aula') || (r.name === 'jogos' && r.parts[0] === 'relatorio') ? 'estudos' : (TAB_OF[r.name] || r.name)); // telas que acendem outra aba (todos os jogos moram na aba Jogos)
 const NAV_IC = { '#/inicio': 'inicio', '#/jogos': 'jogos', '#/estudos': 'estudos', '#/tocar': 'palco', '#/album': 'album', '#/lojinha': 'lojinha' }; // artes da Bea nas abas (assets/tabs)
 const TUT_ABAS = TUT.abasComAjuda(INICIO_ON);
+const AJUDA_KEY = 'bt-tutq-guardado';
+/** Guarda o botão de ajuda na beirada (ou traz de volta) e lembra a escolha no aparelho. */
+function guardaAjuda(b, sim) {
+  b.classList.toggle('guardado', sim); b.setAttribute('aria-label', sim ? 'mostrar a ajuda do Paul' : 'tutorial desta área, com o Paul (arraste pro lado pra esconder)');
+  try { localStorage.setItem(AJUDA_KEY, sim ? '1' : '0'); } catch { /* sem armazenamento */ }
+}
+/** Arrastar pro lado esconde; arrastar de volta (ou tocar na lingueta) mostra. */
+function arrastaAjuda(b) {
+  let x0 = null, dx = 0;
+  b.addEventListener('pointerdown', (e) => { x0 = e.clientX; dx = 0; delete b.dataset.arrastou; b.setPointerCapture(e.pointerId); });
+  b.addEventListener('pointermove', (e) => { if (x0 === null) return; dx = e.clientX - x0; if (Math.abs(dx) > 8) { b.dataset.arrastou = '1'; b.style.translate = `${b.classList.contains('guardado') ? Math.min(0, dx) : Math.max(-24, dx)}px 0`; } });
+  const solta = () => { if (x0 === null) return; x0 = null; b.style.translate = ''; const fora = b.classList.contains('guardado'); if (!fora && Math.abs(dx) > 36) guardaAjuda(b, true); else if (fora && dx < -24) guardaAjuda(b, false); setTimeout(() => delete b.dataset.arrastou, 0); };
+  b.addEventListener('pointerup', solta); b.addEventListener('pointercancel', solta);
+  try { if (localStorage.getItem(AJUDA_KEY) === '1') guardaAjuda(b, true); } catch { /* ok */ }
+}
 /** "?" com o rostinho do Paul (fixo, perto do canto): abre só o tutorial da aba onde a pessoa está. aba = null esconde. */
 function botaoAjuda(aba) {
   let b = document.getElementById('tut-q');
   if (!aba) { if (b) b.hidden = true; return; }
-  if (!b) { b = h('button', { type: 'button', id: 'tut-q', class: 'tut-q', 'aria-label': 'tutorial desta área, com o Paul', title: 'tutorial desta área' }, h('img', { src: 'assets/tutorial/paul-rosto.webp', alt: '', draggable: 'false' }), h('b', {}, '?')); document.body.append(b); }
-  b.hidden = false; b.onclick = () => TUT.abrir({ aba, temInicio: INICIO_ON });
+  if (!b) { b = h('button', { type: 'button', id: 'tut-q', class: 'tut-q', 'aria-label': 'tutorial desta área, com o Paul', title: 'tutorial desta área' }, h('img', { src: 'assets/tutorial/paul-rosto.webp', alt: '', draggable: 'false' }), h('b', {}, '?')); document.body.append(b); arrastaAjuda(b); }
+  b.hidden = false; b.onclick = () => { if (b.dataset.arrastou) return; if (b.classList.contains('guardado')) return guardaAjuda(b, false); TUT.abrir({ aba, temInicio: INICIO_ON }); };
 }
 let cleanup = null;
 document.documentElement.classList.add('aluno-on');

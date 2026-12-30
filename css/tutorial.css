@@ -62,3 +62,11 @@ html.em-jogo .tut-q { display: none; }
 @media (min-width: 1700px) and (pointer: fine) { .tut-q { right: calc(50% - 440px - 64px); bottom: 170px; } }
 
 .tut-lista { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 4px; } .tut-lista:empty { display: none; } .tut-lista li { display: flex; align-items: center; gap: 5px; font-size: 12.5px; line-height: 1.15; } .tut-lista li span { flex: 1; min-width: 0; } .tut-lista img { height: 22px; width: auto; flex: none; } .tut-lista b { flex: none; min-width: 0; }  .tut-lista b::after { content: ':'; } .tut-lista span { color: #4a4a68; font-weight: 600; }
+
+/* Ajuda do Paul: medalha dourada que dá pra arrastar pro lado e guardar na beirada */
+.tut-q { width: 54px; height: 54px; border-radius: 50% !important; touch-action: pan-y; user-select: none; -webkit-user-select: none; background: radial-gradient(circle at 50% 35%, #7d1420, #2a0a12 75%); box-shadow: 0 0 0 2px #ffe7a3, 0 0 0 4px #9c7220, 0 0 14px rgb(255 200 80 / .45), 0 8px 16px rgb(0 0 0 / .4); transition: right .3s cubic-bezier(.2,1.2,.4,1), translate .2s, opacity .3s; }
+.tut-q img { width: 42px; pointer-events: none; }
+.tut-q b { border-radius: 50% !important; background: linear-gradient(135deg, #ffe7a3, #d9a520); color: #2a0a12; box-shadow: 0 0 0 2px #2a0a12; }
+.tut-q.guardado { right: -40px !important; opacity: .85; }
+.tut-q.guardado img { opacity: 0; }
+.tut-q.guardado b { left: 2px; right: auto; top: 17px; }
