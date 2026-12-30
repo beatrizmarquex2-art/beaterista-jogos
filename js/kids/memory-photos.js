@@ -20,11 +20,14 @@ export function enquadra(aspect, manual) {
   return { fit: 'cover', pos: aspect > 0.8 ? '50% 12%' : '50% 0%' };
 }
 
+// Fotos da Beatlemania que a Bea escolheu pro jogo, com o recorte que mantém os quatro na cartinha.
+export const BEATLES_MEMORIA = { F060: '50% 100%', F061: '50% 50%', F063: '8% 50%', F064: '50% 100%', F065: '100% 50%', F067: '50% 0%', F070: '50% 23%', F071: '50% 40%' };
+
 /** Monta as 3 categorias a partir do catálogo (array do catalogo.json). Sem DOM: dá pra testar em Node. `pos` é o recorte no rosto (opcional). */
 export function buildPhotoThemes(catalogo, { pos = () => '50% 30%', rnd = Math.random } = {}) {
   const dims = Object.fromEntries((catalogo || []).map((c) => [c.codigo, c.largura_px && c.altura_px ? c.largura_px / c.altura_px : 0.75]));
   const item = (id, name, code, cap) => ({ id, name, img: mini(code), ...enquadra(dims[code], ENQUADRE[id] || ENQUADRE[code]), photo: true, cap: cap || '' });
-  const beatles = (catalogo || []).filter((c) => c.colecao === 'Beatles').map((c) => ({ ...item(c.codigo, 'The Beatles', c.codigo, 'The Beatles'), fit: 'contain', pos: '50% 50%' })); // fotos de grupo, com gente em qualquer altura: sempre inteiras
+  const beatles = (catalogo || []).filter((c) => c.colecao === 'Beatles' && BEATLES_MEMORIA[c.codigo]).map((c) => ({ ...item(c.codigo, 'The Beatles', c.codigo, 'The Beatles'), fit: 'cover', pos: BEATLES_MEMORIA[c.codigo] })); // a foto preenche a cartinha, sem faixa dos lados
   const { artistas } = agrupar(ENTIDADES, catalogo);
   const sem = (a) => !a.colecoes.includes('Beatles') && !a.colecoes.includes('Beaterista');
   const bandas = artistas.filter((a) => a.tipo === 'banda' && sem(a)).map((a) => item(a.id, a.curto, a.fotoPrincipal, a.curto));
