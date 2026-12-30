@@ -20,7 +20,7 @@ export function avisoNatalQuandoPuder() {
 }
 
 export function avisoNatal({ forcar = false } = {}) {
-  const j = N.janela(agora()); if (j === 'encerrado') return null;
+  const j = N.janela(agora()); if (j === 'encerrado' || agora() >= Date.parse('2026-12-31T00:00:00-03:00')) return null; // dia 31 o aviso é o do Ano Novo
   const chave = `bt-natal-aviso-${j}`;
   if (!forcar) {
     try { if (localStorage.getItem(chave)) return null; } catch { /* sem armazenamento: mostra */ }

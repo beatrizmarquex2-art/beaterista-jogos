@@ -260,7 +260,7 @@ export function mount(host, parts = [], opts = {}) {
   /** Super Álbum: capa com o nome do aluno + página dos Cards de Eventos (Show); as lendárias do Paul têm coleção própria. */
   function superView() {
     const cod = !!CODE.saved(); const showOk = SHW.temShow(cod) && SHW.aberto();
-    const sa = superAlbum({ nome: opts.nome, lendarias: LEND.LENDARIAS, temLendaria: (c) => LEND.temLendaria(state, c.codigo), show: SHW.SHOW_LENDARIAS, natal: NAT.NATAL_EVENTO, temNatal: (c) => NAT.temNatal(state, c), showOk, codigo: cod,
+    const sa = superAlbum({ nome: opts.nome, lendarias: LEND.LENDARIAS, temLendaria: (c) => LEND.temLendaria(state, c.codigo), show: SHW.SHOW_LENDARIAS, natal: NAT.NATAL_EVENTO, temNatal: (c) => NAT.temNatal(state, c), temEvento: (c) => !!(state.ev && state.ev.anonovo && (state.ev.anonovo.cards || []).includes(c.codigo)), showOk, codigo: cod,
       abrirBau, ver: (c, bloq, tipo) => (tipo === 'natal' ? (NAT.temNatal(state, c) ? verNatal(c) : toast('🎄 complete os desafios do evento de natal pra liberar esta figurinha!')) : tipo === 'paul' ? verLendaria(c) : verShow(c, !bloq)), enviarPrint: () => enviarPrint('lendaria') });
     return h('section', { class: 'fig-col' }, sa.el);
   }

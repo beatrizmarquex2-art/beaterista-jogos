@@ -1,5 +1,6 @@
 // Aba INÍCIO (prévia, aparece só com ?inicio=1): o "passe do aluno" com 3 bandas/cantores favoritos (das figurinhas que o aluno já ganhou),
 // dias seguidos, estrelas, faltam pra roleta, a faixa amarela "continuar de onde parou" a roleta grátis diária e "ganhar mais estrelas" (abre uma folha).
+import * as EV from '../eventos/ui.js';
 import { DIREITOS } from '../termo-de-uso.js';
 import { h, todayKey } from '../util.js';
 import * as CODE from '../codigo.js';
@@ -301,10 +302,15 @@ const desenhaPills = () => { const p = PERF.perfil(); const v = (c) => (c.k === 
     try { if (localStorage.getItem(KF) === marca) return null; } catch { /* sem armazenamento: mostra */ }
     const card = h('section', { class: `in-festa in-festa-${e.id}${e.id === 'natal' && naJanelaNatal() ? ' in-festa-jogar' : ''}`, 'aria-label': e.rotulo, ...(e.id === 'natal' && naJanelaNatal() ? { role: 'link', tabindex: '0', onclick: (ev) => { if (!ev.target.closest('.in-festa-x')) location.hash = '#/natal'; }, onkeydown: (ev) => { if (ev.key === 'Enter') location.hash = '#/natal'; } } : {}) },
       h('img', { class: 'in-festa-paul', src: e.corpo, alt: '', decoding: 'async', onerror: () => card.remove() }),
-      h('div', { class: 'in-festa-tx' }, h('small', {}, e.rotulo), h('b', {}, e.id === 'natal' ? 'o natal está chegando! 🎄' : e.oi), h('em', {}, e.id === 'natal' ? (naJanelaNatal() ? 'o evento começou! toque e jogue' : 'começa dia 25/12 às 9h') : 'toque na sua foto pra usar o Paul da época')),
+      h('div', { class: 'in-festa-tx' }, h('small', {}, e.rotulo), h('b', {}, e.id === 'natal' ? (naJanelaNatal() ? 'o evento de natal está no ar! 🎄' : 'o natal está chegando! 🎄') : e.oi), h('em', {}, e.id === 'natal' ? (naJanelaNatal() ? 'o evento começou! toque e jogue' : 'começa dia 25/12 às 9h') : 'toque na sua foto pra usar o Paul da época')),
       h('button', { type: 'button', class: 'in-festa-x', 'aria-label': 'fechar', onclick: () => { try { localStorage.setItem(KF, marca); } catch { /* ok */ } card.remove(); } }, '×'));
     return card;
   })();
-  host.append(h('div', { class: 'inicio' }, avisoAtu, exAluno, parceiros, festa, passe, dividir, presenteCard(), tres, rankingCard, continuar, cartaoPasse({ onde: 'inicio' }), roleta, novidades, atalhos, h('p', { class: 'in-dir' }, DIREITOS)));
-  return () => { window.removeEventListener('bt-foto-perfil', carregaFoto); if (urlFoto) URL.revokeObjectURL(urlFoto); };
+  const raiz = h('div', { class: 'inicio' });
+  const abas = h('div', { class: 'ev-abas', role: 'tablist' }, ...['meu início', 'eventos'].map((t, i) => h('button', { type: 'button', role: 'tab', 'aria-selected': String(!i), onclick: () => aba(i) }, t)));
+  const aba = (i) => { [...abas.children].forEach((b, n) => b.setAttribute('aria-selected', String(n === i))); raiz.querySelector('.ev-painel')?.remove(); raiz.classList.toggle('em-eventos', !!i); if (i) raiz.append(EV.painel()); };
+  raiz.append(...[abas, avisoAtu, exAluno, parceiros, festa, passe, dividir, presenteCard(), tres, rankingCard, continuar, cartaoPasse({ onde: 'inicio' }), roleta, novidades, atalhos, h('p', { class: 'in-dir' }, DIREITOS)].filter(Boolean));
+  host.append(raiz);
+  EV.conferir().catch(() => {}); EV.aviso(() => aba(1));
+  return () => { document.querySelector('.ev-aviso')?.remove(); window.removeEventListener('bt-foto-perfil', carregaFoto); if (urlFoto) URL.revokeObjectURL(urlFoto); };
 }
