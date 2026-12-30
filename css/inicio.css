@@ -426,3 +426,18 @@ html[data-page="inicio"] body, html:has(#view[data-page="inicio"]) body { backgr
 .cl-passos { display: flex; justify-content: center; align-items: center; gap: 18px; width: max-content; margin: 18px auto 0; padding: 9px 16px; border-radius: 99px !important; background: #fbead4; }
 .cl-passos i { width: 17px; height: 17px; border-radius: 50% !important; border: 3px solid #a3141c; }
 .cl-passos i.on { background: #ffc93c; }
+
+/* Labirinto */
+.lb-quadro { position: relative; padding: 4px; border-radius: 22px !important; background: #fbead4; box-shadow: 0 0 0 4px #a3141c, 0 0 0 7px #fbead4, 0 14px 24px rgba(0,0,0,.4); touch-action: none; user-select: none; -webkit-user-select: none; }
+.lb-quadro svg { display: block; width: 100%; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.lb-paredes { stroke: #8c0f17; stroke-width: 7; }
+.lb-rastro { stroke: #ffc93c; stroke-width: 11; opacity: .85; }
+.lb-area { position: absolute; inset: 4px; }
+.lb-paul, .lb-fim { position: absolute; translate: -50% -50%; pointer-events: none; filter: drop-shadow(0 2px 3px rgba(0,0,0,.35)); }
+.lb-paul { height: 14%; z-index: 1; transition: left .09s linear, top .09s linear; }
+.lb-fim { height: 10.5%; animation: cp-pula 1.4s ease-in-out infinite; }
+.lb-setas { display: grid; grid-template-columns: repeat(3, 58px); grid-template-areas: ". c ." "e b d"; justify-content: center; gap: 8px; margin-top: 12px; }
+.lb-seta { display: grid; place-items: center; height: 50px; border: 0; border-radius: 14px !important; background: #fbead4; box-shadow: 0 4px 0 #c9a063; cursor: pointer; }
+.lb-seta.c { grid-area: c; } .lb-seta.e { grid-area: e; } .lb-seta.b { grid-area: b; } .lb-seta.d { grid-area: d; }
+.lb-seta:active { translate: 0 3px; box-shadow: 0 1px 0 #c9a063; }
+.lb-seta i { width: 20px; height: 16px; background: #8c0f17; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
