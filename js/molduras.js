@@ -9,7 +9,8 @@ export const MOLDURAS = [
 export const DA_SEMANA = ['ouro', 'prata', 'bronze'].map((id, i) => ({ id, nome: `${i + 1}º da semana`, img: `assets/ranking/moldura-${id}.webp` }));
 export const info = (id) => [...MOLDURAS, ...DA_SEMANA].find((m) => m.id === id);
 const KEY = 'beaterista-moldura'; const KEY_SEM = 'beaterista-moldura-semana';
-const daSemana = () => { try { const v = localStorage.getItem(KEY_SEM); return DA_SEMANA.some((m) => m.id === v) ? v : ''; } catch { return ''; } };
+export const PODIO_DE = Date.parse('2027-01-01T00:00:00-03:00'); // o top 1, 2 e 3 só liga no dia 1
+const daSemana = () => { if (Date.now() < PODIO_DE) return ''; try { const v = localStorage.getItem(KEY_SEM); return DA_SEMANA.some((m) => m.id === v) ? v : ''; } catch { return ''; } };
 export function definirSemana(id) { if ((id || '') === daSemana()) return; try { localStorage.setItem(KEY_SEM, id || ''); } catch { return; } avisa(); }
 let enviada = null; // a turma vê no ranking: manda pro servidor só quando muda
 const contar = () => { const a = escolhida(); if (a === enviada) return; enviada = a; import('./ranking.js').then((RK) => RK.salvarMoldura(a)).then((ok) => { if (!ok) enviada = null; }).catch(() => { enviada = null; }); };

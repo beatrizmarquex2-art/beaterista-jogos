@@ -15,14 +15,27 @@ const calado = () => { try { return !!localStorage.getItem(KEY); } catch { retur
 const calar = (v) => { try { if (v) localStorage.setItem(KEY, '1'); else localStorage.removeItem(KEY); } catch { /* sem armazenamento */ } };
 let adiado = false; // "concluir depois": volta quando o app for aberto de novo
 
+// Modo teste (só neste aparelho): 5 toques no cartão "Ano Novo · em breve". Joga antes do dia 31 sem ganhar nada de verdade.
+const CHAVE_TESTE = 'bt-virada-teste';
+const ler = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
+export const emTeste = () => agora() < E.AVISO_DE && ler(CHAVE_TESTE) !== null;
+const testeEstado = () => { try { return JSON.parse(ler(CHAVE_TESTE)) || {}; } catch { return {}; } };
+const gravarTeste = (s) => { try { s ? localStorage.setItem(CHAVE_TESTE, JSON.stringify(s)) : localStorage.removeItem(CHAVE_TESTE); } catch { /* sem armazenamento */ } };
+
 /** Grava o jogo vencido no álbum. Devolve o estado e se o evento acabou de ser completado. */
 export async function vencer(jogo) {
+  if (emTeste()) {
+    const a = testeEstado(); const d = E.atualizar(a, { agora: E.AVISO_DE, jogo, pago: true }); gravarTeste(d);
+    return { s: d, premio: !E.completo(a) && E.completo(d) };
+  }
   const antes = estado(); const depois = E.atualizar(antes, { agora: agora(), jogo, pago: pago() });
   if (depois === antes) return { s: antes, premio: false };
   await store.upsert('figurinhas', D.albumId(), depois);
   return { s: depois, premio: !E.completo(antes) && E.completo(depois) };
 }
-const darMoldura = (s) => { if (E.completo(s)) MOLD.dar('anonovo'); };
+const darMoldura = (s) => { if (!emTeste() && E.completo(s)) MOLD.dar('anonovo'); };
+/** Chamada ao abrir o Início: entrega a moldura se o evento foi completado em outro aparelho. */
+export async function conferir() { darMoldura(estado()); }
 
 const JOGOS = {
   caca: { nome: 'caça-palavras', img: 'caca-topo', abre: async (o) => (await import('./caca.js')).abrirCaca(o) },
@@ -38,7 +51,9 @@ function premio(s) {
   const fundo = h('div', { class: 'ev-aviso ev-ganhou', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'prêmios do ano novo' },
     h('div', { class: 'ev-caixa' }, h('small', {}, 'evento completo'), h('h2', {}, 'Feliz 2027!'),
       h('p', {}, 'você ganhou 4 figurinhas e a moldura Virada 2027'), premios(s),
-      h('button', { type: 'button', class: 'ev-ouro', onclick: () => fundo.remove() }, 'guardar prêmios')));
+      emTeste() ? null : h('button', { type: 'button', class: 'ev-ouro', onclick: () => { MOLD.escolher('anonovo'); fundo.remove(); } }, 'usar a moldura agora'),
+      emTeste() ? null : h('a', { class: 'ev-link', href: '#/perfil', onclick: () => fundo.remove() }, 'ver minhas molduras'),
+      h('button', { type: 'button', class: emTeste() ? 'ev-ouro' : 'ev-vidro', onclick: () => fundo.remove() }, emTeste() ? 'fechar o teste' : 'guardar prêmios')));
   document.body.append(fundo);
 }
 
@@ -78,25 +93,28 @@ export function painel() {
     if (r.premio) setTimeout(() => premio(r.s), 1800);
   } });
   const ficha = (s, id, comecou) => {
-    const ok = E.jogou(s, id), travado = !comecou || !pago();
+    const ok = E.jogou(s, id), travado = !emTeste() && (!comecou || !pago());
     return h('button', { type: 'button', class: `ev-jogo j-${id}${ok ? ' ok' : ''}${travado ? ' travado' : ''}`, disabled: travado ? '' : null, onclick: () => joga(id) },
       h('span', { class: 'ev-capa' }, h('img', { src: `assets/eventos/${JOGOS[id].img}.webp`, alt: '' })),
-      h('b', {}, JOGOS[id].nome), h('em', {}, ok ? 'vencido' : !comecou ? 'dia 31' : !pago() ? 'com o passe' : 'jogar'));
+      h('b', {}, JOGOS[id].nome), h('em', {}, ok ? 'vencido' : !travado ? 'jogar' : !comecou ? 'dia 31' : 'com o passe'));
   };
   const desenha = (s) => {
     const t = agora(); const comecou = t >= E.AVISO_DE; const n = E.feitos(s);
+    let toques = 0;
+    const embreve = () => { const c = breve('Ano Novo'); c.addEventListener('click', () => { if (++toques >= 5) { gravarTeste(testeEstado()); desenha(testeEstado()); } }); return c; };
     raiz.replaceChildren(
-      !E.PRONTO ? breve('Ano Novo') : h('section', { class: 'ev-card' },
-        h('div', { class: 'ev-topo' }, h('div', {}, h('small', {}, comecou ? 'no ar' : 'começa dia 31'), h('h2', {}, 'A virada do Paul'), h('p', {}, 'vença os 6 jogos e ganhe tudo')), h('img', { src: 'assets/sazonal/paul-anonovo.webp', alt: '' })),
+      !E.PRONTO || (!comecou && !emTeste()) ? embreve() : h('section', { class: 'ev-card' },
+        h('div', { class: 'ev-topo' }, h('div', {}, h('small', {}, emTeste() ? 'modo teste · só você' : 'no ar'), h('h2', {}, 'A virada do Paul'), h('p', {}, 'vença os 6 jogos e ganhe tudo')), h('img', { src: 'assets/sazonal/paul-anonovo.webp', alt: '' })),
         premios(s),
         h('div', { class: 'ev-barra', role: 'img', 'aria-label': `${n} de 6 jogos vencidos` }, ...E.JOGOS.map((id, i) => h('i', { class: i < n ? 'on' : '' }))),
         h('p', { class: 'ev-conta' }, E.completo(s) ? 'evento completo' : `${n} de 6 jogos vencidos`),
         h('div', { class: 'ev-jogos' }, ...E.JOGOS.map((id) => ficha(s, id, comecou))),
-        !pago() ? h('a', { class: 'ev-ouro', href: '#/lojinha' }, 'ganhe com o passe') : null,
+        emTeste() ? h('button', { type: 'button', class: 'ev-link', onclick: () => { gravarTeste(null); desenha(estado()); } }, 'sair do modo teste') : null,
+        !pago() && !emTeste() ? h('a', { class: 'ev-ouro', href: '#/lojinha' }, 'ganhe com o passe') : null,
         calado() && !E.completo(s) ? h('button', { type: 'button', class: 'ev-link', onclick: () => { calar(false); desenha(s); } }, 'quero participar de novo') : null),
       NL.janela(t) === 'aberto' ? h('a', { class: 'ev-card ev-breve ev-natal', href: '#/natal' }, h('b', {}, 'Natal'), h('em', {}, 'jogar até 31/12')) : null,
       breve('Férias'), breve('Volta às aulas'));
   };
-  const s0 = estado(); desenha(s0); darMoldura(s0); // outro aparelho pode ter completado
+  const s0 = emTeste() ? testeEstado() : estado(); desenha(s0); darMoldura(s0); // outro aparelho pode ter completado
   return raiz;
 }

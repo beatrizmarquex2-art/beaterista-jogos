@@ -487,8 +487,8 @@ html[data-page="inicio"] body, html:has(#view[data-page="inicio"]) body { backgr
 .ev-conta { margin: 7px 0 12px !important; text-align: center; font-weight: 800; }
 .ev-jogos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .ev-jogo { display: grid; grid-template-rows: auto 1fr auto; justify-items: center; gap: 6px; padding: 6px 6px 9px; border: 1.5px solid rgba(255,211,110,.45); border-radius: 18px !important; background: linear-gradient(#5a0d18, #2a0610); color: #fff; cursor: pointer; }
-.ev-capa { display: grid; place-items: center; width: 100%; height: 84px; overflow: hidden; border-radius: 13px !important; background: radial-gradient(#8c0f17, #25040c); }
-.ev-capa img { width: 100%; height: 100%; object-fit: cover; }
+.ev-capa { display: grid; place-items: center; width: 100%; aspect-ratio: 2.1; overflow: hidden; border-radius: 13px !important; background: radial-gradient(#8c0f17, #25040c); }
+.ev-capa img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
 .j-memoria .ev-capa img, .j-fogos .ev-capa img { width: auto; height: 90%; object-fit: contain; }
 .ev-jogo b { align-self: center; font: 400 13.5px/1.2 "Permanent Marker", cursive; text-transform: uppercase; }
 .ev-jogo em { min-width: 80%; padding: 5px 10px; border-radius: 99px !important; background: linear-gradient(#ffe9a6, #e8a617); color: #3a1c00; font: 800 11px "Hanken Grotesk", sans-serif; font-style: normal; letter-spacing: .12em; text-transform: uppercase; text-align: center; }

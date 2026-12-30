@@ -95,7 +95,7 @@ export function superAlbum(o) {
   const anoPg = h('article', { class: 'sa-pg sa-anopg', 'aria-label': 'Cards de Eventos: Ano Novo' },
     h('img', { class: 'sa-ano-bg', src: 'assets/eventos/pagina-anonovo.webp', alt: '', draggable: 'false' }),
     ...EVL.CARTAS.map((c, i) => (o.temEvento && o.temEvento(c) ? h('img', { class: `sa-ano-slot s${i}`, src: c.img, alt: c.nome, draggable: 'false' }) : null)));
-  const notaAno = nota('sa-n-av', h('b', {}, '🎆 evento de ano novo'), h('small', {}, EVL.PRONTO ? `a partir de 31/12, na aba Eventos do Início. vença os 6 jogos. ${nAno}/4 liberadas` : 'em breve'));
+  const notaAno = nota('sa-n-av', h('b', {}, '🎆 evento de ano novo'), h('small', {}, EVL.PRONTO && Date.now() >= EVL.AVISO_DE ? `a partir de 31/12, na aba Eventos do Início. vença os 6 jogos. ${nAno}/4 liberadas` : 'em breve'));
   const breve = (nome, sel) => [h('article', { class: 'sa-pg sa-natalpg sa-brevepg', 'aria-label': `${nome}, em breve` },
     h('div', { class: 'sa-nt-topo' }, h('b', {}, 'CARDS DE EVENTOS'), h('span', {}, `${sel} ${nome.toUpperCase()}`)), h('p', { class: 'sa-breve' }, 'em breve')),
   nota('sa-n-av', h('b', {}, `${sel} ${nome}`), h('small', {}, 'em breve no seu álbum')), nome];
