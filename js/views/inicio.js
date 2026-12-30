@@ -213,7 +213,7 @@ const desenhaPills = () => { const p = PERF.perfil(); const v = (c) => (c.k === 
     slots,
     fotoPasse, legFoto,
     cod ? h('p', { class: 'in-cod' }, `CÓDIGO ${cod}`) : null,
-    h('div', { class: 'in-selos' }, ...[[h('i', {}, '★'), String(estrelas), 'estrelas'], [h('i', {}, '♪'), h('b', { class: 'in-figs' }, String(contaFigs())), 'figurinhas'], [h('i', { class: 'in-chama' }), String(seq), seq === 1 ? 'dia seguido' : 'dias seguidos']]
+    h('div', { class: 'in-selos' }, ...[[h('i', {}, '★'), String(estrelas), 'estrelas'], [h('i', { class: 'in-carta' }), h('b', { class: 'in-figs' }, String(contaFigs())), 'figurinhas'], [h('i', { class: 'in-chama' }), String(seq), seq === 1 ? 'dia seguido' : 'dias seguidos']]
       .map(([ic, n, nome]) => h('span', { class: 'in-selo', role: 'img', 'aria-label': `${typeof n === 'string' ? n : n.textContent} ${nome}` }, ic, typeof n === 'string' ? h('b', {}, n) : n))));
 
   // compartilhar o passe (post e story): imagem gerada no aparelho, com a foto que a pessoa escolheu no Perfil (ou o Paul)
