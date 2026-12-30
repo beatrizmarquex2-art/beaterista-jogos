@@ -26,19 +26,19 @@ export async function desenhar({ nome = '', total = 0, formato = 'post' } = {}) 
   const glow = ctx.createRadialGradient(W / 2, cy, 40, W / 2, cy, 520); glow.addColorStop(0, 'rgba(255,209,102,.45)'); glow.addColorStop(1, 'rgba(255,209,102,0)'); ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
   for (let i = 0; i < 46; i++) { const x = (i * 337) % W, y = (i * 571) % H, s = 3 + (i % 4) * 2; ctx.fillStyle = i % 3 ? 'rgba(255,255,255,.35)' : 'rgba(255,209,102,.6)'; ctx.fillRect(x, y, s, s); }
   // cabeçalho
-  ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = CREME; ctx.font = `64px ${ANTON}`; ctx.fillText('BEATERISTA', W / 2, story ? 250 : 130);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = CREME; ctx.font = `64px ${ANTON}`; const lp = await new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = 'assets/logo-beaterista-play.png'; }); if (lp) { const lh = story ? 210 : 140; const lw = lh * lp.width / lp.height; ctx.drawImage(lp, (W - lw) / 2, story ? 70 : 6, lw, lh); }
   ctx.fillStyle = GOLD; ctx.font = `800 32px ${HANKEN}`; ctx.fillText('MINHAS ESTRELAS', W / 2, story ? 306 : 180);
   // estrela grande com o número
   ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = 40; ctx.shadowOffsetY = 18; estrela(ctx, W / 2, cy, 300, 136); ctx.fillStyle = GOLD; ctx.fill(); ctx.restore();
   estrela(ctx, W / 2, cy, 300, 136); ctx.lineWidth = 14; ctx.strokeStyle = '#142036'; ctx.lineJoin = 'round'; ctx.stroke();
-  ctx.fillStyle = NAVY; const fs = fit(ctx, String(n), 300, 230, ANTON); ctx.font = `${fs}px ${ANTON}`; ctx.textBaseline = 'middle'; ctx.fillText(String(n), W / 2, cy + 20); ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = NAVY; const fs = fit(ctx, String(n), 210, 150, ANTON); ctx.font = `${fs}px ${ANTON}`; ctx.textBaseline = 'middle'; ctx.fillText(String(n), W / 2, cy + 20); ctx.textBaseline = 'alphabetic';
   // texto
   const y0 = cy + 380; ctx.fillStyle = CREME; ctx.font = `110px ${ANTON}`; ctx.fillText(n === 1 ? 'ESTRELA' : 'ESTRELAS', W / 2, y0);
   ctx.fillStyle = CREME; const f2 = fit(ctx, frase(n), W - 160, 46, HANKEN, '700'); ctx.font = `700 ${f2}px ${HANKEN}`; ctx.fillText(frase(n), W / 2, y0 + 74);
   const nm = String(nome || '').trim().slice(0, 24);
   if (nm) { ctx.font = `800 44px ${HANKEN}`; const w = ctx.measureText(nm).width + 90; ctx.fillStyle = VINHO; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(W / 2 - w / 2, y0 + 96, w, 76, 38) : ctx.rect(W / 2 - w / 2, y0 + 96, w, 76); ctx.fill(); ctx.fillStyle = CREME; ctx.fillText(nm, W / 2, y0 + 149); }
   // o Paul comemorando (canto)
-  const paul = await load('assets/paul/e20.webp'); if (paul) { const pw = story ? 380 : 330; const ph = (paul.height / paul.width) * pw; ctx.drawImage(paul, 24, y0 - ph + 20, pw, ph); }
+  const paul = await load('assets/jogos/paulbox/guitarra.webp'); if (paul) { const pw = story ? 380 : 330; const ph = (paul.height / paul.width) * pw; ctx.drawImage(paul, 24, y0 - ph - 96, pw, ph); }
   // rodapé
   ctx.fillStyle = GOLD; ctx.fillRect(W / 2 - 60, H - (story ? 340 : 190), 120, 6);
   ctx.fillStyle = CREME; ctx.font = `800 36px ${HANKEN}`; ctx.fillText(`${SITE} · ${ESCOLA}`, W / 2, H - (story ? 280 : 130));

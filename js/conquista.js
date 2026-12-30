@@ -3,11 +3,10 @@
 // Sai do placar azul de fim de jogo (js/jogos/placar.js) e da festa de caminho concluído (festaCaminho, aqui embaixo).
 // Nada de foto nem sobrenome: só o desenho do Paul. Quem posta e marca a escola resgata ★ com o print (aba roleta › resgate).
 import { h } from './util.js';
-import { corSrc } from './paul-cor.js';
 import { toast } from './ui.js';
 
-export const LINK = 'jogos.beaterista.com.br';
-export const ARROBA = '@beaterista_';
+export const LINK = 'play.beaterista.com.br';
+export const ARROBA = '@beaterista.play';
 const W = 1080; const H = 1920;
 const ANTON = '"Anton","Arial Black",Impact,sans-serif'; const HANKEN = '"Hanken Grotesk",system-ui,sans-serif';
 
@@ -63,15 +62,16 @@ function bloco(c, texto, { x, y, larg, tam, min = 30, max = 2, fonte = ANTON, pe
  * Desenha o cartão. dados = { selo: 'ganhei no' | 'terminei o caminho', titulo, sub, numeros: [{ n, l }], beneficios: [..], pose, estilo }
  * Devolve o canvas (1080×1920).
  */
+/** O Paul ilustrado (o mesmo do PaulBox) com o instrumento que combina com o jogo. */
+const arteDoPaul = (t) => { const n = String(t || '').toLowerCase(); return /piano|teclad/.test(n) ? 'teclado' : /guitar|viol[aã]o/.test(n) ? 'guitarra' : /baixo/.test(n) ? 'baixo' : /voz|cant|ouvido/.test(n) ? 'voz' : 'bateria'; };
 export async function cartao(dados = {}) {
   const e = ESTILOS[dados.estilo] || ESTILOS[ESTILO_PADRAO]; const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d');
   try { await Promise.all([document.fonts.load(`400 80px ${ANTON}`), document.fonts.load(`800 40px ${HANKEN}`)]); } catch { /* segue com a fonte que tiver */ }
-  const [selo, nome, paul] = await Promise.all([carregar('assets/logo-512.png'), carregar('assets/logo-nome.png'), carregar(corSrc(dados.pose || 'baquetas-pra-cima'))]);
+  const [selo, nome, paul] = await Promise.all([carregar('assets/logo-512.png'), carregar('assets/logo-beaterista-play.png'), carregar(`assets/jogos/paulbox/${arteDoPaul(dados.titulo)}.webp`)]);
   const g = c.createRadialGradient(W / 2, 0, 60, W / 2, 300, H); e.fundo.forEach((cor, i) => g.addColorStop(i / (e.fundo.length - 1), cor)); c.fillStyle = g; c.fillRect(0, 0, W, H);
   if (e.borda) { c.strokeStyle = e.borda; c.lineWidth = 18; rr(c, 30, 30, W - 60, H - 60, 56); c.stroke(); }
-  // logo: placa clara com o selo e o nome da escola
-  c.fillStyle = e.placa; rr(c, 170, 96, 740, 190, 95); c.fill();
-  if (selo) c.drawImage(selo, 188, 104, 174, 174); if (nome) c.drawImage(nome, 384, 132, 460, 460 * nome.height / nome.width);
+  // logo do Beaterista Play
+  if (nome) { const h = 250; const w = h * nome.width / nome.height; c.drawImage(nome, (W - w) / 2, 56, w, h); }
   // o Paul com o holofote
   const py = 330; const ph = 520;
   const lg = c.createLinearGradient(0, py - 30, 0, py + ph); lg.addColorStop(0, e.luz); lg.addColorStop(1, 'rgba(0,0,0,0)'); c.globalAlpha = 0.5; c.fillStyle = lg;
@@ -97,9 +97,9 @@ export async function cartao(dados = {}) {
     c.fillStyle = e.caixaTinta; c.font = `700 36px ${HANKEN}`; bs.forEach((b, i) => { let t = `✓ ${b}`; while (c.measureText(t).width > W - 240 && t.length > 8) t = `${t.slice(0, -2)}…`; c.fillText(t, W / 2, by + 118 + i * 58); });
   }
   // link
-  c.fillStyle = e.tinta; c.font = `700 40px ${HANKEN}`; c.fillText('jogue você também, de graça:', W / 2, H - 236);
+  c.fillStyle = e.tinta; c.font = `700 40px ${HANKEN}`; c.fillText('Teste grátis você também!', W / 2, H - 236);
   c.fillStyle = e.botao; rr(c, 130, H - 206, W - 260, 112, 56); c.fill(); c.fillStyle = e.botaoTinta; c.font = `400 66px ${ANTON}`; c.fillText(LINK, W / 2, H - 126);
-  c.fillStyle = e.tinta; c.globalAlpha = 0.8; c.font = `700 30px ${HANKEN}`; c.fillText(`beaterista escola de música · ${ARROBA}`, W / 2, H - 52); c.globalAlpha = 1;
+  c.fillStyle = e.tinta; c.globalAlpha = 0.8; c.font = `700 30px ${HANKEN}`; c.fillText(`Beaterista Play · ${ARROBA}`, W / 2, H - 52); c.globalAlpha = 1;
   return cv;
 }
 

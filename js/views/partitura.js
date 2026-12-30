@@ -65,7 +65,7 @@ function partituraCanvas(doc) {
     g.save(); g.translate(x + 10, y + 10); N.draw(g, N.layout(bar, { width: cw / 2 - 10, full: true, color: !!doc.color }), { scale: 2 }); g.restore();
     if (bar.note) { g.fillStyle = '#a31d30'; g.font = '700 20px "Hanken Grotesk", sans-serif'; g.fillText(String(bar.note).slice(0, 48), x + 10, y + 10 + L.h * 2 + 22); }
   });
-  g.fillStyle = '#7a6f66'; g.font = '600 18px "Hanken Grotesk", sans-serif'; g.fillText('Beaterista', W - 170, c.height - 24);
+  g.fillStyle = '#7a6f66'; g.font = '600 18px "Hanken Grotesk", sans-serif'; g.textAlign = 'right'; g.fillText('Beaterista Play · play.beaterista.com.br · @beaterista.play', W - 60, c.height - 24); g.textAlign = 'left';
   return c;
 }
 function exportPng(doc) {

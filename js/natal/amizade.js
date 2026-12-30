@@ -6,7 +6,7 @@ import { saved as codigoSalvo } from '../codigo.js';
 
 export const WHATS = '5518991804150'; export const WHATS_VISIVEL = '(18) 99180-4150';
 export const ARTE = 'assets/natal-sala/brinde-amizade.webp';
-const SITE = 'https://jogos.beaterista.com.br';
+const SITE = 'https://play.beaterista.com.br';
 export function carregaCss() {
   for (const [href, k] of [['css/natal.css', 'natal'], ['css/natal-sala.css', 'natalSala']]) {
     if (document.querySelector(`link[data-${k === 'natal' ? 'natal' : 'natal-sala'}]`)) continue;

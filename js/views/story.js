@@ -231,7 +231,7 @@ export function openStory({ text = '', src = '' } = {}) {
     const fh = 50 * K; ctx.fillStyle = lk.fb; ctx.fillRect(0, 1920 - fh, 1080, fh);
     const bolt = await loadImg(`${A}mural/bolt-red.svg`); const bs = 22 * K;
     const bi = tint(bolt, lk.ff, Math.round(bs * 0.705), Math.round(bs)); ctx.drawImage(bi, 16 * K, 1920 - fh / 2 - bs / 2, bs * 0.705, bs);
-    ctx.fillStyle = lk.ff; ctx.font = `700 ${13 * K}px 'Hanken Grotesk'`; ctx.textBaseline = 'middle'; ctx.fillText('beaterista app', 16 * K + bs * 0.705 + 8 * K, 1920 - fh / 2 + 1);
+    ctx.fillStyle = lk.ff; ctx.font = `700 ${13 * K}px 'Hanken Grotesk'`; ctx.textBaseline = 'middle'; ctx.font = `700 ${10 * K}px 'Hanken Grotesk'`; ctx.fillText('Beaterista Play · @beaterista.play', 16 * K + bs * 0.705 + 8 * K, 1920 - fh / 2 - 5 * K); ctx.fillText('play.beaterista.com.br', 16 * K + bs * 0.705 + 8 * K, 1920 - fh / 2 + 8 * K);
     const blob = await new Promise((ok) => cv.toBlob(ok, 'image/png'));
     if (!blob) throw new Error('canvas vazio');
     await toFeed(blob);

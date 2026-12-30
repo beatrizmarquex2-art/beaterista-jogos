@@ -2891,3 +2891,57 @@ body:has(.jg-pausa) .fl-btn,body:has(.jg-pausa) .fl-painel,body:has(.jg-pausa) .
 .rk-degrau { margin: 2px 0; padding: 10px 14px; border-radius: 14px; text-align: center; display: grid; gap: 2px; border: 1px solid rgb(255 210 63 / .65); background: linear-gradient(180deg, rgb(255 210 63 / .16), rgb(255 210 63 / .04)); box-shadow: 0 0 18px rgb(255 210 63 / .18); color: #fff7e6; }
 .rk-degrau b { font: 400 20px/1.1 var(--rk-t); color: #ffd23f; text-transform: uppercase; letter-spacing: .03em; } .rk-degrau span { font-size: 13px; }
 .rk .rk-eu .rk-nome-b { background: rgb(255 255 255 / .06) !important; color: #ffd23f !important; border: 1px solid rgb(255 210 63 / .7) !important; box-shadow: none; }
+
+
+/* ranking: perfil ao tocar num nome (moldura e pódio) */
+.rk-lugar[role=button], .rk-lista li[role=button] { cursor: pointer; } .rk-lugar[role=button]:active, .rk-lista li[role=button]:active { transform: scale(.97); }
+.rk-perfil { display: grid; justify-items: center; gap: 10px; text-align: center; }
+.rk-av { position: relative; width: 168px; height: 168px; display: grid; place-items: center; }
+.rk-av span { width: 104px; height: 104px; border-radius: 50% !important; display: grid; place-items: center; font: 400 48px/1 'Anton', sans-serif; background: #c4182c; color: #fbf6ea; border: 4px solid #17121c; box-shadow: 0 0 0 3px #e9b824; }
+.rk-av.com span { box-shadow: none; } .rk-av img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.rk-mnome { margin: 0; font-weight: 800; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; }
+.rk-degs { display: grid; grid-template-columns: 1fr 1.1fr 1fr; align-items: end; gap: 8px; width: 100%; max-width: 320px; }
+.rk-deg { display: grid; justify-items: center; align-content: center; border: 2px solid #17121c; border-radius: 14px 14px 4px 4px !important; color: #17121c; box-shadow: 3px 3px 0 #17121c; }
+.rk-deg b { font: 400 40px/1 'Anton', sans-serif; } .rk-deg i { font: 800 11px/1.4 'Hanken Grotesk', sans-serif; font-style: normal; letter-spacing: .14em; text-transform: uppercase; }
+.rk-deg.d1 { height: 118px; background: linear-gradient(180deg, #ffe58a, #f7b733); } .rk-deg.d2 { height: 98px; background: linear-gradient(180deg, #eef1f6, #b9c2d3); } .rk-deg.d3 { height: 82px; background: linear-gradient(180deg, #f0b27a, #c07c3f); }
+.rk-desde { margin: 0; font-size: 12px; }
+
+/* ranking: hall da fama */
+.rk [hidden] { display: none !important; }
+.rk-vistas { display: flex; justify-content: center; gap: 6px; padding: 4px; border-radius: 999px; background: var(--rk-card); margin: 0 auto; }
+.rk-vistas button { min-height: 40px; padding: 0 20px; border: 0; border-radius: 999px !important; background: transparent; color: var(--rk-fg); font: 800 14px/1 var(--rk-n); cursor: pointer; } .rk-vistas button.on { background: var(--rk-ac); color: #142036; }
+.rk-hall { display: grid; gap: 12px; }
+.rk-bloco { border: 2px solid rgb(233 184 36 / .35); border-radius: 20px; background: var(--rk-card); padding: 12px 8px; }
+.rk-bloco h3 { margin: 0 0 8px; text-align: center; font: 400 21px/1.1 var(--rk-t); color: var(--rk-ac); }
+.rk-fama { display: grid; grid-template-columns: 1fr 1.2fr 1fr; align-items: end; gap: 4px; text-align: center; } .rk-fama > div { display: grid; justify-items: center; min-width: 0; }
+.rk-fav { position: relative; width: 100%; max-width: 100px; aspect-ratio: 1; } .p1 .rk-fav { max-width: 128px; } .rk-fav img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.rk-fav em { position: absolute; inset: 20% 19% 18%; border-radius: 50% !important; display: grid; place-items: center; background: #b3162c; color: #fff; font: 400 30px/1 var(--rk-t); font-style: normal; }
+.rk-fama b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; } .rk-fama .eu b, .rk-selos .eu b { color: var(--rk-ac); } .rk-fama small { font-size: 12px; color: var(--rk-fg); opacity: .9; }
+.rk-selos { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.rk-selos li { display: grid; grid-template-columns: 76px 1fr auto; gap: 10px; align-items: center; padding: 4px 12px 4px 4px; border-radius: 16px; background: rgb(255 255 255 / .06); }
+.rk-selos img { width: 64px; height: 64px; justify-self: center; } .rk-selos .p1 img { width: 76px; height: 76px; } .rk-selos b { font-size: 17px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .rk-selos strong { font: 400 26px/1 var(--rk-t); color: var(--rk-ac); }
+.rk-nota { margin: 0; text-align: center; font-size: 12px; opacity: .8; }
+.rk-trono { text-align: center; margin: 0; font-weight: 800; }
+img[src*="ranking/moldura-"].top-mold, img[src*="ranking/moldura-"].pf-mold { scale: 1.16; }
+.rk-aviso { display: grid; gap: 10px; justify-items: center; } .rk-aviso img { width: 100%; max-width: 380px; height: auto; border-radius: 16px; }
+
+/* Eco: barra de baixo (30/dez, pedido da Bea): um botão grande e o recomeçar ao lado, sem "ouvir de novo" */
+.cm-fluido .qz-dock.gn-dock { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; max-width: 440px; margin: 0 auto; padding: 8px 14px 6px; }
+.cm-fluido .gn-dock .qz-b { flex: none; width: 58px; height: 58px; justify-content: center; border-radius: 50% !important; border: 2px solid rgb(255 226 138 / .55); background: linear-gradient(180deg, #2c2f5e, #171a3a); box-shadow: 0 5px 0 #0007; }
+.cm-fluido .gn-dock .qz-b .qz-i, .cm-fluido .gn-dock .qz-b:hover .qz-i { width: 24px; height: 24px; padding: 0; border: 0; background: none; box-shadow: none; clip-path: none; }
+.cm-fluido .gn-dock .qz-b span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.cm-fluido .gn-dock .qz-b.qz-main { flex: 1; width: auto; flex-direction: row; gap: 12px; border-radius: 999px !important; border: 3px solid #fff4c2; background: linear-gradient(180deg, #ffe58a, #f7b733); color: #142036; box-shadow: 0 5px 0 #b27a12, 0 0 24px rgb(255 200 60 / .45); }
+.cm-fluido .gn-dock .qz-main span { position: static; width: auto; height: auto; overflow: visible; clip-path: none; font: 400 23px/1 var(--rk-t, 'Anton'), 'Anton', sans-serif; letter-spacing: .06em; text-transform: uppercase; }
+.cm-fluido .gn-dock .qz-main .qz-i, .cm-fluido .gn-dock .qz-main:hover .qz-i { width: 22px; height: 22px; stroke: #142036; }
+.cm-fluido .gn-dock .qz-main:disabled { color: #ffe58a; background: linear-gradient(180deg, #2c2f5e, #171a3a); border: 2px solid rgb(255 226 138 / .45); box-shadow: none; }
+.cm-fluido .gn-dock .qz-main:disabled .qz-i { display: none; }
+.cm-fluido .gn-dock .qz-b:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 2px 0 #0007; }
+.rk-eco { display: grid; gap: 1px; line-height: 1.25; white-space: nowrap; } .rk-lista .rk-eco { text-align: right; font-size: 13px; }
+/* cartão do pódio pra compartilhar */
+.rk-bloco .rk-postar { margin-top: 10px; }
+.pc { display: grid; justify-items: center; gap: 12px; }
+.pc-arte { width: auto; max-width: 100%; max-height: 54dvh; border-radius: 18px; box-shadow: 0 14px 34px rgb(0 0 0 / .45); }
+.pc-bts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; width: 100%; max-width: 380px; }
+.pc-bt { display: grid; justify-items: center; gap: 6px; padding: 10px 2px 8px; border: 2px solid #e9b824; border-radius: 16px !important; background: linear-gradient(180deg, #232a5c, #12163a); color: #fff3d0; font: 800 11.5px/1 'Hanken Grotesk', sans-serif; cursor: pointer; box-shadow: 0 4px 0 rgb(0 0 0 / .35); }
+.pc-bt svg { width: 26px; height: 26px; fill: none; stroke: #ffd97a; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.pc-bt:active { transform: translateY(3px); box-shadow: 0 1px 0 rgb(0 0 0 / .35); }

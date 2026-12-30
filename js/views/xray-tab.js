@@ -157,7 +157,7 @@ export function xrayTab(mic, listen) {
     g.fillStyle = '#b5162b'; g.font = '700 54px "Permanent Marker", "Hanken Grotesk", sans-serif'; g.fillText('IMPRESSÃO DIGITAL RÍTMICA', 60, 82);
     g.fillStyle = '#1b1818'; g.font = '600 30px "Hanken Grotesk", sans-serif';
     g.fillText(d.mode === 'metro' ? `${d.bpm} BPM · ${T.SUBS[d.sub]} · ${d.bars} compassos · nota ${d.score}` : `livre · de ${d.start} a ${d.end} BPM`, 60, S + 120);
-    g.fillText('Beaterista', S - 230, S + 120);
+    g.textAlign = 'right'; g.font = '600 16px "Hanken Grotesk", sans-serif'; g.fillText('Beaterista Play · play.beaterista.com.br · @beaterista.play', S - 40, S + 148); g.textAlign = 'left';
     c.toBlob(async (blob) => {
       const file = new File([blob], 'impressao-digital-ritmica.png', { type: 'image/png' });
       try { if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'Impressão digital rítmica' }); return; } } catch { return; }

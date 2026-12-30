@@ -10,10 +10,10 @@ import * as O from './ornaments.js';
 import { MODELOS2 } from './modelos2-data.js';
 import { planoFoto, fitLabel, janelaLocal, W2, H2 } from './card2.js';
 
-export const SITE = 'jogos.beaterista.com.br', ESCOLA = 'beaterista escola de música', SITE_ESCOLA = 'beaterista.com.br';
-const ESCOLA_LINHA = `${ESCOLA} · ${SITE_ESCOLA}`;
+export const SITE = 'play.beaterista.com.br', ESCOLA = 'Beaterista Play', SITE_ESCOLA = 'play.beaterista.com.br';
+const ESCOLA_LINHA = 'Teste grátis você também!';
 // redes da Beaterista (as mesmas dos links do app): Instagram, TikTok e YouTube
-export const REDES = [['ig', '@beaterista_'], ['tt', '@beaterista'], ['yt', '@beateristadrummer']];
+export const REDES = [['ig', '@beaterista.play']];
 export const FORMATOS = { carta: [1080, 1425], post: [1080, 1350], story: [1080, 1920], perfil: [1080, 1425] };
 export const MODELOS_POST = [['colagem', 'Colagem'], ['palco', 'Palco'], ['retro', 'Retrô'], ['limpo', 'Limpo']];
 const FONTS = ["40px 'Anton'", "800 24px 'Hanken Grotesk'", "40px 'Gochi Hand'", "40px 'Abril Fatface'"];
@@ -96,9 +96,8 @@ function fundoColagem(t, W, H, seed) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${s}${doodles(t, W, H, seed)}</svg>`;
 }
 const fita = (ctx, x, y, w, h, rot, cor) => { ctx.save(); ctx.translate(x, y); ctx.rotate((rot * Math.PI) / 180); ctx.globalAlpha = 0.88; ctx.fillStyle = cor; ctx.beginPath(); for (let i = 0; i <= 6; i++) ctx.lineTo(i % 2 ? 8 : 0, (h * i) / 6); for (let i = 6; i >= 0; i--) ctx.lineTo(w - (i % 2 ? 8 : 0), (h * i) / 6); ctx.closePath(); ctx.fill(); ctx.restore(); };
-async function logoCanvas(claro) {
-  const logo = await img('assets/logo-nome.png'), lg = canvas(900, 175), lc = lg.getContext('2d'); lc.drawImage(logo, 0, 0, 900, 257);
-  if (claro) { lc.globalCompositeOperation = 'source-in'; lc.fillStyle = '#f6ecd5'; lc.fillRect(0, 0, 900, 175); }
+async function logoCanvas() { // logo do Beaterista Play (já vem com contorno, serve em fundo claro e escuro)
+  const logo = await img('assets/logo-beaterista-play.png'), lg = canvas(900, Math.round((900 * logo.naturalHeight) / logo.naturalWidth)); lg.getContext('2d').drawImage(logo, 0, 0, lg.width, lg.height);
   return lg;
 }
 /** Como fitText, mas com peso de letra (ex.: 800) e a fonte Hanken: devolve o tamanho usado e já deixa ctx.font pronto. */
@@ -128,8 +127,8 @@ async function desenharColagem(e, formato, carta) {
   const { W, H, story } = geo(formato), t = temaDe(e);
   const [fundo, lg] = await Promise.all([svgImg(fundoColagem(t, W, H, e.codigo || e.artista_banda || 'x')), logoCanvas(t.logoClaro)]);
   const c = canvas(W, H), ctx = c.getContext('2d'); ctx.imageSmoothingQuality = 'high'; ctx.drawImage(fundo, 0, 0);
-  const lw = story ? 520 : 440, lh = (lw * 175) / 900, ly = story ? 200 : 62; ctx.drawImage(lg, (W - lw) / 2, ly, lw, lh);
-  const ty = ly + lh + (story ? 84 : 74);
+  const lw = story ? 520 : 440, lh = (lw * lg.height) / lg.width, ly = story ? 96 : 14; ctx.drawImage(lg, (W - lw) / 2, ly, lw, lh);
+  const ty = ly + lh + (story ? 72 : 58);
   const TIT = titulo(e); ctx.save(); ctx.translate(W / 2, ty); ctx.rotate((-2 * Math.PI) / 180); fitText(ctx, TIT, W - 120, story ? 92 : 72, ANTON); ctx.textAlign = 'center'; ctx.lineJoin = 'round'; ctx.lineWidth = 14; ctx.strokeStyle = '#14111a'; ctx.strokeText(TIT, 0, 0);
   ctx.fillStyle = ['#c4182c', '#e9b824', '#ffe94d', '#d9a63c'].includes(t.realce) ? '#fbf6ea' : t.tinta; ctx.fillText(TIT, 0, 0); ctx.restore();
   const cw = story ? 760 : 620, ch = (cw * H2) / W2, cy = story ? H * 0.52 - 4 : H * 0.5 - 6;
@@ -155,7 +154,7 @@ async function desenharPalco(e, formato, carta) {
   });
   ctx.fillStyle = '#ffffff18'; const baseY = story ? H - 600 : H - 430; // pontilhado (halftone)
   for (let y = baseY; y < H; y += 30) for (let x = ((y / 30) % 2) * 15; x < W; x += 30) { const r = Math.max(0.5, ((y - baseY) / (H - baseY)) * 9); ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); }
-  const lw = story ? 480 : 400, lh = (lw * 175) / 900, ly = story ? 210 : 70; ctx.drawImage(lg, (W - lw) / 2, ly, lw, lh);
+  const lw = story ? 480 : 400, lh = (lw * lg.height) / lg.width, ly = story ? 100 : 16; ctx.drawImage(lg, (W - lw) / 2, ly, lw, lh);
   const ty = ly + lh + (story ? 100 : 80);
   const TIT = titulo(e); ctx.save(); ctx.textAlign = 'center'; fitText(ctx, TIT, W - 120, story ? 96 : 78, ANTON); ctx.shadowColor = '#ff3d81'; ctx.shadowBlur = 36; ctx.fillStyle = '#ffe94d'; ctx.fillText(TIT, W / 2, ty); ctx.shadowBlur = 0; ctx.lineWidth = 3; ctx.strokeStyle = '#fff7c8'; ctx.strokeText(TIT, W / 2, ty); ctx.restore();
   const cw = story ? 740 : 600, ch = (cw * H2) / W2, cy = story ? H * 0.5 + 40 : H * 0.5 + 14;
@@ -173,7 +172,7 @@ async function desenharRetro(e, formato, carta) {
   const cx0 = W * 1.02, cy0 = H * 1.0; ['#17224a', '#c4182c', '#e9701f', '#e9b824', '#f3e6c8'].forEach((cor, i) => { ctx.fillStyle = cor; ctx.beginPath(); ctx.arc(cx0, cy0, H * (0.62 - i * 0.075), 0, 7); ctx.fill(); });
   ctx.fillStyle = '#e9b824'; ctx.beginPath(); ctx.arc(-W * 0.02, H * 0.2, W * 0.17, 0, 7); ctx.fill(); ctx.fillStyle = '#e9701f'; ctx.beginPath(); ctx.arc(-W * 0.02, H * 0.2, W * 0.11, 0, 7); ctx.fill();
   const sy = story ? H * 0.49 : H * 0.47; ctx.fillStyle = '#fff1c4'; ctx.beginPath(); ctx.arc(W / 2, sy, W * 0.43, 0, 7); ctx.fill(); // sol atrás da figurinha
-  const lw = story ? 470 : 380, lh = (lw * 175) / 900, ly = story ? 205 : 56, lg = await logoCanvas(false); ctx.drawImage(lg, (W - lw) / 2, ly, lw, lh);
+  const lg = await logoCanvas(), lw = story ? 470 : 380, lh = (lw * lg.height) / lg.width, ly = story ? 100 : 14; ctx.drawImage(lg, (W - lw) / 2, ly, lw, lh);
   const ty = ly + lh + (story ? 92 : 76); const TIT = e.tituloPost || 'Nova figurinha!'; ctx.save(); ctx.textAlign = 'center'; fitText(ctx, TIT, W - 120, story ? 100 : 82, "'Abril Fatface', " + ANTON); ctx.fillStyle = '#c4182c'; ctx.fillText(TIT, W / 2 + 5, ty + 5); ctx.fillStyle = '#17224a'; ctx.fillText(TIT, W / 2, ty); ctx.restore();
   const cw = story ? 700 : 560, ch = (cw * H2) / W2, cy = sy + (story ? 30 : 36);
   ctx.save(); ctx.translate(W / 2, cy); ctx.shadowColor = 'rgba(23,34,74,.55)'; ctx.shadowBlur = 40; ctx.shadowOffsetY = 18; ctx.fillStyle = '#fbf4e2'; rr(ctx, -cw / 2 - 22, -ch / 2 - 22, cw + 44, ch + 44, 40); ctx.fill(); ctx.shadowColor = 'transparent'; ctx.drawImage(carta, -cw / 2, -ch / 2, cw, ch); ctx.restore();
@@ -195,7 +194,7 @@ async function desenharLimpo(e, formato, carta) {
   ctx.save(); ctx.translate(W / 2, cy); ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = 50; ctx.shadowOffsetY = 26; ctx.drawImage(carta, -cw / 2, -ch / 2, cw, ch); ctx.restore();
   const by = story ? H - 400 : H - 232; ctx.fillStyle = ink; fitText(ctx, SITE, W - 140, story ? 74 : 66, ANTON); ctx.fillText(SITE, W / 2, by); ctx.fillStyle = t.realce; fitPeso(ctx, ESCOLA_LINHA.toUpperCase(), W - 120, story ? 32 : 28); ctx.fillText(ESCOLA_LINHA.toUpperCase(), W / 2, by + (story ? 56 : 50));
   redesLinha(ctx, W / 2, by + (story ? 112 : 100), W - 140, ink, story ? 32 : 30);
-  const lg = await logoCanvas(!claro), lw = 240, lh = (lw * 175) / 900; ctx.globalAlpha = 0.9; ctx.drawImage(lg, (W - lw) / 2, by + (story ? 146 : 130), lw, lh); ctx.globalAlpha = 1;
+  const lg = await logoCanvas(!claro), lw = 240, lh = (lw * lg.height) / lg.width; ctx.globalAlpha = 0.9; ctx.drawImage(lg, (W - lw) / 2, by + (story ? 146 : 130), lw, lh); ctx.globalAlpha = 1;
   return c;
 }
 

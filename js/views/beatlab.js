@@ -118,7 +118,7 @@ function exportScore(beat, color, full) {
   let x = 40; const ly = L.h * 2 + 70;
   for (const [t, col] of leg) { g.fillStyle = col; g.fillRect(x, ly - 16, 18, 18); g.fillStyle = '#1b1b1b'; g.fillText(t, x + 26, ly); x += 40 + g.measureText(t).width; if (x > c.width - 140) break; }
   g.fillStyle = '#1b1b1b';
-  g.fillText(`4/4 · ${beat.bpm} BPM · Beat Lab Beaterista`, 40, c.height - 34);
+  g.fillText(`4/4 · ${beat.bpm} BPM · Beat Lab · Beaterista Play · play.beaterista.com.br · @beaterista.play`, 40, c.height - 34);
   shareCanvas(c, `${beat.name} partitura${color ? ' colorida' : ''}`);
 }
 function shareCanvas(c, title) {
@@ -137,7 +137,7 @@ function exportImage(beat, color = false) {
   const g = c.getContext('2d');
   g.fillStyle = '#f4eee4'; g.fillRect(0, 0, c.width, c.height);
   g.fillStyle = '#b5162b'; g.font = '700 44px "Permanent Marker", "Hanken Grotesk", sans-serif'; g.fillText(beat.name.toUpperCase(), pad, 70);
-  g.fillStyle = '#1b1b1b'; g.font = '600 22px "Hanken Grotesk", sans-serif'; g.fillText(`4/4 · ${beat.bpm} BPM · ${B.GRIDS[beat.steps].name} · Beat Lab Beaterista`, pad, 104);
+  g.fillStyle = '#1b1b1b'; g.font = '600 22px "Hanken Grotesk", sans-serif'; g.fillText(`4/4 · ${beat.bpm} BPM · ${B.GRIDS[beat.steps].name} · Beat Lab · Beaterista Play · play.beaterista.com.br · @beaterista.play`, pad, 104);
   const per = B.GRIDS[beat.steps].perBeat; const labels = B.countLabels(beat.steps);
   rows.forEach((r, y) => {
     g.fillStyle = '#1b1b1b'; g.font = '600 24px "Hanken Grotesk", sans-serif'; g.fillText(r.label, pad, top + y * cell + 31);
