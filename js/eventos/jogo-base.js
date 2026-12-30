@@ -5,10 +5,16 @@ export function tela({ rotulo, topo, corpo }) {
   const el = h('div', { class: 'cp', role: 'dialog', 'aria-modal': 'true', 'aria-label': rotulo },
     h('div', { class: 'cp-dentro' },
       h('button', { type: 'button', class: 'cp-x', 'aria-label': 'fechar', onclick: () => el.remove() }, '×'),
-      h('img', { class: 'cp-topo', src: topo, alt: rotulo }),
+      typeof topo === 'string' ? h('img', { class: 'cp-topo', src: topo, alt: rotulo }) : topo,
       corpo));
   document.body.append(el);
   return el;
+}
+
+/** Topo pros jogos sem arte própria: selo do evento + título no papel rasgado. */
+export function cabeca(titulo, frase) {
+  return h('header', { class: 'jg-cabeca' }, h('img', { src: 'assets/eventos/selo-anonovo.webp', alt: 'Beaterista, evento de ano novo' }),
+    h('h2', {}, titulo), h('p', {}, frase));
 }
 
 export function festa(el, texto, aoFechar = () => {}) {
