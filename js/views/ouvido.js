@@ -168,7 +168,7 @@ function humTab(mic) {
     svg.setAttribute('width', vb[2] * 3); svg.setAttribute('height', vb[3] * 3);
     const css = '.ov-line,.ov-stem{stroke:#1b1818;stroke-width:1.2}.ov-head{fill:#1b1818}.ov-clef{font:46px serif;fill:#1b1818}.ov-acc{font:16px serif;fill:#1b1818}';
     const st = svgEl('style'); st.textContent = css; svg.prepend(st);
-    const img = new Image(); img.onload = () => { const c = document.createElement('canvas'); c.width = img.width; c.height = img.height + 60; const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 30); g.fillStyle = '#1b1818'; g.font = '600 24px sans-serif'; g.fillText(notes.map((n) => P.midiName(n.midi).label).join('  '), 20, c.height - 18);
+    const img = new Image(); img.onload = () => { const c = document.createElement('canvas'); c.width = img.width; c.height = img.height + 60; const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 30); g.fillStyle = '#1b1818'; g.font = '600 24px sans-serif'; g.fillText(notes.map((n) => P.midiName(n.midi).label).join('  '), 20, c.height - 18); g.font = '600 16px sans-serif'; g.textAlign = 'right'; g.fillText('Beaterista Play · play.beaterista.com.br · @beaterista.play', c.width - 16, 20); g.textAlign = 'left';
       c.toBlob((b) => { const a = h('a', { href: URL.createObjectURL(b), download: 'melodia.png' }); document.body.append(a); a.click(); a.remove(); }, 'image/png'); };
     img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(new XMLSerializer().serializeToString(svg))}`;
   }

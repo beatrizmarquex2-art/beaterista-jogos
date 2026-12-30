@@ -35,7 +35,9 @@ export function mount(view, { semBanner = false } = {}) {
       if (!l.length) dentro = h('p', { class: 'rk-vazio' }, 'ninguém ainda nesta semana. seja o primeiro!');
       else if (quando === 'sempre') dentro = h('ol', { class: 'rk-selos' }, ...l.map((r) => h('li', { class: `p${r.posicao}${r.eu ? ' eu' : ''}` }, h('img', { src: `assets/ranking/selo-${r.posicao}.webp`, alt: `${r.posicao}º`, width: 72, height: 72 }), h('b', {}, r.nome), h('strong', {}, String(r.score)))));
       else dentro = h('div', { class: 'rk-fama' }, ...[l[1], l[0], l[2]].map((r) => (r ? h('div', { class: `p${r.posicao}${r.eu ? ' eu' : ''}` }, h('span', { class: 'rk-fav' }, h('em', {}, r.nome.slice(0, 1).toUpperCase()), h('img', { src: `assets/ranking/moldura-${['ouro', 'prata', 'bronze'][r.posicao - 1]}.webp`, alt: `${r.posicao}º` })), h('b', {}, r.nome), h('small', {}, texto(r.score))) : h('div', {}))));
-      return h('section', { class: `rk-bloco b-${id}` }, h('h3', {}, titulo), dentro);
+      const meu = quando === 'semana' && l.find((r) => r.eu && !r.parcial);
+      const postar = meu ? h('button', { type: 'button', class: 'btn primary wide rk-postar', onclick: () => import('../podio-card.js').then((P) => P.abrir({ posicao: meu.posicao, board: id, nome: meu.nome, score: meu.score })).catch(() => toast('não deu pra abrir agora.')) }, 'compartilhar meu pódio') : null;
+      return h('section', { class: `rk-bloco b-${id}` }, h('h3', {}, titulo), dentro, postar);
     });
     const parcial = quando === 'semana' && linhas.some((r) => r.parcial);
     palco.replaceChildren(troca, ...blocos, h('p', { class: 'rk-nota' }, quando === 'sempre' ? 'atualiza sozinho' : parcial ? 'parcial: fecha sexta às 18h' : 'pódio da última sexta. usam a moldura a semana toda'));

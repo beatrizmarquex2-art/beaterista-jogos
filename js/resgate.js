@@ -12,7 +12,7 @@ export const MISSOES = [
   { tipo: 'amigo', titulo: 'mandou pra um amigo', dica: 'mande o app pra um amigo e tire um print da conversa', link: 'https://jogos.beaterista.com.br', rotulo: 'copiar o link do app' },
 ];
 /** Missão de postar (pedido da Bea, 15/nov/2026): postou um jogo, marcou a escola, mandou o print = 5 ★. Vale 1 vez POR JOGO (o tipo vai como `post:<jogo>`). */
-export const ARROBA = '@beaterista_';
+export const ARROBA = '@beaterista.play';
 export const JOGOS_POST = [['paulbox', 'PaulBox'], ['uno', 'Uno Musical'], ['velha', 'Jogo da velha'], ['quebra', 'Quebra-cabeça'], ['cara', 'Cara a cara'], ['stop', 'Stop'], ['memoria', 'Jogo da memória'], ['bingo', 'Bingo'],
   ['paulta', 'pauLta'], ['figurix', 'Figurix'], ['detetive', 'Detetive Note'], ['rudimentix', 'Rudimentix'], ['toca', 'Toca Aqui'], ['beathero', 'Beat Hero'], ['figurinha', 'figurinha do álbum'], ['outro', 'outro jogo']];
 export const tipoPost = (jogo) => `post:${jogo}`;

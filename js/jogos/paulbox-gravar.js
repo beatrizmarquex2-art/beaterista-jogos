@@ -1,6 +1,6 @@
 // PaulBox: grava um trecho da banda (vídeo em pé 720×1280 com o som que está tocando) pra postar ou baixar.
 // O vídeo é desenhado num canvas próprio (não é a tela do app): logo da Beaterista em cima, os 10 Pauls no palco e o link embaixo.
-export const LINK = 'jogos.beaterista.com.br';
+export const LINK = 'play.beaterista.com.br';
 const W = 720; const H = 1280;
 // mp4 de verdade (H.264 + AAC, o que as redes aceitam) primeiro; sem ele, webm; o mp4 genérico fica por último (é o do iPhone)
 const TIPOS = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4;codecs=avc1.42E01E', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm', 'video/mp4'];
@@ -16,17 +16,15 @@ const rr = (c, x, y, w, h, r) => { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x 
  */
 export function gravar(o) {
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d');
-  let selo = null; let nome = null; const logos = Promise.all([carregar('assets/logo-512.png').then((i) => { selo = i; }), carregar('assets/logo-nome.png').then((i) => { nome = i; })]);
+  let selo = null; let nome = null; const logos = Promise.all([carregar('assets/logo-512.png').then((i) => { selo = i; }), carregar('assets/logo-beaterista-play.png').then((i) => { nome = i; })]);
   const LETRA = ['', 'A', 'B', 'C', 'D']; let raf = 0; let vivo = true;
   let t0 = performance.now(); // o relógio do vídeo recomeça quando os logos chegam (o 1º quadro já sai completo)
   function quadro() {
     if (!vivo) return; const agora = performance.now(); const p = Math.min(1, (agora - t0) / (o.seg * 1000)); const st = o.estado();
     // palco
     const g = c.createRadialGradient(W / 2, 0, 40, W / 2, 200, H); g.addColorStop(0, '#31408a'); g.addColorStop(0.45, '#162146'); g.addColorStop(1, '#0a0f26'); c.fillStyle = g; c.fillRect(0, 0, W, H);
-    // logo: placa creme com o selo e o nome da escola
-    c.fillStyle = '#fffaf0'; rr(c, 110, 54, 500, 132, 66); c.fill();
-    if (selo) c.drawImage(selo, 122, 60, 120, 120);
-    if (nome) c.drawImage(nome, 256, 80, 310, 310 * nome.height / nome.width);
+    // logo do Beaterista Play
+    if (nome) { const h = 190; const w = h * nome.width / nome.height; c.drawImage(nome, (W - w) / 2, 30, w, h); }
     // título
     c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.fillStyle = '#fff7e6'; c.font = '400 124px "Anton","Arial Black",Impact,sans-serif'; c.textAlign = 'left';
     const wp = c.measureText('PAUL').width; const wb = c.measureText('BOX').width; const xt = (W - wp - wb - 6) / 2; c.fillText('PAUL', xt, 338);
@@ -52,9 +50,9 @@ export function gravar(o) {
       c.globalAlpha = 1;
     });
     // link
-    c.fillStyle = '#fff7e6'; c.font = '700 30px "Hanken Grotesk",system-ui,sans-serif'; c.fillText('monte a sua banda de graça em', W / 2, 1124);
+    c.fillStyle = '#fff7e6'; c.font = '700 30px "Hanken Grotesk",system-ui,sans-serif'; c.fillText('Teste grátis você também!', W / 2, 1124);
     c.fillStyle = '#c81e2d'; rr(c, 90, 1146, 540, 76, 38); c.fill();
-    c.fillStyle = '#fff'; c.font = '400 44px "Anton","Arial Black",Impact,sans-serif'; c.fillText(LINK, W / 2, 1201);
+    c.fillStyle = '#fff'; c.font = '400 44px "Anton","Arial Black",Impact,sans-serif'; c.fillText(LINK, W / 2, 1201); c.font = '700 26px "Hanken Grotesk",system-ui,sans-serif'; c.fillText('Beaterista Play · @beaterista.play', W / 2, 1244);
     // barrinha do tempo
     c.fillStyle = 'rgba(255,255,255,.18)'; c.fillRect(0, H - 10, W, 10); c.fillStyle = '#f2a91b'; c.fillRect(0, H - 10, W * p, 10);
     raf = requestAnimationFrame(quadro);

@@ -311,8 +311,8 @@ export function mount(root, parts = []) {
   let tiraArq = null; // baixado antes do toque: o iPhone só abre o compartilhar logo depois do toque
   const prepararTira = () => { if (!tiraArq) fetch(TIRA).then((r) => r.blob()).then((b) => { tiraArq = new File([b], 'jornal-do-paul-natal.jpg', { type: 'image/jpeg' }); }).catch(() => {}); };
   const janelinha = (...filhos) => { const f = h('div', { class: 'nev-janela', role: 'dialog', 'aria-modal': 'true' }, h('div', { class: 'nev-janela-in' }, ...filhos)); frame.append(f); const b = f.querySelector('button'); if (b) b.focus({ preventScroll: true }); return f; };
-  const LEGENDA = 'Jornal Robôterista - Beaterista Play - @play.beaterista';
-  const TEXTO = `${LEGENDA}\nO Natal tem ritmo! Joga comigo de graça: https://jogos.beaterista.com.br`;
+  const LEGENDA = 'Jornal Robôterista - Beaterista Play - @beaterista.play';
+  const TEXTO = `${LEGENDA}\nO Natal tem ritmo! Joga comigo de graça: https://play.beaterista.com.br · @beaterista.play`;
   /** Abre a folha de compartilhar do celular com a imagem (de lá a pessoa escolhe Status ou um amigo). */
   async function enviarTira() {
     prepararTira();
@@ -343,7 +343,7 @@ export function mount(root, parts = []) {
 
   /* ---------- fim: chamada do Passe Anual (oferta de Natal) + convite ---------- */
   async function convidarAmigo() {
-    const texto = `Joga comigo o Evento de Natal do Beaterista Play: é de graça! ${SITE}`;
+    const texto = `Joga comigo o Evento de Natal do Beaterista Play: é de graça! https://play.beaterista.com.br`;
     try { if (navigator.share) { await navigator.share({ title: 'Evento de Natal · Beaterista Play', text: texto }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
     try { await navigator.clipboard.writeText(texto); toast('link copiado! cole na conversa com o seu amigo.'); } catch { toast(`copie e envie: ${SITE}`); }
   }

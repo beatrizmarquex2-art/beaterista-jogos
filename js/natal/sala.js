@@ -11,7 +11,7 @@ import { cartaoAmizade } from './amizade.js';
 import { URL_CARTAO, jaTemPasse } from '../oferta.js';
 import { ligarCompra } from '../escolha-pagamento.js';
 
-const SITE = 'https://jogos.beaterista.com.br';
+const SITE = 'https://play.beaterista.com.br';
 const AV_KEY = 'bt-natal-avatar'; const PARES_KEY = 'bt-natal-sala-pares';
 const AVATARES = [['paul', 'Paul', 'assets/jogos/fx/paul-acerto.webp'], ['billie', 'Billie', 'assets/jogos/fx/billie-joinha.webp']];
 const ler = (k, d) => { try { return localStorage.getItem(k) || d; } catch { return d; } };
