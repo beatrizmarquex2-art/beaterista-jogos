@@ -180,7 +180,7 @@ export function mount(host, { nome = '' } = {}) {
     });
   });
   // "sobre mim": instrumento, estilo e meta em etiquetas; tocar numa abre as opções em chips
-  const pills = h('div', { class: 'in-pills', role: 'group', 'aria-label': 'sobre mim: instrumento, estilo e meta' });
+  const pills = h('div', { class: 'in-pills', role: 'group', 'aria-label': 'sobre mim: instrumento e metas' });
   const escolherCampo = (c) => sheet(c.nome, (close) => {
     const atual = PERF.perfil()[c.k];
     const pega = (v) => { PERF.gravar(c.k, v); desenhaPills(); close(); };
@@ -203,7 +203,7 @@ export function mount(host, { nome = '' } = {}) {
   const resumoEstilos = (l) => { const t = (l || []).map(rotuloEstilo); return t.length ? (t.length > 1 ? `${t[0]} +${t.length - 1}` : t[0]) : ''; };
   const abrirEstilos = () => sheet('Estilos musicais', () => { const sec = IDM.secao(); const el = sec.el; el.cleanup = sec.cleanup; return el; }, { onClose: () => desenhaPills() });
   window.addEventListener('bt-estilos', () => { try { desenhaPills(); } catch { /* tela já saiu */ } });
-const desenhaPills = () => { const p = PERF.perfil(); const v = (c) => (c.k === 'm' ? resumoMetas(PERF.metas().map((x) => x.g)) : c.k === 'e' ? resumoEstilos(PERF.estilos()) : p[c.k]); pills.replaceChildren(...PERF.CAMPOS.map((c) => h('button', { type: 'button', class: `in-pill${v(c) ? ' tem' : ''}`, 'aria-label': v(c) ? `${c.k === 'm' ? 'metas' : c.nome}: ${v(c)}. tocar pra trocar` : `escolher ${c.k === 'm' ? 'minhas metas' : c.nome}`, onclick: () => (c.k === 'm' ? abrirMetas(desenhaPills) : c.k === 'e' ? abrirEstilos() : escolherCampo(c)) }, v(c) ? `${c.k === 'm' ? 'metas' : c.nome}: ${v(c)}` : `+ ${c.k === 'm' ? 'metas' : c.nome}`))); };
+const desenhaPills = () => { const p = PERF.perfil(); const v = (c) => (c.k === 'm' ? resumoMetas(PERF.metas().map((x) => x.g)) : c.k === 'e' ? resumoEstilos(PERF.estilos()) : p[c.k]); pills.replaceChildren(...PERF.CAMPOS.filter((c) => c.k !== 'e').map((c) => h('button', { type: 'button', class: `in-pill${v(c) ? ' tem' : ''}`, 'aria-label': v(c) ? `${c.k === 'm' ? 'metas' : c.nome}: ${v(c)}. tocar pra trocar` : `escolher ${c.k === 'm' ? 'minhas metas' : c.nome}`, onclick: () => (c.k === 'm' ? abrirMetas(desenhaPills) : c.k === 'e' ? abrirEstilos() : escolherCampo(c)) }, v(c) ? `${c.k === 'm' ? 'metas' : c.nome}: ${v(c)}` : `+ ${c.k === 'm' ? 'metas' : c.nome}`))); };
   desenhaPills();
   const passe = h('section', { class: 'in-passe', 'aria-label': 'passe do aluno' },
     h('i', { class: 'in-furo', 'aria-hidden': 'true' }),
@@ -269,7 +269,7 @@ const desenhaPills = () => { const p = PERF.perfil(); const v = (c) => (c.k === 
     h('a', { href: '#/lojinha' }, h('b', {}, 'lojinha'), 'cards e apostilas pra imprimir'));
 
   // RANKING lá em cima (pedido da Bea, 30/nov/2026): cartão logo depois dos números do dia, com os 3 primeiros de "mais figurinhas" (quando dá pra ver)
-  const rkLinha = h('small', { class: 'in-rk-top' }, 'quem terminou mundos, juntou figurinhas e estudou mais');
+  const rkLinha = h('small', { class: 'in-rk-top' }, 'vem ver quem está no pódio');
   const rankingCard = h('a', { class: 'in-rk', href: '#/ranking', 'aria-label': 'ranking: ver quem está na frente' }, h('img', { src: 'assets/ranking/taca.webp', alt: '', width: 44, height: 44, decoding: 'async' }), h('span', { class: 'in-rk-tx' }, h('b', {}, 'RANKING'), rkLinha), h('i', { 'aria-hidden': 'true' }, '›'));
   if (CODE.saved()) import('../ranking.js').then((RK) => RK.topCodigo('rk|figurinhas|geral')).then((rows) => { const t = (rows || []).slice(0, 3); if (t.length) rkLinha.textContent = t.map((x, i) => `${i + 1}º ${x.name}`).join(' · '); }).catch(() => {});
 
