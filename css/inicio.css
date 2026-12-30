@@ -474,3 +474,27 @@ html[data-page="inicio"] body, html:has(#view[data-page="inicio"]) body { backgr
 .fg-boom { position: absolute; width: 0; height: 0; pointer-events: none; }
 .fg-boom i { position: absolute; width: 7px; height: 16px; margin: -8px 0 0 -3px; border-radius: 9px !important; box-shadow: 0 0 9px #ffb300; animation: fg-boom .75s ease-out forwards; }
 @keyframes fg-boom { from { transform: rotate(var(--a)) translateY(0) scale(1.2); } to { transform: rotate(var(--a)) translateY(calc(var(--d) * -1.4)) scale(.2); opacity: 0; } }
+
+/* Aba Eventos: prêmios, progresso e os 6 jogos */
+.ev-card h2, .ev-card p, .ev-caixa h2, .ev-caixa p, .ev-jogo b, .cp-aviso, .jg-caixa p { text-wrap: balance; }
+.ev-premios { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 14px 0; }
+.ev-premios .ev-leque { margin: 0; flex: 1; gap: 4px; }
+.ev-premios .ev-mold { width: 27%; max-width: 100px; height: auto; flex: none; filter: drop-shadow(0 0 10px rgba(255,207,90,.6)); }
+.ev-premios .ev-mold.ev-trancada { filter: saturate(.55) brightness(.75); }
+.ev-barra { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; }
+.ev-barra i { height: 8px; border-radius: 9px !important; background: rgba(255,255,255,.14); }
+.ev-barra i.on { background: linear-gradient(#ffe9a6, #e8a617); box-shadow: 0 0 8px #ffb300aa; }
+.ev-conta { margin: 7px 0 12px !important; text-align: center; font-weight: 800; }
+.ev-jogos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ev-jogo { display: grid; grid-template-rows: auto 1fr auto; justify-items: center; gap: 6px; padding: 6px 6px 9px; border: 1.5px solid rgba(255,211,110,.45); border-radius: 18px !important; background: linear-gradient(#5a0d18, #2a0610); color: #fff; cursor: pointer; }
+.ev-capa { display: grid; place-items: center; width: 100%; height: 84px; overflow: hidden; border-radius: 13px !important; background: radial-gradient(#8c0f17, #25040c); }
+.ev-capa img { width: 100%; height: 100%; object-fit: cover; }
+.j-memoria .ev-capa img, .j-fogos .ev-capa img { width: auto; height: 90%; object-fit: contain; }
+.ev-jogo b { align-self: center; font: 400 13.5px/1.2 "Permanent Marker", cursive; text-transform: uppercase; }
+.ev-jogo em { min-width: 80%; padding: 5px 10px; border-radius: 99px !important; background: linear-gradient(#ffe9a6, #e8a617); color: #3a1c00; font: 800 11px "Hanken Grotesk", sans-serif; font-style: normal; letter-spacing: .12em; text-transform: uppercase; text-align: center; }
+.ev-jogo.ok { border-color: #7ee08a; box-shadow: 0 0 10px #4cd96488; }
+.ev-jogo.ok em { background: #2f7d32; color: #fff; }
+.ev-jogo.travado { cursor: default; }
+.ev-jogo.travado em { background: rgba(255,255,255,.14); color: #ffe7ab; }
+.ev-jogo:active:not(.travado) { scale: .97; }
+.ev-ganhou { z-index: 70; }

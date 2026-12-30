@@ -8,6 +8,7 @@ export function tela({ rotulo, topo, corpo }) {
       typeof topo === 'string' ? h('img', { class: 'cp-topo', src: topo, alt: rotulo }) : topo,
       corpo));
   document.body.append(el);
+  addEventListener('hashchange', () => el.remove(), { once: true });
   return el;
 }
 

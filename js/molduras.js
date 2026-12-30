@@ -2,6 +2,7 @@
 // Cada moldura tem o seu jeito de ganhar. Ficam guardadas junto do progresso do jogo (vão pra nuvem com ele); qual usar fica neste aparelho.
 import { getGame, setGame } from './jogos/base.js';
 export const MOLDURAS = [
+  { id: 'anonovo', nome: 'Virada 2027', img: 'assets/aluno/molduras/anonovo.webp', como: 'vença os 6 jogos do evento de Ano Novo' },
   { id: 'lab', nome: 'Estúdio do Paul', img: 'assets/aluno/molduras/lab.webp', como: 'abra a porta bônus (a SAÍDA) do mapa Estúdio do Paul, na Fuga do Estúdio' },
 ];
 /** Molduras do pódio: valem só na semana em que a pessoa subiu (o servidor diz qual). */

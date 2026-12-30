@@ -1,5 +1,6 @@
 // Tela do caça-palavras: arraste pelas letras, ou toque na primeira e depois na última.
 import { h } from '../util.js';
+import { festa } from './jogo-base.js';
 import { GRADE, PALAVRAS, linha, achou } from './caca-logic.js';
 
 export function abrirCaca({ aoVencer = () => {} } = {}) {
@@ -16,7 +17,7 @@ export function abrirCaca({ aoVencer = () => {} } = {}) {
       const cor = feitas.size % 5; feitas.add(k); sel.forEach(([r, c]) => casas[r][c].classList.add('ok', `c${cor}`));
       chips.find((x) => x.dataset.k === k).classList.add('ok', `c${cor}`);
       aviso.textContent = feitas.size === PALAVRAS.length ? 'você achou todas!' : `${feitas.size} de ${PALAVRAS.length}`;
-      if (feitas.size === PALAVRAS.length) { el.classList.add('venceu'); aoVencer(); }
+      if (feitas.size === PALAVRAS.length) { el.classList.add('venceu'); aoVencer(); setTimeout(() => festa(el, 'você achou as 5 palavras.'), 700); }
     }
     sel = []; inicio = null; pinta();
   };
@@ -30,5 +31,6 @@ export function abrirCaca({ aoVencer = () => {} } = {}) {
       grade,
       h('div', { class: 'cp-lista' }, h('b', {}, 'encontre as palavras:'), h('div', {}, ...chips), aviso)));
   document.body.append(el);
+  addEventListener('hashchange', () => el.remove(), { once: true });
   return el;
 }
