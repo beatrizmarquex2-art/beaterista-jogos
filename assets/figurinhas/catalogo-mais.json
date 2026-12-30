@@ -2466,7 +2466,7 @@
   "nota": "",
   "criterio_raridade": "músico/artista escolhido pela Bea: rara (regra de nov/2026)",
   "foto": "assets/figurinhas/fotos/F210.jpeg",
-  "modelo2": "M5",
+  "modelo2": "M6",
   "rostos": [
    [
     0.27,
@@ -2485,7 +2485,8 @@
   "ajuste": [
    -0.2,
    0
-  ]
+  ],
+  "capitulo": "Lendas da guitarra"
  },
  {
   "codigo": "F211",
@@ -2515,7 +2516,8 @@
    0.524,
    0.602
   ],
-  "secao": "Artistas"
+  "secao": "Artistas",
+  "capitulo": "Lendas da guitarra"
  },
  {
   "codigo": "F212",
@@ -2805,6 +2807,7 @@
    0.675,
    0.508
   ],
-  "secao": "Artistas"
+  "secao": "Artistas",
+  "capitulo": "Lendas da guitarra"
  }
 ]
