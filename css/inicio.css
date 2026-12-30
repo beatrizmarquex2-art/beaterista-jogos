@@ -358,3 +358,25 @@ html[data-page="inicio"] body, html:has(#view[data-page="inicio"]) body { backgr
 .in-selos .in-selo b { font: 400 16px "Anton", sans-serif; color: #fff4d9; }
 .in-selos .in-selo i.in-chama { display: inline-block; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 24'%3E%3Cpath d='M11 0c1 5-7 8-9 13-2 6 2 11 8 11s10-4 9-10c-1-3-2-4-4-6 0 2-1 3-2 4 1-5 0-9-2-12zm-1 14c3 3 4 4 3 7-1 2-5 2-6 0s0-4 3-7z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 24'%3E%3Cpath d='M11 0c1 5-7 8-9 13-2 6 2 11 8 11s10-4 9-10c-1-3-2-4-4-6 0 2-1 3-2 4 1-5 0-9-2-12zm-1 14c3 3 4 4 3 7-1 2-5 2-6 0s0-4 3-7z'/%3E%3C/svg%3E") center / contain no-repeat; }
 .in-selos .in-selo i.in-carta { display: inline-block; width: 14px; height: 18px; background: #ffd36e; -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M7%201h10a3%203%200%20013%203v16a3%203%200%2001-3%203H7a3%203%200%2001-3-3V4a3%203%200%20013-3zm0%202.6A1.4%201.4%200%20005.6%205v14A1.4%201.4%200%20007%2020.400h10a1.4%201.4%200%20001.4-1.4V5A1.4%201.4%200%200017%203.6zM7%208.5l2.8%202.6L12%206.500l2.2%204.6L17%208.500l-1%208.5H8z%27/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M7%201h10a3%203%200%20013%203v16a3%203%200%2001-3%203H7a3%203%200%2001-3-3V4a3%203%200%20013-3zm0%202.6A1.4%201.4%200%20005.6%205v14A1.4%201.4%200%20007%2020.400h10a1.4%201.4%200%20001.4-1.4V5A1.4%201.4%200%200017%203.6zM7%208.5l2.8%202.6L12%206.500l2.2%204.6L17%208.500l-1%208.5H8z%27/%3E%3C/svg%3E") center / contain no-repeat; }
+
+/* Caça-palavras do Ano Novo */
+.cp { position: fixed; inset: 0; z-index: 60; overflow-y: auto; background: radial-gradient(130% 80% at 50% 30%, #a3141c, #6d0a11); color: #1a0f0c; }
+.cp-dentro { position: relative; max-width: 440px; margin: 0 auto; padding: calc(8px + env(safe-area-inset-top, 0px)) 14px 24px; }
+.cp-topo { display: block; width: calc(100% + 28px); margin: 0 -14px; }
+.cp-x { position: absolute; right: 10px; top: calc(10px + env(safe-area-inset-top, 0px)); z-index: 2; width: 36px; height: 36px; border: 2px solid #fbeed2; border-radius: 50% !important; background: #3a070b; color: #fbeed2; font-size: 22px; line-height: 1; cursor: pointer; }
+.cp-grade { position: relative; display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; margin-top: -4px; padding: 9px; border-radius: 20px !important; background: #160b0b; box-shadow: 0 0 0 3px #fbeed2, 0 0 0 6px #6d0a11, 0 0 0 8px #e9c877, 0 14px 24px rgba(0,0,0,.4); touch-action: none; user-select: none; -webkit-user-select: none; }
+.cp-l { display: grid; place-items: center; aspect-ratio: 1; border-radius: 9px !important; background: #fdf3df; font: 800 20px "Hanken Grotesk", sans-serif; cursor: pointer; transition: transform .12s; }
+.cp-l.alt { background: #f3e2c2; }
+.cp-l.sel { background: #ffd23f; transform: scale(1.08); }
+.cp .c0 { background: #ffc93c; } .cp .c1 { background: #5fd0c0; } .cp .c2 { background: #ff8f7a; } .cp .c3 { background: #9ed36a; } .cp .c4 { background: #b9a2ff; }
+.cp-l.ok { animation: cp-pula .45s ease; }
+@keyframes cp-pula { 50% { transform: scale(1.18) rotate(-6deg); } }
+.cp-lista { margin-top: 22px; padding: 14px 10px; border-radius: 20px !important; background: #fbeed2; box-shadow: 0 0 0 4px #a3141c, 0 0 0 7px #fbeed2; text-align: center; }
+.cp-lista b { display: block; margin-bottom: 10px; font: 400 21px "Permanent Marker", cursive; text-transform: uppercase; }
+.cp-lista div { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; }
+.cp-chip { padding: 7px 18px; border: 2.5px solid #b3121b; border-radius: 99px !important; background: #ffe08a; font: 400 16px "Permanent Marker", cursive; text-transform: uppercase; }
+.cp-chip.ok { text-decoration: line-through; border-color: #1a0f0c; }
+.cp-aviso { margin: 10px 0 0; font: 700 13px "Hanken Grotesk", sans-serif; }
+.cp.venceu .cp-aviso { font: 400 20px "Permanent Marker", cursive; color: #b3121b; }
+.cp { background: #7d060e; }
+.cp .cp-topo { max-width: none; -webkit-mask: linear-gradient(transparent, #000 10%); mask: linear-gradient(transparent, #000 10%); }
