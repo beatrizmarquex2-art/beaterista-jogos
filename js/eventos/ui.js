@@ -55,22 +55,28 @@ function mostrar(irParaEventos) {
   document.body.append(fundo);
 }
 
-const breve = (nome) => h('section', { class: 'ev-card ev-breve' }, h('b', {}, nome), h('em', {}, 'em breve'));
+const banner = (nome, alt) => h('img', { class: 'ar-banner', src: `assets/area/banner-${nome}.webp`, alt });
+/** Natal: completo ou pendente (pedido da Bea, 30/dez: sem o "jogar até 31/12"). */
+const natal = (t, s) => {
+  if (NL.concluido(s)) return banner('natal-completo', 'Natal: completo');
+  return NL.janela(t) === 'aberto' ? h('a', { class: 'ar-banner-a', href: '#/natal' }, banner('natal-pendente', 'Natal: pendente')) : null;
+};
 /** Conteúdo da aba Eventos. */
 export function painel() {
   const raiz = h('div', { class: 'ev-painel' });
   const desenha = (s) => {
     const t = agora(); const comecou = t >= E.AVISO_DE;
     raiz.replaceChildren(
-      !E.PRONTO ? breve('Ano Novo') : h('section', { class: 'ev-card' },
+      comecou && E.PRONTO ? null : banner('anonovo', 'Ano Novo 2027: em breve'),
+      !E.PRONTO ? null : h('section', { class: 'ev-card' },
         h('div', { class: 'ev-topo' }, h('div', {}, h('small', {}, comecou ? 'no ar' : 'começa dia 31'), h('h2', {}, 'A virada do Paul'), h('p', {}, '4 cartas de ano novo')), h('img', { src: 'assets/sazonal/paul-anonovo.webp', alt: '' })),
         leque(s),
         ...E.CARTAS.map((c) => h('div', { class: 'ev-missao' }, h('span', {}, h('b', {}, c.nome), h('small', {}, c.como)), h('em', {}, E.temCarta(s, c.codigo) ? 'feito' : ''))),
         !pago() ? h('a', { class: 'ev-ouro', href: '#/lojinha' }, 'ganhe com o passe') : E.completo(s) ? h('p', { class: 'ev-ok' }, 'concluído')
           : comecou ? h('a', { class: 'ev-ouro', href: '#/jogos' }, 'ir jogar') : h('p', { class: 'ev-ok' }, 'volte dia 31'),
         calado() && !E.completo(s) ? h('button', { type: 'button', class: 'ev-link', onclick: () => { calar(false); desenha(s); } }, 'quero participar de novo') : null),
-      NL.janela(t) === 'aberto' ? h('a', { class: 'ev-card ev-breve ev-natal', href: '#/natal' }, h('b', {}, 'Natal'), h('em', {}, 'jogar até 31/12')) : null,
-      breve('Férias'), breve('Volta às aulas'));
+      natal(t, s),
+      banner('ferias', 'Férias: em breve'), banner('volta', 'Volta às aulas: em breve'));
   };
   desenha(estado()); conferir().then(desenha).catch(() => {});
   return raiz;

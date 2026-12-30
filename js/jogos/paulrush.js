@@ -175,27 +175,22 @@ export function mount(host, opcoes = {}) {
     if (tela !== 'jogo') return; tela = 'fim'; S.fimMotivo = motivo; musicaPausa(); cancelAnimationFrame(raf); raf = 0; palco.classList.remove('jogando');
     const completo = motivo === 'completo'; const p = S.inf ? (S.z >= L.MARATONA.metrosGiro ? 1 : 0) : completo ? 1 : prog(); // maratona: o giro vale a partir de 600 m
     const e = S.inf ? { coletadas: S.estCol, progresso: 0, total: L.estrelasMaratona(S.score) } : L.estrelasDaPartida(S.estCol, p, completo); S.est = e;
+    const tinhaTodos = L.giroFinal(concluidas).ganha;
     if (completo && !concluidas.includes(S.f.n)) concluidas = [...concluidas, S.f.n];
+    if (!tinhaTodos && L.giroFinal(concluidas).ganha) festaFinal(); // só comemora: o giro épico vem de 7 dias seguidos, 1º do ranking e Roleta Premium
     const rec = Math.round(S.score); const chaveRec = S.inf ? 'inf' : S.f.n; const anterior = recordes[chaveRec] || 0; if (rec > anterior) { recordes = { ...recordes, [chaveRec]: rec }; S.novoRecorde = anterior > 0; } // recorde só se já existia uma pontuação anterior (não inventa recorde na 1ª vez)
     limpaFx(); if (!FX.tocar(completo ? 'vitoria' : 'fim_tempo')) { if (completo) somCerta(); else somErro(); } // sem o `sfx` genérico: ele faz o Paul da tela reagir em cima dos botões
     setGame(ID, { modo, concluidas, recordes, ultima: S.f.n });
     try { window.dispatchEvent(new Event('bt-rank-sujo')); } catch { /* sem ranking */ }
-    mostraFim(p, true); // já mostra o placar; estrelas e giro chegam logo depois
-    S.pago = await entregaEstrelas(e.total); S.giro = await entregaGiro(p); if (!gone && tela === 'fim') mostraFim(p, false);
+    mostraFim(p, true); // já mostra o placar; as estrelas chegam logo depois
+    S.pago = await entregaEstrelas(e.total); if (!gone && tela === 'fim') mostraFim(p, false);
   }
   async function entregaEstrelas(total) {
     if (!total) return { ganhou: 0, motivo: 'zero' }; if (semCodigo()) return { ganhou: 0, motivo: 'codigo' };
     try { const M = await import('../figurinhas/mesa.js'); const g = await M.vitoria(ID, total); return { ganhou: g, motivo: g >= total ? 'ok' : g > 0 ? 'parcial' : 'limite' }; } catch { return { ganhou: 0, motivo: 'erro' }; }
   }
-  async function entregaGiro(p) {
-    const r = S && !S.inf && S.fimMotivo === 'completo' ? L.giroFinal(concluidas) : { ganha: false, motivo: 'semana' }; // giro épico só ao terminar TODOS os mundos
-    if (!r.ganha) return { ganha: false, motivo: r.motivo };
-    if (semCodigo()) return { ganha: false, motivo: 'codigo' };
-    try { const R = await import('../figurinhas/rewards.js'); const n = await R.grantPacks([r.id]); if (!n) return { ganha: false, motivo: 'ja' }; festaFinal(); return { ganha: true }; } catch { return { ganha: false, motivo: 'erro' }; }
-  }
-  /** A festona: só quando acaba o último mundo e o giro épico (exclusiva) chega no baú. */
-  function festaFinal() { setTimeout(() => import('../conquista.js').then((C) => C.festaCaminho({ jogo: 'Rush', caminho: 'todos os mundos', chave: 'paulrush', pose: 'baquetas-pra-cima', premio: { titulo: '🎁 giro épico!', texto: 'um giro com figurinha exclusiva chegou no seu baú, em Stars.' } })).catch(() => {}), 900); }
-  const linhaGiro = (g) => (!g ? 'conferindo o giro…' : g.ganha ? 'você terminou todos os mundos: 1 giro épico com figurinha exclusiva no baú!' : { limite: '', progresso: '', semana: 'giro épico: termine todos os mundos · ou 7 dias seguidos de check-in', codigo: 'o giro vale com código de aluno', ja: 'giro já entregue', erro: 'não deu pra entregar o giro agora' }[g.motivo] || '');
+  /** A festa de quem acaba o último mundo (sem prêmio de giro). */
+  function festaFinal() { setTimeout(() => import('../conquista.js').then((C) => C.festaCaminho({ jogo: 'Rush', caminho: 'todos os mundos', chave: 'paulrush', pose: 'baquetas-pra-cima' })).catch(() => {}), 900); }
   const linhaEstrelas = (e, pago) => { const base = S && S.inf ? `pela pontuação · máx. ${L.MARATONA.estrelasMax} ★ por maratona` : `${e.coletadas} na pista + ${e.progresso} de progresso${e.bonus ? ` + ${e.bonus} por passar a fase` : ''}`; if (!pago) return `${e.total} ★ (${base}) · conferindo…`; if (pago.motivo === 'codigo') return `${e.total} ★ (${base}) · valem com código de aluno`; if (pago.motivo === 'limite') return `${e.total} ★ (${base}) · o limite de ${L.LIMITE_ESTRELAS_DIA} ★ de hoje já foi: segue jogando, sem ★ novas até amanhã`; if (pago.motivo === 'parcial') return `${pago.ganhou} de ${e.total} ★ valeram (limite diário perto)`; return `${e.total} ★ (${base})`; };
   /** Próxima fase: transição curta (450 ms) com a figura; a pontuação não muda. */
   const transicao = (n2) => { if (!S) { comecar(n2); return; } FX.tocar('abrir'); FX.figura(palco, 'proxima-fase', { ms: 450, cls: 'bfx-grande' }); if (S.trans) clearTimeout(S.trans); S.trans = setTimeout(() => { if (!gone) comecar(n2); }, 450); };
@@ -206,7 +201,7 @@ export function mount(host, opcoes = {}) {
     overlay.replaceChildren(h('div', { class: `rs-card ${longe ? 'rs-venceu' : 'rs-perdeu'}` }, cabeca,
       h('h2', {}, longe ? 'Que maratona!' : 'Fim da maratona!'), h('p', { class: 'rs-sub' }, `∞ você foi até ${dist} m · ${mundo}${S.novoRecorde ? ' · novo recorde!' : ''}`), motivoFim(),
       h('div', { class: 'rs-res' }, res('pontuação', Math.round(S.score)), res('distância (m)', dist), res('combo máximo', S.comboMax), res('fases percorridas', S.seg + 1)),
-      h('p', { class: 'rs-lin', 'data-k': 'estrelas' }, linhaEstrelas(S.est, parcial ? null : S.pago)), h('p', { class: 'rs-lin rs-giro', 'data-k': 'giro' }, linhaGiro(parcial ? null : S.giro)),
+      h('p', { class: 'rs-lin', 'data-k': 'estrelas' }, linhaEstrelas(S.est, parcial ? null : S.pago)),
       h('div', { class: 'rs-acoes' }, h('button', { type: 'button', class: 'rs-b rs-main', onclick: () => comecar(1, false, true) }, 'Tentar novamente'), h('button', { type: 'button', class: 'rs-b', onclick: () => menu() }, 'fases'), h('button', { type: 'button', class: 'rs-b rs-sair', onclick: () => sair() }, 'Voltar aos jogos'))));
     overlay.classList.add('on'); hud.classList.remove('on');
   }
@@ -219,7 +214,7 @@ export function mount(host, opcoes = {}) {
       h('h2', {}, completo ? 'fase completa!' : 'Opa! Não foi dessa vez...'),
       h('p', { class: 'rs-sub' }, completo ? `${L.mundoDe(n).nome} · fase ${n}${S.novoRecorde ? ' · novo recorde!' : ''}` : 'Sem problema! Faz parte do aprendizado. Vamos tentar de novo?'), motivoFim(),
       h('div', { class: 'rs-res' }, res('pontuação', Math.round(S.score)), res('estrelas coletadas', S.estCol), res('combo máximo', S.comboMax), res('progresso', `${Math.round(p * 100)}%`)),
-      h('p', { class: 'rs-lin', 'data-k': 'estrelas' }, linhaEstrelas(S.est, parcial ? null : S.pago)), h('p', { class: 'rs-lin rs-giro', 'data-k': 'giro' }, linhaGiro(parcial ? null : S.giro)),
+      h('p', { class: 'rs-lin', 'data-k': 'estrelas' }, linhaEstrelas(S.est, parcial ? null : S.pago)),
       h('div', { class: 'rs-acoes' }, h('button', { type: 'button', class: 'rs-b rs-main', onclick: () => comecar(n) }, completo ? 'recomeçar' : 'Tentar novamente'), proxima ? h('button', { type: 'button', class: 'rs-b', onclick: () => transicao(n + 1) }, 'próxima fase') : null, h('button', { type: 'button', class: 'rs-b', onclick: () => menu() }, 'fases'), h('button', { type: 'button', class: 'rs-b rs-sair', onclick: () => sair() }, completo ? 'sair' : 'Voltar aos jogos'))));
     overlay.classList.add('on'); hud.classList.remove('on');
     if (completo && parcial) { const cf = h('div', { class: 'rs-confete', 'aria-hidden': 'true' }); for (let i = 0; i < 28; i++) cf.append(h('i', { style: `left:${Math.round(Math.random() * 100)}%;background:${CONFETE[i % CONFETE.length]};animation-delay:${(Math.random() * 0.8).toFixed(2)}s;animation-duration:${(1.6 + Math.random() * 1.4).toFixed(2)}s` })); overlay.append(cf); }
@@ -283,7 +278,7 @@ export function mount(host, opcoes = {}) {
       h('div', { class: 'jg-seg sm rs-ajuda' }, h('button', { type: 'button', class: 'rs-ajuda-b', 'aria-label': 'como jogar', onclick: () => guia(null) }, '? como jogar')),
       h('div', { class: 'rs-mundos' }, mundos),
       h('p', { class: 'rs-dica' }, 'celular: arraste pro lado (pistas), pra cima (pular) e pra baixo (abaixar) · computador: setas · errou 1 pergunta = acabou · 3 batidas = acabou'),
-      h('p', { class: 'rs-dica' }, `fases: até ${L.ESTRELAS_MAX_PARTIDA} ★ por partida + ${L.ESTRELAS_BONUS_FASE} ★ ao passar a fase · maratona: até ${L.MARATONA.estrelasMax} ★ (pela pontuação) · ${L.LIMITE_ESTRELAS_DIA} ★ por dia · giro épico ao terminar todos os mundos`)));
+      h('p', { class: 'rs-dica' }, `fases: até ${L.ESTRELAS_MAX_PARTIDA} ★ por partida + ${L.ESTRELAS_BONUS_FASE} ★ ao passar a fase · maratona: até ${L.MARATONA.estrelasMax} ★ (pela pontuação) · ${L.LIMITE_ESTRELAS_DIA} ★ por dia`)));
     overlay.classList.add('on'); ajusta();
   }
 

@@ -4,6 +4,7 @@
 import { h } from '../util.js';
 import { POSES, corSrc } from '../paul-cor.js';
 import { botaoPostar, beneficiosDe } from '../conquista.js';
+import * as PS from '../premio-share.js';
 
 /** Primeira pose da lista que existe no app (as novas entram sozinhas quando chegarem em `POSES`). */
 export const poseDisponivel = (...nomes) => nomes.find((n) => POSES.includes(n)) || 'ouvindo';
@@ -23,5 +24,5 @@ export function placar({ classe = '', estado = '', pose = 'ouvindo', titulo = ''
     qs.length ? h('div', { class: 'pl-q' }, ...qs.map((q) => h('div', { class: q.win ? 'w' : '' }, h('b', { class: String(q.n).length > 3 ? 'm' : '' }, String(q.n)), h('small', {}, q.l)))) : null,
     estrelas ? h('p', { class: 'pl-st' }, estrelas) : null,
     ...extra.filter(Boolean),
-    btns.length ? h('div', { class: 'jg-actions pl-act' }, ...btns) : null].filter(Boolean));
+    btns.length ? h('div', { class: 'jg-actions pl-act' }, ...btns) : null, PS.chamada()].filter(Boolean));
 }

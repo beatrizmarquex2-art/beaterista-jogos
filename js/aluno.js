@@ -7,6 +7,7 @@ import { iconeTopo } from './top-icons.js';
 import { atualizarButton, atualizarAgora } from './atualizar-btn.js';
 import { statusVersao } from './versao.js';
 import * as TUT from './tutorial.js';
+import { ligar as semViuva } from './sem-viuva.js';
 import * as store from './store.js';
 import * as P from './kids/progress.js';
 import * as RK from './ranking.js';
@@ -149,6 +150,7 @@ function botaoAjuda(aba) {
 }
 let cleanup = null;
 document.documentElement.classList.add('aluno-on');
+semViuva();
 try { iconesDosEmojis(); } catch { /* sem ícones: ficam os emojis */ }
 
 const ID_KEY = 'beaterista-aluno-id';
@@ -609,7 +611,7 @@ function shell(name) {
     else if (r.name === 'estudos' && r.parts[0] === 'curiosidades') curiosidadesView(view);
     else if (r.name === 'estudos') { estudosView.reabrir = () => { view.replaceChildren(); estudosView(view); }; estudosView(view); }
     else if (r.name === 'erros') c = errosView(view);
-    else if (r.name === 'inicio' && INICIO_ON) { c = inicio.mount(view, { nome: getName() }); view.append(h('button', { type: 'button', class: 'tut-rever', 'aria-label': 'Tutorial do Play: rever o tutorial', onclick: () => TUT.abrir({ temInicio: INICIO_ON }) }, h('img', { src: 'assets/tabs/tutorial.webp', alt: '', draggable: 'false' })), versaoApp()); } // a versão do app e o botão "atualizar agora" moraram no Perfil; agora ficam no fim do Início
+    else if (r.name === 'inicio' && INICIO_ON) { c = inicio.mount(view, { nome: getName() }); view.append(h('button', { type: 'button', class: 'tut-rever tut-arte', 'aria-label': 'Tutorial do Play: rever o tutorial', onclick: () => TUT.abrir({ temInicio: INICIO_ON }) }, h('img', { src: 'assets/area/tutorial.webp', alt: 'tutorial do site', draggable: 'false' })), versaoApp()); } // a versão do app e o botão "atualizar agora" moraram no Perfil; agora ficam no fim do Início
     else if (r.name === 'lojinha') c = lojinhaView(view, r.parts);
     else if (r.name === 'natal') { const el = h('div', {}); view.append(el); let limpa = null; let gone3 = false; import((r.parts && r.parts[0] === 'sala') ? './natal/sala.js' : './natal/evento.js').then((m) => { if (!gone3) limpa = m.mount(el, r.parts); }); c = () => { gone3 = true; try { limpa && limpa(); } catch { /* ok */ } }; } // Evento de Natal 2026 (24/12 13h a 25/12 23h)
     else if (r.name === 'participa') { const el = h('div', {}); view.append(el); let limpa = null; let gone2 = false; import('./participacao/central.js').then((m) => { if (!gone2) limpa = m.mount(el, r.parts); }); c = () => { gone2 = true; try { limpa && limpa(); } catch { /* ok */ } }; }

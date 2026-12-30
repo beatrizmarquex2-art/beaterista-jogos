@@ -10,7 +10,7 @@ test('giro de missão vence no fim do dia; o bônus do "+3 giros" não vence', (
 });
 test('prêmio +3 giros cai como bônus (b), mesmo se foi o 3º giro do dia, e vale amanhã', () => {
   let s = { ...L.emptyState(), rm: { t: 3, td: D1, dia: D1, n: 2, ids: [], g: 5, sur: [], b: 0 } };
-  const rng = () => 0.999; // último prêmio da lista = giros
+  const rng = () => 0.75; // faixa do +3 giros (70% a 85%)
   const r = RM.girar(s, D1, rng, []); assert.equal(r.premio.tipo, 'giros'); assert.equal(r.state.rm.b, 3); assert.equal(RM.restantesHoje(RM.rmDe(r.state), D1), 0);
   assert.equal(RM.podeGirar(RM.rmDe(r.state), D1), true, 'limite do dia batido, mas tem bônus'); assert.equal(RM.podeGirar(RM.rmDe(r.state), D2), true);
 });

@@ -2,6 +2,7 @@
 // dias seguidos, estrelas, faltam pra roleta, a faixa amarela "continuar de onde parou" a roleta grátis diária e "ganhar mais estrelas" (abre uma folha).
 import { banner, bannerNoAr } from '../eventos/banner.js';
 import * as EV from '../eventos/ui.js';
+import * as RM from '../figurinhas/roleta-maluca.js';
 import { DIREITOS } from '../termo-de-uso.js';
 import { h, todayKey } from '../util.js';
 import * as CODE from '../codigo.js';
@@ -28,12 +29,15 @@ const DIAS_KEY = 'bt-inicio-dias'; const LUGAR_KEY = 'bt-inicio-lugar';
 const dia = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const lerDias = () => { try { const a = JSON.parse(localStorage.getItem(DIAS_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch { return []; } };
 /** Conta o dia de hoje como "dia de uso" (chamado a cada tela que o aluno abre). */
-export function marcaDia() { try { const a = lerDias(); const hoje = dia(); if (a[a.length - 1] !== hoje) { a.push(hoje); localStorage.setItem(DIAS_KEY, JSON.stringify(a.slice(-90))); } } catch { /* sem armazenamento */ } }
+export function marcaDia() { try { const a = lerDias(); const hoje = dia(); if (a[a.length - 1] !== hoje) { a.push(hoje); localStorage.setItem(DIAS_KEY, JSON.stringify(a.slice(-120))); } } catch { /* sem armazenamento */ } }
 /** Dias seguidos até hoje (se hoje ainda não entrou, conta até ontem). */
 export function sequencia() {
   const set = new Set(lerDias()); let n = 0; const d = new Date(); if (!set.has(dia(d))) d.setDate(d.getDate() - 1);
   while (set.has(dia(d))) { n++; d.setDate(d.getDate() - 1); } return n;
 }
+
+/** Libera as molduras de dias seguidos e avisa. */
+const conferirMolduras = () => import('../molduras.js').then((M) => { const novas = M.conferirSequencia(sequencia()); if (novas.length) toast(`moldura nova liberada: ${novas[0]}! veja no Perfil.`, { ms: 6000 }); }).catch(() => { /* sem perfil */ });
 
 /* ---------- continuar de onde parou: o último lugar (jogo, aula, instrumento...) ---------- */
 const NOMES = [
@@ -228,7 +232,7 @@ const desenhaPills = () => { const p = PERF.perfil(); const v = (c) => (c.k === 
     } catch { toast('não consegui montar a imagem agora.'); }
     bt.disabled = false;
   };
-  const dividir = h('div', { class: 'in-share', role: 'group', 'aria-label': 'compartilhar meu passe' }, h('span', {}, 'compartilhar meu passe'),
+  const dividir = h('div', { class: 'in-share', role: 'group', 'aria-label': 'compartilhar meu\u00a0passe' }, h('span', {}, 'compartilhar meu\u00a0passe'),
     ...[['compartilhar', false], ['baixar', true]].map(([t, baixar]) => h('button', { type: 'button', class: 'in-share-bt', 'data-acao': t, onclick: (e) => compartilharPasse('story', e.currentTarget, baixar) }, t))); // sempre no formato story (9:16), sem perguntar
 
   const continuar = u ? h('a', { class: 'in-cont', href: u.href },
@@ -239,12 +243,15 @@ const desenhaPills = () => { const p = PERF.perfil(); const v = (c) => (c.k === 
   // roleta grátis diária: o giro de hoje (1 por dia, entregue ao abrir o Stars) está esperando, já foi girado ou ainda não foi pego
   const st = { ...L.emptyState(), ...D.albumDados() }; const idDia = L.checkinId(todayKey());
   const girou = !!(st.opened && st.opened[idDia]); const esperando = !!(st.granted || []).includes(idDia) && !girou;
-  const roleta = h('section', { class: `in-roleta${girou ? ' feito' : ''}` },
-    h('img', { class: 'in-roleta-ic', src: 'assets/inicio/roleta.png', alt: '', 'aria-hidden': 'true', onerror: (e) => { e.currentTarget.onerror = null; e.currentTarget.src = 'assets/icons/tambor-96.png'; } }), // ícone da roleta: a Bea vai gerar um (assets/inicio/roleta.png); até lá, o tambor
-    h('span', { class: 'in-card-tx' }, h('small', {}, 'roleta grátis diária'),
-      h('b', {}, girou ? 'você já girou hoje!' : esperando ? 'seu giro de hoje está esperando!' : 'seu giro grátis de hoje'),
-      h('em', {}, girou ? 'volte amanhã pra mais um giro, ou junte estrelas pra girar de novo' : 'todo dia tem um giro de presente'), faltam == null ? null : h('em', {}, `faltam ${faltam} ★ pra próxima roleta`)),
-    h('span', { class: 'in-roleta-bts' }, h('a', { class: 'in-btn', href: '#/album/Pacotes' }, girou ? 'ver ▶' : 'girar ▶'), h('button', { type: 'button', class: 'in-mais', onclick: () => abrirComoGanhar(faltam) }, '★ quero ', h('b', { class: 'in-mais-plus', 'aria-hidden': 'true' }, '+'), ' estrelas')));
+  const nGiros = L.pendingPacks(st).filter((id) => ['roleta', 'epico'].includes(L.packKind(id))).length + RM.giros(RM.rmDe(st), todayKey());
+  const irArea = (a) => () => { try { sessionStorage.setItem('bt-area', a); } catch { /* sem armazenamento */ } };
+  conferirMolduras();
+  const roleta = h('section', { class: 'in-porta' },
+    h('div', { class: 'in-porta-l' }, h('img', { src: 'assets/area/maquina.webp', alt: '' }), h('div', {}, h('small', {}, 'roletas e resgate'),
+      h('b', {}, nGiros ? `${nGiros} giro${nGiros > 1 ? 's' : ''} te esperando` : girou ? 'você já girou hoje!' : 'seu giro grátis de hoje'),
+      h('em', {}, 'no resgate, poste um jogo e ganhe mais um.'), faltam == null ? null : h('em', {}, `faltam ${faltam} ★ pra próxima roleta`))),
+    h('div', { class: 'in-porta-bts' }, h('a', { class: 'ar-bt', href: '#/album/Pacotes', onclick: irArea('girar') }, 'girar', nGiros ? h('i', {}, String(nGiros)) : null), h('a', { class: 'ar-bt vidro', href: '#/album/Pacotes', onclick: irArea('resgate') }, 'resgate')),
+    h('button', { type: 'button', class: 'in-mais', onclick: () => abrirComoGanhar(faltam) }, '★ quero ', h('b', { class: 'in-mais-plus', 'aria-hidden': 'true' }, '+'), ' estrelas'));
 
   // novidades do Paul: o que aparece vem de assets/novidades.json (a Bea ou eu editamos o arquivo; não precisa mexer no código)
   const rail = h('div', { class: 'in-rail', role: 'list' });

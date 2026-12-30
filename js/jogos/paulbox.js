@@ -10,6 +10,7 @@ import { gravar, podeGravar, LINK } from './paulbox-gravar.js';
 import { toast } from '../ui.js';
 import { beneficiosDe } from '../conquista.js';
 import * as L from './paulbox-logic.js';
+import * as PS from '../premio-share.js';
 
 const IMG = 'assets/jogos/paulbox/';
 export const TRACKS = [
@@ -27,7 +28,7 @@ export const TRACKS = [
 const LABEL = ['desligado', 'ritmo A', 'ritmo B', 'ritmo C', 'ritmo D'];
 const N = TRACKS.length;
 const BPM_MIN = 70; const BPM_MAX = 130;
-const SEG = 20; // duração da gravação pra postar
+const SEG = 30; // duração da gravação pra postar
 
 export function mount(host) {
   const salvo = getGame('paulbox');
@@ -456,10 +457,11 @@ export function mount(host) {
       h('b', { class: 'pbx-fim-t' }, 'seu vídeo ficou pronto!'),
       h('video', { class: 'pbx-fim-v', src: urlVideo, controls: true, playsinline: true, loop: true, preload: 'auto' }),
       h('div', { class: 'pbx-fim-b' },
-        pode ? h('button', { type: 'button', class: 'pbx-act main', onclick: async () => { try { await navigator.share({ files: [arq], text: texto }); } catch (e) { if (!e || e.name !== 'AbortError') toast('não abriu o compartilhar. use o baixar.'); } } }, 'postar') : null,
+        pode ? h('button', { type: 'button', class: 'pbx-act main', onclick: async () => { try { await navigator.share({ files: [arq], text: texto }); PS.premiar('paulbox'); } catch (e) { if (!e || e.name !== 'AbortError') toast('não abriu o compartilhar. use o baixar.'); } } }, 'postar') : null,
         h('a', { class: `pbx-act${pode ? '' : ' main'}`, href: urlVideo, download: arq.name }, 'baixar'),
         h('button', { type: 'button', class: 'pbx-act', onclick: () => { sair(); comecaGravar(); } }, 'gravar de novo'),
         h('button', { type: 'button', class: 'pbx-act', onclick: sair }, 'fechar')),
+      PS.chamada(),
       h('small', { class: 'pbx-fim-l' }, `o PaulBox desenvolve: ${beneficiosDe('PaulBox').join(' · ')}`),
       h('small', { class: 'pbx-fim-l' }, `o vídeo já sai com o logo e o link ${LINK}`));
     root.append(fimEl);

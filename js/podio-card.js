@@ -3,6 +3,7 @@ import { h } from './util.js';
 import { sheet, toast } from './ui.js';
 import * as D from './figurinhas/dono.js';
 import { ARROBA } from './conquista.js';
+import * as PS from './premio-share.js';
 
 const W = 1080; const H = 1920; const ANTON = "'Anton', sans-serif"; const HANKEN = "'Hanken Grotesk', sans-serif";
 const METAL = ['ouro', 'prata', 'bronze']; const COR = ['#ffd97a', '#e3e8f2', '#f2a96b'];
@@ -61,12 +62,12 @@ export function abrir(dados) {
       const nome = 'beaterista-podio.png'; const url = URL.createObjectURL(blob);
       const manda = async (dica) => {
         const arq = new File([blob], nome, { type: 'image/png' });
-        if (navigator.canShare && navigator.canShare({ files: [arq] })) { if (dica) toast(dica, { ms: 4000 }); try { await navigator.share({ files: [arq], text: 'subi no pódio da Beaterista! vem tentar me passar 🥁' }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+        if (navigator.canShare && navigator.canShare({ files: [arq] })) { if (dica) toast(dica, { ms: 4000 }); try { await navigator.share({ files: [arq], text: 'subi no pódio da Beaterista! vem tentar me passar 🥁' }); PS.premiar('podio'); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
         baixar(blob, nome); toast('imagem baixada. agora é só postar!', { ms: 4000 });
       };
       const bt = (id, rotulo, onclick) => h('button', { type: 'button', class: `pc-bt pc-${id}`, onclick }, ic(id), h('span', {}, rotulo));
       caixa.replaceChildren(h('img', { class: 'pc-arte', src: url, alt: `${dados.nome}, ${dados.posicao}º lugar da semana` }),
-        h('div', { class: 'pc-bts' }, bt('compartilhar', 'compartilhar', () => manda('')), bt('story', 'story', () => manda('escolha Instagram › Stories')), bt('status', 'status', () => manda('escolha WhatsApp › Meu status')), bt('baixar', 'baixar', () => { baixar(blob, nome); toast('imagem baixada!'); })));
+        h('div', { class: 'pc-bts' }, bt('compartilhar', 'compartilhar', () => manda('')), bt('story', 'story', () => manda('escolha Instagram › Stories')), bt('status', 'status', () => manda('escolha WhatsApp › Meu status')), bt('baixar', 'baixar', () => { baixar(blob, nome); toast('imagem baixada!'); })), PS.chamada());
     }, 'image/png')).catch(() => caixa.replaceChildren(h('p', { class: 'muted' }, 'não deu pra montar a imagem agora.')));
     return caixa;
   });

@@ -69,6 +69,7 @@ function formulario(raiz, setParar, recomeco) {
     }
     const r = await API.depEnviar({ tipo: e.tipo, texto: e.texto, resp: e.resp, path, bytes, menor: e.menor, respNome: e.respNome, respContato: e.respContato }); enviar.disabled = false;
     if (!r.ok) { erro.hidden = false; erro.textContent = msgMotivo(r.motivo); return; }
+    if (r.giro) { try { localStorage.setItem('bt-dep-giro', String(Date.now())); } catch { /* sem armazenamento */ } }
     raiz.replaceChildren(depois(r, e.menor, raiz, recomeco));
   });
   const meus = h('div', { class: 'cp-meus' }); carregaMeus(meus, recomeco);

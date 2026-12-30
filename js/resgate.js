@@ -17,8 +17,8 @@ export const JOGOS_POST = [['paulbox', 'PaulBox'], ['uno', 'Uno Musical'], ['vel
   ['paulta', 'pauLta'], ['figurix', 'Figurix'], ['detetive', 'Detetive Note'], ['rudimentix', 'Rudimentix'], ['toca', 'Toca Aqui'], ['beathero', 'Beat Hero'], ['figurinha', 'figurinha do álbum'], ['outro', 'outro jogo']];
 export const tipoPost = (jogo) => `post:${jogo}`;
 /** Regra nova (nov/2026): o print de POSTAR (qualquer `post:<jogo>`, inclusive o Desafio do Paul), de SEGUIR nas redes e de AVALIAR a escola, aprovado pela Bea, vale UM giro épico (de 1 a 5 figurinhas + uma exclusiva garantida). Mandar pra um amigo continua valendo estrelas. */
-export const DA_GIRO_EPICO = (tipo) => tipo === 'google' || tipo === 'youtube' || /^post:/.test(String(tipo)); // (antiga regra; agora TODA missão aprovada vale 1 giro da roleta maluca, menos 'lendaria')
-/** Cada missão aprovada vale 1 giro da ROLETA MALUCA (js/figurinhas/roleta-maluca.js). Só o resgate de lendária fica de fora. */
+export const DA_GIRO_EPICO = (tipo) => tipo === 'google' || tipo === 'youtube' || /^post:/.test(String(tipo)); // (antiga regra; agora TODA missão aprovada vale 1 giro da Roleta Premium, menos 'lendaria')
+/** Cada missão aprovada vale 1 giro da ROLETA PREMIUM (js/figurinhas/roleta-maluca.js). Só o resgate de lendária fica de fora. */
 /** Evento de Natal: 1 print mostrando que divulgou o jornal vale estrelas (15, 30 ou 50, não acumulam), creditadas pela Bea no baú. O banco já aceita `post:<nome>`. */
 export const TIPO_NATAL = 'post:natal';
 export const VALE_GIRO = (tipo) => tipo !== 'lendaria' && tipo !== TIPO_NATAL;
