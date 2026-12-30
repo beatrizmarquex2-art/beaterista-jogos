@@ -2740,5 +2740,41 @@
    0.564
   ],
   "secao": "Artistas"
+ },
+ {
+  "codigo": "F219",
+  "artista_banda": "Chester Bennington e Mike Shinoda",
+  "colecao": "Geral",
+  "raridade": "Rara",
+  "modelo": "R02",
+  "sha256": "9f0bb5dbdbe3f3a1803a40b8d136764e1a771dcce4504a9863f71d7f44f993d4",
+  "largura_px": 601,
+  "altura_px": 604,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "músico/artista escolhido pela Bea: rara (regra de nov/2026)",
+  "foto": "assets/figurinhas/fotos/F219.jpeg",
+  "modelo2": "M6",
+  "rostos": [
+   [
+    0.158,
+    0.124,
+    0.374,
+    0.422
+   ],
+   [
+    0.624,
+    0.364,
+    0.175,
+    0.215
+   ]
+  ],
+  "foco": [
+   0.118,
+   0.084,
+   0.839,
+   0.729
+  ],
+  "secao": "Artistas"
  }
 ]
