@@ -19,7 +19,7 @@ const ID = 'genius';
 export function mount(host) {
   const saved = getGame(ID);
   let inst = soRobo() ? 'piano' : L.instrumentoValido(saved.inst); /* plano grátis: só o piano */ let recs = saved.recs && typeof saved.recs === 'object' ? saved.recs : {};
-  let pn = null; let cenaEl = null; const comCena = () => inst === 'bateria' || inst === 'piano'; let seq = []; let rodada = 0; let pos = 0; let vez = false; let jogando = false; let over = false; let ouvirRest = L.OUVIR_DE_NOVO; let gone = false; let batido = false; // batido: já bateu o recorde nesta partida
+  let pn = null; let cenaEl = null; const comCena = () => inst === 'bateria' || inst === 'piano'; let seq = []; let rodada = 0; let pos = 0; let vez = false; let jogando = false; let over = false; let gone = false; let batido = false; // batido: já bateu o recorde nesta partida
   const timers = []; const later = (fn, ms) => { const t = setTimeout(() => { if (!gone) fn(); }, ms); timers.push(t); return t; };
   const limpa = () => { timers.splice(0).forEach(clearTimeout); };
   const root = h('div', { class: 'jg jg-genius jg-fluido-root cm-fluido' }); host.replaceChildren(root);
@@ -42,17 +42,15 @@ export function mount(host) {
   const msg = h('p', { class: 'qz-msg gn-msg', role: 'status', 'aria-live': 'polite' }, 'escolha o instrumento e toque em começar');
   const stage = h('div', { class: 'cm-stage gn-stage' });
   const tabs = h('div', { class: 'gn-tabs', role: 'radiogroup', 'aria-label': 'instrumento' });
-  const bOuvir = h('button', { type: 'button', class: 'qz-b', 'aria-label': 'ouvir de novo', onclick: () => ouvirDeNovo() }, ico('ouvir'), h('span', {}, 'ouvir de novo'));
   const bMain = h('button', { type: 'button', class: 'qz-b qz-main', 'aria-label': 'começar', onclick: () => comecar() }, ico('play'), h('span', {}, 'começar'));
   const bRec = h('button', { type: 'button', class: 'qz-b', 'aria-label': 'recomeçar', onclick: () => restart() }, ico('recomecar'), h('span', {}, 'recomeçar'));
-  const dock = h('div', { class: 'qz-dock' }, bOuvir, bMain, bRec);
+  const dock = h('div', { class: 'qz-dock gn-dock' }, bMain, bRec);
   root.append(tabs, h('div', { class: 'qz-stats' }, pill('rodada', 'alvo', 'rodada'), pill('notas', 'historico', 'notas'), pill('rec', 'trofeu', 'recorde')), msg, stage, dock);
 
   const pinta = () => {
     if (pn) pn.set({ rodada: Math.max(rodada, 0), rec: recs[inst] || 0 });
     stats.rodada.textContent = String(Math.max(rodada, 0)); stats.notas.textContent = String(seq.length); stats.rec.textContent = String(recs[inst] || 0);
-    bOuvir.disabled = !(jogando && !over && ouvirRest > 0 && seq.length > 0); bOuvir.querySelector('span').textContent = jogando && !over ? `ouvir de novo (${ouvirRest})` : 'ouvir de novo';
-    bMain.disabled = jogando && !over; bMain.querySelector('span').textContent = over ? 'jogar de novo' : 'começar'; bMain.setAttribute('aria-label', over ? 'jogar de novo' : 'começar');
+    bMain.disabled = jogando && !over; bMain.querySelector('span').textContent = over ? 'jogar de novo' : jogando ? (vez ? 'sua vez!' : 'ouça…') : 'começar'; bMain.setAttribute('aria-label', over ? 'jogar de novo' : 'começar');
     tabs.querySelectorAll('button').forEach((b) => { const on = b.dataset.i === inst; b.setAttribute('aria-checked', String(on)); b.classList.toggle('on', on); b.disabled = jogando && !over; });
   };
   const acende = (i, ms = 260, forte = false) => {
@@ -110,15 +108,14 @@ export function mount(host) {
   }
 
   /* ---------- a partida ---------- */
-  function fimLimpa() { limpa(); seq = []; rodada = 0; pos = 0; vez = false; jogando = false; over = false; batido = false; ouvirRest = L.OUVIR_DE_NOVO; msg.textContent = 'toque em começar e ouça a sequência'; travaPads(true); }
+  function fimLimpa() { limpa(); seq = []; rodada = 0; pos = 0; vez = false; jogando = false; over = false; batido = false; msg.textContent = 'toque em começar e ouça a sequência'; travaPads(true); }
   function mostra() {
     limpa(); vez = false; pos = 0; travaPads(true); msg.textContent = 'ouça…'; pinta(); const ms = L.msPorNota(rodada);
     seq.forEach((v, k) => later(() => { acende(v, ms * 0.7, true); soa(v); }, 600 + k * ms));
     later(() => { vez = true; travaPads(false); msg.textContent = 'sua vez!'; pinta(); }, 600 + seq.length * ms);
   }
   function proxima() { rodada++; seq = L.proximaNota(seq, L.INSTRUMENTOS[inst].pads.length); mostra(); }
-  function comecar() { if (jogando && !over) return; audio(); fimLimpa(); jogando = true; ouvirRest = L.OUVIR_DE_NOVO; proxima(); }
-  function ouvirDeNovo() { if (!jogando || over || ouvirRest <= 0 || !seq.length) return; ouvirRest--; mostra(); }
+  function comecar() { if (jogando && !over) return; audio(); fimLimpa(); jogando = true; proxima(); }
   function acabou(esperado) {
     vez = false; over = true; travaPads(true); erroSom(); limpa(); acende(esperado, 900, true); // mostra a que era
     const n = L.decoradas(rodada, true); const r = L.atualizaRecorde(recs, inst, n); recs = r.recs; if (r.novo && n > 0) { setGame(ID, { inst, recs }); try { window.dispatchEvent(new Event('bt-rank-sujo')); } catch { /* sem janela */ } }

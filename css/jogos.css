@@ -2924,3 +2924,15 @@ body:has(.jg-pausa) .fl-btn,body:has(.jg-pausa) .fl-painel,body:has(.jg-pausa) .
 .rk-trono { text-align: center; margin: 0; font-weight: 800; }
 img[src*="ranking/moldura-"].top-mold, img[src*="ranking/moldura-"].pf-mold { scale: 1.16; }
 .rk-aviso { display: grid; gap: 10px; justify-items: center; } .rk-aviso img { width: 100%; max-width: 380px; height: auto; border-radius: 16px; }
+
+/* Eco: barra de baixo (30/dez, pedido da Bea): um botão grande e o recomeçar ao lado, sem "ouvir de novo" */
+.cm-fluido .qz-dock.gn-dock { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; max-width: 440px; margin: 0 auto; padding: 8px 14px 6px; }
+.cm-fluido .gn-dock .qz-b { flex: none; width: 58px; height: 58px; justify-content: center; border-radius: 50% !important; border: 2px solid rgb(255 226 138 / .55); background: linear-gradient(180deg, #2c2f5e, #171a3a); box-shadow: 0 5px 0 #0007; }
+.cm-fluido .gn-dock .qz-b .qz-i, .cm-fluido .gn-dock .qz-b:hover .qz-i { width: 24px; height: 24px; padding: 0; border: 0; background: none; box-shadow: none; clip-path: none; }
+.cm-fluido .gn-dock .qz-b span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.cm-fluido .gn-dock .qz-b.qz-main { flex: 1; width: auto; flex-direction: row; gap: 12px; border-radius: 999px !important; border: 3px solid #fff4c2; background: linear-gradient(180deg, #ffe58a, #f7b733); color: #142036; box-shadow: 0 5px 0 #b27a12, 0 0 24px rgb(255 200 60 / .45); }
+.cm-fluido .gn-dock .qz-main span { position: static; width: auto; height: auto; overflow: visible; clip-path: none; font: 400 23px/1 var(--rk-t, 'Anton'), 'Anton', sans-serif; letter-spacing: .06em; text-transform: uppercase; }
+.cm-fluido .gn-dock .qz-main .qz-i, .cm-fluido .gn-dock .qz-main:hover .qz-i { width: 22px; height: 22px; stroke: #142036; }
+.cm-fluido .gn-dock .qz-main:disabled { color: #ffe58a; background: linear-gradient(180deg, #2c2f5e, #171a3a); border: 2px solid rgb(255 226 138 / .45); box-shadow: none; }
+.cm-fluido .gn-dock .qz-main:disabled .qz-i { display: none; }
+.cm-fluido .gn-dock .qz-b:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 2px 0 #0007; }
