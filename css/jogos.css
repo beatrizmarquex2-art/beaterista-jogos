@@ -2945,3 +2945,17 @@ img[src*="ranking/moldura-"].top-mold, img[src*="ranking/moldura-"].pf-mold { sc
 .pc-bt { display: grid; justify-items: center; gap: 6px; padding: 10px 2px 8px; border: 2px solid #e9b824; border-radius: 16px !important; background: linear-gradient(180deg, #232a5c, #12163a); color: #fff3d0; font: 800 11.5px/1 'Hanken Grotesk', sans-serif; cursor: pointer; box-shadow: 0 4px 0 rgb(0 0 0 / .35); }
 .pc-bt svg { width: 26px; height: 26px; fill: none; stroke: #ffd97a; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .pc-bt:active { transform: translateY(3px); box-shadow: 0 1px 0 rgb(0 0 0 / .35); }
+
+/* compartilhe e ganhe 15 estrelas */
+.ps-box { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; align-items: center; width: 100%; max-width: 400px; margin: 10px auto 0; padding: 12px 14px; border: 2px solid #e9b824; border-radius: 18px !important; background: linear-gradient(180deg, #232a5c, #12163a); color: #fff3d0; text-align: left; box-shadow: 0 5px 0 rgb(0 0 0 / .3); box-sizing: border-box; }
+.ps-box b { display: block; font: 400 18px/1.15 'Anton', sans-serif; letter-spacing: .03em; color: #ffd97a; }
+.ps-box span { display: block; margin-top: 4px; font: 700 12.5px/1.35 'Hanken Grotesk', sans-serif; }
+.ps-box small { display: block; margin-top: 4px; font: 700 11px/1.2 'Hanken Grotesk', sans-serif; color: #aeb8e8 !important; }
+.rs .ps-bt { display: none; }
+.ps-ic { object-fit: contain; }
+.ps-bt { grid-column: 1 / -1; padding: 9px; border: 0; border-radius: 999px !important; background: linear-gradient(180deg, #ffe58a, #f7b733); color: #142036; font: 800 13px/1 'Hanken Grotesk', sans-serif; cursor: pointer; }
+.rs-ganha ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 8px 0 0; padding: 0; list-style: none; }
+.rs-ganha li { grid-column: span 2; display: grid; justify-items: center; align-content: start; gap: 4px; padding: 10px 6px; border: 2px solid #e9b824; border-radius: 16px; background: linear-gradient(180deg, #232a5c, #12163a); color: #fff3d0; text-align: center; }
+.rs-ganha li img { object-fit: contain; }
+.rs-ganha li b { font: 400 14.5px/1.15 'Anton', sans-serif; color: #ffd97a; }
+.rs-ganha li small { font: 600 10.5px/1.25 'Hanken Grotesk', sans-serif; }

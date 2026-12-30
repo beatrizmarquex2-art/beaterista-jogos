@@ -1,12 +1,12 @@
-// ROLETA MALUCA (regra da Bea, 27/nov/2026): cada missão aprovada (print) vale 1 giro. A pessoa gira até 3 vezes por dia e cai em:
-// giro épico · 30 ★ · prêmio surpresa (planner, folha de colorir ou wallpaper) · figurinha exclusiva · +3 giros grátis.
+// ROLETA PREMIUM (regra da Bea, 27/nov/2026): cada missão aprovada (print) vale 1 giro. A pessoa gira até 3 vezes por dia e cai em:
+// 30 ★ (50%) · figurinha exclusiva (20%) · +3 giros grátis (15%) · giro épico (15%).
 // Estado em `state.rm` do álbum: { t: giros guardados, ids: resgates já contados, dia, n: giros dados no dia, g: total de giros (ids únicos), sur: ['planner:2', ...] }. Tudo puro.
 import { grantPack } from './album-logic.js';
 
 export const LIMITE_DIA = 3;
 export const ESTRELAS = 30;
 export const GIROS_BONUS = 3;
-export const PREMIOS = [['epico', 12], ['estrelas', 30], ['surpresa', 30], ['exclusiva', 10], ['giros', 18]]; // épico e exclusiva mais raros (pedido da Bea)
+export const PREMIOS = [['estrelas', 50], ['exclusiva', 20], ['giros', 15], ['epico', 15]]; // chances escolhidas pela Bea (30/dez/2026); o prêmio surpresa saiu
 export const NOME = { epico: 'giro épico', estrelas: `${ESTRELAS} estrelas`, surpresa: 'prêmio surpresa', exclusiva: 'figurinha exclusiva', giros: `+${GIROS_BONUS} giros grátis` };
 export const rmDe = (state) => ({ t: 0, b: 0, ids: [], dia: '', n: 0, g: 0, sur: [], ...((state && state.rm) || {}) });
 export const restantesHoje = (rm, hoje) => (rm.dia === hoje ? Math.max(0, LIMITE_DIA - (rm.n | 0)) : LIMITE_DIA);

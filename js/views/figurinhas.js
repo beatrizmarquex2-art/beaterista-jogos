@@ -24,6 +24,8 @@ import { WALLPAPERS, PLANNERS, COLORIR_PAGINAS } from '../premios-config.js';
 import * as CODE from '../codigo.js';
 import * as D from '../figurinhas/dono.js';
 import { rufo } from '../figurinhas/roleta-sfx.js';
+import * as PS from '../premio-share.js';
+import * as AZ from '../amizade-auto.js';
 
 const LENDARIAS_ON = true; // aba Lendárias liberada (pedido da Bea): por enquanto os espaços ficam trancados até as figurinhas chegarem
 const TABS = ['Super Álbum', ...(LENDARIAS_ON ? ['Lendárias'] : []), 'Na mão', ...L.SECOES, 'Pacotes']; // "minhas figurinhas" é a primeira aba: as da mão (pra colar) e, embaixo, as que a pessoa criou (pedido da Bea: uma aba só, sem repetir)
@@ -71,7 +73,15 @@ export function mount(host, parts = [], opts = {}) {
 
   const save = (next) => { state = next; store.upsert('figurinhas', ID, state); guardarNaNuvem(); draw(); };
   let semanaFesta = false; let rsLista = [];
-  let rkLimpa = null; let area = null; // área aberta da aba roleta: null = automática (segue o que tem pra abrir) | 'roleta' | 'bau' | 'resgate'
+  const arte = (nome, cls = '') => h('img', { class: cls, src: `assets/area/${nome}.webp`, alt: '', draggable: 'false', decoding: 'async' });
+  async function brindesAmizade() {
+    try { const r = await AZ.receber(state); if (r.ganhou) { save(r.state); toast('brinde amizade: giro épico, carta Bea & Paul, moldura e 50 ★ são seus!', { ms: 7000 }); } } catch { /* sem internet: tenta na próxima */ }
+  }
+  function giroDoDepoimento() {
+    let id = ''; try { id = localStorage.getItem('bt-dep-giro') || ''; localStorage.removeItem('bt-dep-giro'); } catch { return; }
+    if (!id) return; const s2 = RM.ganharGiro(state, `dep:${id}`, todayKey()); if (s2 !== state) { save(s2); toast('seu depoimento valeu 1 giro na Roleta Premium (vale só hoje)!', { ms: 5000 }); }
+  }
+  let rkLimpa = null; let area = (() => { try { const a = sessionStorage.getItem('bt-area'); sessionStorage.removeItem('bt-area'); return a === 'roleta' || a === 'bau' ? 'girar' : a; } catch { return null; } })(); // área aberta da aba roleta: null = automática (segue o que tem pra abrir) | 'roleta' | 'bau' | 'resgate'
   /** Resgates por print aprovados pela Bea: entrega a recompensa neste aparelho (uma vez; o servidor confirma). Também atualiza os status mostrados. */
   async function resgatesDoAluno() {
     if (!CODE.saved()) return;
@@ -80,11 +90,11 @@ export function mount(host, parts = [], opts = {}) {
       if (r.status !== 'aprovado' || r.entregue) continue;
       let ok = false; try { ok = await RS.entregar(r.id); } catch { /* tenta na próxima */ } if (!ok) continue; r.entregue = true;
       if (r.tipo === RS.TIPO_NATAL) { toast('a Bea aprovou o seu print do evento de natal! toque em atualizar e confira o baú ★', { ms: 6000 }); continue; } // as estrelas do evento a Bea credita no baú (sem giro, sem as 5 ★ da missão comum)
-      if (RS.VALE_GIRO(r.tipo)) { // missão aprovada: 1 giro da ROLETA MALUCA (o id do resgate garante que só conta uma vez)
+      if (RS.VALE_GIRO(r.tipo)) { // missão aprovada: 1 giro da ROLETA PREMIUM (o id do resgate garante que só conta uma vez)
         const s2 = RM.ganharGiro(state, r.id, todayKey()); if (s2 !== state) save(s2);
-        toast('a Bea aprovou o seu print: +1 giro na roleta maluca (vale só hoje)!', { ms: 5000 }); continue;
+        toast('a Bea aprovou o seu print: +1 giro na Roleta Premium (vale só hoje)!', { ms: 5000 }); continue;
       }
-      if (r.tipo === 'lendaria') continue; // a entrega das lendárias é o "completar" logo abaixo (cada produto = 1 · combo = todas)
+      if (r.tipo === 'lendaria') { const s3 = RM.ganharGiro(state, r.id, todayKey()); if (s3 !== state) save(s3); continue; } // lojinha: 1 giro premium; as lendárias são o "completar" logo abaixo
       else { try { const M = await import('../figurinhas/mesa.js'); await M.vitoria('missao', RS.ESTRELAS_MISSAO); } catch { /* sem perfil */ } toast(`a Bea aprovou: +${RS.ESTRELAS_MISSAO} ★ pela missão!`); }
     }
     // lendárias: vale a maior compra aprovada; completa até esse total (sem repetir) e festeja só as novas
@@ -126,7 +136,7 @@ export function mount(host, parts = [], opts = {}) {
     { const r = L.checkinSemana(state.sem, todayKey()); if (r.sem !== state.sem && JSON.stringify(r.sem) !== JSON.stringify(state.sem)) { state = { ...state, sem: r.sem }; if (r.completou) { state = L.grantSemana(state, r.sem.ciclo); semanaFesta = true; } store.upsert('figurinhas', ID, state); } }
     if (nuvem && (!opts.estado || !L.sameProgress(state, opts.estado))) guardarNaNuvem(); // o aparelho tinha coisa que o servidor ainda não tem
     if (semanaFesta) { semanaFesta = false; semanaPremio(); }
-    resgatesDoAluno();
+    (giroDoDepoimento(), brindesAmizade(), resgatesDoAluno());
     if (!explicita) tab = ''; // o Álbum abre na lista de coleções
     draw();
   }
@@ -200,7 +210,7 @@ export function mount(host, parts = [], opts = {}) {
   }
 
   /* ---------- lendárias: exclusivas de quem compra na Lojinha (as figurinhas chegam depois; por enquanto os espaços ficam trancados) ---------- */
-  // ---------- ROLETA MALUCA + tabela de missões (Stars › resgatar) ----------
+  // ---------- ROLETA PREMIUM + tabela de missões (Stars › resgatar) ----------
   const ico = (nome, px = 22, pq = false) => h('img', { class: 'ic-loja', src: `assets/icones-loja/${nome}${pq ? '-32' : ''}.png`, alt: '', width: px, height: px, draggable: 'false' });
   const SURPRESAS = [...PLANNERS.map((x, i) => ({ chave: `planner:${i}`, k: 'planner', ...x })), ...COLORIR_PAGINAS.map((x, i) => ({ chave: `colorir:${i}`, k: 'colorir', ...x })), ...WALLPAPERS.map((x, i) => ({ chave: `wallpaper:${i}`, k: 'wallpaper', ...x }))];
   const rngSeguro = () => { try { return crypto.getRandomValues(new Uint32Array(1))[0] / 4294967296; } catch { return Math.random(); } };
@@ -209,7 +219,7 @@ export function mount(host, parts = [], opts = {}) {
   function abrirRoleta() {
     const hoje = todayKey(); const res = RM.girar(state, hoje, rngSeguro, SURPRESAS); if (!res) { toast(RM.restantesHoje(RM.rmDe(state), hoje) ? 'sem giros: cumpra uma missão e mande o print.' : 'já girou 3 vezes hoje. volte amanhã!'); return; }
     save(res.state); const premio = res.premio; const idx = RM.PREMIOS.findIndex(([t]) => t === premio.tipo); const n = RM.PREMIOS.length; const ang = 360 / n;
-    sheet('roleta maluca', (close) => {
+    sheet('Roleta Premium', (close) => {
       const rotulos = { epico: 'premio-giro-epico', estrelas: 'premio-estrelas', surpresa: 'premio-surpresa', exclusiva: 'premio-exclusiva', giros: 'premio-giros' };
       const roda = h('div', { class: 'rm-roda', 'aria-hidden': 'true' }, ...RM.PREMIOS.map(([t], i) => h('span', { class: `rm-seg s${i}`, style: `transform: rotate(${i * ang + ang / 2}deg) translateY(-58px) rotate(${-(i * ang + ang / 2)}deg)` }, ico(rotulos[t], 34))));
       const msg = h('p', { class: 'rm-msg', role: 'status', 'aria-live': 'polite' }, 'girando…'); const caixa = h('div', { class: 'rm-res' });
@@ -229,32 +239,42 @@ export function mount(host, parts = [], opts = {}) {
     });
   }
   function resgatarView() {
-    const hoje = todayKey(); const rm = RM.rmDe(state); const resta = RM.restantesHoje(rm, hoje); const pode = RM.podeGirar(rm, hoje);
-    const faltaPrint = !RM.podeMandarPrint(rm, hoje);
-    const roleta = h('section', { class: 'rs-card rs-maluca' },
-      h('div', { class: 'rs-t' }, h('b', {}, ico('roleta-maluca', 30), ' Roleta maluca'), h('em', {}, `${RM.giros(rm, hoje)} giro${RM.giros(rm, hoje) === 1 ? '' : 's'} · hoje ${LIMITE_USADOS(rm, hoje)}/3`)),
-      h('small', {}, `cada missão aprovada = 1 giro, que vale só no dia (os giros de bônus do +3 não vencem). pode cair: giro épico · 30 ★ · prêmio surpresa · figurinha exclusiva · +3 giros. máximo ${RM.PRINTS_DIA} prints por dia${faltaPrint ? ' (hoje já foram 3: volte amanhã)' : ` (hoje ${RM.printsHoje(rm, hoje)}/${RM.PRINTS_DIA})`}`),
-      h('button', { type: 'button', class: 'rs-btn', disabled: pode ? null : true, onclick: abrirRoleta }, pode ? 'girar' : RM.giros(rm, hoje) > 0 && !resta ? 'volte amanhã' : 'sem giros'));
-    const ic = (tipo, rotulo) => (statusRs(tipo) ? h('span', { class: 'rs-st' }, statusRs(tipo) === 'aprovado' ? '✓' : '⏳') : h('button', { type: 'button', class: 'rs-ic', 'aria-label': `mandar print: ${rotulo}`, title: 'mandar print', onclick: () => enviarPrint(tipo) }, ico('acao-print', 24, true)));
-    const link = (url, rotulo) => h('a', { class: 'rs-ic', href: url, target: '_blank', rel: 'noopener noreferrer', 'aria-label': `abrir ${rotulo}`, title: 'abrir' }, ico('acao-abrir', 24, true));
-    const linha = (nome, vale, ...acoes) => h('tr', {}, h('td', {}, nome), h('td', { class: 'rs-v' }, vale), h('td', { class: 'rs-a' }, ...acoes));
-    const google = RS.MISSOES.find((m) => m.tipo === 'google'); const amigo = RS.MISSOES.find((m) => m.tipo === 'amigo');
-    const sel = h('select', { class: 'fig-post-sel', 'aria-label': 'qual jogo você postou' }, ...RS.JOGOS_POST.map(([id, nome]) => h('option', { value: id }, nome)));
-    const nAmigos = quantos('amigo'); const nPosts = rsLista.filter((x) => x.status !== 'recusado' && x.tipo.startsWith('post:') && !/^post:(desafio|natal|rede-|amigo|indicou|depoimento)/.test(x.tipo)).length;
+    const hoje = todayKey(); const google = RS.MISSOES.find((m) => m.tipo === 'google');
+    const feito = (t) => statusRs(t);
+    const print = (tipo, rotulo) => (feito(tipo) ? h('span', { class: 'ar-bt vidro' }, feito(tipo) === 'aprovado' ? 'feito' : 'em análise') : h('button', { type: 'button', class: 'ar-bt', 'aria-label': `mandar print: ${rotulo}`, onclick: () => enviarPrint(tipo) }, 'print'));
+    const linha = (ic, nome, sub, acao, extra = null, cls = '') => h('div', { class: `ar-it ${cls}` }, arte(ic), h('div', {}, h('b', {}, nome), h('small', {}, sub), extra), acao);
+    const comLink = (url, rotulo, botao) => h('div', { class: 'ar-acoes' }, botao, h('a', { class: 'ar-link', href: url, target: '_blank', rel: 'noopener noreferrer' }, rotulo));
+    const sel = h('select', { 'aria-label': 'qual jogo você postou' }, ...RS.JOGOS_POST.map(([id, nome]) => h('option', { value: id }, nome)));
+    const postar = h('button', { type: 'button', class: 'ar-bt', 'aria-label': 'mandar print da postagem', onclick: () => { const t = RS.tipoLivre(RS.tipoPost(sel.value), ocupado); if (!t) { toast('esse jogo já tem muitos prints.'); return; } enviarPrint(t); } }, 'print');
+    const codigo = h('input', { type: 'text', maxlength: 24, autocomplete: 'off', placeholder: 'código do seu amigo', 'aria-label': 'código do seu amigo' });
+    const enviar = h('button', { type: 'button', class: 'ar-bt', onclick: async () => {
+      if (!codigo.value.trim()) { toast('digite o código do seu amigo.'); return; }
+      enviar.disabled = true;
+      try { const r = await AZ.indicar(codigo.value); toast(AZ.MENSAGEM[r] || 'não deu certo. tente de novo.', { ms: 6000 }); if (r === 'ok') { codigo.value = ''; await brindesAmizade(); } } catch { toast('sem conexão. tente de novo.'); }
+      enviar.disabled = false;
+    } }, 'indicar amigo');
+    const meu = !!(state.amz && state.amz.card);
+    const premio = (img, nome, cls = '') => h('li', { class: cls }, img, nome);
+    const carta = meu ? h('a', { href: 'assets/area/bea-e-paul.webp', target: '_blank', rel: 'noopener', 'aria-label': 'ver a carta Bea & Paul' }, arte('bea-e-paul')) : arte('bea-e-paul');
+    const amz = h('section', { class: 'ar-amz' }, arte('amigo'), h('h3', {}, 'indique um amigo'), h('p', {}, 'quando seu amigo comprar o passe, vocês dois ganham:'),
+      h('ul', {}, premio(arte('epico'), 'giro épico'), premio(carta, 'Bea & Paul', meu ? 'meu' : ''), premio(arte('moldura-amizade'), 'moldura team', meu ? 'meu' : ''), premio(arte('estrelas'), `${AZ.ESTRELAS_AMIZADE} estrelas`)),
+      codigo, enviar, h('small', { class: 'ar-nota' }, 'indicou mais um amigo? vêm prêmios novos por aí'));
     const natalAberto = NL.janela(Date.now()) === 'aberto'; const lendPend = rsLista.some((x) => x.tipo === 'lendaria' && x.status === 'pendente');
-    const tabela = h('table', { class: 'rs-tab' }, h('thead', {}, h('tr', {}, h('th', {}, 'missão'), h('th', {}, 'vale'), h('th', {}, ''))), h('tbody', {},
-      natalAberto || statusRs(RS.TIPO_NATAL) ? linha(h('span', { class: 'rs-n' }, ico('missao-postagem'), 'compartilhei o evento'), h('span', {}, 'estrelas', h('small', {}, ' (print)')), ic(RS.TIPO_NATAL, 'compartilhei o evento de natal')) : null,
-      linha(h('span', { class: 'rs-n' }, ico('missao-indicar'), 'comprei o combo'), h('span', {}, 'lendárias', h('small', {}, ' (print)')), lendPend ? h('span', { class: 'rs-st' }, '⏳') : h('button', { type: 'button', class: 'rs-ic', 'aria-label': 'mandar o print da compra do combo: resgatar lendárias', title: 'mandar print', onclick: () => enviarPrint('lendaria') }, ico('acao-print', 24, true))),
-      statusRs(RS.TIPO_DESAFIO) ? linha(h('span', { class: 'rs-n' }, ico('missao-desafio-paul'), 'postar e marcar a escola'), '1 giro', ic(RS.TIPO_DESAFIO, 'postar e marcar a escola')) : null, // (o antigo Desafio do Paul: só aparece pra quem já mandou)
-      linha(h('span', { class: 'rs-n' }, ico('missao-google'), 'avaliar no Google'), '1 giro', link(google.link, 'Google'), ic('google', 'avaliar a escola')),
-      ...RS.REDES.map(([tipo, nome, url]) => linha(h('span', { class: 'rs-n' }, ico(`missao-${nome.toLowerCase()}`), `seguir no ${nome}`), '1 giro', link(url, nome), ic(tipo, nome))),
-      linha(h('span', { class: 'rs-n' }, ico('missao-postagem'), 'postar e marcar a escola ', sel), h('span', {}, '1 giro por postagem', h('small', {}, ` (${nPosts})`)), h('button', { type: 'button', class: 'rs-ic', 'aria-label': 'mandar print da postagem', title: 'mandar print', onclick: () => { const t = RS.tipoLivre(RS.tipoPost(sel.value), ocupado); if (!t) { toast('esse jogo já tem muitos prints.'); return; } enviarPrint(t); } }, ico('acao-print', 24, true))),
-      linha(h('span', { class: 'rs-n' }, ico('missao-indicar'), 'indicar um amigo'), h('span', {}, '1 giro cada', h('small', {}, ` (${quantos('post:indicou')})`)), h('button', { type: 'button', class: 'rs-ic', 'aria-label': 'mandar o print: o amigo entrou e disse seu nome', title: 'o amigo entrou e disse seu nome: mande o print da conversa', onclick: () => { const t = RS.tipoLivre('post:indicou', ocupado); if (!t) { toast('muitas indicações! fale com a Bea.'); return; } enviarPrint(t); } }, ico('acao-print', 24, true))),
-      linha(h('span', { class: 'rs-n' }, ico('missao-depoimento'), 'depoimento'), h('span', {}, '1 giro cada', h('small', {}, ` (${quantos('post:depoimento')})`)), h('button', { type: 'button', class: 'rs-ic', 'aria-label': 'mandar o print do depoimento (com autorização dos pais)', title: 'depoimento sobre a escola: com autorização dos pais', onclick: () => { const t = RS.tipoLivre('post:depoimento', ocupado); if (!t) { toast('muitos depoimentos! fale com a Bea.'); return; } enviarPrint(t); } }, ico('acao-print', 24, true))),
-      linha(h('span', { class: 'rs-n' }, ico('missao-amigo'), 'amigo novo'), h('span', {}, '1 giro cada', h('small', {}, ` (${nAmigos})`)), h('button', { type: 'button', class: 'rs-ic', 'aria-label': 'copiar o link do app', title: 'copiar o link', onclick: async () => { try { await navigator.clipboard.writeText(amigo.link); toast('link copiado: cole e mande pro amigo!'); } catch { toast(amigo.link); } } }, ico('acao-copiar-link', 24, true)), h('button', { type: 'button', class: 'rs-ic', 'aria-label': 'mandar print da conversa', title: 'mandar print', onclick: () => { const t = RS.tipoLivre('amigo', ocupado); if (!t) { toast('muitos amigos! fale com a Bea.'); return; } enviarPrint(t); } }, ico('acao-print', 24, true)))));
-    const sur = rm.sur.map((c) => SURPRESAS.find((x) => x.chave === c)).filter(Boolean);
-    const meus = sur.length ? h('section', { class: 'rs-card' }, h('div', { class: 'rs-t' }, h('b', {}, ico('premio-surpresa', 22), ` meus prêmios surpresa (${sur.length})`)), h('div', { class: 'rs-surp' }, ...sur.map((x) => h('a', { class: 'pm-w', title: x.k, href: x.arquivo, download: '', target: '_blank', rel: 'noopener', 'aria-label': `baixar ${x.nome}` }, h('img', { src: x.mini, alt: x.nome, loading: 'lazy', draggable: 'false' }))))) : null;
-    return h('div', { class: 'fig-pack-card fig-resgate rs' }, roleta, h('section', { class: 'rs-card' }, tabela), meus, h('small', { class: 'rs-nota' }, 'o 📷 manda o print; a professora Bea confere e o giro chega aqui. precisa do código de aluno.', natalAberto || statusRs(RS.TIPO_NATAL) ? ' evento de natal: 1 print vale 15, 30 ou 50 ★ (as estrelas não acumulam: vale o maior nível) e chegam no baú em até 12 horas.' : ''));
+    const GANHA = [['estrelas', `${RM.ESTRELAS} estrelas`], ['presente', 'figurinha exclusiva'], ['roleta', `+${RM.GIROS_BONUS} giros`], ['epico', 'giro épico']];
+    return h('div', { class: 'ar' }, amz,
+      h('h3', {}, 'ganhe 1 giro na Roleta Premium'),
+      linha('postar', 'Poste um jogo', `marque @beaterista.play, @beaterista.escolademusica e @beaterista_`, postar, sel, 'dest'),
+      linha('youtube', 'Inscreva-se no YouTube', 'canal Beaterista Drummer · 1 vez', comLink('https://www.youtube.com/@beateristadrummer', 'abrir canal', print('youtube', 'inscrição no YouTube'))),
+      linha('loja', 'Compre na lojinha', 'lendárias e mais 1 giro', comLink('#/lojinha', 'ver lojinha', lendPend ? h('span', { class: 'ar-bt vidro' }, 'em análise') : h('button', { type: 'button', class: 'ar-bt', onclick: () => enviarPrint('lendaria') }, 'print'))),
+      linha('google', 'Avalie no Google', 'a escola · 1 vez', comLink(google.link, 'avaliar', print('google', 'avaliação no Google'))),
+      linha('depo', 'Deixe seu depoimento', 'texto, áudio ou vídeo, sem print', h('a', { class: 'ar-bt', href: '#/participa/depoimento' }, 'contar')),
+      natalAberto || statusRs(RS.TIPO_NATAL) ? linha('estrelas', 'Compartilhei o evento de Natal', '1 print vale 15, 30 ou 50 ★', print(RS.TIPO_NATAL, 'evento de Natal')) : null,
+      h('h3', {}, 'participe'),
+      linha('pesquisa', 'Pesquisa do mês', 'vale um Giro Especial', h('a', { class: 'ar-bt', href: '#/participa/pesquisa' }, 'fazer')),
+      linha('presente', 'Pedidos e artistas', 'conte o que quer ver no Play', h('a', { class: 'ar-bt', href: '#/participa' }, 'abrir')),
+      h('h3', {}, 'o que sai na Roleta Premium'),
+      ...GANHA.map(([ic2, nome]) => h('div', { class: 'ar-it ar-so' }, arte(ic2), h('b', {}, nome))),
+      h('small', { class: 'ar-nota' }, `o print vai pra Bea e a resposta chega aqui. máximo ${RM.PRINTS_DIA} prints por dia; precisa do código de aluno.`));
   }
   const LIMITE_USADOS = (rm, hoje) => (rm.dia === hoje ? Math.min(RM.LIMITE_DIA, rm.n | 0) : 0);
   /** Super Álbum: capa com o nome do aluno + página dos Cards de Eventos (Show); as lendárias do Paul têm coleção própria. */
@@ -336,6 +356,7 @@ export function mount(host, parts = [], opts = {}) {
     if (!me) return h('section', { class: 'fig-stars' }, h('p', { class: 'fig-stars-sem' }, 'jogue com o seu nome pra juntar estrelas ★ e girar a roleta'));
     const tot = EST.estrelasTotais(me.id), falta = EST.faltamParaRoleta(tot), feito = L.ESTRELAS_POR_ROLETA - falta;
     return h('section', { class: 'fig-stars', 'aria-label': `${tot} estrelas, faltam ${falta} pra próxima roleta` },
+      h('img', { class: 'ar-stars-ic', src: 'assets/area/estrelas.webp', alt: '' }),
       h('div', { class: 'fig-stars-n' }, h('b', {}, String(tot)), h('span', {}, '★ estrelas')),
       h('div', { class: 'fig-stars-meio' }, h('div', { class: 'fig-stars-bar', role: 'progressbar', 'aria-valuenow': feito, 'aria-valuemin': 0, 'aria-valuemax': L.ESTRELAS_POR_ROLETA }, h('i', { style: { width: `${Math.round((feito / L.ESTRELAS_POR_ROLETA) * 100)}%` } })), h('p', {}, h('b', {}, `faltam ${falta} ★`), ' pra próxima roleta')));
   }
@@ -353,42 +374,37 @@ export function mount(host, parts = [], opts = {}) {
     const prog = me ? `faltam ${EST.faltamParaRoleta(EST.estrelasTotais(me.id))} ★ pra próxima roleta (${EST.estrelasTotais(me.id)} ★ no total)` : 'junte 15 ★ nos jogos pra liberar uma roleta de figurinhas';
     // 3 áreas (pedido da Bea, 15/nov/2026): ROLETA (girar) · BAÚ (abrir pacotinho, com o porquê de cada um) · RESGATE (★ com print)
     const giros = pend.filter((id) => ['roleta', 'epico'].includes(L.packKind(id))); const bau = pend.filter((id) => !['roleta', 'epico'].includes(L.packKind(id)));
-    const auto = next === 'roleta' ? 'roleta' : next ? 'bau' : 'roleta'; const qual = area || auto;
-    const chip = (id, txt, qtd) => h('button', { type: 'button', role: 'tab', class: `fig-area${qual === id ? ' on' : ''}`, 'aria-selected': String(qual === id), onclick: () => { area = id; draw(); } }, txt, qtd ? h('i', {}, String(qtd)) : null);
-    const resumo = h('p', {}, partes.length ? `${partes.join(' · ')} pra abrir` : 'nada pra abrir agora.');
+    const qual = area === 'resgate' || area === 'ranking' ? area : 'girar';
     const porque = (lista) => (lista.length ? h('ul', { class: 'fig-porque' }, ...lista.slice(0, 6).map((id) => h('li', {}, h('b', {}, L.packKind(id) === 'epico' ? '⚡ giro épico' : L.packKind(id) === 'roleta' ? '🎡 giro' : L.packKind(id) === 'jogo' ? '🏆 prêmio' : '📦 pacotinho'), ` ${L.motivoDoPacote(id)}`)), lista.length > 6 ? h('li', {}, `e mais ${lista.length - 6}…`) : null) : null);
     const semana = h('div', { class: 'fig-semana', 'aria-label': `check-in: ${(state.sem && state.sem.seq) || 0} de 7 dias seguidos` }, h('b', {}, 'check-in da semana'), h('span', { class: 'fig-semana-dias' }, ...Array.from({ length: L.SEMANA_DIAS }, (_, k) => h('i', { class: k < ((state.sem && state.sem.seq) || 0) ? 'on' : k === L.SEMANA_DIAS - 1 ? 'premio' : '' }, k === L.SEMANA_DIAS - 1 ? '🎁' : String(k + 1)))), h('small', {}, `entre 7 dias seguidos e ganhe ${L.SEMANA_ESTRELAS} ★ + 1 giro épico + 1 wallpaper + 2 folhas de colorir`));
+    const hoje = todayKey(); const rm = RM.rmDe(state); const premium = RM.giros(rm, hoje); const podeP = RM.podeGirar(rm, hoje);
+    const epicos = giros.filter((id) => L.packKind(id) === 'epico'); const rols = giros.filter((id) => L.packKind(id) === 'roleta');
+    const bt = (txt, on, fn) => h('button', { type: 'button', class: 'ar-bt', disabled: on ? null : true, onclick: fn }, txt);
+    const linha = (ic, nome, sub, acao, cls = '') => h('div', { class: `ar-it ${cls}` }, arte(ic), h('div', {}, h('b', {}, nome), h('small', {}, sub)), acao);
+    const badge = giros.length + premium;
+    const aba = (id, ic, txt, qtd) => h('button', { type: 'button', role: 'tab', class: `ar-aba${qual === id ? ' on' : ''}`, 'aria-selected': String(qual === id), onclick: () => { area = id; draw(); } }, arte(ic), txt, qtd ? h('i', {}, String(qtd)) : null);
     let corpo;
-    if (qual === 'roleta') {
-      corpo = h('div', { class: 'fig-pack-card' },
-        h('div', { class: 'fig-pack-art', 'aria-hidden': 'true' }, h('b', {}, '🎡'), h('span', {}, '1 a 3 figurinhas por giro')),
-        resumo,
-        h('p', { class: 'fig-note' }, `${prog}. você também ganha 1 giro grátis por dia (check-in).`),
-        h('button', { type: 'button', class: 'btn primary wide', disabled: giros.length ? null : true, onclick: () => openIt(giros[0]) }, giros.length && L.packKind(giros[0]) === 'epico' ? (L.epicoPack(giros[0]).unico ? 'girar · até 5 figurinhas e 1 exclusiva' : L.epicoPack(giros[0]).n === 1 ? 'girar · 3 figurinhas garantidas' : 'girar · de 1 a 5 figurinhas') : 'girar a roleta'),
-        giros.length ? h('div', { class: 'fig-mais fig-explica' }, h('b', {}, 'por que você ganhou'), porque(giros)) : h('div', { class: 'fig-mais fig-explica' }, h('b', {}, 'como ganhar giros'), h('small', {}, `junte ${L.ESTRELAS_POR_ROLETA} ★ jogando (3 ★ por fase) ou entre no app todo dia.`)),
+    if (qual === 'girar') {
+      const sur = rm.sur.map((c) => SURPRESAS.find((x) => x.chave === c)).filter(Boolean);
+      corpo = h('div', { class: 'ar' },
+        h('h3', {}, 'pronto pra girar'),
+        linha('maquina', 'Roleta Premium', premium ? `${premium} giro${premium > 1 ? 's' : ''} · 30 estrelas, exclusiva, épico ou +3` : 'sem giros: faça uma missão no resgate', bt('girar', podeP, abrirRoleta), 'dest'),
+        linha('epico', 'Giro épico', epicos.length ? `${epicos.length} esperando · de 1 a 5 figurinhas` : '7 dias seguidos, 1º do ranking ou sorte na Premium', bt('girar', epicos.length, () => openIt(epicos[0]))),
+        linha('roleta', 'Roleta de figurinhas', rols.length ? `${rols.length} giro${rols.length > 1 ? 's' : ''} esperando` : prog, bt('girar', rols.length, () => openIt(rols[0]))),
+        h('h3', {}, 'seu baú'),
+        linha('pacotes', 'Pacotinhos', bau.length ? `${bau.length} esperando pra abrir` : 'termine um jogo ou uma fase pra ganhar', bt('abrir', bau.length, () => openIt(bau[0]))),
+        linha('bau', 'Figurinhas guardadas', `${pastable.length} pra colar · ${rep} repetida${rep === 1 ? '' : 's'}`, bt('colar', pastable.length, () => { save(L.pasteAll(state)); toast('tudo colado!'); })),
+        hand.length ? h('div', { class: 'fig-hand-list' }, hand.map((e) => h('button', { type: 'button', class: 'fig-chip', onclick: () => (L.canPaste(state, e.codigo) ? doPaste(e) : detail(e)) }, h('b', {}, e.codigo), ` ${e.artista_banda}`))) : null,
+        giros.length + bau.length ? h('details', { class: 'fig-mais fig-explica' }, h('summary', {}, 'por que você ganhou'), porque([...giros, ...bau])) : null,
+        sur.length ? h('section', { class: 'rs-card' }, h('div', { class: 'rs-t' }, h('b', {}, `meus prêmios surpresa (${sur.length})`)), h('div', { class: 'rs-surp' }, ...sur.map((x) => h('a', { class: 'pm-w', title: x.k, href: x.arquivo, download: '', target: '_blank', rel: 'noopener', 'aria-label': `baixar ${x.nome}` }, h('img', { src: x.mini, alt: x.nome, loading: 'lazy', draggable: 'false' }))))) : null,
         semana, premiosDasSemanas((state.sem && state.sem.ciclo) || 0));
-    } else if (qual === 'bau') {
-      const prox = bau[0]; const k = prox ? L.packKind(prox) : null;
-      corpo = h('div', { class: 'fig-pack-card' },
-        h('div', { class: 'fig-pack-art', 'aria-hidden': 'true' }, h('b', {}, k === 'jogo' ? '🏆' : '🎁'), h('span', {}, k === 'jogo' ? '1 pacote com uma rara' : `${prox ? L.packSize(prox) : L.PACK_SIZE} figurinhas`)),
-        resumo,
-        h('p', { class: 'fig-note' }, 'o baú guarda os pacotinhos que você conquistou. cada pacotinho é um prêmio por terminar um jogo, um mundo ou uma semana de check-in.'),
-        h('button', { type: 'button', class: 'btn primary wide', disabled: prox ? null : true, onclick: () => openIt(prox) }, k === 'jogo' ? 'abrir o prêmio' : 'abrir pacotinho'),
-        bau.length ? h('div', { class: 'fig-mais fig-explica' }, h('b', {}, 'por que você ganhou'), porque(bau)) : h('div', { class: 'fig-mais fig-explica' }, h('b', {}, 'como ganhar pacotinhos'), h('small', {}, 'termine todas as fases de um jogo, um mundo da pauLta ou 7 dias seguidos de check-in.'))),
-      corpo = h('div', {}, corpo, h('div', { class: 'fig-hand' },
-        h('h2', {}, `guardadas no baú (${L.inHand(state)})`),
-        h('p', { class: 'fig-note' }, `${pastable.length} pra colar · ${rep} repetida${rep === 1 ? '' : 's'}`),
-        pastable.length ? h('button', { type: 'button', class: 'btn primary', onclick: () => { save(L.pasteAll(state)); toast('tudo colado!'); } }, `colar tudo (${pastable.length})`) : null,
-        h('div', { class: 'fig-hand-list' }, hand.map((e) => h('button', { type: 'button', class: 'fig-chip', onclick: () => (L.canPaste(state, e.codigo) ? doPaste(e) : detail(e)) }, h('b', {}, e.codigo), ` ${e.artista_banda}`, h('em', {}, state.pasted[e.codigo] ? ' · repetida' : ' · colar'))))));
     } else if (qual === 'ranking') {
       const box = h('div', { class: 'fig-ranking' }); corpo = box; import('./ranking-tela.js').then((m) => { if (box.isConnected || true) rkLimpa = m.mount(box, { semBanner: true }); }).catch(() => box.replaceChildren(h('p', { class: 'fig-note' }, 'não consegui abrir o ranking agora.')));
     } else {
       corpo = resgatarView();
     }
-    const ico = { ranking: '<img src="assets/ranking/medalha-ouro.webp" alt="" draggable="false" decoding="async">', roleta: '<img src="assets/play/roleta.webp" alt="" draggable="false" decoding="async">', bau: '<img src="assets/play/bau.webp" alt="" draggable="false" decoding="async">', resgate: '<svg viewBox="0 0 64 64"><defs><radialGradient id="irg" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff4b0"/><stop offset=".6" stop-color="#f6c93b"/><stop offset="1" stop-color="#c88a0b"/></radialGradient></defs><path d="M19 36l-9 22 10-4 5 8 6-24z" fill="#c4182c" stroke="#14111a" stroke-width="2.6" stroke-linejoin="round"/><path d="M45 36l9 22-10-4-5 8-6-24z" fill="#17224a" stroke="#14111a" stroke-width="2.6" stroke-linejoin="round"/><circle cx="32" cy="26" r="21" fill="url(#irg)" stroke="#14111a" stroke-width="3.2"/><circle cx="32" cy="26" r="15.5" fill="none" stroke="#14111a" stroke-width="1.6" stroke-dasharray="2.4 3"/><polygon points="32.0,15.5 34.7,22.8 42.5,23.1 36.4,27.9 38.5,35.4 32.0,31.1 25.5,35.4 27.6,27.9 21.5,23.1 29.3,22.8" fill="#fff6e0" stroke="#14111a" stroke-width="2.4" stroke-linejoin="round"/><circle cx="52" cy="11" r="9.5" fill="#c4182c" stroke="#14111a" stroke-width="2.6"/><path d="M53.5 5l-6 7.5h4l-1.5 6 6.5-8h-4.2z" fill="#ffe27a" stroke="#14111a" stroke-width="1.3" stroke-linejoin="round"/></svg>' };
-    const bloco = (id, titulo, sub, qtd) => { const b = h('button', { type: 'button', role: 'tab', class: `fig-bloco b-${id}${qual === id ? ' on' : ''}`, 'aria-selected': String(qual === id), onclick: () => { area = id; draw(); } }, h('span', { class: 'fig-bloco-ic', 'aria-hidden': 'true' }), h('b', {}, titulo), h('small', {}, sub), qtd ? h('i', {}, String(qtd)) : null); b.querySelector('.fig-bloco-ic').innerHTML = ico[id]; return b; };
     return h('section', { class: 'fig-packs' },
-      h('div', { class: 'fig-blocos', role: 'tablist', 'aria-label': 'roleta, baú, ranking e resgate' }, bloco('roleta', 'roleta', 'gire e ganhe', giros.length), bloco('bau', 'baú', 'pacotinhos e guardadas', bau.length + (hand.length ? 0 : 0)), bloco('ranking', 'ranking', 'os melhores', 0), bloco('resgate', 'resgatar', 'print + desafio', 0)),
+      h('div', { class: 'ar-abas', role: 'tablist', 'aria-label': 'girar, resgate e ranking' }, aba('girar', 'roleta', 'girar', badge), aba('resgate', 'resgate', 'resgate', 0), aba('ranking', 'estrelas', 'ranking', 0)),
       corpo,
       h('label', { class: 'fig-opt' }, h('input', { type: 'checkbox', checked: state.reduzir ? true : null, onchange: (e) => save({ ...state, reduzir: e.target.checked }) }), ' animações reduzidas (sem giros ao abrir pacote)'));
   }
@@ -494,5 +510,7 @@ export function mount(host, parts = [], opts = {}) {
     });
   }
 
-  return () => { alive = false; clearTimeout(tSave); try { if (rkLimpa) rkLimpa(); } catch { /* ok */ } if (mcView) mcView.cleanup(); if (nuvem) opts.salvar(state); };
+  const irResgate = () => { try { sessionStorage.removeItem('bt-area'); } catch { /* ok */ } area = 'resgate'; draw(); wrap.querySelector('.rs')?.scrollIntoView({ block: 'start' }); };
+  window.addEventListener('bt-ir-resgate', irResgate);
+  return () => { window.removeEventListener('bt-ir-resgate', irResgate); alive = false; clearTimeout(tSave); try { if (rkLimpa) rkLimpa(); } catch { /* ok */ } if (mcView) mcView.cleanup(); if (nuvem) opts.salvar(state); };
 }

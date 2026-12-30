@@ -4,6 +4,7 @@
 // Nada de foto nem sobrenome: só o desenho do Paul. Quem posta e marca a escola resgata ★ com o print (aba roleta › resgate).
 import { h } from './util.js';
 import { toast } from './ui.js';
+import * as PS from './premio-share.js';
 
 export const LINK = 'play.beaterista.com.br';
 export const ARROBA = '@beaterista.play';
@@ -116,7 +117,7 @@ export async function postar(dados) {
   const cv = await cartao(dados); const blob = await new Promise((ok) => cv.toBlob(ok, 'image/png')); if (!blob) { toast('não deu pra montar a imagem agora.'); return 'cancelado'; }
   try { window.__conquista = { dados, blob }; } catch { /* só pra teste */ }
   const r = await compartilharArquivo(blob, `beaterista-${slug(dados.titulo)}.png`, `${limpa(dados.selo || '')} ${limpa(dados.titulo || '')} 🎶 aprenda música jogando: https://${LINK} · ${ARROBA}`.trim());
-  if (r === 'baixado') toast('imagem baixada! poste e marque a escola.'); else if (r === 'compartilhado') toast(`marcou ${ARROBA}? mande o print na aba roleta › resgate e ganhe 5 ★`);
+  if (r === 'baixado') toast('imagem baixada! poste e marque a escola.'); else if (r === 'compartilhado') PS.premiar(slug(dados.titulo));
   return r;
 }
 /** Botãozinho "compartilhar" (chip pequeno). `dados` pode ser função, pra ler a tela na hora do toque. */
@@ -154,7 +155,7 @@ export function festaCaminho({ jogo = '', caminho = '', chave = '', pose = 'baqu
     premioEl,
     h('div', { class: 'cq-bens' }, h('small', {}, 'o que você treinou aqui'), ...bens.map((b) => h('span', {}, `✓ ${b}`))),
     h('div', { class: 'cq-acoes' }, botaoPostar(dados, { rotulo: '↗ postar minha conquista', classe: 'kd-btn cq-postar' }), h('button', { type: 'button', class: 'kd-chip', onclick: fecha }, 'valeu!')),
-    h('small', { class: 'cq-dica' }, `postou e marcou ${ARROBA}? mande o print na aba roleta › resgate e ganhe 5 ★`));
+    PS.chamada());
   const el = h('div', { class: `pf cq${estilo ? ` cq-m-${String(estilo).toLowerCase()}` : ''}` }, ...parts, caixa); document.body.append(el);
   // ganhou figurinhas por concluir o mundo? mostra aqui e leva pro baú (Stars)
   const mostraPremio = (t, x) => { premioEl.replaceChildren(h('b', {}, t), h('span', {}, x), h('a', { class: 'kd-btn cq-bau', href: '#/album/Pacotes', onclick: fecha }, 'abrir o baú ▶')); premioEl.hidden = false; };

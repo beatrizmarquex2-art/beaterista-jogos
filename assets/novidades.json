@@ -1,39 +1,12 @@
 [
   {
-    "id": "apostilas-cupom-20",
-    "tag": "presente de natal",
-    "titulo": "20% de desconto nas apostilas de 2027",
-    "texto": "cupom BEATERISTAPLAY nas apostilas oficiais Robôterista Ensina, já aplicado pelo link",
-    "botao": "garantir minhas apostilas",
+    "tag": "material 2027",
+    "titulo": "apostilas de 2027 com 20% de desconto",
+    "texto": "as aulas voltam dia 11/01. cupom BEATERISTAPLAY já aplicado pelo link",
+    "botao": "garantir com 20% off",
     "href": "https://pay.hotmart.com/K108463375K?off=9rbfj1af&checkoutMode=10&coupon=BEATERISTAPLAY",
-    "externo": true,
-    "cor": "vinho",
-    "arte": "assets/novidades/apostilas-cupom-20.webp",
-    "alt": "Garanta também suas apostilas de 2027! 20% de desconto nas apostilas oficiais Robôterista Ensina com o cupom BEATERISTAPLAY. Cupom aplicado automaticamente pelo link.",
-    "desde": "2026-12-25"
-  },
-  {
-    "id": "boas-festas",
-    "tag": "boas festas",
-    "titulo": "Beaterista Team deseja boas festas!",
-    "texto": "que venham as festas e um 2027 cheio de música",
-    "cor": "vinho",
-    "arte": "assets/novidades/boas-festas.webp",
-    "alt": "Beaterista Team deseja boas festas!",
-    "desde": "2026-12-19"
-  },
-  {
-    "id": "adquira-material-2027",
-    "tag": "material",
-    "titulo": "adquira seu material para os estudos em 2027!",
-    "texto": "as apostilas Robôterista Ensina pra voltar às aulas no dia 11/01",
-    "botao": "ver o combo",
-    "href": "https://pay.hotmart.com/K108463375K",
-    "externo": true,
-    "cor": "azul",
-    "arte": "assets/novidades/adquira-material-2027.webp",
-    "alt": "Adquira seu material para os estudos em 2027! Volta às aulas: dia 11/01",
-    "desde": "2026-12-19"
+    "desde": "2026-12-25",
+    "arte": "assets/novidades/material-2027-cupom.webp"
   },
   {
     "id": "apostilas-desconto-ultimo-dia",
