@@ -277,3 +277,8 @@ body:has(.nev-papel) .nev-nevasca { opacity: .5; }
 .nev-ultima p { margin: -8px 0 16px; font: 700 15px Inter, sans-serif; text-wrap: balance; }
 .nev-ultima .nev-leque { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
 .nev-ultima .nev-leque img { width: 100%; display: block; border-radius: 8px !important; box-shadow: 0 6px 14px #0008; }
+.nev-ultima .nev-mold { display: block; width: 46%; margin: 14px auto 0; filter: drop-shadow(0 0 14px rgb(246 196 83 / .55)); }
+.nev-moldura { display: grid; justify-items: center; gap: 10px; margin: 16px 2px; padding: 18px; border: 3px solid #f6c453; border-radius: 22px !important; background: radial-gradient(120% 90% at 50% 0, #b3202f, #5c0a14 70%); color: #fdf1d8; text-align: center; }
+.nev-moldura b { font: 400 20px/1.2 "Permanent Marker", cursive; text-transform: uppercase; text-wrap: balance; }
+.nev-moldura img { width: min(70%, 240px); }
+.nev-moldura .nev-btn { width: 100%; box-sizing: border-box; text-align: center; text-decoration: none; }

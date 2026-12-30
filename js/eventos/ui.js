@@ -33,7 +33,10 @@ export async function vencer(jogo) {
   await store.upsert('figurinhas', D.albumId(), depois);
   return { s: depois, premio: !E.completo(antes) && E.completo(depois) };
 }
-const darMoldura = (s) => { if (!emTeste() && E.completo(s)) MOLD.dar('anonovo'); };
+const darMoldura = (s) => {
+  if (NL.concluido(estado())) MOLD.dar('natal'); // quem já completou o Natal também ganha
+  if (!emTeste() && E.completo(s)) MOLD.dar('anonovo');
+};
 /** Chamada ao abrir o Início: entrega a moldura se o evento foi completado em outro aparelho. */
 export async function conferir() { darMoldura(estado()); }
 

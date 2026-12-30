@@ -23,7 +23,7 @@ export function avisoNatalQuandoPuder() {
 
 export function avisoNatal({ forcar = false } = {}) {
   const j = N.janela(agora()); if (j === 'encerrado' || agora() >= Date.parse('2026-12-31T00:00:00-03:00')) return null; // dia 31 o aviso é o do Ano Novo
-  const chave = j === 'aberto' ? 'bt-natal-aviso-ultima' : `bt-natal-aviso-${j}`; // a última chamada aparece uma vez pra todo mundo
+  const chave = j === 'aberto' ? 'bt-natal-aviso-moldura' : `bt-natal-aviso-${j}`; // a última chamada aparece uma vez pra todo mundo
   if (!forcar && j === 'aberto') { try { if (N.concluido(D.albumDados())) return null; } catch { /* sem álbum: mostra */ } }
   if (!forcar) {
     try { if (localStorage.getItem(chave)) return null; } catch { /* sem armazenamento: mostra */ }
@@ -38,8 +38,9 @@ export function avisoNatal({ forcar = false } = {}) {
   const tecla = (e) => { if (e.key === 'Escape') fechar(); };
   const principal = h('button', { type: 'button', class: 'nev-btn vermelho', onclick: () => { fechar(); if (j === 'aberto') location.hash = '#/natal'; } }, j === 'aberto' ? 'JOGAR PRA GANHAR' : c.ok);
   const cartaz = j === 'antes' ? h('img', { src: c.img, alt: c.alt, decoding: 'async' }) : h('div', { class: 'nev-ultima' },
-    h('small', {}, 'evento de natal'), h('h2', {}, 'não perca suas figurinhas'), h('p', {}, 'jogue o evento pra ganhar as 4'),
-    h('div', { class: 'nev-leque' }, ...CARTAS.map((k) => h('img', { src: k.img, alt: k.nome, decoding: 'async' }))));
+    h('small', {}, 'evento de natal'), h('h2', {}, 'não perca suas figurinhas'), h('p', {}, 'jogue o evento: as 4 + a moldura'),
+    h('div', { class: 'nev-leque' }, ...CARTAS.map((k) => h('img', { src: k.img, alt: k.nome, decoding: 'async' }))),
+    h('img', { class: 'nev-mold', src: 'assets/aluno/molduras/natal.webp', alt: 'moldura de Natal', decoding: 'async' }));
   const fundo = h('div', { class: 'nev-av bmr', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Aviso do Evento de Natal' },
     h('div', { class: 'nev-av-in' }, cartaz,
       h('div', { class: 'nev-av-bt' }, principal, j === 'aberto' ? h('button', { type: 'button', class: 'nev-btn ghost', onclick: fechar }, 'JÁ FIZ OU NÃO QUERO') : null)));

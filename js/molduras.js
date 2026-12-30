@@ -5,6 +5,9 @@ import { getGame, setGame } from './jogos/base.js';
 export const DE_SEQUENCIA = [[90, '3 meses'], [60, '60 dias'], [45, '45 dias'], [30, '1 mês'], [15, '15 dias'], [7, '7 dias']].map(([dias, nome]) => ({ id: `seq${dias}`, dias, nome, img: `assets/area/moldura-${dias}dias.webp`, como: `entre ${dias} dias seguidos no Play` }));
 export const MOLDURAS = [
   { id: 'anonovo', nome: 'Virada 2027', img: 'assets/aluno/molduras/anonovo.webp', como: 'vença os 6 jogos do evento de Ano Novo' },
+  { id: 'natal', nome: 'Natal', img: 'assets/aluno/molduras/natal.webp', como: 'complete o evento de Natal' },
+  { id: 'ferias', nome: 'Férias', img: 'assets/aluno/molduras/ferias.webp', como: 'evento de férias (em breve)' },
+  { id: 'volta', nome: 'Volta às aulas', img: 'assets/aluno/molduras/volta.webp', como: 'evento de volta às aulas (em breve)' },
   ...DE_SEQUENCIA,
   { id: 'lab', nome: 'Estúdio do Paul', img: 'assets/aluno/molduras/lab.webp', como: 'abra a porta bônus (a SAÍDA) do mapa Estúdio do Paul, na Fuga do Estúdio' },
   { id: 'amizade', nome: 'Music Friends', img: 'assets/area/moldura-amizade.webp', como: 'indique um amigo que compre o passe (Stars › resgate)' },

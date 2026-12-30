@@ -7,6 +7,7 @@ import * as L from '../figurinhas/album-logic.js';
 import * as D from '../figurinhas/dono.js';
 import { audio, destino, isMuted } from '../audio.js';
 import { sfx } from '../play-sfx.js';
+import * as MOLD from '../molduras.js';
 import * as N from './logic.js';
 import * as T from './dados.js';
 import { clima } from './clima.js';
@@ -373,6 +374,14 @@ export function mount(root, parts = []) {
       h('a', { class: 'nev-btn amarelo', href: URL_APOSTILAS, target: '_blank', rel: 'noopener noreferrer' }, 'COMPRAR COM 20% DE DESCONTO'));
   }
 
+  function cartaoMoldura() {
+    MOLD.dar('natal');
+    const usar = botao('USAR MOLDURA', 'vermelho', () => { MOLD.escolher('natal'); usar.textContent = 'MOLDURA ATIVADA'; });
+    return h('section', { class: 'nev-moldura', 'aria-label': 'moldura de Natal' },
+      h('b', {}, 'presente: moldura de Natal'), img('assets/aluno/molduras/natal.webp', 'moldura de Natal do Robôterista'),
+      usar, h('a', { class: 'nev-btn amarelo', href: '#/perfil' }, 'VER MINHAS MOLDURAS'));
+  }
+
   function conclusao() {
     const s = estadoAtual(); prepararTira();
     const lampadas = [[50, 8], [44, 37], [53, 35], [61, 34], [38, 50], [47, 54], [59, 56], [68, 55], [26, 71], [36, 72], [48, 70], [59, 67]];
@@ -380,7 +389,7 @@ export function mount(root, parts = []) {
       h('div', { class: 'nev-gigante' }, h('div', { class: 'nev-halo', 'aria-hidden': 'true' }), img(T.ARVORE.acesa, 'Árvore de Natal gigante acesa', 'nev-gig-arv'),
         ...lampadas.map(([x, y], i) => h('i', { class: 'nev-pisca', style: `left:${x}%;top:${y}%;animation-delay:${(i * 0.37) % 2}s`, 'aria-hidden': 'true' })),
         img(`${A}cena/paul-com-presente.webp`, 'Paul segurando um presente', 'nev-gig-paul')),
-      h('p', { class: 'nev-aviso mensagem' }, T.MSG_FINAL), cartaoBrinde(), chamadaPasse(), cartaoAmizade(), cartaoCupom(), h('div', { class: 'nev-acoes' }, botao('VER ÁLBUM', 'amarelo', () => telaAlbum(conclusao)), botao('POSTAR MEU ÁLBUM', 'vermelho', () => compartilhar(estadoAtual()))), h('p', { class: 'nev-contagem' }, `${N.contagemAlbum(s)} FIGURINHAS CONQUISTADAS`));
+      h('p', { class: 'nev-aviso mensagem' }, T.MSG_FINAL), cartaoMoldura(), cartaoBrinde(), chamadaPasse(), cartaoAmizade(), cartaoCupom(), h('div', { class: 'nev-acoes' }, botao('VER ÁLBUM', 'amarelo', () => telaAlbum(conclusao)), botao('POSTAR MEU ÁLBUM', 'vermelho', () => compartilhar(estadoAtual()))), h('p', { class: 'nev-contagem' }, `${N.contagemAlbum(s)} FIGURINHAS CONQUISTADAS`));
     if (!reducedMotion()) sfx.conquista();
   }
   function entrada() {
