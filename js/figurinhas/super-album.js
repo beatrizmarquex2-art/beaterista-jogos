@@ -89,13 +89,13 @@ export function superAlbum(o) {
       return h('button', { type: 'button', class: `sa-nt-card${tem ? '' : ' sa-bloq'}`, 'aria-label': `${c.nome}, card de natal${tem ? '' : ', em breve'}`, onclick: () => o.ver(c, !tem, 'natal') },
         h('img', { src: c.img, alt: '', loading: 'lazy', draggable: 'false' }), tem ? null : h('span', { class: 'sa-cad', 'aria-hidden': 'true' }, '🔒')); })),
     h('p', { class: 'sa-nt-rod' }, nNatal === (o.natal || []).length ? 'coleção completa! 🎄' : 'jogue o evento de natal pra liberar'));
-  const notaNatal = nota('sa-n-av', h('b', {}, '🎄 evento de natal'), h('small', {}, 'Cards de Eventos: jogue os 5 desafios (25/12 às 9h até 31/12) e libere as 4 figurinhas.'), h('small', {}, `${nNatal}/${(o.natal || []).length} liberadas`));
+  const notaNatal = nota('sa-n-av', h('b', {}, '🎄 evento de natal'), h('small', {}, 'Cards de Eventos: jogue os 5 desafios na aba Eventos e libere as 4 figurinhas.'), h('small', {}, `${nNatal}/${(o.natal || []).length} liberadas`));
   /* ---- Ano Novo (arte da Bea, 4 espaços) e os próximos eventos ---- */
   const nAno = EVL.CARTAS.filter((c) => o.temEvento && o.temEvento(c)).length;
   const anoPg = h('article', { class: 'sa-pg sa-anopg', 'aria-label': 'Cards de Eventos: Ano Novo' },
     h('img', { class: 'sa-ano-bg', src: 'assets/eventos/pagina-anonovo.webp', alt: '', draggable: 'false' }),
     ...EVL.CARTAS.map((c, i) => (o.temEvento && o.temEvento(c) ? h('img', { class: `sa-ano-slot s${i}`, src: c.img, alt: c.nome, draggable: 'false' }) : null)));
-  const notaAno = nota('sa-n-av', h('b', {}, '🎆 evento de ano novo'), h('small', {}, EVL.PRONTO && Date.now() >= EVL.AVISO_DE ? `a partir de 31/12, na aba Eventos do Início. vença os 6 jogos. ${nAno}/4 liberadas` : 'em breve'));
+  const notaAno = nota('sa-n-av', h('b', {}, '🎆 evento de ano novo'), h('small', {}, EVL.PRONTO && Date.now() >= EVL.AVISO_DE ? `na aba Eventos do Início: vença os 6 jogos. ${nAno}/4 liberadas` : 'em breve'));
   const breve = (nome, sel) => [h('article', { class: 'sa-pg sa-natalpg sa-brevepg', 'aria-label': `${nome}, em breve` },
     h('div', { class: 'sa-nt-topo' }, h('b', {}, 'CARDS DE EVENTOS'), h('span', {}, `${sel} ${nome.toUpperCase()}`)), h('p', { class: 'sa-breve' }, 'em breve')),
   nota('sa-n-av', h('b', {}, `${sel} ${nome}`), h('small', {}, 'em breve no seu álbum')), nome];

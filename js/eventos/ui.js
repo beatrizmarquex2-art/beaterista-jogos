@@ -38,12 +38,12 @@ const darMoldura = (s) => { if (!emTeste() && E.completo(s)) MOLD.dar('anonovo')
 export async function conferir() { darMoldura(estado()); }
 
 const JOGOS = {
-  caca: { nome: 'caça-palavras', img: 'caca-topo', abre: async (o) => (await import('./caca.js')).abrirCaca(o) },
-  ligue: { nome: 'ligue os instrumentos', img: 'ligue1-topo', abre: async (o) => (await import('./ligue.js')).abrirLigue(o) },
-  clave: { nome: 'qual é a clave?', img: 'clave-topo', abre: async (o) => (await import('./clave.js')).abrirClave(o) },
-  labirinto: { nome: 'labirinto do paul', img: 'lab-topo', abre: async (o) => (await import('./labirinto.js')).abrirLabirinto(o) },
-  memoria: { nome: 'jogo da memória', img: 'ficha-2027', abre: async (o) => (await import('./memoria.js')).abrirMemoria(o) },
-  fogos: { nome: 'estoure os fogos', img: 'nota-colcheia', abre: async (o) => (await import('./fogos.js')).abrirFogos(o) },
+  caca: { nome: 'caça-palavras', abre: async (o) => (await import('./caca.js')).abrirCaca(o) },
+  ligue: { nome: 'ligue os instrumentos', abre: async (o) => (await import('./ligue.js')).abrirLigue(o) },
+  clave: { nome: 'qual é a clave?', abre: async (o) => (await import('./clave.js')).abrirClave(o) },
+  labirinto: { nome: 'labirinto do paul', abre: async (o) => (await import('./labirinto.js')).abrirLabirinto(o) },
+  memoria: { nome: 'jogo da memória', abre: async (o) => (await import('./memoria.js')).abrirMemoria(o) },
+  fogos: { nome: 'estoure os fogos', abre: async (o) => (await import('./fogos.js')).abrirFogos(o) },
 };
 const premios = (s) => h('div', { class: 'ev-premios' }, leque(s),
   h('img', { class: `ev-mold${E.completo(s) ? '' : ' ev-trancada'}`, src: 'assets/aluno/molduras/anonovo.webp', alt: 'moldura Virada 2027' }));
@@ -100,7 +100,6 @@ export function painel() {
   const ficha = (s, id, comecou) => {
     const ok = E.jogou(s, id), travado = !emTeste() && (!comecou || !pago());
     return h('button', { type: 'button', class: `ev-jogo j-${id}${ok ? ' ok' : ''}${travado ? ' travado' : ''}`, disabled: travado ? '' : null, onclick: () => joga(id) },
-      h('span', { class: 'ev-capa' }, h('img', { src: `assets/eventos/${JOGOS[id].img}.webp`, alt: '' })),
       h('b', {}, JOGOS[id].nome), h('em', {}, ok ? 'vencido' : !travado ? 'jogar' : !comecou ? 'dia 31' : 'com o passe'));
   };
   const desenha = (s) => {

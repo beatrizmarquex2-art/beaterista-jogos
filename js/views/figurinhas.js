@@ -259,7 +259,7 @@ export function mount(host, parts = [], opts = {}) {
     const amz = h('section', { class: 'ar-amz' }, arte('amigo'), h('h3', {}, 'indique um amigo'), h('p', {}, 'quando seu amigo comprar o passe, vocês dois ganham:'),
       h('ul', {}, premio(arte('epico'), 'giro épico'), premio(carta, 'Bea & Paul', meu ? 'meu' : ''), premio(arte('moldura-amizade'), 'moldura team', meu ? 'meu' : ''), premio(arte('estrelas'), `${AZ.ESTRELAS_AMIZADE} estrelas`)),
       codigo, enviar, h('small', { class: 'ar-nota' }, 'indicou mais um amigo? vêm prêmios novos por aí'));
-    const natalAberto = NL.janela(Date.now()) === 'aberto'; const lendPend = rsLista.some((x) => x.tipo === 'lendaria' && x.status === 'pendente');
+    const natalAberto = NL.janela(Date.now()) === 'aberto' && Date.now() < Date.parse('2027-01-01T00:00:00-03:00'); const lendPend = rsLista.some((x) => x.tipo === 'lendaria' && x.status === 'pendente');
     const GANHA = [['estrelas', `${RM.ESTRELAS} estrelas`], ['presente', 'figurinha exclusiva'], ['roleta', `+${RM.GIROS_BONUS} giros`], ['epico', 'giro épico']];
     return h('div', { class: 'ar' }, amz,
       h('h3', {}, 'ganhe 1 giro na Roleta Premium'),

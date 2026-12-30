@@ -36,9 +36,9 @@ export function avisoNatal({ forcar = false } = {}) {
   const fechar = () => { marca(); fundo.remove(); document.removeEventListener('keydown', tecla); window.removeEventListener('hashchange', mudou); if (anterior && anterior.focus) try { anterior.focus({ preventScroll: true }); } catch { /* ok */ } };
   const mudou = () => { if (/#\/natal/.test(location.hash)) fechar(); }; // se a pessoa abriu o evento por outro caminho, o aviso sai
   const tecla = (e) => { if (e.key === 'Escape') fechar(); };
-  const principal = h('button', { type: 'button', class: 'nev-btn vermelho', onclick: () => { fechar(); if (j === 'aberto') location.hash = '#/natal'; } }, j === 'aberto' ? 'PEGAR MINHAS FIGURINHAS' : c.ok);
+  const principal = h('button', { type: 'button', class: 'nev-btn vermelho', onclick: () => { fechar(); if (j === 'aberto') location.hash = '#/natal'; } }, j === 'aberto' ? 'JOGAR PRA GANHAR' : c.ok);
   const cartaz = j === 'antes' ? h('img', { src: c.img, alt: c.alt, decoding: 'async' }) : h('div', { class: 'nev-ultima' },
-    h('small', {}, 'evento de natal · até 31/12'), h('h2', {}, 'não perca suas figurinhas'),
+    h('small', {}, 'evento de natal'), h('h2', {}, 'não perca suas figurinhas'), h('p', {}, 'jogue o evento pra ganhar as 4'),
     h('div', { class: 'nev-leque' }, ...CARTAS.map((k) => h('img', { src: k.img, alt: k.nome, decoding: 'async' }))));
   const fundo = h('div', { class: 'nev-av bmr', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Aviso do Evento de Natal' },
     h('div', { class: 'nev-av-in' }, cartaz,

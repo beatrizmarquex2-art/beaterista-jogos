@@ -274,5 +274,6 @@ body:has(.nev-papel) .nev-nevasca { opacity: .5; }
 .nev-ultima { width: min(100%, 400px); box-sizing: border-box; padding: 24px 18px 20px; text-align: center; color: #fdf1d8; border: 3px solid #f6c453; border-radius: 26px !important; background: radial-gradient(120% 90% at 50% 0, #b3202f, #5c0a14 70%); box-shadow: 0 18px 50px #000b, inset 0 0 0 5px rgb(246 196 83 / .18); }
 .nev-ultima small { font: 800 11px Inter, sans-serif; letter-spacing: .18em; text-transform: uppercase; color: #ffdf8e; }
 .nev-ultima h2 { margin: 8px 0 18px; font: 400 34px/1.1 "Permanent Marker", cursive; text-wrap: balance; }
+.nev-ultima p { margin: -8px 0 16px; font: 700 15px Inter, sans-serif; text-wrap: balance; }
 .nev-ultima .nev-leque { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
 .nev-ultima .nev-leque img { width: 100%; display: block; border-radius: 8px !important; box-shadow: 0 6px 14px #0008; }
