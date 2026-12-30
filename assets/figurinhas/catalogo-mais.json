@@ -2776,5 +2776,35 @@
    0.729
   ],
   "secao": "Artistas"
+ },
+ {
+  "codigo": "F220",
+  "artista_banda": "Eric Clapton",
+  "colecao": "Geral",
+  "raridade": "Rara",
+  "modelo": "R02",
+  "sha256": "f43e6e0945c31de5c0bd5b09eb2ea1acbffaf552c86766c3ad3f0401a829639d",
+  "largura_px": 590,
+  "altura_px": 670,
+  "status": "identificado",
+  "nota": "",
+  "criterio_raridade": "músico/artista escolhido pela Bea: rara (regra de nov/2026)",
+  "foto": "assets/figurinhas/fotos/F220.jpeg",
+  "modelo2": "M6",
+  "rostos": [
+   [
+    0.381,
+    0.142,
+    0.254,
+    0.216
+   ]
+  ],
+  "foco": [
+   0.341,
+   0.102,
+   0.675,
+   0.508
+  ],
+  "secao": "Artistas"
  }
 ]
