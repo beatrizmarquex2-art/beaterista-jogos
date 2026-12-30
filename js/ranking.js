@@ -88,3 +88,5 @@ export async function hall() { const code = CODE.saved(); if (!code) return []; 
 export async function reinado(cat) { const code = CODE.saved(); if (!code) return null; try { return (await rpc('ranking_reinado', { p_code: code, p_board: cat }))[0] || null; } catch { return null; } }
 /** Moldura que a pessoa ganhou no pódio da semana ('ouro', 'prata', 'bronze' ou ''). null = não deu pra saber. */
 export async function molduraSemana() { const code = CODE.saved(); if (!code) return null; try { const r = await rpc('moldura_da_semana', { p_code: code }); return typeof r === 'string' ? r : null; } catch { return null; } }
+/** Recordes do Eco por instrumento (bateria e teclado) de quem está no quadro. */
+export async function ecoInstrumentos() { const code = CODE.saved(); if (!code) return []; try { return await rpc('ranking_eco', { p_code: code }); } catch { return []; } }

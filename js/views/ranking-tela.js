@@ -49,6 +49,7 @@ export function mount(view, { semBanner = false } = {}) {
     trono.hidden = true; if (c.id !== 'eco' && c.id !== 'paulrush') return;
     RK.reinado(c.id).then((r) => { if (gone || !r || cat().id !== c.id) return; trono.textContent = `👑 ${r.nome} está há ${r.semanas} ${r.semanas === 1 ? 'semana' : 'semanas'} no topo`; trono.hidden = false; }).catch(() => {});
   }
+  let ecoDe = new Map();
   function desenha() {
     queueMicrotask(() => mostraTrono(cat()));
     const c = cat(); nums = EV.coletar();
@@ -56,7 +57,7 @@ export function mount(view, { semBanner = false } = {}) {
     pontos.replaceChildren(...CATEGORIAS.map((x, k) => h('button', { type: 'button', role: 'tab', 'aria-selected': String(k === i), 'aria-label': x.titulo, class: k === i ? 'on' : '', onclick: () => { i = k; desenha(); } })));
     abas.replaceChildren(...(c.mensal ? [['mes', 'este mês'], ['geral', 'de sempre']] : [['geral', 'de sempre']]).map(([v, t]) => h('button', { type: 'button', role: 'radio', 'aria-checked': String(v === per()), class: v === per() ? 'on' : '', onclick: () => { periodo = v; desenha(); } }, t)));
     corpo.replaceChildren(h('p', { class: 'rk-vazio' }, 'carregando…')); const eu = Number(EV.meu(nums, c.id, per())) || 0; const minha = ++req;
-    RK.topCodigo(quadro(c.id, per()), { fresh: true }).then((rows) => { if (gone || minha !== req) return; pinta(rows, c, eu); });
+    Promise.all([RK.topCodigo(quadro(c.id, per()), { fresh: true }), c.id === 'eco' ? RK.ecoInstrumentos() : []]).then(([rows, ed]) => { if (gone || minha !== req) return; ecoDe = new Map((Array.isArray(ed) ? ed : []).map((r) => [r.nome, r])); pinta(rows, c, eu); });
     rodape.replaceChildren(...(EV.aparecer() ? [h('span', {}, `você: ${textoUnidade(c, eu)}`), h('button', { type: 'button', class: 'btn small ghost rk-nome-b', onclick: () => escolherNome() }, 'meu nome no ranking')] : []), h('label', { class: 'rk-toggle' }, h('input', { type: 'checkbox', checked: EV.aparecer(), onchange: async (e) => { await EV.ligarAparecer(e.target.checked); desenha(); } }), h('span', {}, `aparecer no ranking como “${EV.nomeDoAluno() || 'seu nome'}”`)));
   }
   /** O ranking conta PESSOAS (pelo código): aqui a pessoa escolhe UM dos nomes que já usou pra aparecer (ex.: "Bê" ou "Beatriz M."). */
@@ -97,14 +98,20 @@ export function mount(view, { semBanner = false } = {}) {
     });
   }
   const toque = (x) => ({ role: 'button', tabindex: '0', 'aria-label': `ver o perfil de ${x.nome}`, onclick: () => verPerfil(x.pos, x.nome), onkeydown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); verPerfil(x.pos, x.nome); } } });
+  /** No Eco cada pessoa mostra os dois recordes: bateria e teclado. */
+  function marca(c, x) {
+    const e = c.id === 'eco' && ecoDe.get(x.nome);
+    if (!e || !(e.bateria || e.teclado)) return textoUnidade(c, x.pontos);
+    return h('span', { class: 'rk-eco' }, h('span', {}, `bateria ${e.bateria || '–'}`), h('span', {}, `teclado ${e.teclado || '–'}`));
+  }
   function pinta(rows, c, eu) {
     const p = podio(rows); const euNomes = new Set((rows || []).filter((r) => r.eu).map((r) => String(r.name).toLowerCase())); const souEu = (nm) => euNomes.has(String(nm).toLowerCase());
     const passo = EV.aparecer() ? fraseDegrau(degrau(rows, eu), c) : null;
     if (!p.top3.length) { corpo.replaceChildren(h('div', { class: 'rk-vazio' }, IMG('taca', 'rk-taca', 84, 84), h('p', {}, per() === 'mes' ? 'ninguém pontuou neste mês ainda. seja o primeiro! o ranking do mês atualiza na hora que alguém pontua.' : 'ninguém ainda. seja o primeiro!'))); return; }
     const ordem = [p.top3[1], p.top3[0], p.top3[2]]; // 2º à esquerda, 1º no meio, 3º à direita
-    const pod = h('div', { class: 'rk-podio' }, ...ordem.map((x) => (x ? h('div', { class: `rk-lugar l${x.pos}${souEu(x.nome) ? ' eu' : ''}`, ...toque(x) }, h('span', { class: 'rk-mold', 'aria-hidden': 'true' }, h('span', { class: 'rk-ini' }, x.nome.charAt(0).toLocaleUpperCase('pt-BR')), IMG(`moldura-${x.pos}`, 'rk-mold-img', 160, 160)), h('b', { class: 'rk-nome' }, x.nome), h('small', {}, textoUnidade(c, x.pontos)), h('i', { class: 'rk-base' }, h('img', { class: 'rk-i rk-i-med', src: MEDALHA_IMG[x.pos], alt: `${x.pos}º lugar`, width: 84, height: 84, decoding: 'async' }))) : h('div', { class: 'rk-lugar vazio' }))));
+    const pod = h('div', { class: 'rk-podio' }, ...ordem.map((x) => (x ? h('div', { class: `rk-lugar l${x.pos}${souEu(x.nome) ? ' eu' : ''}`, ...toque(x) }, h('span', { class: 'rk-mold', 'aria-hidden': 'true' }, h('span', { class: 'rk-ini' }, x.nome.charAt(0).toLocaleUpperCase('pt-BR')), IMG(`moldura-${x.pos}`, 'rk-mold-img', 160, 160)), h('b', { class: 'rk-nome' }, x.nome), h('small', {}, marca(c, x)), h('i', { class: 'rk-base' }, h('img', { class: 'rk-i rk-i-med', src: MEDALHA_IMG[x.pos], alt: `${x.pos}º lugar`, width: 84, height: 84, decoding: 'async' }))) : h('div', { class: 'rk-lugar vazio' }))));
     const lista = p.resto.length ? h('div', { class: 'rk-top10' }, IMG('selo-top10', 'rk-selo', 30, 30), h('b', {}, 'top 10')) : null;
-    const lista2 = p.resto.length ? h('ol', { class: 'rk-lista', start: 4 }, ...p.resto.map((x) => h('li', { class: souEu(x.nome) ? 'eu' : '', ...toque(x) }, h('span', { class: 'rk-pos' }, `${x.pos}º`), h('span', { class: 'rk-nm' }, x.nome), h('b', {}, textoUnidade(c, x.pontos))))) : null;
+    const lista2 = p.resto.length ? h('ol', { class: 'rk-lista', start: 4 }, ...p.resto.map((x) => h('li', { class: souEu(x.nome) ? 'eu' : '', ...toque(x) }, h('span', { class: 'rk-pos' }, `${x.pos}º`), h('span', { class: 'rk-nm' }, x.nome), h('b', {}, marca(c, x))))) : null;
     const dentro = [...p.top3, ...p.resto].some((x) => souEu(x.nome));
     // 1º lugar de "mundos" e "estudos": em quais jogos / estudos ele conseguiu esse número (vem do aparelho dele; some se ainda não mandou)
     const det = (c.id === 'mundos' || c.id === 'estudos') && per() === 'geral' ? h('p', { class: 'rk-det', hidden: true }) : null;
