@@ -109,18 +109,6 @@ function abrirComoGanhar(faltam) {
   });
 }
 
-const chama = () => h('i', { class: 'in-chama', 'aria-hidden': 'true' });
-
-/** Os 3 selos do passe: quantas estrelas, figurinhas e dias seguidos a pessoa já tem; cada linha leva pra onde se ganha mais. */
-function abrirColecao() {
-  let estrelas = 0; try { const a = P.active(); estrelas = a ? ESTRELAS.estrelasTotais(a.id) : 0; } catch { estrelas = 0; }
-  let figs = 0; try { const s = { ...L.emptyState(), ...D.albumDados() }; figs = new Set([...Object.keys(s.pasted), ...Object.keys(s.inv).filter((c) => s.inv[c])]).size; } catch { figs = 0; }
-  const dias = sequencia();
-  sheet('minha coleção', (close) => h('div', { class: 'sheet-body' }, h('div', { class: 'in-col' }, ...[
-    ['★', estrelas, 'estrelas', '#/jogos', 'ganhar mais'], ['♪', figs, 'figurinhas', '#/album', 'ver o álbum'], [chama(), dias, dias === 1 ? 'dia seguido' : 'dias seguidos', '#/album/Pacotes', 'girar hoje'],
-  ].map(([ic, n, t, href, acao]) => h('a', { class: 'in-col-it', href, onclick: close }, h('i', {}, ic), h('b', {}, String(n)), h('span', {}, t), h('small', {}, `${acao} ›`))))));
-}
-
 export function mount(host, { nome = '' } = {}) {
   let pid = null; try { const a = P.active(); pid = a && a.id; } catch { /* sem perfil ainda */ }
   let estrelas = 0; try { estrelas = pid ? ESTRELAS.estrelasTotais(pid) : 0; } catch { estrelas = 0; }
@@ -225,7 +213,8 @@ const desenhaPills = () => { const p = PERF.perfil(); const v = (c) => (c.k === 
     slots,
     fotoPasse, legFoto,
     cod ? h('p', { class: 'in-cod' }, `CÓDIGO ${cod}`) : null,
-    h('div', { class: 'in-selos' }, ...[['★', 'estrelas'], ['♪', 'figurinhas'], ['', 'dias seguidos']].map(([ic, nome]) => h('button', { type: 'button', 'aria-label': `ver ${nome}`, onclick: () => abrirColecao() }, ic || chama()))));
+    h('div', { class: 'in-selos' }, ...[[h('i', {}, '★'), String(estrelas), 'estrelas'], [h('i', {}, '♪'), h('b', { class: 'in-figs' }, String(contaFigs())), 'figurinhas'], [h('i', { class: 'in-chama' }), String(seq), seq === 1 ? 'dia seguido' : 'dias seguidos']]
+      .map(([ic, n, nome]) => h('span', { class: 'in-selo', role: 'img', 'aria-label': `${typeof n === 'string' ? n : n.textContent} ${nome}` }, ic, typeof n === 'string' ? h('b', {}, n) : n))));
 
   // compartilhar o passe (post e story): imagem gerada no aparelho, com a foto que a pessoa escolheu no Perfil (ou o Paul)
   const compartilharPasse = async (formato, bt, baixar = false) => {
@@ -241,12 +230,6 @@ const desenhaPills = () => { const p = PERF.perfil(); const v = (c) => (c.k === 
   const dividir = h('div', { class: 'in-share', role: 'group', 'aria-label': 'compartilhar meu passe' }, h('span', {}, 'compartilhar meu passe'),
     ...[['compartilhar', false], ['baixar', true]].map(([t, baixar]) => h('button', { type: 'button', class: 'in-share-bt', 'data-acao': t, onclick: (e) => compartilharPasse('story', e.currentTarget, baixar) }, t))); // sempre no formato story (9:16), sem perguntar
 
-  const tres = h('div', { class: 'in-tres' },
-    h('div', {}, h('b', {}, String(seq)), h('small', {}, seq === 1 ? 'dia seguido' : 'dias seguidos')),
-    h('div', {}, h('b', {}, String(estrelas)), h('small', {}, 'estrelas')),
-    h('div', {}, h('b', { class: 'in-figs' }, String(contaFigs())), h('small', {}, 'figurinhas')),
-    h('div', {}, h('b', {}, faltam == null ? '–' : String(faltam)), h('small', {}, 'pra próxima roleta')));
-
   const continuar = u ? h('a', { class: 'in-cont', href: u.href },
     h('span', { class: 'in-cont-pl', 'aria-hidden': 'true' }, '▶'),
     h('span', { class: 'in-cont-tx' }, h('small', {}, 'continuar de onde parou'), h('b', {}, u.nome)),
@@ -259,7 +242,7 @@ const desenhaPills = () => { const p = PERF.perfil(); const v = (c) => (c.k === 
     h('img', { class: 'in-roleta-ic', src: 'assets/inicio/roleta.png', alt: '', 'aria-hidden': 'true', onerror: (e) => { e.currentTarget.onerror = null; e.currentTarget.src = 'assets/icons/tambor-96.png'; } }), // ícone da roleta: a Bea vai gerar um (assets/inicio/roleta.png); até lá, o tambor
     h('span', { class: 'in-card-tx' }, h('small', {}, 'roleta grátis diária'),
       h('b', {}, girou ? 'você já girou hoje!' : esperando ? 'seu giro de hoje está esperando!' : 'seu giro grátis de hoje'),
-      h('em', {}, girou ? 'volte amanhã pra mais um giro, ou junte estrelas pra girar de novo' : 'todo dia tem um giro de presente')),
+      h('em', {}, girou ? 'volte amanhã pra mais um giro, ou junte estrelas pra girar de novo' : 'todo dia tem um giro de presente'), faltam == null ? null : h('em', {}, `faltam ${faltam} ★ pra próxima roleta`)),
     h('span', { class: 'in-roleta-bts' }, h('a', { class: 'in-btn', href: '#/album/Pacotes' }, girou ? 'ver ▶' : 'girar ▶'), h('button', { type: 'button', class: 'in-mais', onclick: () => abrirComoGanhar(faltam) }, '★ quero ', h('b', { class: 'in-mais-plus', 'aria-hidden': 'true' }, '+'), ' estrelas')));
 
   // novidades do Paul: o que aparece vem de assets/novidades.json (a Bea ou eu editamos o arquivo; não precisa mexer no código)
@@ -319,7 +302,7 @@ const desenhaPills = () => { const p = PERF.perfil(); const v = (c) => (c.k === 
   const abas = h('div', { class: 'ev-abas', role: 'tablist' }, ...['meu início', 'eventos'].map((t, i) => h('button', { type: 'button', role: 'tab', 'aria-selected': String(!i), onclick: () => aba(i) }, t)));
   const aba = (i) => { [...abas.children].forEach((b, n) => b.setAttribute('aria-selected', String(n === i))); raiz.querySelector('.ev-painel')?.remove(); raiz.classList.toggle('em-eventos', !!i); if (i) raiz.append(EV.painel()); };
   const faixa = bannerNoAr() ? banner(() => aba(1)) : null; // no evento, o banner animado entra no lugar do card de época
-  raiz.append(...[abas, faixa, avisoAtu, exAluno, faixa ? null : festa, passe, dividir, presenteCard(), tres, rankingCard, continuar, cartaoPasse({ onde: 'inicio' }), roleta, novidades, atalhos, h('p', { class: 'in-dir' }, DIREITOS)].filter(Boolean));
+  raiz.append(...[abas, faixa, avisoAtu, exAluno, faixa ? null : festa, passe, dividir, presenteCard(), rankingCard, continuar, cartaoPasse({ onde: 'inicio' }), roleta, novidades, atalhos, h('p', { class: 'in-dir' }, DIREITOS)].filter(Boolean));
   host.append(raiz);
   EV.conferir().catch(() => {}); EV.aviso(() => aba(1));
   return () => { document.querySelector('.ev-aviso')?.remove(); window.removeEventListener('bt-foto-perfil', carregaFoto); if (urlFoto) URL.revokeObjectURL(urlFoto); };
