@@ -495,3 +495,12 @@ html[data-page="inicio"] body, html:has(#view[data-page="inicio"]) body { backgr
 .ev-jogo.travado em { background: rgba(255,255,255,.14); color: #ffe7ab; }
 .ev-jogo:active:not(.travado) { scale: .98; }
 .ev-ganhou { z-index: 70; }
+/* jogos do evento (diálogo .cp): a Central de Participação também usa .cp e pintava as letras de creme no fundo creme */
+.cp[role="dialog"] { color: #1a0f0c; max-width: none; margin: 0; padding: 0; }
+.cp[role="dialog"] .cp-topo { display: block; padding: 0; }
+.cp[role="dialog"] .cp-lista { display: block; }
+.cp[role="dialog"] .cp-chip { min-height: 0; color: #1a0f0c; background: #ffe08a; border: 2.5px solid #b3121b; font: 400 16px "Permanent Marker", cursive; }
+.cp[role="dialog"] .cp-chip.ok { border-color: #1a0f0c; }
+.cp[role="dialog"] .c0 { background: #ffc93c; } .cp[role="dialog"] .c1 { background: #5fd0c0; } .cp[role="dialog"] .c2 { background: #ff8f7a; } .cp[role="dialog"] .c3 { background: #9ed36a; } .cp[role="dialog"] .c4 { background: #b9a2ff; }
+.cp[role="dialog"] .cp-lista .cp-aviso { margin: 10px 0 0; padding: 0; background: none; border: 0; color: #1a0f0c; font: 700 13px "Hanken Grotesk", sans-serif; }
+.cp[role="dialog"].venceu .cp-lista .cp-aviso { font: 400 20px "Permanent Marker", cursive; color: #b3121b; }
