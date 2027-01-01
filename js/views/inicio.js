@@ -24,6 +24,7 @@ import { abrirMetas } from '../metas-ui.js';
 import * as IDM from './identidade-musical.js';
 import { rotulo as rotuloEstilo } from '../estilos-musicais.js';
 import { resumo as resumoMetas } from '../metas.js';
+import { precoPixAgora, brl } from '../oferta-precos.js';
 
 const DIAS_KEY = 'bt-inicio-dias'; const LUGAR_KEY = 'bt-inicio-lugar';
 const dia = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -286,8 +287,8 @@ const desenhaPills = () => { const p = PERF.perfil(); const v = (c) => (c.k === 
     ? h('section', { class: 'in-exaluno', role: 'status' },
       h('strong', {}, 'quer continuar jogando?'),
       h('p', {}, 'sua matrícula terminou, mas suas estrelas, figurinhas e conquistas continuam guardadas!'),
-      h('p', {}, h('b', {}, 'R$ 49,90 · pagamento único · 1 ano de acesso'), ' a partir da ativação do passe pago.'),
-      h('a', { class: 'in-exaluno-bt', href: `https://wa.me/5518991804150?text=${encodeURIComponent(`Olá! Minha matrícula terminou e quero continuar no Beaterista Play por R$ 49,90 (1 ano). Meu código é ${CODE.saved()}.`)}`, target: '_blank', rel: 'noopener noreferrer' }, 'quero continuar jogando'))
+      h('p', {}, h('b', {}, `${brl(precoPixAgora())} · pagamento único · 1 ano de acesso`), ' a partir da ativação do passe pago.'),
+      h('a', { class: 'in-exaluno-bt', href: `https://wa.me/5518991804150?text=${encodeURIComponent(`Olá! Minha matrícula terminou e quero continuar no Beaterista Play por ${brl(precoPixAgora())} (1 ano). Meu código é ${CODE.saved()}.`)}`, target: '_blank', rel: 'noopener noreferrer' }, 'quero continuar jogando'))
     : null;
 
   // aviso de versão nova: aparece aqui dentro do Início (cartão no topo) e o aviso solto do topo some nesta aba (css/inicio.css)
