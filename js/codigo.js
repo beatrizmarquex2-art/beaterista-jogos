@@ -1,6 +1,7 @@
 // Código do aluno. O aluno digita uma vez; o código fica no aparelho dele e é conferido toda vez que abre (a Bea pode desativar).
 // Sem código: todos os jogos de ritmo (Beat Hero, Piano Hero, músicas prontas e Músicas MIDI) ficam trancados.
 import { CONFIG } from './config.js';
+import { precoPixAgora, brl } from './oferta-precos.js';
 
 const base = `${CONFIG.SUPABASE_URL}/rest/v1`;
 const anon = { apikey: CONFIG.SUPABASE_ANON_KEY, Authorization: `Bearer ${CONFIG.SUPABASE_ANON_KEY}`, 'Content-Type': 'application/json' };
@@ -35,7 +36,7 @@ export const ultimoAcesso = () => ultimaResposta;
 /** Por que o último `verificar` disse não: 'codigo' (não existe/desativado), 'vencido' ou 'aparelhos' (já está em 3 aparelhos). */
 export const motivoFalha = () => motivo;
 /** Texto pra mostrar quando o código não entrou. */
-export const msgFalha = () => (motivo === 'matricula' ? 'sua matrícula terminou. para continuar jogando por R$ 49,90 (1 ano), fale com a Beaterista. suas conquistas estão guardadas.' : motivo === 'aparelhos' ? 'esse código já está em uso no limite de aparelhos. saia num deles (trocar aluno) ou fale com a sua professora.' : motivo === 'vencido' ? 'esse código venceu. fale com a sua professora.' : 'não achei esse código. confira com a sua professora.');
+export const msgFalha = () => (motivo === 'matricula' ? `sua matrícula terminou. para continuar jogando por ${brl(precoPixAgora())} (1 ano), fale com a Beaterista. suas conquistas estão guardadas.` : motivo === 'aparelhos' ? 'esse código já está em uso no limite de aparelhos. saia num deles (trocar aluno) ou fale com a sua professora.' : motivo === 'vencido' ? 'esse código venceu. fale com a sua professora.' : 'não achei esse código. confira com a sua professora.');
 /** Confere um código no servidor (e registra este aparelho). true/false; lança erro se não deu pra falar com o servidor. */
 export async function verificar(code) {
   motivo = ''; const c = norm(code); if (c.length < 4) return false;
@@ -138,7 +139,7 @@ async function encerrarMatriculaLegado(code) {
   if (!r.ok) throw new Error(String(r.status));
   if (!(await r.json()).length) throw new Error('matrícula ativa não encontrada');
 }
-/** Após pagamento de R$ 49,90 confirmado, libera 12 meses no mesmo código. */
+/** Após pagamento do passe confirmado, libera 12 meses no mesmo código. */
 async function converterEmPasseAnualLegado(code) {
   const c = norm(code); if (!c) throw new Error('código inválido');
   const { daquiA12Meses } = await import('./passe-anual.js');
@@ -168,7 +169,7 @@ export async function reativarMatricula(code, obs = '') {
   const c = norm(code); if (!c) throw new Error('código inválido');
   try { return await rpcBea('matricula_reativar', { p_code: c, p_obs: obs || null }); } catch (e) { if (e.semBanco) return alterar(c, { ativo: true, expira_em: null }); throw e; }
 }
-/** Ex-aluno pagou R$ 49,90 (confirmado à mão): 12 meses no MESMO código. `ref` = de onde veio o pagamento (obrigatório). */
+/** Ex-aluno pagou o passe (confirmado à mão): 12 meses no MESMO código. `ref` = de onde veio o pagamento (obrigatório). */
 export async function converterEmPasseAnual(code, ref = '') {
   const c = norm(code); if (!c) throw new Error('código inválido');
   try { const r = await rpcBea('passe_pago_ativar', { p_code: c, p_confirmado: true, p_ref: ref, p_obs: null }); return r && r.passe_pago_ate ? new Date(r.passe_pago_ate) : null; }
