@@ -1,6 +1,6 @@
 // "Meu passe" (aba Perfil do aluno): uma mensagem simples pra cada situação. Só LÊ o estado (código guardado, tipo e resposta do servidor); nunca grava nada.
 //  · matriculado       -> passe ativo, acesso grátis enquanto a matrícula estiver ativa
-//  · ex-aluno          -> oferta de R$ 49,90 (pagamento único, 1 ano) no MESMO código, pelo canal que preserva o código
+//  · ex-aluno          -> oferta no preço vigente do Pix (TXT_PIX; pagamento único, 1 ano) no MESMO código, pelo canal que preserva o código
 //  · passe pago        -> passe ativo
 //  · sem código        -> explicação do passe anual e como adquirir
 import { h } from './util.js';
@@ -32,9 +32,9 @@ export function cartaoMeuPasse() {
     const c = CODE.saved();
     return box('ex', h('span', { class: 'mp-rot' }, 'meu passe'), h('h3', {}, 'hey! quer continuar jogando?'),
       h('p', {}, 'sua matrícula terminou, mas suas conquistas continuam guardadas!'), h('p', {}, 'continue no Beaterista por apenas:'),
-      h('p', { class: 'mp-preco' }, h('b', {}, 'R$ 49,90'), ' — pagamento único'), h('p', { class: 'mp-preco2' }, '1 ano de acesso'),
+      h('p', { class: 'mp-preco' }, h('b', {}, TXT_PIX), ' — pagamento único'), h('p', { class: 'mp-preco2' }, '1 ano de acesso'),
       h('p', {}, 'você mantém seu código, suas figurinhas e todo o progresso disponível na sua conta.'),
-      h('a', { class: 'mp-btn', 'data-compra': 'ex-aluno', href: `https://wa.me/${WHATS}?text=${encodeURIComponent(`Olá! Minha matrícula terminou e quero continuar no Beaterista Play por R$ 49,90 (1 ano). Meu código é ${c}.`)}`, target: '_blank', rel: 'noopener noreferrer' }, 'quero continuar jogando'));
+      h('a', { class: 'mp-btn', 'data-compra': 'ex-aluno', href: `https://wa.me/${WHATS}?text=${encodeURIComponent(`Olá! Minha matrícula terminou e quero continuar no Beaterista Play por ${TXT_PIX} (1 ano). Meu código é ${c}.`)}`, target: '_blank', rel: 'noopener noreferrer' }, 'quero continuar jogando'));
   }
   // sem código
   const pix = pixAtivo();
